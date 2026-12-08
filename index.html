@@ -146,6 +146,35 @@ details p{padding:0 22px 22px;color:#374151}
 .end h2{font-size:clamp(52px,8.6vw,124px)}
 .end p{font-size:clamp(20px,2.2vw,26px);max-width:28em;font-weight:700}
 footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15px}
+/* 12/9 改版草稿：開頭的具體煩惱、成本對比、適合誰、五步流程、成效聲明 */
+.hero .annoy{list-style:none;margin:26px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.hero .annoy li{font-size:clamp(17px,1.6vw,20px);font-weight:700;padding:6px 14px;border:2px solid #3a3a44;border-radius:10px;color:#e6e6ee;background:#15151b}
+.hero .annoy li::before{content:"✕ ";color:var(--r);font-weight:900}
+.hero .sub{margin-top:0}
+.costnote{margin-top:34px;display:inline-block;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:14px 22px;font-size:clamp(20px,2.2vw,26px);font-weight:900;box-shadow:6px 6px 0 var(--k)}
+.fit{background:var(--w)}
+.fit .in{display:grid;gap:44px}
+@media(min-width:900px){.fit .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.fit h2 em{font-style:normal;background:var(--y);padding:0 .12em;border-radius:8px}
+.fit h2 .nw{white-space:nowrap}
+.fit .lead{font-size:20px;color:var(--sub);margin-top:22px;font-weight:500}
+.fitlist{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:f}
+.fitlist li{counter-increment:f;display:flex;gap:18px;align-items:flex-start;font-size:clamp(19px,2vw,23px);font-weight:700;padding:18px 22px;border:3px solid var(--k);border-radius:16px;box-shadow:6px 6px 0 var(--k);background:var(--w)}
+.fitlist li:nth-child(even){background:#f6f8fa}
+.fitlist li::before{content:counter(f);flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--g);border:3px solid var(--k);font-weight:900;font-size:22px}
+.fit .row{margin-top:34px}
+.st5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.st5 div::before{color:var(--y)}
+.st5 div:nth-child(1)::before{content:"①"}
+.st5 div:nth-child(2)::before{content:"②"}
+.st5 div:nth-child(3)::before{content:"③"}
+.st5 div:nth-child(4)::before{content:"④"}
+.st5 div:nth-child(5)::before{content:"⑤"}
+.st5 b{font-size:22px}
+.st5 p{font-size:17px}
+.disclaimer{margin-top:10px;font-size:14px!important;font-weight:400!important;color:#1f3a2a;opacity:.85}
+/* 12/9 手機版貼紙修正：600px 以下把「限 3 名試作」貼紙縮小、移到試算表卡片上方，不再蓋到標題 */
+@media(max-width:600px){.wrapsheet{padding-top:58px}.sticker{top:0;right:0;font-size:15px;padding:6px 12px;border-width:2px;box-shadow:3px 3px 0 var(--r)}}
 @media(max-width:600px){.btn{width:100%}nav .btn{width:auto}.flip{grid-template-columns:1fr}.flip .mid{transform:rotate(90deg)}.grid>div{padding:10px 10px}.sticker{right:6px}.card{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.tape div{animation:none}.btn:hover{transform:none}}
 </style>
@@ -159,6 +188,12 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 <header class="band hero on-dark" id="top"><div class="in">
   <div>
     <h1><span>晚上 <em>11 點</em>，</span><br><span>還在對帳？</span></h1>
+    <ul class="annoy" aria-label="常見的煩惱">
+      <li>報名表一張張對</li>
+      <li>轉帳截圖一張張比</li>
+      <li>名單每次重打</li>
+      <li>誰還沒付要一個個問</li>
+    </ul>
     <p class="sub">報名、收款、對帳，交給一套按一下就好的小系統。</p>
     <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。<strong>現在開放限 3 名試作。</strong></p>
     <div class="row">
@@ -184,9 +219,25 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
   <div class="cards">
     <div class="card"><div class="big">23:07</div><p>還在網銀裡，找到底是誰匯款了。</p></div>
     <div class="card"><div class="big">99+</div><p>報名散在 LINE 和私訊裡，一則一則往上滑。</p></div>
-    <div class="card"><div class="big">前一晚</div><p>開課前一晚，名單跟繳費紀錄對不起來。</p></div>
+    <div class="card"><div class="big">前一晚</div><p>開課前一晚，名單跟繳費紀錄對不起來，誰還沒付要一個個問。</p></div>
   </div>
   <div class="after"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，私訊聊聊 <span class="ar">→</span></a></div>
+  <p class="costnote">這些事交給小系統做：不用請工讀生，也不用付系統月費。</p>
+</div></section>
+
+<section class="band fit" id="fit"><div class="in">
+  <div>
+    <h2><span class="nw">這套小系統，</span><br><em>適合誰</em>？</h2>
+    <p class="lead">如果你也在收報名、收款、對帳，先看看自己是不是其中一種。</p>
+    <div class="row"><a class="btn go" data-link="dm" href="#">私訊我，告訴我你最煩的那一步 <span class="ar">→</span></a></div>
+  </div>
+  <ol class="fitlist">
+    <li>開課、開工作坊，每次都要自己收報名的課程老師</li>
+    <li>手作或小店老闆，訂單和轉帳要自己一筆筆對</li>
+    <li>活動主辦人，報名名單和繳費紀錄常常對不起來</li>
+    <li>每次對帳都要花好幾個小時，拖到晚上才收工的人</li>
+    <li>想把資料留在自己的 Google 帳號、不想另外付系統月費的人</li>
+  </ol>
 </div></section>
 
 <section class="band what"><div class="in">
@@ -207,11 +258,13 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 </div></section>
 
 <section class="band steps"><div class="in">
-  <h2>三步，就開工</h2>
-  <div class="st3">
-    <div><b>私訊聊需求</b><p>說說你現在怎麼做，一起確認要做的範圍。</p></div>
-    <div><b>確認範圍、完成付款就開工</b><p>5 到 8 個工作天交件，交件前可以改 2 次。</p></div>
-    <div><b>交件後 14 天免費修錯</b><p>只修錯，不改功能或範圍。</p></div>
+  <h2>五步，就搞定</h2>
+  <div class="st3 st5">
+    <div><b>私訊聊你最煩的一步</b><p>不用填表，直接在私訊裡說說你現在最卡的那一步。</p></div>
+    <div><b>確認範圍</b><p>一起看清楚要做哪些、不做哪些。</p></div>
+    <div><b>完成付款就開工</b><p>範圍確定後，在 Portaly 付款頁付款，付了就開工。</p></div>
+    <div><b>5 到 8 個工作天交件</b><p>交件前可以改 2 次。</p></div>
+    <div><b>教你自己維護</b><p>交件後 14 天內免費修錯，只修錯，不改功能或範圍。</p></div>
   </div>
   <div class="row"><a class="btn go" data-link="dm" href="#">從私訊開始 <span class="ar">→</span></a></div>
 </div></section>
@@ -249,6 +302,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 <section class="band end"><div class="in">
   <h2>今晚，早點收工。</h2>
   <p>說說你現在怎麼收報名、怎麼對帳，我幫你看能不能按一下就好。</p>
+  <p class="disclaimer">實際成效依每個人的工作內容而定。</p>
   <div class="row">
     <a class="btn dark" data-link="dm" href="#">私訊 Rick 聊聊 <span class="ar">→</span></a>
     <a class="btn lite" data-link="pay" href="#" style="display:none">確定合作，到 Portaly 付款</a>
