@@ -9,7 +9,7 @@
 <style>
 /* VOICE occasion：小店老闆看的服務介紹，大聲、直接、不浮誇
    IDEA 深夜還開著的試算表，按一下就從「未付」翻成「已付」；每一區換一個顏色，像一疊撞色的便利貼
-   PICTURE 開頭右側一張會自己對帳的試算表，貼著「限 3 名」貼紙
+   PICTURE 開頭右側一張會自己對帳的試算表，貼著「免費試作，限 5 名」貼紙
    COLOUR 黑 #0b0b0f、螢光綠 #00d26a、珊瑚紅 #ff4a3d、電光藍 #2b59ff、亮黃 #ffd400、白
    TYPE Noto Sans TC 900 超大標 + Noto Sans TC 內文
    LAYOUT 電腦：左大標右試算表；手機：大標→試算表→按鈕 */
@@ -126,9 +126,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;border-width:2px;box-shad
 .trial{background:var(--y)}
 .trial .in{display:grid;gap:44px;align-items:center}
 @media(min-width:900px){.trial .in{grid-template-columns:auto 1fr}}
-.seats{display:flex;gap:16px}
-.seats i{width:clamp(78px,10vw,124px);aspect-ratio:1;border-radius:20px;background:var(--k);color:var(--y);display:grid;place-items:center;font-style:normal;font-size:clamp(40px,5vw,64px);font-weight:900;box-shadow:6px 6px 0 var(--r)}
-.seats i:nth-child(1){transform:rotate(-5deg)}.seats i:nth-child(3){transform:rotate(5deg)}
+/* 12/9 免費試作：名額方塊從 3 個改成 5 個，縮小一點 */
+.seats{display:flex;gap:14px}
+.seats i{width:clamp(54px,6.4vw,96px);aspect-ratio:1;border-radius:18px;background:var(--k);color:var(--y);display:grid;place-items:center;font-style:normal;font-size:clamp(30px,4vw,52px);font-weight:900;box-shadow:5px 5px 0 var(--r)}
+.seats i:nth-child(odd){transform:rotate(-5deg)}.seats i:nth-child(even){transform:rotate(4deg)}
 .trial ul{margin:24px 0 34px;padding-left:1.2em;font-size:20px;font-weight:700}
 /* 常見問題：白 */
 .faq .in{max-width:880px}
@@ -173,7 +174,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 .st5 b{font-size:22px}
 .st5 p{font-size:17px}
 .disclaimer{margin-top:10px;font-size:14px!important;font-weight:400!important;color:#1f3a2a;opacity:.85}
-/* 12/9 手機版貼紙修正：600px 以下把「限 3 名試作」貼紙縮小、移到試算表卡片上方，不再蓋到標題 */
+/* 12/9 手機版貼紙修正：600px 以下把「免費試作，限 5 名」貼紙縮小、移到試算表卡片上方，不再蓋到標題 */
 @media(max-width:600px){.wrapsheet{padding-top:58px}.sticker{top:0;right:0;font-size:15px;padding:6px 12px;border-width:2px;box-shadow:3px 3px 0 var(--r)}}
 @media(max-width:600px){.btn{width:100%}nav .btn{width:auto}.flip{grid-template-columns:1fr}.flip .mid{transform:rotate(90deg)}.grid>div{padding:10px 10px}.sticker{right:6px}.card{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.tape div{animation:none}.btn:hover{transform:none}}
@@ -195,14 +196,14 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
       <li>誰還沒付要一個個問</li>
     </ul>
     <p class="sub">報名、收款、對帳，交給一套按一下就好的小系統。</p>
-    <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。<strong>現在開放限 3 名試作。</strong></p>
+    <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。<strong>現在開放免費試作，限 5 名。</strong></p>
     <div class="row">
       <a class="btn go" data-link="dm" href="#">私訊 Rick，說說你的狀況 <span class="ar">→</span></a>
       <a class="btn lite" data-link="dm" href="#">私訊約 15 分鐘聊聊</a>
     </div>
   </div>
   <div class="wrapsheet">
-    <span class="sticker">限 3 名試作</span>
+    <span class="sticker">限 5 名試作</span>
     <div class="sheet" aria-label="示意：報名收款試算表">
       <div class="bar"><span class="dots"><s></s><s></s><s></s></span><span>週六親子課｜報名名單</span><i id="clock">23:07</i></div>
       <div class="grid" id="grid"></div>
@@ -262,7 +263,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
   <div class="st3 st5">
     <div><b>私訊聊你最煩的一步</b><p>不用填表，直接在私訊裡說說你現在最卡的那一步。</p></div>
     <div><b>確認範圍</b><p>一起看清楚要做哪些、不做哪些。</p></div>
-    <div><b>完成付款就開工</b><p>範圍確定後，在 Portaly 付款頁付款，付了就開工。</p></div>
+    <div><b>確認範圍，排進製作</b><p>試作免費，確認範圍就開工。</p></div>
     <div><b>5 到 8 個工作天交件</b><p>交件前可以改 2 次。</p></div>
     <div><b>教你自己維護</b><p>交件後 14 天內免費修錯，只修錯，不改功能或範圍。</p></div>
   </div>
@@ -282,13 +283,12 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 </div></section>
 
 <section class="band trial"><div class="in">
-  <div class="seats" aria-label="限 3 名"><i>1</i><i>2</i><i>3</i></div>
+  <div class="seats" aria-label="限 5 名"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
   <div>
-    <h2>限 3 名試作，<br>現在開放</h2>
+    <h2>免費試作，<br>限 5 名</h2>
     <ul>
       <li>只做報名與收款的入門範圍</li>
-      <li>用優惠價，換你交件後 2 到 4 週的回饋問卷，沒經過你同意不公開</li>
-      <li>試作名額有限，滿了就回正式價</li>
+      <li>免費試作限 5 名，滿了就回正式方案</li>
     </ul>
     <a class="btn dark" data-link="dm" href="#">私訊申請試作名額 <span class="ar">→</span></a>
   </div>
@@ -305,7 +305,6 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
   <p class="disclaimer">實際成效依每個人的工作內容而定。</p>
   <div class="row">
     <a class="btn dark" data-link="dm" href="#">私訊 Rick 聊聊 <span class="ar">→</span></a>
-    <a class="btn lite" data-link="pay" href="#" style="display:none">確定合作，到 Portaly 付款</a>
   </div>
 </div></section>
 
@@ -313,8 +312,8 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 
 <script>
 {
-  // 上線前只改這兩行：Threads 私訊連結、Portaly 付款頁
-  const LINKS = { dm: 'https://www.threads.net/@rickdad.tw', pay: '#' };
+  // 上線前只改這一行：Threads 私訊連結
+  const LINKS = { dm: 'https://www.threads.net/@rickdad.tw' };
   document.querySelectorAll('[data-link]').forEach(a => {
     a.href = LINKS[a.dataset.link];
     if (LINKS[a.dataset.link] !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
@@ -325,11 +324,11 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
     ['我不太會電腦，用得來嗎？', '會在 Google 試算表裡打字就可以。交件時給操作說明，再做一次遠端教學，帶你實際操作一遍。'],
     ['要給你我的 Google 密碼嗎？', '不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。14 天修錯期結束後，就移除權限，或改成你另外同意的權限。'],
     ['你會看到我客人的資料嗎？', '製作時，請你給我去掉個資的範例資料來測試。交件後到修錯期結束前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯才打開，不會另外複製或使用。修錯期結束就移除權限，或改成你同意的權限。'],
-    ['多久可以做好？', '收到資料、範圍確認、完成付款後，大約 5 到 8 個工作天交件，從完成付款那天起算（週一到週五，不含國定假日）。過程中問你資料時，請在 2 個工作天內回覆，晚回的話交期會往後順延。'],
-    ['怎麼付款？', '確定範圍後，在 Portaly 付款頁付款，付了就開工。'],
+    ['多久可以做好？', '收到資料、確認範圍後，大約 5 到 8 個工作天交件，從確認範圍那天起算（週一到週五，不含國定假日）。過程中問你資料時，請在 2 個工作天內回覆，晚回的話交期會往後順延。'],
+    ['試作要付費嗎？', '試作免費，確認範圍就開工。'],
     ['交件後想加新功能怎麼辦？', '交件後 14 天內免費修錯（只修錯，不改功能或範圍），從交件隔天起算。新的功能另外討論、另外報價。'],
     ['之後每個月要付錢嗎？', '這套系統本身沒有月費，一般的 Google 帳號就能用。如果你自己決定升級 Google 付費方案，那是付給 Google 的費用。'],
-    ['試作跟正式合作有什麼不同？', '試作限 3 名，只做入門範圍，用優惠價換回饋問卷。回饋公開時一律匿名，不會出現你的姓名和店名。正式合作可以依需求加範圍，價格另外報。']
+    ['試作跟正式合作有什麼不同？', '免費試作，限 5 名，只做入門範圍。正式合作可以依需求加範圍。']
   ];
   const TAPE = ['報名自動進表', '誰付了一眼看到', '沒有系統月費', '資料在你的 Google 帳號', '按一下就好'];
   document.getElementById('tape').innerHTML = [...TAPE, ...TAPE, ...TAPE, ...TAPE].map(t => '<span>' + t + '</span>').join('');
