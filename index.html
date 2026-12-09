@@ -9,7 +9,7 @@
 <style>
 /* VOICE occasion：小店老闆看的服務介紹，大聲、直接、不浮誇
    IDEA 深夜還開著的試算表，按一下就從「未付」翻成「已付」；每一區換一個顏色，像一疊撞色的便利貼
-   PICTURE 開頭右側一張會自己對帳的試算表，貼著「免費試作，限 5 名」貼紙
+   PICTURE 開頭右側一張會自己對帳的試算表，貼著「免費 5 名」貼紙
    COLOUR 黑 #0b0b0f、螢光綠 #00d26a、珊瑚紅 #ff4a3d、電光藍 #2b59ff、亮黃 #ffd400、白
    TYPE Noto Sans TC 900 超大標 + Noto Sans TC 內文
    LAYOUT 電腦：左大標右試算表；手機：大標→試算表→按鈕 */
@@ -174,7 +174,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
 .st5 b{font-size:22px}
 .st5 p{font-size:17px}
 .disclaimer{margin-top:10px;font-size:14px!important;font-weight:400!important;color:#1f3a2a;opacity:.85}
-/* 12/9 手機版貼紙修正：600px 以下把「免費試作，限 5 名」貼紙縮小、移到試算表卡片上方，不再蓋到標題 */
+/* 12/9 手機版貼紙修正：600px 以下把「免費 5 名」貼紙縮小、移到試算表卡片上方，不再蓋到標題 */
 @media(max-width:600px){.wrapsheet{padding-top:58px}.sticker{top:0;right:0;font-size:15px;padding:6px 12px;border-width:2px;box-shadow:3px 3px 0 var(--r)}}
 @media(max-width:600px){.btn{width:100%}nav .btn{width:auto}.flip{grid-template-columns:1fr}.flip .mid{transform:rotate(90deg)}.grid>div{padding:10px 10px}.sticker{right:6px}.card{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.tape div{animation:none}.btn:hover{transform:none}}
@@ -203,7 +203,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
     </div>
   </div>
   <div class="wrapsheet">
-    <span class="sticker">限 5 名試作</span>
+    <span class="sticker">免費 5 名</span>
     <div class="sheet" aria-label="示意：報名收款試算表">
       <div class="bar"><span class="dots"><s></s><s></s><s></s></span><span>週六親子課｜報名名單</span><i id="clock">23:07</i></div>
       <div class="grid" id="grid"></div>
@@ -289,6 +289,7 @@ footer{background:var(--k);color:#9a9aa6;padding:28px max(5vw,18px);font-size:15
     <ul>
       <li>只做報名與收款的入門範圍</li>
       <li>免費試作限 5 名，滿了就回正式方案</li>
+      <li>交件後 2 到 4 週，想請你花 5 分鐘給我們一點回饋</li>
     </ul>
     <a class="btn dark" data-link="dm" href="#">私訊申請試作名額 <span class="ar">→</span></a>
   </div>
