@@ -38,11 +38,11 @@ p{margin:0;text-wrap:pretty}
 .in{max-width:1080px;margin:0 auto}
 .lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
 .demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
-.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
-.demo-bar a{color:#fff;text-underline-offset:3px}
+.demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fffdf9;text-underline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn.go{background:var(--acc);color:#fff}
+.btn.go{background:var(--acc);color:#fffdf9}
 .btn.go:hover{background:var(--acc-hover)}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
@@ -125,11 +125,11 @@ form{background:var(--card);border:1px solid var(--line);border-radius:16px;padd
 @media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
 label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
 label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
-input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fffdf9;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fffdf9}
 .checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
 .checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
@@ -190,9 +190,8 @@ form .btn{width:100%}
     <path d="M0 800C300 740 560 760 860 790S1260 770 1440 750V900H0z" fill="#172019"/>
   </svg>
   <div class="in">
-    <p class="kicker">三峽・山邊的小民宿，只有三間房</p>
     <h1><span class="nw">醒來先聽到鳥叫，</span><span class="nw">再聽到鬧鐘</span></h1>
-    <p class="sub">離老街開車一段路，晚上很安靜。房間不多，想住哪幾天，先填表單問有沒有空房。</p>
+    <p class="sub">三峽山邊只有三間房的小民宿，想住哪幾天，先填表單問有沒有空房。</p>
     <div class="row">
       <a class="btn go" href="#book">問空房</a>
       <a class="btn ghost" href="#rooms">看房型</a>
@@ -285,7 +284,7 @@ form .btn{width:100%}
 
 <footer><div class="in">
   <span>示範版網站：「山腰小屋民宿」為虛構店名，頁面內容皆為範例。</span>
-  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a></span>
 </div></footer>
 
 <div class="mbar">
@@ -342,6 +341,7 @@ form .btn{width:100%}
     document.getElementById('donemsg').textContent = sent
       ? "民宿主人會回覆空房和房價。"
       : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    if (!sent) done.querySelector('h3').textContent = '示範版：這是送出後的畫面';
     form.style.display = 'none';
     done.classList.add('show');
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });

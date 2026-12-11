@@ -38,11 +38,11 @@ p{margin:0;text-wrap:pretty}
 .in{max-width:1080px;margin:0 auto}
 .lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
 .demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
-.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
-.demo-bar a{color:#fff;text-underline-offset:3px}
+.demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fffdf9;text-underline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn.go{background:var(--acc);color:#fff}
+.btn.go{background:var(--acc);color:#fffdf9}
 .btn.go:hover{background:var(--acc-hover)}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
@@ -125,11 +125,11 @@ form{background:var(--card);border:1px solid var(--line);border-radius:16px;padd
 @media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
 label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
 label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
-input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fffdf9;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fffdf9}
 .checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
 .checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
@@ -150,10 +150,9 @@ form .btn{width:100%}
 .done .again{margin-top:var(--s3)}
 .cover{padding:clamp(72px,12vw,140px) max(5vw,24px) clamp(48px,7vw,88px);text-align:center}
 .cover .in{max-width:720px}
-.cover .kicker{letter-spacing:.3em}
-.cover .names{font-size:clamp(48px,11vw,112px);font-weight:400;letter-spacing:.08em;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .3em}
+.cover .names{font-size:clamp(48px,11vw,112px);font-weight:400;letter-spacing:.02em;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .3em}
 .cover .names i{font-style:normal;font-size:.5em;color:var(--acc)}
-.cover .date{margin-top:var(--s3);font-size:clamp(18px,2.4vw,24px);letter-spacing:.25em;color:var(--sub);font-variant-numeric:tabular-nums}
+.cover .date{margin-top:var(--s3);font-size:clamp(18px,2.4vw,24px);letter-spacing:.06em;color:var(--sub);font-variant-numeric:tabular-nums}
 .cover .date span{color:var(--acc)}
 .cover .rings{display:block;width:96px;margin:var(--s4) auto;color:var(--acc)}
 .cover .sub{color:var(--sub);max-width:26em;margin:0 auto}
@@ -176,11 +175,10 @@ form .btn{width:100%}
 
 <header class="cover" id="top">
   <div class="in">
-    <p class="kicker">我們要結婚了</p>
     <h1 class="names"><span>阿哲</span><i>＆</i><span>小雨</span></h1>
     <p class="date">2027<span>.</span>04<span>.</span>17　星期六</p>
     <svg class="rings" viewBox="0 0 120 60" aria-hidden="true"><circle cx="46" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>
-    <p class="sub">想請你來吃飯。時間、地點、停車都寫在這一頁，能不能來，麻煩在下面回覆一下。</p>
+    <p class="sub">我們要結婚了，想請你來吃飯。時間、地點、停車都寫在這一頁，能不能來，麻煩在下面回覆一下。</p>
     <div class="row">
       <a class="btn go" href="#rsvp">回覆出席</a>
       <a class="btn lite" href="#when">看時間地點</a>
@@ -280,7 +278,7 @@ form .btn{width:100%}
 
 <footer><div class="in">
   <span>示範版網站：「阿哲 ＆ 小雨」為虛構新人名字，頁面內容皆為範例。</span>
-  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a></span>
 </div></footer>
 
 <div class="mbar">
@@ -337,6 +335,7 @@ form .btn{width:100%}
     document.getElementById('donemsg').textContent = sent
       ? "當天見。"
       : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    if (!sent) done.querySelector('h3').textContent = '示範版：這是送出後的畫面';
     form.style.display = 'none';
     done.classList.add('show');
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });
