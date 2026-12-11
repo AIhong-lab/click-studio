@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【示範版】山霧小茶園｜按一下工作室網站範例</title>
+<meta name="description" content="按一下工作室做的茶葉小店一頁式網站＋訂購表單示範，店名與內容為虛構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：茶葉小店一頁式網站＋訂購表單
+   店名「山霧小茶園」為虛構，頁面上的內容都是示範文字。
+   設計原則沿用按一下工作室官網 PR #2：一組暖紙色、一個強調色、字重 400/500/700、卡片不浮起、不放跑馬燈。 */
+:root{--acc:#4f6a3a;--acc-hover:#40562f;--acc-soft:#e4eadb}
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
+h3{font-size:var(--t-l);line-height:1.5}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
+.alt{background:var(--bg2)}
+.in{max-width:1080px;margin:0 auto}
+.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
+.logo i{display:block;width:24px;height:24px;border-radius:6px;background:var(--acc)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
+nav ul a{text-decoration:none;color:var(--sub)}
+nav ul a:hover{color:var(--ink)}
+@media(min-width:880px){nav ul{display:flex}}
+nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
+.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3)}
+.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
+.photo span{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
+.card h3{margin-bottom:var(--s1)}
+.card p{font-size:var(--t-s);color:var(--sub)}
+.card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.steps h3{font-size:var(--t-m)}
+.steps p{font-size:var(--t-s);color:var(--sub)}
+.person .in{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:800px){.person .in{grid-template-columns:280px 1fr}}
+.person .photo{aspect-ratio:1}
+.person p+p{margin-top:var(--s2)}
+.note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
+.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
+.table tr:last-child td{border-bottom:0}
+.table td{white-space:nowrap}
+.table td b{display:block;font-weight:500}
+.table td span{color:var(--sub);font-size:var(--t-xs)}
+@media(max-width:480px){.table th,.table td{padding:12px 10px}}
+.seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.seat.few{background:var(--acc-soft);color:var(--acc)}
+.small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
+.visit .in{display:grid;gap:var(--s4)}
+@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
+.visit dt{color:var(--muted)}
+.visit dd{margin:0}
+.visit .row{margin-top:var(--s4)}
+.map{aspect-ratio:16/10}
+footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:#efe7da;text-underline-offset:3px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:44px}
+@media(min-width:880px){.mbar{display:none}}
+@media(max-width:879px){body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nw{display:inline-block}
+.signup .in{display:grid;gap:var(--s5)}
+@media(min-width:960px){.signup .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.signup .side p{color:var(--sub);margin-bottom:var(--s3)}
+.signup .side ol{margin:0;padding-left:1.2em;color:var(--sub);font-size:var(--t-s);line-height:1.9}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3);display:grid;gap:var(--s3)}
+.f2{display:grid;gap:var(--s3)}
+@media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
+label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
+.agree input{accent-color:var(--acc);width:18px;height:18px;margin-top:4px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#9c2f22;font-size:var(--t-xs);min-height:20px;line-height:20px}
+form .btn{width:100%}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.done.show{display:block}
+.done h3{color:var(--ok);margin-bottom:var(--s1)}
+.done p{color:var(--sub);font-size:var(--t-s)}
+.mini{margin-top:var(--s3);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:var(--t-xs);font-variant-numeric:tabular-nums}
+.mini table{border-collapse:collapse;min-width:640px;width:100%}
+.mini th,.mini td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap;line-height:20px}
+.mini th{background:var(--raised);color:var(--muted);font-weight:500}
+.mini tr.new td{background:var(--ok-soft)}
+.mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
+.done .again{margin-top:var(--s3)}
+.qty{display:grid;gap:var(--s1)}
+.qty label{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-weight:500}
+.qty select{width:88px}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範版</b>這是按一下工作室做的茶葉小店網站範例，店名、茶品和流程都是虛構的。<a href="../../">回按一下工作室</a></div>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i>山霧小茶園</a>
+  <ul><li><a href="#goods">茶品</a></li><li><a href="#farm">茶園</a></li><li><a href="#order">訂購</a></li><li><a href="#faq">常見問題</a></li></ul>
+  <a class="btn go" href="#order">我要訂購</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <p class="kicker">坪林・自家種、自家焙的小茶園</p>
+    <h1><span class="nw">山上的茶，</span><span class="nw">直接寄到你家</span></h1>
+    <p class="sub">我們只有一小片茶園，每季做的量不多。選好想要的茶和數量送出訂單，茶園會用 LINE 跟你確認運費和寄送日。</p>
+    <div class="row">
+      <a class="btn go" href="#order">我要訂購</a>
+      <a class="btn lite" href="#goods">看茶品</a>
+    </div>
+    <ul class="facts"><li>宅配或到茶園取貨</li><li>可以指定到貨日</li><li>送禮可以寫卡片</li></ul>
+  </div>
+  <div class="photo" role="img" aria-label="茶園照片放這裡">
+    <div>
+      <svg viewBox="0 0 360 220" aria-hidden="true">
+        <path d="M0 150C60 110 120 104 180 124S300 120 360 96V220H0z" fill="#c9d3b4"/>
+        <path d="M0 176C70 146 140 150 210 164S320 156 360 146V220H0z" fill="#9fb07f"/>
+        <path d="M20 192c40-10 80-10 120 0M150 200c40-10 80-10 120 0M60 170c34-8 70-8 104 0M200 178c34-8 70-8 104 0" stroke="#4f6a3a" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M40 60C90 40 140 52 170 44" stroke="#221c15" stroke-opacity=".12" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M200 70c40-14 90-8 130-20" stroke="#221c15" stroke-opacity=".1" stroke-width="12" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>這裡放茶園或茶品的照片</span><span>（店家提供，示範版先用插圖）</span>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt" id="goods"><div class="in">
+  <h2>這一季的茶</h2>
+  <p class="lead">每一款都是小包裝，喝完再訂。想送禮的話，在訂單備註寫要不要附卡片。</p>
+  <div class="cards">
+    <article class="card"><span class="tag">招牌</span><h3>包種茶</h3><p>輕焙火，花香明顯，熱泡冷泡都可以。</p><ul><li>罐裝</li><li>適合送禮</li></ul></article>
+    <article class="card"><span class="tag">夏天喝</span><h3>冷泡茶包</h3><p>一包丟進水瓶，放冰箱一晚就能喝。</p><ul><li>袋裝，一袋多包</li><li>上班族最常回購</li></ul></article>
+    <article class="card"><span class="tag">限量</span><h3>手作茶點</h3><p>用茶葉做的小餅乾，跟茶一起寄。</p><ul><li>每週做一批</li><li>賣完就要等下一批</li></ul></article>
+  </div>
+  <p class="small">示範版：品項是範例，不顯示價格。正式網站由店家放自己的價目和運費。</p>
+</div></section>
+
+<section class="band" id="farm"><div class="in">
+  <h2>從採茶到寄出</h2>
+  <ol class="steps">
+    <li><h3>清早採茶</h3><p>天亮後採一心二葉，中午前送回製茶間。</p></li>
+    <li><h3>自己焙火</h3><p>每一批的火候都不太一樣，焙好先自己喝過。</p></li>
+    <li><h3>分裝寄出</h3><p>確認訂單後才分裝，依你指定的日子寄。</p></li>
+  </ol>
+  <p class="small">示範版：流程是範例，正式網站寫茶園自己的做法。</p>
+</div></section>
+
+<section class="band alt signup" id="order"><div class="in">
+  <div class="side">
+    <h2>訂購</h2>
+    <p>送出後茶園會在試算表看到你的訂單，再用 LINE 跟你確認金額和寄送日，付款完成才出貨。</p>
+    <ol><li>每一樣選要幾份</li><li>選宅配或取貨，填收件資料</li><li>茶園回覆金額，付款後出貨</li></ol>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <input type="hidden" id="items" name="訂購品項">
+      <div class="qty">
+        <label>包種茶<select data-item="包種茶"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>冷泡茶包<select data-item="冷泡茶包"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>手作茶點<select data-item="手作茶點"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+      </div>
+      <div class="f2">
+        <div><label for="ship">怎麼收貨</label>
+          <select id="ship" name="收貨方式" required><option value="">請選擇</option><option>宅配到府</option><option>到茶園取貨</option></select></div>
+        <div><label for="date">希望哪天收到<small>選填</small></label><input type="date" id="date" name="希望到貨日"></div>
+      </div>
+      <div class="f2">
+        <div><label for="name">收件人</label><input type="text" id="name" name="收件人" autocomplete="name" required></div>
+        <div><label for="phone">手機</label><input type="tel" id="phone" name="手機" inputmode="numeric" autocomplete="tel" placeholder="0912345678" required></div>
+      </div>
+      <div><label for="addr">收件地址<small>宅配才要填</small></label><input type="text" id="addr" name="地址" autocomplete="street-address"></div>
+      <div><label for="line">LINE ID<small>選填，方便確認訂單</small></label><input type="text" id="line" name="LINE ID"></div>
+      <div><label for="note">備註<small>選填</small></label><textarea id="note" name="備註" placeholder="例如：要送禮，請附一張卡片"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">請勿填寫</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="agree" required>我同意茶園用這支手機和 LINE 聯絡我訂單的事。</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" type="submit" id="send">送出訂單</button>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <h3>訂單收到了，謝謝你</h3>
+      <p id="donemsg">茶園會用 LINE 跟你確認金額和寄送日。</p>
+      <div class="mini"><div class="bar">茶園的試算表「訂單」會多一列（左右滑可以看全部欄位）：</div><table><thead><tr id="minihead"></tr></thead><tbody id="minibody"></tbody></table></div>
+      <button class="btn lite again" type="button" id="again">再訂一筆</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <h2>常被問的事</h2>
+  <details open><summary>可以線上刷卡嗎？</summary><p>示範版是確認訂單後再付款。要不要加線上付款，看店家需要再做。</p></details>
+  <details><summary>多久會寄出？</summary><p>茶園確認訂單和付款後安排寄出，正式網站寫店家自己的出貨時間。</p></details>
+  <details><summary>可以到茶園買嗎？</summary><p>可以選「到茶園取貨」，茶園會跟你約時間。</p></details>
+</div></section>
+
+<script>
+// 把每一樣的份數合成一格「訂購品項」，例如「包種茶 ×2、冷泡茶包 ×1」
+document.querySelectorAll('[data-item]').forEach(s => s.addEventListener('change', () => {
+  document.getElementById('items').value = [...document.querySelectorAll('[data-item]')]
+    .filter(x => x.value !== '0').map(x => x.dataset.item + ' ×' + x.value).join('、');
+}));
+// 選宅配時地址要填（這段在共用表單程式之前執行，沒填就擋下來）
+document.getElementById('form').addEventListener('submit', e => {
+  const addr = document.getElementById('addr');
+  if (document.getElementById('ship').value === '宅配到府' && !addr.value.trim()) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    document.getElementById('err').textContent = '選宅配的話，請填「收件地址」'; addr.focus();
+  }
+});
+document.getElementById('form').addEventListener('reset', () => { document.getElementById('items').value = ''; });
+</script>
+
+<footer><div class="in">
+  <span>示範版網站：「山霧小茶園」為虛構店名，頁面內容皆為範例。</span>
+  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+</div></footer>
+
+<div class="mbar">
+  <a class="btn lite" href="#goods">看茶品</a>
+  <a class="btn go" href="#order">我要訂購</a>
+</div>
+
+<script>
+{
+  // ===== 唯一要改的設定 =====
+  // 把 Apps Script 部署好的「網頁應用程式網址」貼在引號裡，報名資料就會寫進試算表。
+  // 留空白時是展示模式：表單照常檢查、顯示結果，但不會送出任何資料。
+  const SHEET_URL = '';
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const send = document.getElementById('send');
+  const done = document.getElementById('done');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 欄位順序 = 試算表欄位順序（和 Code.gs 的 HEADERS 一致）
+  const COLS = ["訂購品項", "收貨方式", "希望到貨日", "收件人", "手機", "地址", "LINE ID", "備註"];
+  const MULTI = [];
+  const NEED = [["items", "訂購品項（至少選一樣）"], ["ship", "怎麼收貨"], ["name", "收件人"], ["phone", "手機"]];
+
+  function collect() {
+    const fd = new FormData(form);
+    const data = {};
+    COLS.forEach(k => { data[k] = MULTI.includes(k) ? fd.getAll(k).join('、') : (fd.get(k) || '').trim(); });
+    data.website = fd.get('website') || '';
+    return data;
+  }
+
+  function check() {
+    const phone = document.getElementById('phone');
+    phone.value = phone.value.replace(/[\s-]/g, '');
+    for (const [id, name] of NEED) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.focus(); return '請填寫「' + name + '」'; }
+    }
+    if (!/^09\d{8}$/.test(phone.value)) { phone.focus(); return '手機號碼格式是 09 開頭的 10 碼數字'; }
+    if (!document.getElementById('agree').checked) return '請勾選同意，店家才能聯絡你';
+    return '';
+  }
+
+  function showDone(data, sent) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const head = ['時間'].concat(COLS, ['狀態']);
+    document.getElementById('minihead').innerHTML = head.map(h => '<th>' + esc(h) + '</th>').join('');
+    const row = [stamp].concat(COLS.map(k => data[k] || '—'), ["待確認"]);
+    document.getElementById('minibody').innerHTML = '<tr class="new">' + row.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+    document.getElementById('donemsg').textContent = sent
+      ? "茶園會用 LINE 跟你確認金額和寄送日。"
+      : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    form.style.display = 'none';
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('input', () => { err.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const msg = check();
+    if (msg) { err.textContent = msg; return; }
+    const data = collect();
+    if (data.website) { showDone(data, true); return; } // 機器人填了隱藏欄位：假裝成功，不送出
+    if (!SHEET_URL) { showDone(data, false); return; }
+    send.disabled = true;
+    send.textContent = '送出中…';
+    try {
+      // Apps Script 網頁應用程式不回 CORS 標頭，所以用 no-cors 送出；送得出去就算成功
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      showDone(data, true);
+    } catch (x) {
+      err.textContent = '網路好像斷了，請稍後再送一次，或直接打電話給我們。';
+    } finally {
+      send.disabled = false;
+      send.textContent = "送出訂單";
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset();
+    form.style.display = '';
+    done.classList.remove('show');
+    form.querySelector('input').focus();
+  });
+}
+
+</script>
+</body>
+</html>
