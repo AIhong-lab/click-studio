@@ -101,6 +101,15 @@ nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-s);box-shadow:non
 .gate h3{font-size:var(--t-l);line-height:32px;margin-bottom:var(--s1)}
 .gate h3 s{text-decoration-color:var(--r);text-decoration-thickness:1.5px;color:var(--sub);font-weight:700}
 .gate p{font-size:var(--t-m);line-height:32px;color:var(--sub)}
+/* 服務項目 */
+.services{background:var(--bg)}
+.services h2{margin-bottom:var(--s6)}
+.services .lead{font-size:var(--t-l);line-height:32px;color:var(--sub);margin:calc(var(--s2) * -1) 0 var(--s6);max-width:32em}
+.svc{display:flex;flex-direction:column}
+.svc p{flex:1}
+.svc .tag{align-self:flex-start;margin-top:var(--s3);font-size:var(--t-xs);line-height:24px;font-weight:700;padding:var(--s1) var(--s2);border-radius:8px;background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+.svc .tag.ok{background:var(--yl);border-color:#d8c477}
+.services .row{margin-top:var(--s6)}
 /* 跑馬燈：淡綠 */
 .tape{background:var(--gl);color:var(--ink);border-block:1px solid #aacdb9;overflow:hidden;white-space:nowrap;font-weight:700;font-size:clamp(18px,2.2vw,24px);line-height:32px;padding:var(--s2) 0}
 .tape div{display:inline-block;animation:run 36s linear infinite}
@@ -319,6 +328,17 @@ footer a:hover{color:#fff}
   </div>
 </div></section>
 
+<section class="band services" id="services"><div class="in">
+  <h2 class="reveal">我可以幫你做這三件事</h2>
+  <p class="lead reveal" style="--d:.08s">先從你最煩的那一步做起，其他的之後再加。</p>
+  <div class="gatelist">
+    <div class="gate svc reveal"><div class="ic" aria-hidden="true">1</div><h3>報名與收款</h3><p>報名自動進表，自動寄確認信。誰付了、誰還沒付，一眼看到。</p><span class="tag ok">免費試作就做這一項</span></div>
+    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true">2</div><h3>點名系統</h3><p>上課拿手機點名。誰來了、誰請假，每一堂都記在同一張 Google 試算表。</p><span class="tag">聊過範圍再報價</span></div>
+    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true">3</div><h3>官網製作</h3><p>課程介紹、上課時間、報名連結、怎麼找到你，整理成一個手機也好讀的網站。</p><span class="tag">另外報價，不含在免費試作</span></div>
+  </div>
+  <div class="row reveal"><a class="btn go" data-link="dm" href="#">私訊我，告訴我你最煩的那一步 <span class="ar">→</span></a></div>
+</div></section>
+
 <section class="band steps"><div class="in">
   <h2 class="reveal">五步，就搞定</h2>
   <div class="st3 st5">
@@ -393,7 +413,9 @@ footer a:hover{color:#fff}
     ['試作要付費嗎？', '試作免費，確認範圍就開工。'],
     ['交件後想加新功能怎麼辦？', '交件後 14 天內免費修錯（只修錯，不改功能或範圍），從交件隔天起算。新的功能另外討論、另外報價。'],
     ['之後每個月要付錢嗎？', '這套系統本身沒有月費，一般的 Google 帳號就能用。如果你自己決定升級 Google 付費方案，那是付給 Google 的費用。'],
-    ['試作跟正式合作有什麼不同？', '免費試作，限 5 名，只做入門範圍。正式合作可以依需求加範圍。']
+    ['試作跟正式合作有什麼不同？', '免費試作，限 5 名，只做入門範圍。正式合作可以依需求加範圍。'],
+    ['可以幫我做點名系統嗎？', '可以。先聊聊你怎麼上課、怎麼點名，確認範圍後另外報價。點名系統不包含在免費試作裡。'],
+    ['可以幫我做官網嗎？', '可以。官網製作另外報價，不包含在免費試作裡。私訊告訴我你想放哪些內容，我們再談範圍。']
   ];
   const TAPE = ['報名自動進表', '誰付了一眼看到', '沒有系統月費', '資料在你的 Google 帳號', '按一下就好'];
   document.getElementById('tape').innerHTML = [...TAPE, ...TAPE, ...TAPE, ...TAPE].map(t => '<span>' + t + '</span>').join('');
