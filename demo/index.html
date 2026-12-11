@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>網站示範作品｜按一下工作室</title>
+<meta name="description" content="按一下工作室做的小店、小教室網站示範，店名與內容皆為虛構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範作品總覽：列出所有示範站，店名都是虛構的 */
+:root{--acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9}
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
+h3{font-size:var(--t-l);line-height:1.5}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
+.alt{background:var(--bg2)}
+.in{max-width:1080px;margin:0 auto}
+.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
+.logo i{display:block;width:24px;height:24px;border-radius:6px;background:var(--acc)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
+nav ul a{text-decoration:none;color:var(--sub)}
+nav ul a:hover{color:var(--ink)}
+@media(min-width:880px){nav ul{display:flex}}
+nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
+.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3)}
+.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
+.photo span{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
+.card h3{margin-bottom:var(--s1)}
+.card p{font-size:var(--t-s);color:var(--sub)}
+.card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.steps h3{font-size:var(--t-m)}
+.steps p{font-size:var(--t-s);color:var(--sub)}
+.person .in{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:800px){.person .in{grid-template-columns:280px 1fr}}
+.person .photo{aspect-ratio:1}
+.person p+p{margin-top:var(--s2)}
+.note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
+.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
+.table tr:last-child td{border-bottom:0}
+.table td{white-space:nowrap}
+.table td b{display:block;font-weight:500}
+.table td span{color:var(--sub);font-size:var(--t-xs)}
+@media(max-width:480px){.table th,.table td{padding:12px 10px}}
+.seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.seat.few{background:var(--acc-soft);color:var(--acc)}
+.small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
+.visit .in{display:grid;gap:var(--s4)}
+@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
+.visit dt{color:var(--muted)}
+.visit dd{margin:0}
+.visit .row{margin-top:var(--s4)}
+.map{aspect-ratio:16/10}
+footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:#efe7da;text-underline-offset:3px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:44px}
+@media(min-width:880px){.mbar{display:none}}
+@media(max-width:879px){body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nw{display:inline-block}
+
+.demo{position:relative;display:flex;flex-direction:column;gap:var(--s1)}
+.demo i{display:block;width:32px;height:8px;border-radius:4px;margin-bottom:var(--s1)}
+.demo .tag{align-self:flex-start;margin-bottom:0}
+.demo .where{color:var(--sub);font-size:var(--t-s)}
+.demo p:not(.where){font-size:var(--t-s);flex:1}
+.demo .btn{align-self:flex-start;margin-top:var(--s2)}
+.grid2{display:grid;gap:var(--s3)}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範版</b>下面四個網站都是按一下工作室做的範例，店名和內容都是虛構的。<a href="../">回按一下工作室</a></div>
+
+<header class="band" id="top"><div class="in">
+  <p class="kicker">按一下工作室・網站示範</p>
+  <h1><span class="nw">小店和小教室的網站</span><span class="nw">可以長這樣</span></h1>
+  <p class="sub" style="margin-top:var(--s2);max-width:32em;color:var(--sub)">每一個都用手機打開看最準，因為你的客人大多也是用手機找到你。看到喜歡的樣子，跟我們說你的店，我們照你的課程和照片做一個。</p>
+</div></header>
+
+<section class="band alt" id="list"><div class="in">
+  <h2>四個示範</h2>
+  <p class="lead">分兩種：只要讓人看懂、加 LINE 的一頁式網站，和多一張報名表、資料直接進試算表的版本。</p>
+  <div class="grid2">
+    <article class="card demo"><i style="background:#a8492a"></i><span class="tag">一頁式網站＋報名表</span><h3>小畫桌兒童美術教室</h3><p class="where">板橋・兒童美術</p><p>三個年齡班、上課時段表、體驗課報名表。送出後展示店家試算表會多出的那一列。</p><a class="btn lite" href="art-class/">打開示範</a></article>
+    <article class="card demo"><i style="background:#9b4a5e"></i><span class="tag">一頁式網站＋報名表</span><h3>踮腳尖舞蹈教室</h3><p class="where">板橋・芭蕾、街舞、成人伸展</p><p>大人小孩都收的教室，報名表分開填「上課的人」和「聯絡人」，時段可以多選。</p><a class="btn lite" href="dance/">打開示範</a></article>
+    <article class="card demo"><i style="background:#2d5a8c"></i><span class="tag">一頁式網站</span><h3>半拍音樂教室</h3><p class="where">樹林・鋼琴、烏克麗麗</p><p>不放表單，所有按鈕都導到 LINE 問時段，適合習慣用 LINE 回家長的老師。</p><a class="btn lite" href="music/">打開示範</a></article>
+    <article class="card demo"><i style="background:#7a5230"></i><span class="tag">一頁式網站</span><h3>轉角烤箱</h3><p class="where">土城・手作甜點</p><p>每週品項、三步驟預訂、取貨時間和公休日，讓客人不用先私訊問「今天有什麼」。</p><a class="btn lite" href="bakery/">打開示範</a></article>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>示範網站的店名、課程、品項、時段都是虛構的，不是客戶作品。</span>
+  <span><a href="../">按一下工作室</a></span>
+</div></footer>
+
+</body>
+</html>
