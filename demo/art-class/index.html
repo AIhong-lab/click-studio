@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【示範版】小畫桌兒童美術教室｜按一下工作室網站範例</title>
+<meta name="description" content="按一下工作室做的才藝教室一頁式網站示範，店名與內容為虛構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：才藝教室一頁式網站＋報名表（方案 B）
+   店名「小畫桌兒童美術教室」為虛構，頁面上的課程、時段、老師介紹都是示範文字。
+   設計原則沿用按一下工作室官網 PR #2：一組暖紙色、一個強調色、字重 400/500/700、卡片不浮起、不放跑馬燈。 */
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  /* 強調色只有一個：陶土橘 */
+  --acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9;
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
+h3{font-size:var(--t-l);line-height:1.5}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
+.in{max-width:1080px;margin:0 auto}
+.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
+
+/* 示範版標示：每一頁最上面都看得到 */
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fff;text-underline-offset:3px}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font:500 var(--t-s)/24px inherit;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+
+/* 導覽列 */
+nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
+.logo i{display:block;width:28px;height:20px;border-radius:3px;background:var(--acc);box-shadow:0 6px 0 -2px #d9b98f}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
+nav ul a{text-decoration:none;color:var(--sub)}
+nav ul a:hover{color:var(--ink)}
+@media(min-width:880px){nav ul{display:flex}}
+nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+
+/* 開頭 */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.hero .kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
+.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
+.hero .facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.hero .facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+/* 示意圖：一張畫桌，照片位置 */
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3);position:relative;overflow:hidden}
+.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
+.photo span{display:block}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.course .age{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
+.course h3{margin-bottom:var(--s1)}
+.course p{font-size:var(--t-s);color:var(--sub)}
+.course ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
+.courses{background:var(--bg2)}
+
+/* 一堂課怎麼上 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.steps h3{font-size:var(--t-m)}
+.steps p{font-size:var(--t-s);color:var(--sub)}
+
+/* 老師 */
+.teacher .in{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:800px){.teacher .in{grid-template-columns:280px 1fr}}
+.teacher .photo{aspect-ratio:1}
+.teacher p+p{margin-top:var(--s2)}
+.teacher .note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
+
+/* 時段表 */
+.times{background:var(--bg2)}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
+.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
+.table tr:last-child td{border-bottom:0}
+.table td{white-space:nowrap}
+.table td b{display:block;font-weight:500}
+.table td span{color:var(--sub);font-size:var(--t-xs)}
+@media(max-width:480px){.table th,.table td{padding:12px 10px}}
+.table .seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.table .seat.few{background:var(--acc-soft);color:var(--acc)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+.times .small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
+
+/* 報名表 */
+.signup .in{display:grid;gap:var(--s5)}
+@media(min-width:960px){.signup .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.signup .side p{color:var(--sub);margin-bottom:var(--s3)}
+.signup .side ol{margin:0;padding-left:1.2em;color:var(--sub);font-size:var(--t-s);line-height:1.9}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3);display:grid;gap:var(--s3)}
+.f2{display:grid;gap:var(--s3)}
+@media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
+label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:400 var(--t-s)/24px inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+input:user-invalid,select:user-invalid{border-color:#9c2f22}
+.checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
+.agree input{accent-color:var(--acc);width:18px;height:18px;margin-top:4px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#9c2f22;font-size:var(--t-xs);min-height:20px;line-height:20px}
+form .btn{width:100%}
+/* 送出後：示意這筆資料在試算表裡的樣子 */
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.done.show{display:block}
+.done h3{color:var(--ok);margin-bottom:var(--s1)}
+.done p{color:var(--sub);font-size:var(--t-s)}
+.mini{margin-top:var(--s3);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:var(--t-xs);font-variant-numeric:tabular-nums}
+.mini table{border-collapse:collapse;min-width:640px;width:100%}
+.mini th,.mini td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap;line-height:20px}
+.mini th{background:var(--raised);color:var(--muted);font-weight:500}
+.mini tr.new td{background:var(--ok-soft)}
+.mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
+.done .again{margin-top:var(--s3)}
+
+/* 常見問題 */
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
+
+/* 交通 */
+.visit{background:var(--bg2)}
+.visit .in{display:grid;gap:var(--s4)}
+@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
+.visit dt{color:var(--muted)}
+.visit dd{margin:0}
+.visit .row{margin-top:var(--s4)}
+.map{aspect-ratio:16/10}
+
+footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:#efe7da;text-underline-offset:3px}
+
+/* 手機底部固定按鈕 */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:44px}
+@media(min-width:880px){.mbar{display:none}}
+@media(max-width:879px){body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範版</b>這是按一下工作室做的才藝教室網站範例，店名、課程和時段都是虛構的。<a href="../../">回按一下工作室</a></div>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i>小畫桌兒童美術</a>
+  <ul>
+    <li><a href="#courses">課程</a></li>
+    <li><a href="#how">上課方式</a></li>
+    <li><a href="#times">時段</a></li>
+    <li><a href="#faq">常見問題</a></li>
+  </ul>
+  <a class="btn go" href="#signup">預約體驗課</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <p class="kicker">板橋・4 到 12 歲兒童美術</p>
+    <h1>讓孩子畫自己想畫的東西</h1>
+    <p class="sub">每班最多 8 個孩子，老師看得到每一張畫。下課時孩子帶走一張完成的作品，家長拿到一段這堂課在練什麼的說明。</p>
+    <div class="row">
+      <a class="btn go" href="#signup">預約一堂體驗課</a>
+      <a class="btn lite" href="#times">看上課時段</a>
+    </div>
+    <ul class="facts">
+      <li>小班制，一班 8 人</li>
+      <li>材料教室準備</li>
+      <li>可以先來上一堂再決定</li>
+    </ul>
+  </div>
+  <div class="photo" role="img" aria-label="教室照片放這裡">
+    <div>
+      <svg viewBox="0 0 360 220" aria-hidden="true">
+        <rect x="20" y="120" width="320" height="16" rx="4" fill="#d9b98f"/>
+        <rect x="44" y="136" width="10" height="70" fill="#c9a679"/>
+        <rect x="306" y="136" width="10" height="70" fill="#c9a679"/>
+        <rect x="70" y="58" width="120" height="62" rx="4" fill="#fffdf9" stroke="#221c15" stroke-opacity=".18"/>
+        <circle cx="110" cy="84" r="14" fill="#a8492a" opacity=".85"/>
+        <path d="M86 110c18-16 34-20 52-10s30 4 42-6" fill="none" stroke="#2f6b4f" stroke-width="4" stroke-linecap="round"/>
+        <rect x="214" y="96" width="60" height="24" rx="4" fill="#efe7da" stroke="#221c15" stroke-opacity=".18"/>
+        <rect x="222" y="88" width="8" height="32" rx="2" fill="#a8492a"/>
+        <rect x="236" y="84" width="8" height="36" rx="2" fill="#2f6b4f"/>
+        <rect x="250" y="90" width="8" height="30" rx="2" fill="#d9b98f"/>
+      </svg>
+      <span>這裡放教室或孩子上課的照片</span>
+      <span>（店家提供，示範版先用插圖）</span>
+    </div>
+  </div>
+</div></header>
+
+<section class="band courses" id="courses"><div class="in">
+  <h2>三種課，照年紀分班</h2>
+  <p class="lead">同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
+  <div class="cards">
+    <article class="card course">
+      <span class="age">4–6 歲</span>
+      <h3>小手塗鴉班</h3>
+      <p>用蠟筆、手指膏、拼貼，先讓孩子敢下筆。</p>
+      <ul><li>每堂 60 分鐘</li><li>家長可以在門口等，不用陪坐</li></ul>
+    </article>
+    <article class="card course">
+      <span class="age">7–9 歲</span>
+      <h3>兒童繪畫班</h3>
+      <p>水彩、粉彩輪著上，練觀察和配色，一個主題畫兩堂。</p>
+      <ul><li>每堂 90 分鐘</li><li>學期末有一次小小作品展</li></ul>
+    </article>
+    <article class="card course">
+      <span class="age">10–12 歲</span>
+      <h3>素描入門班</h3>
+      <p>鉛筆素描、明暗、透視，給想把東西畫得更像的孩子。</p>
+      <ul><li>每堂 120 分鐘</li><li>適合準備美術班的孩子先打底</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band how" id="how"><div class="in">
+  <h2>一堂課怎麼上</h2>
+  <p class="lead">家長最常問：「孩子在裡面到底在做什麼？」每堂課都照這四步走。</p>
+  <ol class="steps">
+    <li><h3>看</h3><p>老師帶一樣真的東西進教室，水果、玩具、一盆植物，大家先看、先摸。</p></li>
+    <li><h3>試</h3><p>在小紙上試兩三種畫法，畫錯沒關係，這張本來就是用來試的。</p></li>
+    <li><h3>畫</h3><p>挑一種喜歡的方式畫在大張紙上，老師一個一個去旁邊看。</p></li>
+    <li><h3>說</h3><p>下課前每個孩子講一句自己的畫，家長在 LINE 收到這堂課的練習重點。</p></li>
+  </ol>
+</div></section>
+
+<section class="band teacher" id="teacher"><div class="in">
+  <div class="photo" role="img" aria-label="老師照片放這裡"><span>老師照片</span></div>
+  <div>
+    <h2>帶課的老師</h2>
+    <p>這一段放老師自己寫的介紹：怎麼開始教小朋友畫畫、上課最在意什麼、私底下喜歡畫什麼。用老師自己說話的口氣寫，家長讀起來會比一排學經歷更有感覺。</p>
+    <p>學經歷、證照放在最後一兩行就好。</p>
+    <p class="note">示範版：老師介紹是範例寫法，正式網站換成店家提供的內容和照片。</p>
+  </div>
+</div></section>
+
+<section class="band times" id="times"><div class="in">
+  <h2>上課時段</h2>
+  <p class="lead">每個時段都可以先預約一堂體驗課。</p>
+  <div class="tablewrap">
+  <table class="table">
+    <thead><tr><th>時間</th><th>班別</th><th>名額</th></tr></thead>
+    <tbody>
+      <tr><td><b>週三</b><span>16:30–17:30</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週五</b><span>16:30–18:00</span></td><td>兒童繪畫班</td><td><span class="seat few">剩少數</span></td></tr>
+      <tr><td><b>週六</b><span>10:00–11:00</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週六</b><span>14:00–15:30</span></td><td>兒童繪畫班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週日</b><span>10:00–12:00</span></td><td>素描入門班</td><td><span class="seat few">剩少數</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">示範版：時段和名額都是範例。</p>
+</div></section>
+
+<section class="band signup" id="signup"><div class="in">
+  <div class="side">
+    <h2>預約體驗課</h2>
+    <p>填好送出，老師會在兩天內用電話或 LINE 跟你約時間。</p>
+    <ol>
+      <li>填下面的表單，大概一分鐘</li>
+      <li>老師聯絡你，確認時段</li>
+      <li>帶孩子來上一堂，再決定要不要報名</li>
+    </ol>
+  </div>
+
+  <div>
+    <form id="form" novalidate>
+      <div class="f2">
+        <div><label for="parent">家長姓名</label><input type="text" id="parent" name="家長姓名" autocomplete="name" required></div>
+        <div><label for="phone">手機</label><input type="tel" id="phone" name="手機" inputmode="numeric" autocomplete="tel" placeholder="0912345678" pattern="09\d{8}" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="line">LINE ID<small>選填</small></label><input type="text" id="line" name="LINE ID"></div>
+        <div><label for="kid">孩子的名字<small>小名也可以</small></label><input type="text" id="kid" name="孩子名字" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="age">孩子幾歲</label>
+          <select id="age" name="孩子年齡" required>
+            <option value="">請選擇</option>
+            <option>4 歲</option><option>5 歲</option><option>6 歲</option><option>7 歲</option><option>8 歲</option><option>9 歲</option><option>10 歲</option><option>11 歲</option><option>12 歲</option>
+          </select></div>
+        <div><label for="course">想試哪一班</label>
+          <select id="course" name="想上的班" required>
+            <option value="">請選擇</option>
+            <option>小手塗鴉班（4–6 歲）</option>
+            <option>兒童繪畫班（7–9 歲）</option>
+            <option>素描入門班（10–12 歲）</option>
+            <option>不確定，請老師建議</option>
+          </select></div>
+      </div>
+      <div>
+        <span class="lbl" id="slotlbl">方便的時段<small>可以多選</small></span>
+        <div class="checks" role="group" aria-labelledby="slotlbl">
+          <label><input type="checkbox" name="方便時段" value="週三下午">週三下午</label>
+          <label><input type="checkbox" name="方便時段" value="週五下午">週五下午</label>
+          <label><input type="checkbox" name="方便時段" value="週六上午">週六上午</label>
+          <label><input type="checkbox" name="方便時段" value="週六下午">週六下午</label>
+          <label><input type="checkbox" name="方便時段" value="週日上午">週日上午</label>
+        </div>
+      </div>
+      <div><label for="from">怎麼知道我們的<small>選填</small></label>
+        <select id="from" name="從哪裡知道">
+          <option value="">請選擇</option>
+          <option>朋友介紹</option><option>Facebook / IG</option><option>Google 搜尋</option><option>路過看到</option><option>其他</option>
+        </select></div>
+      <div><label for="note">想先問老師的事<small>選填</small></label><textarea id="note" name="備註" placeholder="例如：孩子比較怕生、之前學過一點水彩"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">請勿填寫</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="agree" required>我同意教室用這些資料聯絡我，安排體驗課。</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" type="submit" id="send">送出預約</button>
+    </form>
+
+    <div class="done" id="done" aria-live="polite">
+      <h3>收到了，謝謝你</h3>
+      <p id="donemsg">老師會在兩天內聯絡你。</p>
+      <div class="mini">
+        <div class="bar">店家的試算表「體驗課報名」會多一列（左右滑可以看全部欄位）：</div>
+        <table><thead><tr id="minihead"></tr></thead><tbody id="minibody"></tbody></table>
+      </div>
+      <button class="btn lite again" type="button" id="again">再填一筆</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <h2>家長常問</h2>
+  <details open><summary>要自己準備畫具嗎？</summary><p>不用。紙、顏料、畫筆教室都會準備，孩子穿可以弄髒的衣服來就好。</p></details>
+  <details><summary>請假可以補課嗎？</summary><p>前一天跟老師說，可以排到同一週其他同年齡的班。補課方式各家不同，正式網站寫店家自己的規定。</p></details>
+  <details><summary>家長可以在旁邊看嗎？</summary><p>體驗課可以。正式上課時建議家長在外面等，孩子會比較放得開。</p></details>
+  <details><summary>孩子完全沒學過也可以嗎？</summary><p>可以，大部分孩子都是第一次來。體驗課老師會看孩子的狀況，再建議適合的班。</p></details>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <div>
+    <h2>怎麼來</h2>
+    <dl>
+      <dt>地址</dt><dd>新北市板橋區（示範地址）</dd>
+      <dt>交通</dt><dd>捷運站步行約幾分鐘（正式網站寫實際路線）</dd>
+      <dt>停車</dt><dd>附近停車場資訊</dd>
+    </dl>
+    <div class="row">
+      <a class="btn go" href="#signup">預約體驗課</a>
+      <a class="btn lite" href="#" aria-disabled="true" onclick="return false">加 LINE 問老師（示範）</a>
+    </div>
+  </div>
+  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+</div></section>
+
+<footer><div class="in">
+  <span>示範版網站：「小畫桌兒童美術教室」為虛構店名，頁面內容皆為範例。</span>
+  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+</div></footer>
+
+<div class="mbar">
+  <a class="btn lite" href="#times">看時段</a>
+  <a class="btn go" href="#signup">預約體驗課</a>
+</div>
+
+<script>
+{
+  // ===== 唯一要改的設定 =====
+  // 把 Apps Script 部署好的「網頁應用程式網址」貼在引號裡，報名資料就會寫進試算表。
+  // 留空白時是展示模式：表單照常檢查、顯示結果，但不會送出任何資料。
+  const SHEET_URL = '';
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const send = document.getElementById('send');
+  const done = document.getElementById('done');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 欄位順序 = 試算表欄位順序（和 Code.gs 的 HEADERS 一致）
+  const COLS = ['家長姓名','手機','LINE ID','孩子名字','孩子年齡','想上的班','方便時段','從哪裡知道','備註'];
+
+  function collect() {
+    const fd = new FormData(form);
+    const data = {};
+    COLS.forEach(k => { data[k] = k === '方便時段' ? fd.getAll(k).join('、') : (fd.get(k) || '').trim(); });
+    data.website = fd.get('website') || '';
+    return data;
+  }
+
+  function check() {
+    const phone = document.getElementById('phone');
+    phone.value = phone.value.replace(/[\s-]/g, '');
+    const need = [['parent','家長姓名'],['phone','手機'],['kid','孩子的名字'],['age','孩子幾歲'],['course','想試哪一班']];
+    for (const [id, name] of need) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.focus(); return '請填寫「' + name + '」'; }
+    }
+    if (!/^09\d{8}$/.test(phone.value)) { phone.focus(); return '手機號碼格式是 09 開頭的 10 碼數字'; }
+    if (!document.getElementById('agree').checked) return '請勾選同意，老師才能聯絡你';
+    return '';
+  }
+
+  function showDone(data, sent) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const head = ['時間'].concat(COLS, ['狀態']);
+    document.getElementById('minihead').innerHTML = head.map(h => '<th>' + esc(h) + '</th>').join('');
+    const row = [stamp].concat(COLS.map(k => data[k] || '—'), ['待聯絡']);
+    document.getElementById('minibody').innerHTML = '<tr class="new">' + row.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+    document.getElementById('donemsg').textContent = sent
+      ? '老師會在兩天內聯絡你。'
+      : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    form.style.display = 'none';
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('input', () => { err.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const msg = check();
+    if (msg) { err.textContent = msg; return; }
+    const data = collect();
+    if (data.website) { showDone(data, true); return; } // 機器人填了隱藏欄位：假裝成功，不送出
+
+    if (!SHEET_URL) { showDone(data, false); return; }
+
+    send.disabled = true;
+    send.textContent = '送出中…';
+    try {
+      // Apps Script 網頁應用程式不回 CORS 標頭，所以用 no-cors 送出；送得出去就算成功
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      showDone(data, true);
+    } catch (x) {
+      err.textContent = '網路好像斷了，請稍後再送一次，或直接打電話給老師。';
+    } finally {
+      send.disabled = false;
+      send.textContent = '送出預約';
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset();
+    form.style.display = '';
+    done.classList.remove('show');
+    document.getElementById('parent').focus();
+  });
+}
+</script>
+</body>
+</html>

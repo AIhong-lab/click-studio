@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【示範版】阿哲 ＆ 小雨｜按一下工作室網站範例</title>
+<meta name="description" content="按一下工作室做的婚禮邀請一頁式網站＋出席回覆表示範，新人名字與內容為虛構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：婚禮邀請一頁式網站＋出席回覆表
+   新人名字「阿哲 ＆ 小雨」為虛構，頁面上的內容都是示範文字。
+   設計原則沿用按一下工作室官網 PR #2：一組暖紙色、一個強調色、字重 400/500/700、卡片不浮起、不放跑馬燈。 */
+:root{--acc:#85662a;--acc-hover:#6d5322;--acc-soft:#f0e7d6}
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
+h3{font-size:var(--t-l);line-height:1.5}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
+.alt{background:var(--bg2)}
+.in{max-width:1080px;margin:0 auto}
+.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
+.logo i{display:block;width:24px;height:24px;border-radius:6px;background:var(--acc)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
+nav ul a{text-decoration:none;color:var(--sub)}
+nav ul a:hover{color:var(--ink)}
+@media(min-width:880px){nav ul{display:flex}}
+nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
+.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3)}
+.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
+.photo span{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
+.card h3{margin-bottom:var(--s1)}
+.card p{font-size:var(--t-s);color:var(--sub)}
+.card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.steps h3{font-size:var(--t-m)}
+.steps p{font-size:var(--t-s);color:var(--sub)}
+.person .in{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:800px){.person .in{grid-template-columns:280px 1fr}}
+.person .photo{aspect-ratio:1}
+.person p+p{margin-top:var(--s2)}
+.note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
+.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
+.table tr:last-child td{border-bottom:0}
+.table td{white-space:nowrap}
+.table td b{display:block;font-weight:500}
+.table td span{color:var(--sub);font-size:var(--t-xs)}
+@media(max-width:480px){.table th,.table td{padding:12px 10px}}
+.seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.seat.few{background:var(--acc-soft);color:var(--acc)}
+.small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
+.visit .in{display:grid;gap:var(--s4)}
+@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
+.visit dt{color:var(--muted)}
+.visit dd{margin:0}
+.visit .row{margin-top:var(--s4)}
+.map{aspect-ratio:16/10}
+footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:#efe7da;text-underline-offset:3px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:44px}
+@media(min-width:880px){.mbar{display:none}}
+@media(max-width:879px){body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nw{display:inline-block}
+.signup .in{display:grid;gap:var(--s5)}
+@media(min-width:960px){.signup .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.signup .side p{color:var(--sub);margin-bottom:var(--s3)}
+.signup .side ol{margin:0;padding-left:1.2em;color:var(--sub);font-size:var(--t-s);line-height:1.9}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3);display:grid;gap:var(--s3)}
+.f2{display:grid;gap:var(--s3)}
+@media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
+label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
+.agree input{accent-color:var(--acc);width:18px;height:18px;margin-top:4px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#9c2f22;font-size:var(--t-xs);min-height:20px;line-height:20px}
+form .btn{width:100%}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.done.show{display:block}
+.done h3{color:var(--ok);margin-bottom:var(--s1)}
+.done p{color:var(--sub);font-size:var(--t-s)}
+.mini{margin-top:var(--s3);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:var(--t-xs);font-variant-numeric:tabular-nums}
+.mini table{border-collapse:collapse;min-width:640px;width:100%}
+.mini th,.mini td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap;line-height:20px}
+.mini th{background:var(--raised);color:var(--muted);font-weight:500}
+.mini tr.new td{background:var(--ok-soft)}
+.mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
+.done .again{margin-top:var(--s3)}
+.cover{padding:clamp(72px,12vw,140px) max(5vw,24px) clamp(48px,7vw,88px);text-align:center}
+.cover .in{max-width:720px}
+.cover .kicker{letter-spacing:.3em}
+.cover .names{font-size:clamp(48px,11vw,112px);font-weight:400;letter-spacing:.08em;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .3em}
+.cover .names i{font-style:normal;font-size:.5em;color:var(--acc)}
+.cover .date{margin-top:var(--s3);font-size:clamp(18px,2.4vw,24px);letter-spacing:.25em;color:var(--sub);font-variant-numeric:tabular-nums}
+.cover .date span{color:var(--acc)}
+.cover .rings{display:block;width:96px;margin:var(--s4) auto;color:var(--acc)}
+.cover .sub{color:var(--sub);max-width:26em;margin:0 auto}
+.cover .row{justify-content:center;margin-top:var(--s4)}
+.cover .photo.wide{max-width:1080px;margin:clamp(48px,7vw,88px) auto 0;aspect-ratio:16/9;min-height:0}
+@media(max-width:600px){.cover .photo.wide{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:no-preference){.cover .in>*{animation:rise .9s var(--ease) both}.cover .in>*:nth-child(2){animation-delay:.1s}.cover .in>*:nth-child(3){animation-delay:.2s}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範版</b>這是按一下工作室做的婚禮邀請網站範例，新人名字、日期和地點都是虛構的。<a href="../../">回按一下工作室</a></div>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i>阿哲 ＆ 小雨</a>
+  <ul><li><a href="#when">時間地點</a></li><li><a href="#story">我們</a></li><li><a href="#rsvp">回覆出席</a></li><li><a href="#faq">賓客須知</a></li></ul>
+  <a class="btn go" href="#rsvp">回覆出席</a>
+</div></nav>
+
+<header class="cover" id="top">
+  <div class="in">
+    <p class="kicker">我們要結婚了</p>
+    <h1 class="names"><span>阿哲</span><i>＆</i><span>小雨</span></h1>
+    <p class="date">2027<span>.</span>04<span>.</span>17　星期六</p>
+    <svg class="rings" viewBox="0 0 120 60" aria-hidden="true"><circle cx="46" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>
+    <p class="sub">想請你來吃飯。時間、地點、停車都寫在這一頁，能不能來，麻煩在下面回覆一下。</p>
+    <div class="row">
+      <a class="btn go" href="#rsvp">回覆出席</a>
+      <a class="btn lite" href="#when">看時間地點</a>
+    </div>
+  </div>
+  <div class="photo wide" role="img" aria-label="婚紗照放這裡"><span>這裡放一張滿版婚紗照</span><span>（新人提供，示範版先留位置）</span></div>
+</header>
+
+<section class="band alt" id="when"><div class="in">
+  <h2>時間地點</h2>
+  <div class="cards">
+    <article class="card"><span class="tag">日期</span><h3>2027 年 4 月 17 日（六）</h3><p>中午 11:30 入席，12:00 開席。</p></article>
+    <article class="card"><span class="tag">地點</span><h3>板橋（示範餐廳）</h3><p>正式網站放餐廳名稱、樓層和地圖。</p></article>
+    <article class="card"><span class="tag">停車</span><h3>餐廳地下停車場</h3><p>正式網站寫停車折抵方式和附近捷運站。</p></article>
+  </div>
+  <p class="small">示範版：新人名字、日期、地點都是虛構的。</p>
+</div></section>
+
+<section class="band person" id="story"><div class="in">
+  <div class="photo" role="img" aria-label="兩人合照放這裡"><span>兩人合照</span></div>
+  <div>
+    <h2>我們</h2>
+    <p>這一段放新人自己寫的話：怎麼認識的、交往時的一件小事、想對來的朋友說什麼。幾句就好，大家最想看的是照片。</p>
+    <p class="note">示範版：這段是範例寫法，正式網站換成新人自己的文字和照片。</p>
+  </div>
+</div></section>
+
+<section class="band alt signup" id="rsvp"><div class="in">
+  <div class="side">
+    <h2>回覆出席</h2>
+    <p>麻煩在一個月前回覆。不能來也請填一下，我們就不會一直問你。</p>
+    <ol><li>填會不會來、幾位</li><li>有素食或兒童椅需要就勾選</li><li>當天直接到場</li></ol>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <div class="f2">
+        <div><label for="name">你的名字</label><input type="text" id="name" name="姓名" autocomplete="name" required></div>
+        <div><label for="phone">手機</label><input type="tel" id="phone" name="手機" inputmode="numeric" autocomplete="tel" placeholder="0912345678" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="come">會來嗎</label>
+          <select id="come" name="出席" required><option value="">請選擇</option><option>會來</option><option>不能來，祝福你們</option></select></div>
+        <div><label for="count">一共幾位<small>含你自己</small></label>
+          <select id="count" name="人數"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 位以上</option></select></div>
+      </div>
+      <div class="f2">
+        <div><label for="side">你是哪一邊的朋友</label>
+          <select id="side" name="關係"><option>新郎的親友</option><option>新娘的親友</option><option>兩邊都認識</option></select></div>
+        <div><label for="veg">素食幾位</label>
+          <select id="veg" name="素食"><option>0</option><option>1</option><option>2</option><option>3 位以上</option></select></div>
+      </div>
+      <div>
+        <span class="lbl" id="needlbl">需要的安排<small>選填，可以多選</small></span>
+        <div class="checks" role="group" aria-labelledby="needlbl">
+          <label><input type="checkbox" name="需要" value="兒童椅">兒童椅</label>
+          <label><input type="checkbox" name="需要" value="停車位">停車位</label>
+          <label><input type="checkbox" name="需要" value="紙本喜帖">紙本喜帖</label>
+        </div>
+      </div>
+      <div><label for="note">想對新人說的話<small>選填</small></label><textarea id="note" name="祝福" placeholder="寫一句就好"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">請勿填寫</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="agree" required>我同意新人用這些資料聯絡我、安排座位。</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" type="submit" id="send">送出回覆</button>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <h3>收到了，謝謝你</h3>
+      <p id="donemsg">當天見。</p>
+      <div class="mini"><div class="bar">新人的試算表「出席回覆」會多一列（左右滑可以看全部欄位）：</div><table><thead><tr id="minihead"></tr></thead><tbody id="minibody"></tbody></table></div>
+      <button class="btn lite again" type="button" id="again">幫別人填一筆</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <h2>賓客須知</h2>
+  <details open><summary>要穿什麼？</summary><p>平常穿得整齊就好，不用特別正式。</p></details>
+  <details><summary>可以帶小孩嗎？</summary><p>可以，需要兒童椅請在表單勾選。</p></details>
+  <details><summary>回覆之後要改人數怎麼辦？</summary><p>直接傳訊息給新人，或再填一次表單，備註寫「更正」。</p></details>
+</div></section>
+
+<section class="band alt visit" id="visit"><div class="in">
+  <div>
+    <h2>當天怎麼到</h2>
+    <dl>
+      <dt>地址</dt><dd>新北市板橋區（示範地址）</dd>
+      <dt>捷運</dt><dd>正式網站寫最近的捷運站和出口</dd>
+      <dt>開車</dt><dd>餐廳地下停車場</dd>
+    </dl>
+    <div class="row">
+      <a class="btn go" href="#rsvp">回覆出席</a>
+      <a class="btn lite" href="#" aria-disabled="true" onclick="return false">Google 地圖導航（示範）</a>
+    </div>
+  </div>
+  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+</div></section>
+
+<footer><div class="in">
+  <span>示範版網站：「阿哲 ＆ 小雨」為虛構新人名字，頁面內容皆為範例。</span>
+  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+</div></footer>
+
+<div class="mbar">
+  <a class="btn lite" href="#when">時間地點</a>
+  <a class="btn go" href="#rsvp">回覆出席</a>
+</div>
+
+<script>
+{
+  // ===== 唯一要改的設定 =====
+  // 把 Apps Script 部署好的「網頁應用程式網址」貼在引號裡，報名資料就會寫進試算表。
+  // 留空白時是展示模式：表單照常檢查、顯示結果，但不會送出任何資料。
+  const SHEET_URL = '';
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const send = document.getElementById('send');
+  const done = document.getElementById('done');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 欄位順序 = 試算表欄位順序（和 Code.gs 的 HEADERS 一致）
+  const COLS = ["姓名", "手機", "出席", "人數", "關係", "素食", "需要", "祝福"];
+  const MULTI = ["需要"];
+  const NEED = [["name", "你的名字"], ["phone", "手機"], ["come", "會來嗎"]];
+
+  function collect() {
+    const fd = new FormData(form);
+    const data = {};
+    COLS.forEach(k => { data[k] = MULTI.includes(k) ? fd.getAll(k).join('、') : (fd.get(k) || '').trim(); });
+    data.website = fd.get('website') || '';
+    return data;
+  }
+
+  function check() {
+    const phone = document.getElementById('phone');
+    phone.value = phone.value.replace(/[\s-]/g, '');
+    for (const [id, name] of NEED) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.focus(); return '請填寫「' + name + '」'; }
+    }
+    if (!/^09\d{8}$/.test(phone.value)) { phone.focus(); return '手機號碼格式是 09 開頭的 10 碼數字'; }
+    if (!document.getElementById('agree').checked) return '請勾選同意，店家才能聯絡你';
+    return '';
+  }
+
+  function showDone(data, sent) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const head = ['時間'].concat(COLS, ['狀態']);
+    document.getElementById('minihead').innerHTML = head.map(h => '<th>' + esc(h) + '</th>').join('');
+    const row = [stamp].concat(COLS.map(k => data[k] || '—'), ["待排座位"]);
+    document.getElementById('minibody').innerHTML = '<tr class="new">' + row.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+    document.getElementById('donemsg').textContent = sent
+      ? "當天見。"
+      : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    form.style.display = 'none';
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('input', () => { err.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const msg = check();
+    if (msg) { err.textContent = msg; return; }
+    const data = collect();
+    if (data.website) { showDone(data, true); return; } // 機器人填了隱藏欄位：假裝成功，不送出
+    if (!SHEET_URL) { showDone(data, false); return; }
+    send.disabled = true;
+    send.textContent = '送出中…';
+    try {
+      // Apps Script 網頁應用程式不回 CORS 標頭，所以用 no-cors 送出；送得出去就算成功
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      showDone(data, true);
+    } catch (x) {
+      err.textContent = '網路好像斷了，請稍後再送一次，或直接打電話給我們。';
+    } finally {
+      send.disabled = false;
+      send.textContent = "送出回覆";
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset();
+    form.style.display = '';
+    done.classList.remove('show');
+    form.querySelector('input').focus();
+  });
+}
+
+</script>
+</body>
+</html>

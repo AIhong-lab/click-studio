@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【示範版】山腰小屋民宿｜按一下工作室網站範例</title>
+<meta name="description" content="按一下工作室做的民宿一頁式網站＋訂房詢問表示範，店名與內容為虛構。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：民宿一頁式網站＋訂房詢問表
+   店名「山腰小屋民宿」為虛構，頁面上的內容都是示範文字。
+   設計原則沿用按一下工作室官網 PR #2：一組暖紙色、一個強調色、字重 400/500/700、卡片不浮起、不放跑馬燈。 */
+:root{--acc:#6b6a2e;--acc-hover:#585724;--acc-soft:#eceadb}
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
+h3{font-size:var(--t-l);line-height:1.5}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
+.alt{background:var(--bg2)}
+.in{max-width:1080px;margin:0 auto}
+.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
+.logo i{display:block;width:24px;height:24px;border-radius:6px;background:var(--acc)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
+nav ul a{text-decoration:none;color:var(--sub)}
+nav ul a:hover{color:var(--ink)}
+@media(min-width:880px){nav ul{display:flex}}
+nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
+.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
+.facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3)}
+.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
+.photo span{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
+.card h3{margin-bottom:var(--s1)}
+.card p{font-size:var(--t-s);color:var(--sub)}
+.card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.steps h3{font-size:var(--t-m)}
+.steps p{font-size:var(--t-s);color:var(--sub)}
+.person .in{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:800px){.person .in{grid-template-columns:280px 1fr}}
+.person .photo{aspect-ratio:1}
+.person p+p{margin-top:var(--s2)}
+.note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
+.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
+.table tr:last-child td{border-bottom:0}
+.table td{white-space:nowrap}
+.table td b{display:block;font-weight:500}
+.table td span{color:var(--sub);font-size:var(--t-xs)}
+@media(max-width:480px){.table th,.table td{padding:12px 10px}}
+.seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.seat.few{background:var(--acc-soft);color:var(--acc)}
+.small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
+.visit .in{display:grid;gap:var(--s4)}
+@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
+.visit dt{color:var(--muted)}
+.visit dd{margin:0}
+.visit .row{margin-top:var(--s4)}
+.map{aspect-ratio:16/10}
+footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:#efe7da;text-underline-offset:3px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-height:44px}
+@media(min-width:880px){.mbar{display:none}}
+@media(max-width:879px){body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.nw{display:inline-block}
+.signup .in{display:grid;gap:var(--s5)}
+@media(min-width:960px){.signup .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.signup .side p{color:var(--sub);margin-bottom:var(--s3)}
+.signup .side ol{margin:0;padding-left:1.2em;color:var(--sub);font-size:var(--t-s);line-height:1.9}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3);display:grid;gap:var(--s3)}
+.f2{display:grid;gap:var(--s3)}
+@media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
+label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font-weight:400;font-size:var(--t-s);line-height:24px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
+.agree input{accent-color:var(--acc);width:18px;height:18px;margin-top:4px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#9c2f22;font-size:var(--t-xs);min-height:20px;line-height:20px}
+form .btn{width:100%}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
+.done.show{display:block}
+.done h3{color:var(--ok);margin-bottom:var(--s1)}
+.done p{color:var(--sub);font-size:var(--t-s)}
+.mini{margin-top:var(--s3);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:var(--t-xs);font-variant-numeric:tabular-nums}
+.mini table{border-collapse:collapse;min-width:640px;width:100%}
+.mini th,.mini td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap;line-height:20px}
+.mini th{background:var(--raised);color:var(--muted);font-weight:500}
+.mini tr.new td{background:var(--ok-soft)}
+.mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
+.done .again{margin-top:var(--s3)}
+.cover{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;padding:clamp(96px,14vw,160px) max(5vw,24px) clamp(48px,7vw,88px);color:#f4efe3;overflow:hidden;isolation:isolate}
+.cover .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene .m{display:none}
+@media(max-width:700px){.scene .m{display:inline}.scene .d{display:none}}
+.cover .in{width:100%}
+.cover .kicker{color:#e8d9a8}
+.cover h1{font-size:clamp(40px,8vw,88px);line-height:1.15;max-width:12em}
+.cover .sub{color:rgba(244,239,227,.86);max-width:28em;margin-top:var(--s3)}
+.cover .row{margin-top:var(--s4)}
+.cover .btn.go{background:#f0e2b8;color:#1c2620}
+.cover .btn.go:hover{background:#fff4d6}
+.btn.ghost{background:transparent;color:#f4efe3;border-color:rgba(244,239,227,.5)}
+.btn.ghost:hover{border-color:#f4efe3}
+.cover .cap{margin-top:var(--s5);font-size:var(--t-xs);color:rgba(244,239,227,.6)}
+@media (prefers-reduced-motion:no-preference){.cover .in>*{animation:rise .8s var(--ease) both}.cover .in>*:nth-child(2){animation-delay:.08s}.cover .in>*:nth-child(3){animation-delay:.16s}.cover .in>*:nth-child(4){animation-delay:.24s}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範版</b>這是按一下工作室做的民宿網站範例，民宿名、房型和景點都是虛構的。<a href="../../">回按一下工作室</a></div>
+
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i>山腰小屋民宿</a>
+  <ul><li><a href="#rooms">房型</a></li><li><a href="#around">附近走走</a></li><li><a href="#book">訂房詢問</a></li><li><a href="#faq">入住須知</a></li></ul>
+  <a class="btn go" href="#book">問空房</a>
+</div></nav>
+
+<header class="cover" id="top">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2620"/><stop offset=".55" stop-color="#3b4a38"/><stop offset="1" stop-color="#6b6a2e"/></linearGradient></defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle class="d" cx="1120" cy="200" r="46" fill="#f0e2b8" opacity=".9"/>
+    <path d="M0 560C200 420 360 400 520 470S860 380 1040 300 1320 330 1440 280V900H0z" fill="#2c3a2c"/>
+    <path d="M0 680C240 580 420 600 640 640S1020 560 1200 520 1380 540 1440 530V900H0z" fill="#223024"/>
+    <g class="d" transform="translate(1040 400)"><path d="M0 70V26L46-8 92 26v44z" fill="#e9e1cf"/><path d="M-10 32L46-14 102 32" fill="none" stroke="#1c2620" stroke-width="8" stroke-linejoin="round"/><rect x="16" y="36" width="18" height="18" fill="#f3c766"/><rect x="58" y="36" width="18" height="18" fill="#f3c766"/></g>
+    <path class="m" d="M470 430C600 330 760 300 960 400V900H470z" fill="#2c3a2c"/>
+    <g class="m" transform="translate(670 262)"><path d="M0 70V26L46-8 92 26v44z" fill="#e9e1cf"/><path d="M-10 32L46-14 102 32" fill="none" stroke="#1c2620" stroke-width="8" stroke-linejoin="round"/><rect x="16" y="36" width="18" height="18" fill="#f3c766"/><rect x="58" y="36" width="18" height="18" fill="#f3c766"/></g>
+    <circle class="m" cx="880" cy="150" r="30" fill="#f0e2b8" opacity=".9"/>
+    <path d="M0 800C300 740 560 760 860 790S1260 770 1440 750V900H0z" fill="#172019"/>
+  </svg>
+  <div class="in">
+    <p class="kicker">三峽・山邊的小民宿，只有三間房</p>
+    <h1><span class="nw">醒來先聽到鳥叫，</span><span class="nw">再聽到鬧鐘</span></h1>
+    <p class="sub">離老街開車一段路，晚上很安靜。房間不多，想住哪幾天，先填表單問有沒有空房。</p>
+    <div class="row">
+      <a class="btn go" href="#book">問空房</a>
+      <a class="btn ghost" href="#rooms">看房型</a>
+    </div>
+    <p class="cap">示範版先用插圖，正式網站換成民宿自己的滿版照片。</p>
+  </div>
+</header>
+
+<section class="band alt" id="rooms"><div class="in">
+  <h2>三種房型</h2>
+  <p class="lead">每間都有自己的浴室。加床或帶小孩，詢問時寫在備註。</p>
+  <div class="cards">
+    <article class="card"><span class="tag">2 人</span><h3>窗景雙人房</h3><p>一張雙人床，大窗戶對著山。</p><ul><li>附早餐</li><li>可以加一張嬰兒床</li></ul></article>
+    <article class="card"><span class="tag">4 人</span><h3>家庭房</h3><p>兩張雙人床，地板空間大，小孩可以在房裡玩。</p><ul><li>附早餐</li><li>有小冰箱</li></ul></article>
+    <article class="card"><span class="tag">2–3 人</span><h3>閣樓房</h3><p>斜屋頂、木地板，床墊直接鋪在地上。</p><ul><li>附早餐</li><li>樓梯比較陡，不適合長輩</li></ul></article>
+  </div>
+  <p class="small">示範版：房型是範例，不顯示房價。房價由民宿在回覆時說明。</p>
+</div></section>
+
+<section class="band" id="around"><div class="in">
+  <h2>附近可以去</h2>
+  <ol class="steps">
+    <li><h3>老街</h3><p>開車下山一段路，可以吃東西、逛小店。</p></li>
+    <li><h3>山邊步道</h3><p>從民宿走出去就是步道入口，早上走最舒服。</p></li>
+    <li><h3>溪邊</h3><p>夏天可以去玩水，記得注意水位。</p></li>
+  </ol>
+  <p class="small">示範版：景點是範例，正式網站寫實際地點和交通時間。</p>
+</div></section>
+
+<section class="band alt signup" id="book"><div class="in">
+  <div class="side">
+    <h2>訂房詢問</h2>
+    <p>送出後民宿主人會回覆有沒有空房和房價，確認付訂金之後才算訂好。</p>
+    <ol><li>填想住的日子和人數</li><li>民宿主人回覆空房和房價</li><li>付訂金，完成訂房</li></ol>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <div class="f2">
+        <div><label for="checkin">入住日</label><input type="date" id="checkin" name="入住日" required></div>
+        <div><label for="nights">住幾晚</label>
+          <select id="nights" name="晚數" required><option value="">請選擇</option><option>1 晚</option><option>2 晚</option><option>3 晚以上</option></select></div>
+      </div>
+      <div class="f2">
+        <div><label for="room">想住的房型</label>
+          <select id="room" name="房型" required><option value="">請選擇</option><option>窗景雙人房</option><option>家庭房</option><option>閣樓房</option><option>都可以</option></select></div>
+        <div><label for="guests">大人幾位、小孩幾位</label><input type="text" id="guests" name="人數" placeholder="例如：2 大 1 小" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="name">聯絡人姓名</label><input type="text" id="name" name="聯絡人" autocomplete="name" required></div>
+        <div><label for="phone">手機</label><input type="tel" id="phone" name="手機" inputmode="numeric" autocomplete="tel" placeholder="0912345678" required></div>
+      </div>
+      <div><label for="line">LINE ID<small>選填</small></label><input type="text" id="line" name="LINE ID"></div>
+      <div><label for="note">備註<small>選填</small></label><textarea id="note" name="備註" placeholder="例如：會晚上八點後才到、需要嬰兒床"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">請勿填寫</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="agree" required>我同意民宿用這些資料聯絡我，回覆訂房的事。</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn go" type="submit" id="send">送出詢問</button>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <h3>收到了，謝謝你</h3>
+      <p id="donemsg">民宿主人會回覆空房和房價。</p>
+      <div class="mini"><div class="bar">民宿的試算表「訂房詢問」會多一列（左右滑可以看全部欄位）：</div><table><thead><tr id="minihead"></tr></thead><tbody id="minibody"></tbody></table></div>
+      <button class="btn lite again" type="button" id="again">再問一筆</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <h2>入住須知</h2>
+  <details open><summary>幾點可以入住？</summary><p>下午入住、隔天上午退房。實際時間正式網站寫民宿自己的規定。</p></details>
+  <details><summary>可以帶寵物嗎？</summary><p>每家民宿規定不同，正式網站寫清楚。</p></details>
+  <details><summary>取消訂房怎麼退訂金？</summary><p>退訂方式各家不同，正式網站寫民宿自己的規定。</p></details>
+  <details><summary>沒開車怎麼去？</summary><p>可以搭公車到附近再叫車。正式網站寫實際路線。</p></details>
+</div></section>
+
+<section class="band alt visit" id="visit"><div class="in">
+  <div>
+    <h2>怎麼來</h2>
+    <dl>
+      <dt>地址</dt><dd>新北市三峽區（示範地址）</dd>
+      <dt>停車</dt><dd>民宿前面有車位</dd>
+    </dl>
+    <div class="row">
+      <a class="btn go" href="#book">問空房</a>
+      <a class="btn lite" href="#" aria-disabled="true" onclick="return false">加 LINE（示範）</a>
+    </div>
+  </div>
+  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+</div></section>
+
+<footer><div class="in">
+  <span>示範版網站：「山腰小屋民宿」為虛構店名，頁面內容皆為範例。</span>
+  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+</div></footer>
+
+<div class="mbar">
+  <a class="btn lite" href="#rooms">看房型</a>
+  <a class="btn go" href="#book">問空房</a>
+</div>
+
+<script>
+{
+  // ===== 唯一要改的設定 =====
+  // 把 Apps Script 部署好的「網頁應用程式網址」貼在引號裡，報名資料就會寫進試算表。
+  // 留空白時是展示模式：表單照常檢查、顯示結果，但不會送出任何資料。
+  const SHEET_URL = '';
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  const send = document.getElementById('send');
+  const done = document.getElementById('done');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 欄位順序 = 試算表欄位順序（和 Code.gs 的 HEADERS 一致）
+  const COLS = ["入住日", "晚數", "房型", "人數", "聯絡人", "手機", "LINE ID", "備註"];
+  const MULTI = [];
+  const NEED = [["checkin", "入住日"], ["nights", "住幾晚"], ["room", "想住的房型"], ["guests", "人數"], ["name", "聯絡人姓名"], ["phone", "手機"]];
+
+  function collect() {
+    const fd = new FormData(form);
+    const data = {};
+    COLS.forEach(k => { data[k] = MULTI.includes(k) ? fd.getAll(k).join('、') : (fd.get(k) || '').trim(); });
+    data.website = fd.get('website') || '';
+    return data;
+  }
+
+  function check() {
+    const phone = document.getElementById('phone');
+    phone.value = phone.value.replace(/[\s-]/g, '');
+    for (const [id, name] of NEED) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.focus(); return '請填寫「' + name + '」'; }
+    }
+    if (!/^09\d{8}$/.test(phone.value)) { phone.focus(); return '手機號碼格式是 09 開頭的 10 碼數字'; }
+    if (!document.getElementById('agree').checked) return '請勾選同意，店家才能聯絡你';
+    return '';
+  }
+
+  function showDone(data, sent) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const head = ['時間'].concat(COLS, ['狀態']);
+    document.getElementById('minihead').innerHTML = head.map(h => '<th>' + esc(h) + '</th>').join('');
+    const row = [stamp].concat(COLS.map(k => data[k] || '—'), ["待回覆"]);
+    document.getElementById('minibody').innerHTML = '<tr class="new">' + row.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+    document.getElementById('donemsg').textContent = sent
+      ? "民宿主人會回覆空房和房價。"
+      : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    form.style.display = 'none';
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('input', () => { err.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const msg = check();
+    if (msg) { err.textContent = msg; return; }
+    const data = collect();
+    if (data.website) { showDone(data, true); return; } // 機器人填了隱藏欄位：假裝成功，不送出
+    if (!SHEET_URL) { showDone(data, false); return; }
+    send.disabled = true;
+    send.textContent = '送出中…';
+    try {
+      // Apps Script 網頁應用程式不回 CORS 標頭，所以用 no-cors 送出；送得出去就算成功
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+      showDone(data, true);
+    } catch (x) {
+      err.textContent = '網路好像斷了，請稍後再送一次，或直接打電話給我們。';
+    } finally {
+      send.disabled = false;
+      send.textContent = "送出詢問";
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset();
+    form.style.display = '';
+    done.classList.remove('show');
+    form.querySelector('input').focus();
+  });
+}
+
+</script>
+</body>
+</html>
