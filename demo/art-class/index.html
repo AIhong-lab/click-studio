@@ -40,13 +40,13 @@ p{margin:0;text-wrap:pretty}
 
 /* 示範版標示：每一頁最上面都看得到 */
 .demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
-.demo-bar b{font-weight:500;color:#fff;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
-.demo-bar a{color:#fff;text-underline-offset:3px}
+.demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fffdf9;text-underline-offset:3px}
 
 /* 按鈕 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font:500 var(--t-s)/24px inherit;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn.go{background:var(--acc);color:#fff}
+.btn.go{background:var(--acc);color:#fffdf9}
 .btn.go:hover{background:var(--acc-hover)}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
@@ -124,12 +124,12 @@ form{background:var(--card);border:1px solid var(--line);border-radius:16px;padd
 @media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
 label,.lbl{display:block;font-size:var(--t-s);font-weight:500;margin-bottom:6px}
 label small,.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
-input[type=text],input[type=tel],select,textarea{width:100%;font:400 var(--t-s)/24px inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
+input[type=text],input[type=tel],select,textarea{width:100%;font:400 var(--t-s)/24px inherit;font-family:inherit;color:var(--ink);background:#fffdf9;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;min-height:48px;transition:border-color .15s var(--ease)}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 input:user-invalid,select:user-invalid{border-color:#9c2f22}
 .checks{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:var(--t-s);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fffdf9}
 .checks input{accent-color:var(--acc);width:18px;height:18px;margin:0}
 .checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t-s);color:var(--sub);font-weight:400}
@@ -197,18 +197,12 @@ footer a{color:#efe7da;text-underline-offset:3px}
 
 <header class="band hero" id="top"><div class="in">
   <div>
-    <p class="kicker">板橋・4 到 12 歲兒童美術</p>
     <h1>讓孩子畫自己想畫的東西</h1>
-    <p class="sub">每班最多 8 個孩子，老師看得到每一張畫。下課時孩子帶走一張完成的作品，家長拿到一段這堂課在練什麼的說明。</p>
+    <p class="sub">板橋的兒童美術教室，4 到 12 歲小班制，可以先上一堂體驗課再決定。</p>
     <div class="row">
       <a class="btn go" href="#signup">預約一堂體驗課</a>
       <a class="btn lite" href="#times">看上課時段</a>
     </div>
-    <ul class="facts">
-      <li>小班制，一班 8 人</li>
-      <li>材料教室準備</li>
-      <li>可以先來上一堂再決定</li>
-    </ul>
   </div>
   <div class="photo" role="img" aria-label="教室照片放這裡">
     <div>
@@ -390,7 +384,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
 
 <footer><div class="in">
   <span>示範版網站：「小畫桌兒童美術教室」為虛構店名，頁面內容皆為範例。</span>
-  <span>網站製作：<a href="../../">按一下工作室</a>・<a href="../">看其他示範</a></span>
+  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a></span>
 </div></footer>
 
 <div class="mbar">
@@ -446,6 +440,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
     document.getElementById('donemsg').textContent = sent
       ? '老師會在兩天內聯絡你。'
       : '這是展示模式，資料沒有送出去。正式網站接上試算表後，店家會在試算表看到下面這一列。';
+    if (!sent) done.querySelector('h3').textContent = '示範版：這是送出後的畫面';
     form.style.display = 'none';
     done.classList.add('show');
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });
