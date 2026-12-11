@@ -148,6 +148,20 @@ form .btn{width:100%}
 .mini tr.new td{background:var(--ok-soft)}
 .mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
 .done .again{margin-top:var(--s3)}
+.cover{padding:clamp(72px,12vw,140px) max(5vw,24px) clamp(48px,7vw,88px);text-align:center}
+.cover .in{max-width:720px}
+.cover .kicker{letter-spacing:.3em}
+.cover .names{font-size:clamp(48px,11vw,112px);font-weight:400;letter-spacing:.08em;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .3em}
+.cover .names i{font-style:normal;font-size:.5em;color:var(--acc)}
+.cover .date{margin-top:var(--s3);font-size:clamp(18px,2.4vw,24px);letter-spacing:.25em;color:var(--sub);font-variant-numeric:tabular-nums}
+.cover .date span{color:var(--acc)}
+.cover .rings{display:block;width:96px;margin:var(--s4) auto;color:var(--acc)}
+.cover .sub{color:var(--sub);max-width:26em;margin:0 auto}
+.cover .row{justify-content:center;margin-top:var(--s4)}
+.cover .photo.wide{max-width:1080px;margin:clamp(48px,7vw,88px) auto 0;aspect-ratio:16/9;min-height:0}
+@media(max-width:600px){.cover .photo.wide{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:no-preference){.cover .in>*{animation:rise .9s var(--ease) both}.cover .in>*:nth-child(2){animation-delay:.1s}.cover .in>*:nth-child(3){animation-delay:.2s}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -160,28 +174,20 @@ form .btn{width:100%}
   <a class="btn go" href="#rsvp">回覆出席</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="in">
-  <div>
-    <p class="kicker">婚宴邀請・2027 年 4 月 17 日（六）</p>
-    <h1><span class="nw">我們要結婚了，</span><span class="nw">想請你來吃飯</span></h1>
-    <p class="sub">時間、地點、停車都寫在這一頁。能不能來，麻煩在下面回覆一下，我們好安排座位。</p>
+<header class="cover" id="top">
+  <div class="in">
+    <p class="kicker">我們要結婚了</p>
+    <h1 class="names"><span>阿哲</span><i>＆</i><span>小雨</span></h1>
+    <p class="date">2027<span>.</span>04<span>.</span>17　星期六</p>
+    <svg class="rings" viewBox="0 0 120 60" aria-hidden="true"><circle cx="46" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="74" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>
+    <p class="sub">想請你來吃飯。時間、地點、停車都寫在這一頁，能不能來，麻煩在下面回覆一下。</p>
     <div class="row">
       <a class="btn go" href="#rsvp">回覆出席</a>
       <a class="btn lite" href="#when">看時間地點</a>
     </div>
-    <ul class="facts"><li>中午場</li><li>板橋</li><li>有停車位</li></ul>
   </div>
-  <div class="photo" role="img" aria-label="婚紗照放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <circle cx="150" cy="110" r="44" fill="none" stroke="#b08a3e" stroke-width="8"/>
-        <circle cx="210" cy="110" r="44" fill="none" stroke="#b08a3e" stroke-width="8" opacity=".75"/>
-        <path d="M180 40c-8-12-26-6-22 8 4 12 22 20 22 20s18-8 22-20c4-14-14-20-22-8z" fill="#c25b6a"/>
-      </svg>
-      <span>這裡放婚紗照</span><span>（新人提供，示範版先用插圖）</span>
-    </div>
-  </div>
-</div></header>
+  <div class="photo wide" role="img" aria-label="婚紗照放這裡"><span>這裡放一張滿版婚紗照</span><span>（新人提供，示範版先留位置）</span></div>
+</header>
 
 <section class="band alt" id="when"><div class="in">
   <h2>時間地點</h2>
