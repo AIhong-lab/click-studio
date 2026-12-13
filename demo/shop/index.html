@@ -151,6 +151,9 @@ form .btn{width:100%}
 .qty{display:grid;gap:var(--s1)}
 .qty label{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-weight:500}
 .qty select{width:88px}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -172,18 +175,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#goods">看茶品</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="茶園照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <path d="M0 150C60 110 120 104 180 124S300 120 360 96V220H0z" fill="#c9d3b4"/>
-        <path d="M0 176C70 146 140 150 210 164S320 156 360 146V220H0z" fill="#9fb07f"/>
-        <path d="M20 192c40-10 80-10 120 0M150 200c40-10 80-10 120 0M60 170c34-8 70-8 104 0M200 178c34-8 70-8 104 0" stroke="#4f6a3a" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <path d="M40 60C90 40 140 52 170 44" stroke="#221c15" stroke-opacity=".12" stroke-width="10" stroke-linecap="round" fill="none"/>
-        <path d="M200 70c40-14 90-8 130-20" stroke="#221c15" stroke-opacity=".1" stroke-width="12" stroke-linecap="round" fill="none"/>
-      </svg>
-      <span>這裡放茶園或茶品的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="山坡上一排排的茶樹和山谷裡的雲霧" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="goods"><div class="in">

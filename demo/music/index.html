@@ -116,6 +116,9 @@ footer a{color:#efe7da;text-underline-offset:3px}
 @media(max-width:879px){body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .nw{display:inline-block}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -137,19 +140,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
       <a class="btn lite" href="#courses">看有哪些課</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="琴房照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <rect x="40" y="70" width="280" height="90" rx="6" fill="#221c15" opacity=".88"/>
-        <rect x="52" y="120" width="256" height="34" rx="2" fill="#fffdf9"/>
-        <g fill="#221c15"><rect x="70" y="120" width="8" height="20"/><rect x="88" y="120" width="8" height="20"/><rect x="124" y="120" width="8" height="20"/><rect x="142" y="120" width="8" height="20"/><rect x="160" y="120" width="8" height="20"/><rect x="196" y="120" width="8" height="20"/><rect x="214" y="120" width="8" height="20"/><rect x="250" y="120" width="8" height="20"/><rect x="268" y="120" width="8" height="20"/><rect x="286" y="120" width="8" height="20"/></g>
-        <rect x="150" y="40" width="60" height="30" rx="3" fill="#fffdf9" stroke="#221c15" stroke-opacity=".2"/>
-        <path d="M162 48v14M174 46v16M186 50v12" stroke="#2d5a8c" stroke-width="3" stroke-linecap="round"/>
-        <rect x="60" y="160" width="10" height="44" fill="#221c15" opacity=".8"/><rect x="290" y="160" width="10" height="44" fill="#221c15" opacity=".8"/>
-      </svg>
-      <span>這裡放琴房或上課的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="琴房裡的直立鋼琴，椅子上放著一把小提琴" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="courses"><div class="in">

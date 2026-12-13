@@ -116,6 +116,9 @@ footer a{color:#efe7da;text-underline-offset:3px}
 @media(max-width:879px){body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .nw{display:inline-block}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -137,21 +140,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
       <a class="btn lite" href="#menu">看這週的甜點</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="甜點照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <ellipse cx="180" cy="176" rx="130" ry="16" fill="#221c15" opacity=".08"/>
-        <rect x="70" y="150" width="220" height="14" rx="7" fill="#fffdf9" stroke="#221c15" stroke-opacity=".18"/>
-        <path d="M110 150c0-40 30-64 70-64s70 24 70 64z" fill="#e3b77a"/>
-        <path d="M110 150c0-14 140-14 140 0" fill="#c98f4e"/>
-        <path d="M128 112c18-10 86-10 104 0" fill="none" stroke="#fffdf9" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="180" cy="80" r="8" fill="#b5532f"/>
-        <rect x="262" y="118" width="36" height="32" rx="4" fill="#f0e9dd" stroke="#221c15" stroke-opacity=".18"/>
-        <path d="M270 128h20M270 136h14" stroke="#221c15" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <span>這裡放甜點的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="木托盤上的水果塔和擠花餅乾" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="menu"><div class="in">
