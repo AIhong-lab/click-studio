@@ -151,6 +151,9 @@ form .btn{width:100%}
 .qty{display:grid;gap:var(--s1)}
 .qty label{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-weight:500}
 .qty select{width:88px}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -172,19 +175,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#menu">看菜單</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="招牌麵照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <ellipse cx="180" cy="178" rx="120" ry="14" fill="#221c15" opacity=".08"/>
-        <path d="M80 110h200c0 44-44 70-100 70s-100-26-100-70z" fill="#fffdf9" stroke="#221c15" stroke-opacity=".2"/>
-        <path d="M100 112c20-14 40 10 60-4s40 10 60-4 30 8 40 0" fill="none" stroke="#e0b66a" stroke-width="6" stroke-linecap="round"/>
-        <path d="M108 124c20-14 40 10 60-4s40 10 60-4 24 8 34 0" fill="none" stroke="#e0b66a" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="210" cy="104" r="12" fill="#c2652e"/><circle cx="150" cy="102" r="6" fill="#5c8a4a"/>
-        <path d="M240 40l-40 70M256 46l-44 66" stroke="#8a6a46" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <span>這裡放招牌麵的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="一碗加了酸菜和蔥花的牛肉麵，旁邊是一盤小黃瓜" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="menu"><div class="in">

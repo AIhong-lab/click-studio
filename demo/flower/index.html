@@ -116,6 +116,9 @@ footer a{color:#efe7da;text-underline-offset:3px}
 @media(max-width:879px){body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .nw{display:inline-block}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -137,18 +140,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
       <a class="btn lite" href="#flowers">看花束類型</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="花束照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <path d="M150 120l30 86 30-86z" fill="#d9c7a7"/>
-        <path d="M180 150v-40M180 150l-30-46M180 150l30-46" stroke="#5c8a4a" stroke-width="4"/>
-        <circle cx="180" cy="92" r="20" fill="#c25b6a"/><circle cx="146" cy="100" r="16" fill="#e3a3a8"/><circle cx="214" cy="100" r="16" fill="#f0d27a"/>
-        <circle cx="162" cy="76" r="12" fill="#f3e9da" stroke="#221c15" stroke-opacity=".15"/><circle cx="200" cy="74" r="12" fill="#e3a3a8"/>
-        <path d="M132 120c8-10 18-8 22 0M206 120c8-10 18-8 22 0" fill="#5c8a4a"/>
-      </svg>
-      <span>這裡放花束的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="用牛皮紙包好的粉色玫瑰花束" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="flowers"><div class="in">

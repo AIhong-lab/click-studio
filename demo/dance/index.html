@@ -148,6 +148,9 @@ form .btn{width:100%}
 .mini tr.new td{background:var(--ok-soft)}
 .mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
 .done .again{margin-top:var(--s3)}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -169,20 +172,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#times">看上課時段</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="教室照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <rect x="30" y="30" width="300" height="130" rx="6" fill="#fffdf9" stroke="#221c15" stroke-opacity=".18"/>
-        <path d="M30 70h300" stroke="#221c15" stroke-opacity=".12"/>
-        <rect x="30" y="160" width="300" height="34" fill="#d9b98f"/>
-        <path d="M60 160v34M110 160v34M160 160v34M210 160v34M260 160v34M310 160v34" stroke="#c9a679"/>
-        <path d="M40 64h280" stroke="#9b4a5e" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="178" cy="96" r="10" fill="#9b4a5e"/>
-        <path d="M178 106v30M178 136l-14 22M178 136l18 18M178 114l-22-10M178 114l24-14" stroke="#9b4a5e" stroke-width="6" stroke-linecap="round" fill="none"/>
-      </svg>
-      <span>這裡放教室或上課的照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="有把桿和鏡子的舞蹈教室，地上放著一雙舞鞋" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="courses"><div class="in">

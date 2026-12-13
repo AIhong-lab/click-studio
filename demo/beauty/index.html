@@ -148,6 +148,9 @@ form .btn{width:100%}
 .mini tr.new td{background:var(--ok-soft)}
 .mini .bar{background:var(--raised);padding:6px 10px;color:var(--sub);border-bottom:1px solid var(--line)}
 .done .again{margin-top:var(--s3)}
+.photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
+.photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -169,17 +172,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#services">看服務項目</a>
     </div>
   </div>
-  <div class="photo" role="img" aria-label="作品照片放這裡">
-    <div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <path d="M120 200V110c0-14 22-14 22 0v-24c0-14 22-14 22 0v-6c0-14 22-14 22 0v10c0-14 22-14 22 0v70c0 22-14 40-40 40z" fill="#f1d9c8" stroke="#221c15" stroke-opacity=".15"/>
-        <rect x="123" y="104" width="16" height="18" rx="7" fill="#b04f72"/><rect x="145" y="80" width="16" height="18" rx="7" fill="#b04f72"/>
-        <rect x="167" y="74" width="16" height="18" rx="7" fill="#b04f72"/><rect x="189" y="84" width="16" height="18" rx="7" fill="#b04f72"/>
-        <circle cx="262" cy="70" r="5" fill="#e3b77a"/><circle cx="282" cy="96" r="3" fill="#e3b77a"/><circle cx="90" cy="84" r="4" fill="#e3b77a"/>
-      </svg>
-      <span>這裡放作品照片</span><span>（店家提供，示範版先用插圖）</span>
-    </div>
-  </div>
+  <figure class="photo shot"><img src="img/hero.jpg" alt="桌上排著四瓶淡色指甲油，旁邊是做好指甲的手" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band alt" id="services"><div class="in">
