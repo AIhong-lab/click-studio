@@ -166,6 +166,7 @@ form .btn{width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cover img.scene{object-fit:cover;z-index:-2}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,22,20,.30) 0%,rgba(18,22,20,.50) 50%,rgba(18,22,20,.86) 100%)}
+.photo.mapframe{padding:0;border:0;margin:0;width:100%;display:block;position:relative;overflow:hidden;background:var(--bg2)}.photo.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.photo.mapframe figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -270,7 +271,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#" aria-disabled="true" onclick="return false">加 LINE（示範）</a>
     </div>
   </div>
-  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E4%B8%89%E5%B3%BD%E5%8D%80&amp;z=13&amp;output=embed" title="新北市三峽區的地圖（示範）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
 </div></section>
 
 <footer><div class="in">

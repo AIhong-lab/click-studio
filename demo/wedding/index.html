@@ -164,6 +164,7 @@ form .btn{width:100%}
 .photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
 .photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
+.photo.mapframe{padding:0;border:0;margin:0;width:100%;display:block;position:relative;overflow:hidden;background:var(--bg2)}.photo.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.photo.mapframe figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -201,7 +202,7 @@ form .btn{width:100%}
 </div></section>
 
 <section class="band person" id="story"><div class="in">
-  <div class="photo" role="img" aria-label="兩人合照放這裡"><span>兩人合照</span></div>
+  <figure class="photo shot"><img src="img/person.jpg" alt="一對新人牽手走在林蔭石板路上的背影" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
   <div>
     <h2>我們</h2>
     <p>這一段放新人自己寫的話：怎麼認識的、交往時的一件小事、想對來的朋友說什麼。幾句就好，大家最想看的是照片。</p>
@@ -276,7 +277,7 @@ form .btn{width:100%}
       <a class="btn lite" href="#" aria-disabled="true" onclick="return false">Google 地圖導航（示範）</a>
     </div>
   </div>
-  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80&amp;z=13&amp;output=embed" title="新北市板橋區的地圖（示範）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
 </div></section>
 
 <footer><div class="in">

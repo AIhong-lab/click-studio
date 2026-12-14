@@ -173,7 +173,7 @@ form .btn{width:100%}
 .three p{font-size:var(--t-s);color:var(--sub)}
 .works{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .work .pic{border-radius:12px;overflow:hidden;margin-bottom:var(--s2);aspect-ratio:4/3}
-.work .pic svg{display:block;width:100%;height:100%}
+.work .pic{position:relative;margin-left:0;margin-right:0;margin-top:0}.work .pic img{display:block;width:100%;height:100%;object-fit:cover}.work .pic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 .work h3{font-size:clamp(20px,2.2vw,24px);margin-bottom:4px}
 .work p{font-size:var(--t-s);color:var(--sub)}
 .work .tag{margin-bottom:var(--s1)}
@@ -218,15 +218,15 @@ form .btn{width:100%}
   <p class="lead">三個示範建案，名稱和內容都是虛構的，正式網站放公司自己的案子。</p>
   <div class="works">
     <article class="work">
-      <div class="pic" role="img" aria-label="建案外觀照片放這裡"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#34444d"/><rect x="120" y="70" width="160" height="230" fill="#1b2228"/><path d="M100 78h200" stroke="#1b2228" stroke-width="12" stroke-linecap="round"/><g fill="#e9b96a" opacity=".85"><rect x="146" y="110" width="20" height="26"/><rect x="200" y="110" width="20" height="26"/><rect x="146" y="170" width="20" height="26"/><rect x="232" y="230" width="20" height="26"/></g><path d="M0 270c80-12 160-12 240 0s120 12 160 0v30H0z" fill="#5b7b86"/></svg></div>
+      <figure class="pic"><img src="img/work-1.jpg" alt="河邊的電梯大樓，傍晚陽光照在陽台上" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
       <span class="tag">規劃中</span><h3>青簷・河畔</h3><p>靠近河濱的小型電梯住宅，每戶都有面河的陽台。</p>
     </article>
     <article class="work">
-      <div class="pic" role="img" aria-label="建案外觀照片放這裡"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#4a5a44"/><path d="M0 200C100 140 200 130 400 170V300H0z" fill="#2f3b2c"/><path d="M110 300V170l90-46 90 46v130z" fill="#1d241b"/><path d="M90 178l110-60 110 60" fill="none" stroke="#1d241b" stroke-width="12" stroke-linejoin="round"/><g fill="#e9b96a" opacity=".85"><rect x="150" y="200" width="22" height="28"/><rect x="228" y="200" width="22" height="28"/></g></svg></div>
+      <figure class="pic"><img src="img/work-2.jpg" alt="山坡上的透天住宅，前面是石階和庭院" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
       <span class="tag">施工中</span><h3>青簷・山居</h3><p>山邊的透天住宅，院子和屋簷是設計的重點。</p>
     </article>
     <article class="work">
-      <div class="pic" role="img" aria-label="建案外觀照片放這裡"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#6e5a44"/><rect x="40" y="110" width="100" height="190" fill="#2a2420"/><rect x="150" y="80" width="110" height="220" fill="#1f1b18"/><rect x="270" y="130" width="90" height="170" fill="#2a2420"/><g fill="#e9b96a" opacity=".85"><rect x="70" y="150" width="16" height="22"/><rect x="180" y="120" width="18" height="24"/><rect x="220" y="190" width="18" height="24"/><rect x="300" y="170" width="16" height="22"/></g></svg></div>
+      <figure class="pic"><img src="img/work-3.jpg" alt="老巷子裡翻新過的窄面住宅" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
       <span class="tag">已交屋</span><h3>青簷・巷弄</h3><p>老社區裡的改建案，保留原本的巷弄尺度。</p>
     </article>
   </div>

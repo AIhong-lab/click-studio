@@ -119,6 +119,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
 .photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
 .photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
+.photo.mapframe{padding:0;border:0;margin:0;width:100%;display:block;position:relative;overflow:hidden;background:var(--bg2)}.photo.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.photo.mapframe figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
 </div></section>
 
 <section class="band alt person" id="about"><div class="in">
-  <div class="photo" role="img" aria-label="店主照片放這裡"><span>店主或工作台照片</span></div>
+  <figure class="photo shot"><img src="img/person.jpg" alt="店主在工作台上把奶油擠進水果塔" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
   <div>
     <h2>在烤箱前面的人</h2>
     <p>這一段放店主自己寫的話：為什麼開這家店、用什麼材料、最喜歡做哪一款。小店的客人常常是因為喜歡老闆，才變成熟客。</p>
@@ -195,7 +196,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
       <a class="btn lite" href="#" aria-disabled="true" onclick="return false">Google 地圖導航（示範）</a>
     </div>
   </div>
-  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E5%9C%9F%E5%9F%8E%E5%8D%80&amp;z=13&amp;output=embed" title="新北市土城區的地圖（示範）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
 </div></section>
 
 <footer><div class="in">

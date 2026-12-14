@@ -119,6 +119,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
 .photo.shot{position:relative;overflow:hidden;padding:0;border:0;margin:0;display:block}
 .photo.shot img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
+.photo.mapframe{padding:0;border:0;margin:0;width:100%;display:block;position:relative;overflow:hidden;background:var(--bg2)}.photo.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.photo.mapframe figcaption{position:absolute;left:12px;bottom:12px;background:rgba(28,24,20,.62);color:#f4efe3;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
 </div></section>
 
 <section class="band alt person" id="teacher"><div class="in">
-  <div class="photo" role="img" aria-label="老師照片放這裡"><span>老師照片</span></div>
+  <figure class="photo shot"><img src="img/person.jpg" alt="老師扶著學生的手教彈烏克麗麗，後面是鋼琴" width="1200" height="900" loading="lazy"><figcaption>示範用照片</figcaption></figure>
   <div>
     <h2>帶課的老師</h2>
     <p>這一段放老師自己寫的話：為什麼開始教琴、遇過什麼樣的學生、上課最在意什麼。家長選音樂老師，常常是看「這個人孩子會不會喜歡」。</p>
@@ -196,7 +197,7 @@ footer a{color:#efe7da;text-underline-offset:3px}
       <a class="btn lite" href="#" aria-disabled="true" onclick="return false">打電話（示範）</a>
     </div>
   </div>
-  <div class="photo map" role="img" aria-label="地圖位置"><span>這裡放 Google 地圖</span></div>
+  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E6%A8%B9%E6%9E%97%E5%8D%80&amp;z=13&amp;output=embed" title="新北市樹林區的地圖（示範）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
 </div></section>
 
 <footer><div class="in">
