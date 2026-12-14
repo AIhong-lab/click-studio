@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>按一下工作室｜一個人開公司，雜事不用一個人扛完</title>
-<meta name="description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。現在開放免費試作，限 5 名。">
+<meta name="description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="按一下工作室｜一個人開公司，雜事不用一個人扛完">
-<meta property="og:description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。現在開放免費試作，限 5 名。">
+<meta property="og:description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
 <meta property="og:type" content="website">
@@ -93,8 +93,7 @@ nav .btn{min-height:36px;padding:0 var(--s2);font-size:var(--t-xs)}
 .hero .fine{color:var(--on3);font-size:var(--t-s);line-height:1.7;margin-bottom:var(--s4)}
 .hero .fine strong{color:var(--on2);font-weight:500}
 /* 亮點：示意試算表 */
-.wrapsheet{position:relative;padding-top:40px}
-.sticker{position:absolute;top:0;right:0;z-index:2;background:var(--d3);color:var(--on2);font-weight:500;font-size:var(--t-xs);line-height:20px;padding:4px 10px;border-radius:6px;border:1px solid var(--on-line)}
+.wrapsheet{position:relative}
 .sheet{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.36);overflow:hidden;font-size:var(--t-s)}
 .sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--raised);padding:var(--s1) var(--s2);font-size:var(--t-xs);line-height:24px;color:var(--sub)}
 .sheet .bar i{font-style:normal;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -268,14 +267,12 @@ footer a:hover{color:var(--on)}
     <img class="mark" src="logo.png" alt="按一下工作室" width="120" height="120">
     <h1><span>一個人開公司，</span><br><span>雜事不用一個人扛完</span></h1>
     <p class="sub">報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。</p>
-    <p class="fine"><strong>現在開放免費試作，限 5 名。</strong>資料在你自己的 Google 帳號，沒有系統月費。</p>
+    <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。</p>
     <div class="row">
       <a class="btn go" data-link="dm" href="#">先說說你的需求</a>
-      <a class="btn lite" href="#trial">看免費試作做哪些</a>
     </div>
   </div>
   <div class="wrapsheet reveal" style="--d:.15s">
-    <span class="sticker">免費 5 名</span>
     <div class="sheet" aria-label="示意：報名收款試算表">
       <div class="bar"><span>本週訂單｜收款名單</span><i id="clock">23:07</i></div>
       <div class="grid" id="grid"></div>
