@@ -223,6 +223,7 @@ footer{background:var(--d0);color:var(--on3);padding:var(--s4) max(5vw,24px);fon
 footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between;align-items:center}
 footer a{color:var(--on2);text-underline-offset:4px;text-decoration-thickness:1px;transition:color .15s var(--ease)}
 footer a:hover{color:var(--on)}
+footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 /* 動效：只留開頭一次淡入；其他區塊直接出現 */
 .js .hero .reveal{opacity:0;translate:0 8px;transition:opacity .4s var(--ease) var(--d,0s),translate .4s var(--ease) var(--d,0s)}
 .js .hero .reveal.in-view{opacity:1;translate:0 0}
@@ -337,18 +338,20 @@ footer a:hover{color:var(--on)}
   <p class="disclaimer reveal" style="--d:.12s">實際成效依每個人的工作內容而定。</p>
   <div class="row reveal" style="--d:.16s">
     <a class="btn dark" data-link="dm" href="#">私訊 Rick 聊聊</a>
+    <a class="btn lite" data-link="line" href="#">加 LINE 好友</a>
     <a class="btn lite" data-link="portaly" href="#">到我的 Portaly 首頁看看</a>
   </div>
 </div></section>
 
-<footer><div class="in"><span>按一下工作室｜Rick</span><a data-link="portaly" href="#">到我的 Portaly 首頁看看</a></div></footer>
+<footer><div class="in"><span>按一下工作室｜Rick</span><span class="flinks"><a data-link="line" href="#">加 LINE 好友</a><a data-link="portaly" href="#">到我的 Portaly 首頁看看</a></span></div></footer>
 
 <script>
 {
-  // 上線前只改這兩行：Threads 私訊連結、Portaly 首頁連結
+  // 上線前只改這幾行：Threads 私訊連結、LINE 官方帳號（按一下工作室客服）加好友連結、Portaly 首頁連結
   // PORTALY_HOME_URL 是「首頁」連結（不是收款按鈕）。Rick 的 Portaly 個人首頁。
   const PORTALY_HOME_URL = 'https://portaly.cc/h2healthy';
-  const LINKS = { dm: 'https://www.threads.net/@rickdad.tw', portaly: PORTALY_HOME_URL };
+  const LINE_ADD_FRIEND_URL = 'https://lin.ee/9hOlnh2';
+  const LINKS = { dm: 'https://www.threads.net/@rickdad.tw', line: LINE_ADD_FRIEND_URL, portaly: PORTALY_HOME_URL };
   document.querySelectorAll('[data-link]').forEach(a => {
     a.href = LINKS[a.dataset.link];
     if (LINKS[a.dataset.link] !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
