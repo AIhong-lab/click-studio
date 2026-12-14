@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>按一下工作室｜一人公司的報名、收款、對帳小系統</title>
+<title>按一下工作室｜一個人開公司，雜事不用一個人扛完</title>
+<meta name="description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。現在開放免費試作，限 5 名。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="按一下工作室｜一個人開公司，雜事不用一個人扛完">
+<meta property="og:description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。現在開放免費試作，限 5 名。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -11,7 +19,7 @@
    設計參考：unslop by Damir Sokolovsky（@heydamir），CC BY 4.0，https://github.com/heydamir/unslop
    只借原則，沒有用它的程式：一組暖紙色中性色、一個強調色（鼠尾草深綠）、字重 400/500/700、
    4px 間距格、卡片不浮起、不跑馬燈、不旋轉貼紙，唯一的亮點是開頭那張會自己翻成「已付」的試算表。
-   招牌細節：「按」字鍵帽（logo）。 */
+   12/14 改版：主視覺換成青綠圓底手指「按一下」logo，強調色改成 logo 的青綠。 */
 :root{
   color-scheme:light;
   /* 亮色：暖紙 */
@@ -19,11 +27,12 @@
   --ink:#1f1b16;--sub:#5e554a;--muted:#6b6257;
   --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.18);
   /* 強調色只有一個 */
-  --acc:#2f6b4f;--acc-hover:#255a42;--acc-soft:#e1ece4;
+  --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
+  --brand:#17a6aa;--brand-hover:#3fc1c4;
   /* 暗色：同一組暖色調 */
   --d0:#12110f;--d1:#161513;--d3:#262421;
   --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
-  --acc-on-dark:#9ac7ae;
+  --acc-on-dark:#17a6aa;
   /* 語意色：只用在「未付」 */
   --neg:#9c2f22;--neg-soft:#f4e2dc;--neg-on-dark:#e8a398;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
@@ -54,8 +63,8 @@ p{margin:0;text-wrap:pretty}
 .btn.go:hover,.btn.dark:hover{background:var(--acc-hover)}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
-.on-dark .btn.go,nav .btn.go{background:var(--on);color:var(--ink)}
-.on-dark .btn.go:hover,nav .btn.go:hover{background:#fffdf9}
+.on-dark .btn.go,nav .btn.go{background:var(--brand);color:#0d1414}
+.on-dark .btn.go:hover,nav .btn.go:hover{background:var(--brand-hover)}
 .on-dark .btn.lite{color:var(--on);border-color:var(--on-line)}
 .on-dark .btn.lite:hover{background:var(--d3)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2)}
@@ -65,8 +74,9 @@ p{margin:0;text-wrap:pretty}
 nav{position:sticky;top:0;z-index:9;background:var(--d1);color:var(--on);padding:0 max(5vw,24px);border-bottom:1px solid var(--on-line)}
 nav .in{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:var(--t-m);line-height:1;text-decoration:none}
-/* 招牌細節：「按」字鍵帽 */
-.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--on);color:var(--ink);font-size:var(--t-s);font-weight:700;box-shadow:inset 0 -3px 0 rgba(31,27,22,.22)}
+/* 主視覺：青綠圓底手指「按一下」 */
+.logo img{width:36px;height:36px;border-radius:50%;display:block}
+.hero .mark{display:block;width:clamp(88px,12vw,120px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s4);box-shadow:0 0 0 6px rgba(23,166,170,.18)}
 nav .btn{min-height:36px;padding:0 var(--s2);font-size:var(--t-xs)}
 .navr{display:flex;align-items:center;gap:var(--s2)}
 .navr .nl{font-size:var(--t-xs);line-height:20px;font-weight:500;color:var(--on2);text-decoration:none;padding:8px 4px;transition:color .15s var(--ease)}
@@ -174,7 +184,7 @@ nav .btn{min-height:36px;padding:0 var(--s2);font-size:var(--t-xs)}
 .list div:first-child{border-color:var(--acc)}
 .list small{display:block;color:var(--sub);font-size:var(--t-s);line-height:1.75;font-weight:400;margin-top:4px}
 /* 流程 */
-.steps{background:var(--bg)}
+.steps{background:var(--bg2)}
 .steps h2{margin-bottom:var(--s5)}
 .st3{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(192px,1fr));counter-reset:s}
 .st3 div{counter-increment:s;padding-top:var(--s2);border-top:1px solid var(--line2)}
@@ -193,12 +203,14 @@ nav .btn{min-height:36px;padding:0 var(--s2);font-size:var(--t-xs)}
 .ticks div{display:flex;align-items:center;gap:12px;font-size:var(--t-m);line-height:28px;font-weight:500;padding:var(--s2) 0;border-bottom:1px solid var(--on-line)}
 .ticks div::before{content:"";width:20px;height:20px;flex:none;background:var(--acc-on-dark);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
 /* 試作 */
-.trial{background:var(--bg2)}
+.trial{background:var(--bg)}
 .trial .in{display:grid;gap:var(--s5);align-items:center}
 @media(min-width:900px){.trial .in{grid-template-columns:auto 1fr;gap:var(--s8)}}
 .seats{display:flex;gap:var(--s1)}
 .seats i{width:clamp(48px,6vw,72px);aspect-ratio:1;border-radius:12px;background:var(--card);border:1px solid var(--line2);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:clamp(20px,2.4vw,28px);font-weight:500;font-variant-numeric:tabular-nums}
-.trial ul{margin:var(--s3) 0 var(--s4);padding-left:1.2em;font-size:var(--t-s);line-height:2;color:var(--sub)}
+.trial .tlead{margin-top:var(--s3);font-size:var(--t-s);font-weight:500}
+.trial .tnote{margin:0 0 var(--s4);font-size:var(--t-s);line-height:1.75;color:var(--sub);padding-left:var(--s2);border-left:2px solid var(--line2)}
+.trial ul{margin:var(--s1) 0 var(--s3);padding-left:1.2em;font-size:var(--t-s);line-height:2;color:var(--sub)}
 /* 常見問題 */
 .faq{background:var(--bg)}
 .faq .in{max-width:800px}
@@ -226,6 +238,7 @@ footer a:hover{color:var(--on)}
 .js .hero .reveal.in-view{opacity:1;translate:0 0}
 /* 手機 */
 @media(max-width:600px){
+  h1{font-size:min(40px,8.6vw)}
   .btn{width:100%}nav .btn{width:auto}
   .flip{grid-template-columns:1fr}.flip .mid{transform:rotate(90deg)}
   .grid>div{padding:var(--s1) 12px}
@@ -243,7 +256,7 @@ footer a:hover{color:var(--on)}
 </head>
 <body>
 <nav><div class="in">
-  <a class="logo" href="#top"><b>按</b>按一下工作室</a>
+  <a class="logo" href="#top"><img src="logo.png" alt="" width="36" height="36">按一下工作室</a>
   <div class="navr">
     <a class="nl" href="demo/">網站示範</a>
     <a class="btn go" data-link="dm" href="#">私訊 Rick</a>
@@ -252,18 +265,19 @@ footer a:hover{color:var(--on)}
 
 <header class="band hero on-dark" id="top"><div class="in">
   <div class="reveal">
-    <h1><span>晚上還在回訊息，</span><br><span>報名收款自己盯？</span></h1>
-    <p class="sub">一個人做生意，先免費幫你做一套報名收款表。報名自動進表，誰付了、誰還沒付，同一張 Google 試算表一眼看到。</p>
+    <img class="mark" src="logo.png" alt="按一下工作室" width="120" height="120">
+    <h1><span>一個人開公司，</span><br><span>雜事不用一個人扛完</span></h1>
+    <p class="sub">報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。</p>
     <p class="fine"><strong>現在開放免費試作，限 5 名。</strong>資料在你自己的 Google 帳號，沒有系統月費。</p>
     <div class="row">
-      <a class="btn go" data-link="dm" href="#">私訊申請免費試作，限 5 名</a>
+      <a class="btn go" data-link="dm" href="#">申請免費試作（限 5 名）</a>
       <a class="btn lite" href="#trial">看免費試作做哪些</a>
     </div>
   </div>
   <div class="wrapsheet reveal" style="--d:.15s">
     <span class="sticker">免費 5 名</span>
     <div class="sheet" aria-label="示意：報名收款試算表">
-      <div class="bar"><span>週六手作課｜報名名單</span><i id="clock">23:07</i></div>
+      <div class="bar"><span>本週訂單｜收款名單</span><i id="clock">23:07</i></div>
       <div class="grid" id="grid"></div>
       <div class="tot"><div class="g"><small>已收</small><b id="paid">0</b></div><div class="r"><small>未收</small><b id="unpaid">0</b></div></div>
     </div>
@@ -271,74 +285,41 @@ footer a:hover{color:var(--on)}
   </div>
 </div></header>
 
+<section class="band pain"><div class="in">
+  <h2 class="reveal">你是不是也這樣？</h2>
+  <div class="cards">
+    <div class="card reveal"><div class="big">23:07</div><p>晚上還在回訊息，一邊對誰報名了、誰匯款了。</p></div>
+    <div class="card reveal" style="--d:.1s"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p></div>
+    <div class="card reveal" style="--d:.2s"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
+  </div>
+  <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，私訊聊聊</a></div>
+</div></section>
+
+<section class="band services" id="services"><div class="in">
+  <h2 class="reveal">三件小事，先交出去</h2>
+  <p class="lead reveal" style="--d:.08s">先從你最煩的那一件做起，其他的之後再加。</p>
+  <div class="gatelist">
+    <div class="gate svc reveal"><div class="ic" aria-hidden="true">1</div><h3>報名收款同一張表</h3><p>報名自動進表，自動寄確認信。誰付了、誰還沒付，同一張 Google 試算表看得到。</p><span class="tag ok">免費試作可以做</span></div>
+    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true">2</div><h3>回覆草稿先備好</h3><p>常被問的報名方式、時間地點、匯款帳號，回覆先寫好放在一起，要回的時候複製貼上。</p><span class="tag">先聊過，再評估範圍</span></div>
+    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true">3</div><h3>對帳整理</h3><p>每筆收款記在同一張表，已收、未收自動加總，月底不用再翻好幾個地方核對。</p><span class="tag ok">免費試作可以做</span></div>
+  </div>
+</div></section>
+
 <section class="band trial" id="trial"><div class="in">
   <div class="seats reveal" aria-label="限 5 名"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
   <div class="reveal" style="--d:.1s">
     <h2>免費試作，<br>限 5 名</h2>
+    <p class="tlead">試作包含：</p>
     <ul>
-      <li>做的就是上面那張表：報名自動進表、自動寄確認信、已收未收自動加總</li>
-      <li>只做報名、收款和點名的入門範圍</li>
-      <li>免費試作限 5 名，滿了就回正式方案</li>
-      <li>交件後 2 到 4 週，想請你花 5 分鐘給我們一點回饋</li>
+      <li>一份 Google 報名表單</li>
+      <li>一份試算表，記名單和收款狀態（付款狀態手動標記，已收、未收自動加總）</li>
+      <li>報名後自動寄確認信</li>
+      <li>操作說明</li>
+      <li>一次遠端教學</li>
     </ul>
-    <a class="btn dark" data-link="dm" href="#">私訊申請試作名額</a>
+    <p class="tnote">不含網站製作。一頁式網站請私訊，另外報價。</p>
+    <a class="btn dark" data-link="dm" href="#">申請免費試作（限 5 名）</a>
   </div>
-</div></section>
-
-<section class="band what"><div class="in">
-  <div class="reveal">
-    <h2>做一套，<br>每天按一下就好</h2>
-    <div class="list">
-      <div>報名與收款<small>報名自動進表，誰付了、誰還沒，一眼看到。</small></div>
-      <div>記帳、排班、兩份資料對照<small>也能做，需先聊過、評估範圍。</small></div>
-      <div>試作做報名、收款和點名<small>入門範圍，細節在下面的常見問題。</small></div>
-    </div>
-    <a class="btn go" data-link="dm" href="#">私訊說說你的流程</a>
-  </div>
-  <div class="flip reveal" style="--d:.1s">
-    <div class="b4"><h3>現在</h3><ul><li>私訊收報名</li><li>手抄到表格</li><li>網銀一筆筆對</li><li>月底再算一次</li></ul></div>
-    <div class="mid" aria-hidden="true">→</div>
-    <div class="af"><h3>按一下之後</h3><ul><li>表單自動進表</li><li>自動寄確認信</li><li>付了勾一下</li><li>已收未收自己加</li></ul></div>
-  </div>
-</div></section>
-
-<section class="band gates" id="gates"><div class="in">
-  <h2 class="reveal">三個門檻，都不用擔心</h2>
-  <p class="lead reveal" style="--d:.08s">想把報名和收款理順，不需要先變成工程師。</p>
-  <div class="gatelist">
-    <div class="gate reveal"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h3>不用會寫程式</h3><p>你講需求，我來做。</p></div>
-    <div class="gate reveal" style="--d:.1s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h3>不用付系統月費</h3><p>資料放在你自己的 Google 帳號。</p></div>
-    <div class="gate reveal" style="--d:.2s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h3>不用學新軟體</h3><p>用你熟悉的 Google 試算表和表單。</p></div>
-  </div>
-</div></section>
-
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
-
-<section class="band pain"><div class="in">
-  <h2 class="reveal">你是不是也這樣？</h2>
-  <div class="cards">
-    <div class="card reveal"><div class="big">23:07</div><p>還在網銀裡，找到底是誰匯款了。</p></div>
-    <div class="card reveal" style="--d:.1s"><div class="big">99+</div><p>報名散在 LINE 和私訊裡，一則一則往上滑。</p></div>
-    <div class="card reveal" style="--d:.2s"><div class="big">月底</div><p>這個月誰付了、誰還沒付，要翻好幾個地方才知道。</p></div>
-  </div>
-  <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，私訊聊聊</a></div>
-  <p class="costnote reveal">這些事交給小系統做：不用請人，也不用付系統月費。</p>
-</div></section>
-
-<section class="band fit" id="fit"><div class="in">
-  <div class="reveal">
-    <h2><span class="nw">這套小系統，</span><br>適合誰？</h2>
-    <p class="lead">一個人做生意，報名、收款、對帳都自己來。先看看你是不是其中一種。</p>
-    <div class="row"><a class="btn go" data-link="dm" href="#">私訊我，告訴我你最煩的那一步</a></div>
-    <a class="textlink" data-link="portaly" href="#">到我的 Portaly 首頁看看</a>
-  </div>
-  <ol class="fitlist reveal" style="--d:.1s">
-    <li>一個人開課、開工作坊，報名和收款都自己顧的老師</li>
-    <li>一個人辦活動，報名名單和繳費紀錄常常對不起來的人</li>
-    <li>一個人賣手作或小量商品，訂單和轉帳要自己一筆筆對的人</li>
-    <li>每次對帳都要花好幾個小時，拖到晚上才收工的人</li>
-    <li>想把資料留在自己的 Google 帳號、不想另外付系統月費的人</li>
-  </ol>
 </div></section>
 
 <section class="band steps"><div class="in">
@@ -363,21 +344,10 @@ footer a:hover{color:var(--on)}
   </div>
 </div></section>
 
-<section class="band services" id="services"><div class="in">
-  <h2 class="reveal">我可以幫你做這三件事</h2>
-  <p class="lead reveal" style="--d:.08s">先從你最煩的那一步做起，其他的之後再加。</p>
-  <div class="gatelist">
-    <div class="gate svc reveal"><div class="ic" aria-hidden="true">1</div><h3>報名與收款</h3><p>報名自動進表，自動寄確認信。誰付了、誰還沒付，一眼看到。</p><span class="tag ok">免費試作可以做</span></div>
-    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true">2</div><h3>點名系統</h3><p>上課拿手機點名。誰來了、誰請假，每一堂都記在同一張 Google 試算表。</p><span class="tag ok">免費試作可以做</span></div>
-    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true">3</div><h3>官網製作</h3><p>你做什麼、作品或課程、怎麼報名、怎麼找到你，整理成一個手機也好讀的網站。</p><span class="tag">私訊報價，不含在免費試作</span></div>
-  </div>
-  <div class="row reveal"><a class="btn go" data-link="dm" href="#">私訊我，告訴我你最煩的那一步</a></div>
-</div></section>
-
 <section class="band demos" id="demos"><div class="in">
   <div>
     <h2><span class="nw">網站做出來長怎樣？</span><span class="nw">先看示範</span></h2>
-    <p class="lead">我做了十一個示範站，有報名表、點餐、訂購、預約，也有一頁式和品牌形象官網。店名都是編的，每一頁都標了示範版。</p>
+    <p class="lead">我做了十一個示範站，有報名表、點餐、訂購、預約，也有一頁式和品牌形象官網。店名都是編的，每一頁都標了示範版。網站製作不含在免費試作，請私訊另外報價。</p>
     <ul class="kinds" aria-label="示範站類型">
       <li><a href="demo/beauty/">一人美甲工作室</a></li><li><a href="demo/bakery/">手作甜點</a></li><li><a href="demo/shop/">茶葉小店</a></li><li><a href="demo/art-class/">美術教室</a></li><li><a href="demo/dance/">舞蹈教室</a></li><li><a href="demo/music/">音樂教室</a></li><li><a href="demo/flower/">花店</a></li><li><a href="demo/bnb/">民宿</a></li><li><a href="demo/food/">麵店</a></li><li><a href="demo/wedding/">婚禮邀請</a></li><li><a href="demo/brand/">建設公司</a></li>
     </ul>
@@ -425,16 +395,14 @@ footer a:hover{color:var(--on)}
     ['之後每個月要付錢嗎？', '這套系統本身沒有月費，一般的 Google 帳號就能用。如果你自己決定升級 Google 付費方案，那是付給 Google 的費用。'],
     ['試作跟正式合作有什麼不同？', '免費試作，限 5 名，只做入門範圍。正式合作可以依需求加範圍。'],
     ['可以幫我做點名系統嗎？', '可以，點名系統包含在免費試作裡。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。'],
-    ['可以幫我做官網嗎？', '可以。官網製作請私訊報價，不包含在免費試作裡。私訊告訴我你想放哪些內容，我們再談範圍。']
+    ['可以幫我做官網嗎？', '可以。網站製作不包含在免費試作裡，一頁式網站請私訊，另外報價。私訊告訴我你想放哪些內容，我們再談範圍。']
   ];
-  const TAPE = ['替一人公司做', '報名自動進表', '誰付了一眼看到', '沒有系統月費', '資料在你的 Google 帳號', '按一下就好'];
-  document.getElementById('tape').innerHTML = TAPE.map(t => '<span>' + t + '</span>').join('');
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) =>
     `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
   // 示意試算表：一列一列從「未付」翻成「已付」
-  const ROWS = [['陳小姐', 800], ['林先生', 800], ['黃小姐', 1200], ['張小姐', 800], ['吳先生', 1200], ['李同學', 800]];
+  const ROWS = [['陳小姐', 800], ['林先生', 800], ['黃小姐', 1200], ['張小姐', 800], ['吳先生', 1200], ['李小姐', 800]];
   const paid = ROWS.map(() => false);
   const grid = document.getElementById('grid');
   const fmt = n => n.toLocaleString('zh-TW');
