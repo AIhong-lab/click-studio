@@ -1,4 +1,5 @@
-// v1 — 按一下工作室「製作前問卷」：把官網問卷頁送來的答案寫進這份試算表
+// v2 — 按一下工作室「製作前問卷」：把官網問卷頁送來的答案寫進這份試算表
+// v2 加防灌單：看起來像灌單的不丟掉，改寫進「待確認」分頁，真的客人不會因為被灌單而送不出去。
 // 用法：綁在一份 Google 試算表上（擴充功能 → Apps Script），部署成「網頁應用程式」。
 // 部署後把「網頁應用程式網址」放進官網 questionnaire/index.html 的 ENDPOINT。
 // 這支程式沒有任何金鑰或密碼，也不會寄信。
@@ -7,8 +8,17 @@
 const SHEET_NAME = '問卷回覆';   // 分頁名稱，第一次有人送出時會自動建立
 const MAX_LEN = 1000;            // 每格最多收幾個字
 const MAX_BODY = 30000;          // 整份問卷最多幾個字，超過就不收（擋亂塞的）
-const MAX_PER_DAY = 200;         // 一天最多收幾份，超過就先不收（擋灌爆試算表的）
+const MAX_PER_DAY = 200;         // 「問卷回覆」一天最多收幾份，超過的改寫進「待確認」
 const DEDUPE_ROWS = 50;          // 檢查重複時，往回看最近幾列
+
+// ===== 防灌單設定 =====
+// 看起來像灌單的問卷不丟掉，寫進「待確認」分頁，Rick 看過再搬回去或刪掉。
+const SUSPECT_SHEET_NAME = '待確認';
+const MAX_SUSPECT_PER_DAY = 1000; // 「待確認」一天最多收幾份；兩個分頁都滿了才回「忙線」
+const MIN_FILL_MS = 5000;         // 打開問卷不到 5 秒就送出，當作可疑
+const BURST_MINUTES = 10;         // 多久算「短時間」
+const BURST_MAX = 20;             // 10 分鐘內超過 20 份，之後的先放「待確認」
+const SAME_CONTACT_MAX = 3;       // 同一個聯絡方式 6 小時內超過 3 份，之後的先放「待確認」
 
 // 欄位對照：左邊是問卷頁送來的代號，右邊是試算表的欄位名稱。
 // 順序就是試算表欄位的順序；要和 index.html 題目的 k 一致。
@@ -74,22 +84,28 @@ function doPost(e) {
     locked = true;
 
     const sheet = getSheet_();
+    const suspectSheet = getSuspectSheet_();
     const id = cleanId_(p.id);
 
-    // 同一份問卷重送（例如網路不穩按了兩次）只留一列
-    if (id && alreadySaved_(sheet, id)) return reply_({ ok: true, duplicate: true });
+    // 同一份問卷重送（例如網路不穩按了兩次）只留一列，兩個分頁都看
+    if (id && (alreadySaved_(sheet, id) || alreadySaved_(suspectSheet, id))) return reply_({ ok: true, duplicate: true });
 
-    if (overDailyLimit_()) return reply_({ ok: false, error: 'busy' });
+    // 看這一份像不像灌單；每一份都算進短時間份數和同聯絡方式份數
+    const reasons = suspectReasons_(p);
 
-    const row = [new Date()]
-      .concat(FIELDS.map(function (f) { return f[0] === 'id' ? id : clean_(p[f[0]]); }))
-      .concat(['待看']);
+    const values = FIELDS.map(function (f) { return f[0] === 'id' ? id : clean_(p[f[0]]); });
 
-    // 一次寫一整列。先把這一列（時間那格除外）設成純文字，
-    // 這樣 0 開頭的電話不會被吃掉開頭的 0。
-    const r = sheet.getLastRow() + 1;
-    sheet.getRange(r, 2, 1, row.length - 1).setNumberFormat('@');
-    sheet.getRange(r, 1, 1, row.length).setValues([row]);
+    if (!reasons.length) {
+      if (!overDailyLimit_('dayCount', MAX_PER_DAY)) {
+        writeRow_(sheet, [new Date()].concat(values).concat(['待看']));
+        return reply_({ ok: true });
+      }
+      reasons.push('今天「問卷回覆」已收滿 ' + MAX_PER_DAY + ' 份');
+    }
+
+    if (overDailyLimit_('suspectCount', MAX_SUSPECT_PER_DAY)) return reply_({ ok: false, error: 'busy' });
+    writeRow_(suspectSheet, [new Date()].concat(values).concat(['待確認', reasons.join('；')]));
+    // 對問卷頁一樣回「收到了」，不讓灌單的人知道被分到哪裡
     return reply_({ ok: true });
   } catch (err) {
     Logger.log('doPost 錯誤：' + err.message);
@@ -106,16 +122,69 @@ function doGet() {
 
 /** 取得「問卷回覆」分頁；沒有就建立，並寫好標題列 */
 function getSheet_() {
+  return getOrCreateSheet_(SHEET_NAME, ['處理狀態']);
+}
+
+/** 取得「待確認」分頁；沒有就建立。欄位和「問卷回覆」一樣，最後多一欄「為什麼放這裡」 */
+function getSuspectSheet_() {
+  return getOrCreateSheet_(SUSPECT_SHEET_NAME, ['處理狀態', '為什麼放這裡']);
+}
+
+/**
+ * 找分頁，沒有就建立並寫好標題列
+ * @param {string} name 分頁名稱
+ * @param {string[]} tail 接在問卷欄位後面的欄位名稱
+ */
+function getOrCreateSheet_(name, tail) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
+  let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    const headers = ['時間'].concat(FIELDS.map(function (f) { return f[1]; })).concat(['處理狀態']);
-    sheet = ss.insertSheet(SHEET_NAME);
+    const headers = ['時間'].concat(FIELDS.map(function (f) { return f[1]; })).concat(tail);
+    sheet = ss.insertSheet(name);
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sheet.setFrozenRows(1);
     sheet.setFrozenColumns(3);
   }
   return sheet;
+}
+
+/**
+ * 一次寫一整列。先把這一列（時間那格除外）設成純文字，
+ * 這樣 0 開頭的電話不會被吃掉開頭的 0。
+ */
+function writeRow_(sheet, row) {
+  const r = sheet.getLastRow() + 1;
+  sheet.getRange(r, 2, 1, row.length - 1).setNumberFormat('@');
+  sheet.getRange(r, 1, 1, row.length).setValues([row]);
+}
+
+/**
+ * 這一份像不像灌單？回傳原因清單，空的就是正常。
+ * 三個檢查都擋不了有心人（送的人看得到也改得了），用意是讓真客人照常進「問卷回覆」，
+ * 大量灌進來的被分到「待確認」，不會把「問卷回覆」塞滿。
+ */
+function suspectReasons_(p) {
+  const reasons = [];
+  const cache = CacheService.getScriptCache();
+
+  // 1. 填寫時間：問卷頁會送出「打開到送出隔了幾毫秒」；沒送或太短都算可疑
+  const t = Number(p.t);
+  if (!(t >= MIN_FILL_MS)) reasons.push('打開問卷不到 ' + (MIN_FILL_MS / 1000) + ' 秒就送出');
+
+  // 2. 短時間份數：每 10 分鐘一格，超過 BURST_MAX 份之後的都算可疑
+  const bucket = 'b_' + Math.floor(Date.now() / (BURST_MINUTES * 60000));
+  const burst = Number(cache.get(bucket)) || 0;
+  cache.put(bucket, String(burst + 1), BURST_MINUTES * 60 * 2);
+  if (burst >= BURST_MAX) reasons.push(BURST_MINUTES + ' 分鐘內已經收了 ' + BURST_MAX + ' 份以上');
+
+  // 3. 同一個聯絡方式：6 小時內超過 SAME_CONTACT_MAX 份之後的都算可疑
+  const contactKey = 'c_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, String(p.contact).replace(/\s+/g, '').toLowerCase(), Utilities.Charset.UTF_8));
+  const same = Number(cache.get(contactKey)) || 0;
+  cache.put(contactKey, String(same + 1), 21600);
+  if (same >= SAME_CONTACT_MAX) reasons.push('同一個聯絡方式 6 小時內送了 ' + SAME_CONTACT_MAX + ' 份以上');
+
+  return reasons;
 }
 
 /**
@@ -150,14 +219,18 @@ function alreadySaved_(sheet, id) {
   return false;
 }
 
-/** 今天收的份數超過 MAX_PER_DAY 了嗎？沒超過就把今天的份數加一 */
-function overDailyLimit_() {
+/**
+ * 今天收的份數到上限了嗎？沒到就把今天的份數加一
+ * @param {string} key 存份數的名稱（dayCount＝問卷回覆，suspectCount＝待確認）
+ * @param {number} max 一天的上限
+ */
+function overDailyLimit_(key, max) {
   const props = PropertiesService.getScriptProperties();
   const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  const saved = String(props.getProperty('dayCount') || '').split('|');
+  const saved = String(props.getProperty(key) || '').split('|');
   const count = saved[0] === today ? Number(saved[1]) || 0 : 0;
-  if (count >= MAX_PER_DAY) return true;
-  props.setProperty('dayCount', today + '|' + (count + 1));
+  if (count >= max) return true;
+  props.setProperty(key, today + '|' + (count + 1));
   return false;
 }
 
@@ -190,9 +263,31 @@ function testDoPost() {
     sys_accounts: '可以，一人一個帳號',
     when: '一到三個月內',
     note: '=1+1',
-    website: ''
+    website: '',
+    t: 60000
   }) } };
   Logger.log(doPost(fake).getContent());
 }
 
-// 本檔函式清單：doPost、doGet、getSheet_、clean_、cleanId_、alreadySaved_、overDailyLimit_、reply_、testDoPost
+/**
+ * 測試防灌單：在編輯器裡選這個函式按「執行」。
+ * 它會用同一個聯絡方式連送 5 份「測試｜灌單」：前 3 份進「問卷回覆」，後 2 份進「待確認」，
+ * 「為什麼放這裡」那欄寫著同一個聯絡方式送太多次。看完把這些測試列刪掉。
+ * （6 小時內再跑一次，5 份都會進「待確認」，因為同一個聯絡方式已經算過了。）
+ */
+function testAntiSpam() {
+  for (let i = 1; i <= 5; i++) {
+    const fake = { postData: { contents: JSON.stringify({
+      id: 'test-spam-' + Date.now() + '-' + i,
+      name: '測試｜灌單 ' + i,
+      contact_via: '電話',
+      contact: '0900000000',
+      want: '還不確定',
+      website: '',
+      t: 60000
+    }) } };
+    Logger.log(i + '：' + doPost(fake).getContent());
+  }
+}
+
+// 本檔函式清單：doPost、doGet、getSheet_、getSuspectSheet_、getOrCreateSheet_、writeRow_、suspectReasons_、clean_、cleanId_、alreadySaved_、overDailyLimit_、reply_、testDoPost、testAntiSpam
