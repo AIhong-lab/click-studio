@@ -258,7 +258,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
   <a class="logo" href="#top"><img src="logo.png?v=2" alt="" width="36" height="36">按一下工作室</a>
   <div class="navr">
     <a class="nl" href="demo/">網站示範</a>
-    <a class="btn go" data-link="dm" href="#">私訊 Rick</a>
+    <a class="btn go" data-link="dm" href="#">加 LINE@</a>
   </div>
 </div></nav>
 
@@ -270,7 +270,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。</p>
     <div class="row">
       <a class="btn go" href="questionnaire/">先說說你的需求</a>
-      <a class="btn lite" data-link="dm" href="#">直接私訊</a>
+      <a class="btn lite" data-link="dm" href="#">加 LINE@ 聊聊</a>
     </div>
   </div>
   <div class="wrapsheet reveal" style="--d:.15s">
@@ -290,7 +290,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     <div class="card reveal" style="--d:.1s"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p></div>
     <div class="card reveal" style="--d:.2s"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
   </div>
-  <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，私訊聊聊</a></div>
+  <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，加 LINE@ 聊聊</a></div>
 </div></section>
 
 <section class="band services" id="services"><div class="in">
@@ -320,7 +320,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     <div class="reveal" style="--d:.08s"><b>我把系統建好</b><p>確認範圍、簽同意書，收到資料後開工，做好就交給你驗收。</p></div>
     <div class="reveal" style="--d:.16s"><b>你驗收</b><p>交件前可以改 2 次。交件後 14 天內免費修錯，只修錯，不改功能或範圍，也教你自己維護。</p></div>
   </div>
-  <div class="row reveal"><a class="btn go" href="questionnaire/">先說說你的需求</a><a class="btn lite" data-link="dm" href="#">直接私訊</a></div>
+  <div class="row reveal"><a class="btn go" href="questionnaire/">先說說你的需求</a><a class="btn lite" data-link="dm" href="#">加 LINE@ 聊聊</a></div>
 </div></section>
 
 <section class="band own on-dark"><div class="in">
@@ -357,21 +357,20 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
   <p class="disclaimer reveal" style="--d:.12s">實際成效依每個人的工作內容而定。</p>
   <div class="row reveal" style="--d:.16s">
     <a class="btn dark" href="questionnaire/">先說說你的需求</a>
-    <a class="btn lite" data-link="dm" href="#">私訊 Rick 聊聊</a>
-    <a class="btn lite" data-link="line" href="#">加 LINE 好友</a>
+    <a class="btn lite" data-link="line" href="#">加 LINE@ 好友</a>
     <a class="btn lite" data-link="portaly" href="#">到我的 Portaly 首頁看看</a>
   </div>
 </div></section>
 
-<footer><div class="in"><span>按一下工作室｜Rick</span><span class="flinks"><a data-link="line" href="#">加 LINE 好友</a><a data-link="portaly" href="#">到我的 Portaly 首頁看看</a></span></div></footer>
+<footer><div class="in"><span>按一下工作室｜Rick</span><span class="flinks"><a data-link="line" href="#">加 LINE@ 好友</a><a data-link="portaly" href="#">到我的 Portaly 首頁看看</a></span></div></footer>
 
 <script>
 {
-  // 上線前只改這幾行：Threads 私訊連結、LINE 官方帳號（按一下工作室客服）加好友連結、Portaly 首頁連結
+  // 上線前只改這幾行：LINE 官方帳號（按一下工作室客服）加好友連結、Portaly 首頁連結。聯絡按鈕都連到這個 LINE 加好友連結。
   // PORTALY_HOME_URL 是「首頁」連結（不是收款按鈕）。Rick 的 Portaly 個人首頁。
   const PORTALY_HOME_URL = 'https://portaly.cc/h2healthy';
   const LINE_ADD_FRIEND_URL = 'https://lin.ee/9hOlnh2';
-  const LINKS = { dm: 'https://www.threads.net/@rickdad.tw', line: LINE_ADD_FRIEND_URL, portaly: PORTALY_HOME_URL };
+  const LINKS = { dm: LINE_ADD_FRIEND_URL, line: LINE_ADD_FRIEND_URL, portaly: PORTALY_HOME_URL };
   document.querySelectorAll('[data-link]').forEach(a => {
     a.href = LINKS[a.dataset.link];
     if (LINKS[a.dataset.link] !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
