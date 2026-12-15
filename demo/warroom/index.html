@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12110f">
+<title>【示範版】抽屜裡生活雜貨 總部戰情室｜按一下工作室戰情室範例</title>
+<meta name="description" content="按一下工作室做的多門市戰情室示範：各店今天的營業額、現金、庫存和改帳紀錄放在同一個畫面。店名和所有數字都是假資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：多門市總部戰情室
+   店名「抽屜裡生活雜貨」為虛構，頁面上的門市、品項、金額、紀錄都是假資料，寫在這一頁最下面的程式裡。
+   顏色沿用按一下工作室官網的暗色和青綠；狀態色（正常、注意、有問題）一律搭配圖示和文字，不只靠顏色。 */
+:root{
+  color-scheme:dark;
+  --d0:#12110f;--d1:#191816;--d2:#201e1b;--d3:#2a2724;
+  --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;
+  --line:rgba(239,233,222,.10);--line2:rgba(239,233,222,.18);--grid:rgba(239,233,222,.08);
+  --acc:#17a6aa;--acc-hover:#3fc1c4;--acc-wash:rgba(23,166,170,.12);--acc-track:rgba(23,166,170,.20);
+  --good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;
+  --good-wash:rgba(10,172,35,.14);--warn-wash:rgba(251,179,21,.13);--crit-wash:rgba(220,60,61,.16);
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
+  --t-xs:13px;--t-s:14px;--t-m:16px;--t-l:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--d0);color:var(--on);font:400 var(--t-m)/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.demo-bar{background:#000;color:var(--on2);font-size:var(--t-s);line-height:20px;padding:10px max(4vw,16px);text-align:center}
+.demo-bar b{font-weight:500;color:#0d1414;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:var(--on);text-underline-offset:3px;white-space:nowrap}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* 頁首 */
+.top{padding:var(--s3) 0 var(--s2);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2)}
+.top .org{font-size:var(--t-s);color:var(--on3);line-height:20px}
+.top h1{font-size:clamp(26px,4.4vw,36px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) 12px;font-size:var(--t-s);color:var(--on2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);font-size:var(--t-xs);line-height:1;color:var(--on2);white-space:nowrap}
+.pill.fake{border-color:var(--acc);color:var(--on)}
+.live{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:var(--t-xs);color:var(--on2)}
+.live:hover{background:var(--d2)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.live[aria-pressed="true"] i{animation:pulse 1.6s ease-in-out infinite}
+.live[aria-pressed="false"] i{background:var(--on3)}
+@keyframes pulse{50%{opacity:.25}}
+
+/* 門市篩選：一排，管下面所有區塊 */
+.filters{display:flex;gap:var(--s1);overflow-x:auto;padding:4px 0 var(--s2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 var(--s2);border-radius:999px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:var(--t-s);color:var(--on2);white-space:nowrap;transition:background-color .15s var(--ease)}
+.chip:hover{background:var(--d2)}
+.chip[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#12110f;font-weight:500}
+
+/* 數字卡 */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.kpi{background:var(--d1);border:1px solid var(--line);border-radius:14px;padding:var(--s2);display:flex;flex-direction:column;gap:4px}
+.kpi:first-child{grid-column:1/-1}
+.kpi .lb{font-size:var(--t-xs);color:var(--on3);line-height:18px}
+.kpi .v{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.kpi:first-child .v{font-size:40px}
+.kpi .v small{font-size:var(--t-s);font-weight:400;color:var(--on3);margin-left:4px;letter-spacing:0}
+.kpi .d{display:flex;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--on2);line-height:18px;margin-top:auto;padding-top:4px}
+.st-good{color:var(--good)}.st-warn{color:var(--warn)}.st-crit{color:var(--crit)}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi:first-child{grid-column:span 4}}
+@media(min-width:1040px){.kpis{grid-template-columns:1.5fr repeat(4,1fr)}.kpi:first-child{grid-column:auto}}
+
+/* 區塊 */
+.grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:1040px){.grid{grid-template-columns:7fr 5fr;align-items:start}}
+.panel{background:var(--d1);border:1px solid var(--line);border-radius:14px;padding:var(--s2)}
+@media(min-width:700px){.panel{padding:20px}}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:12px}
+.ph h2{font-size:var(--t-l);font-weight:700;line-height:1.4}
+.ph span{font-size:var(--t-xs);color:var(--on3);white-space:nowrap}
+.sub{font-size:var(--t-xs);color:var(--on3);margin:-6px 0 12px;line-height:20px}
+.empty{font-size:var(--t-s);color:var(--on3);padding:var(--s2) 0}
+
+/* 各店今天 */
+.stores{display:grid;gap:8px}
+.store{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;width:100%;text-align:left;background:var(--d2);border:1px solid transparent;border-radius:10px;padding:12px;cursor:pointer;transition:opacity .15s var(--ease),border-color .15s var(--ease)}
+.store:hover{border-color:var(--line2)}
+.store.sel{border-color:var(--acc)}
+.store.dim{opacity:.45}
+.store .nm{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.store .rev{font-weight:700;font-size:var(--t-l);text-align:right}
+.store .bar{grid-column:1/-1;position:relative;height:12px;margin:2px 0}
+.store .bar .tr{position:absolute;inset:0;border-radius:0 4px 4px 0;background:var(--acc-track)}
+.store .bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--acc);transition:width .5s var(--ease)}
+.store .bar .tg{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--on2)}
+.store .ft{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:var(--t-xs);color:var(--on3);line-height:18px}
+.tagst{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:400;line-height:18px;color:var(--on2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t-xs);color:var(--on3);margin-top:12px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.legend .k1{width:14px;height:8px;border-radius:0 3px 3px 0;background:var(--acc)}
+.legend .k2{width:0;height:12px;border-left:1.5px dashed var(--on2)}
+
+/* 清單共用 */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{background:var(--d2);border-radius:10px;padding:12px;display:grid;gap:4px}
+.item .hd{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);color:var(--on3);line-height:18px;flex-wrap:wrap}
+.item .hd b{font-weight:500;color:var(--on2)}
+.item .tx{font-size:var(--t-s);line-height:22px}
+.item .rs{font-size:var(--t-xs);color:var(--on3);line-height:18px}
+.sev{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;color:var(--on);white-space:nowrap}
+.sev.crit{background:var(--crit-wash)}.sev.warn{background:var(--warn-wash)}.sev.good{background:var(--good-wash)}
+.sev.crit svg{color:var(--crit)}.sev.warn svg{color:var(--warn)}.sev.good svg{color:var(--good)}
+.alert{grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.alert>div{display:grid;gap:4px}
+.alert.done{opacity:.5}
+.alert.done .tx{text-decoration:line-through;text-decoration-color:var(--on3)}
+.mini{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:var(--t-xs);color:var(--on2);white-space:nowrap}
+.mini:hover{background:var(--d3)}
+
+/* 進單 */
+.feed .item{grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:10px 12px}
+.feed .amt{font-weight:500;text-align:right}
+.feed .new{animation:slide .5s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}}
+
+/* 改帳 */
+.chg{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chg s{color:var(--on3)}
+.chg b{font-weight:500}
+
+/* 庫存 */
+.stock .item{grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.stock .q{text-align:right;font-size:var(--t-s)}
+.stock .q b{font-weight:700;font-size:var(--t-l)}
+.stock .m{grid-column:1/-1;height:6px;border-radius:3px;background:var(--warn-wash);overflow:hidden}
+.stock .m i{display:block;height:100%;border-radius:3px;background:var(--warn)}
+.stock .low .m{background:var(--crit-wash)}.stock .low .m i{background:var(--crit)}
+
+/* 趨勢圖 */
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:inherit;font-size:12px;fill:var(--on3);font-variant-numeric:tabular-nums}
+.chart .endl{fill:var(--on);font-weight:500}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:#000;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:var(--t-xs);line-height:18px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
+.tip b{display:block;font-size:var(--t-m);font-weight:700;color:var(--on);line-height:22px}
+.tip span{color:var(--on2);display:flex;align-items:center;gap:6px}
+.tip span i{width:12px;height:2px;background:var(--acc);border-radius:1px}
+details.tbl{margin-top:12px;font-size:var(--t-xs);color:var(--on2)}
+details.tbl summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center;color:var(--on3)}
+details.tbl table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+details.tbl th,details.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:400}
+details.tbl td:last-child,details.tbl th:last-child{text-align:right}
+details.tbl th{color:var(--on3)}
+
+/* 說明區 */
+.about{margin-top:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.about h2{font-size:clamp(22px,3.4vw,30px);line-height:1.35;font-weight:700;margin-bottom:var(--s3)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--acc);padding-top:12px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums}
+.steps h3{font-size:var(--t-l);font-weight:700;line-height:1.5}
+.steps p{font-size:var(--t-s);color:var(--on2);line-height:1.75}
+.cta{margin-top:var(--s5);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);background:var(--d1);border:1px solid var(--line);border-radius:14px;padding:var(--s3)}
+.cta .who{display:flex;align-items:center;gap:12px;max-width:34em}
+.cta img{width:48px;height:48px;flex:none}
+.cta p{font-size:var(--t-m);line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-m);text-decoration:none;border:1px solid transparent;transition:background-color .15s var(--ease)}
+.btn.go{background:var(--acc);color:#0d1414}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.lite{border-color:var(--line2);color:var(--on)}
+.btn.lite:hover{background:var(--d2)}
+footer{border-top:1px solid var(--line);padding:var(--s3) 0 var(--s5);font-size:var(--t-xs);line-height:22px;color:var(--on3)}
+footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
+footer a{color:var(--on2);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-crit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+</svg>
+
+<div class="demo-bar"><b>示範版</b>這是按一下工作室做的多門市戰情室範例，店名、品項和所有數字都是假資料。<a href="../../">回按一下工作室</a></div>
+
+<div class="wrap">
+
+<header class="top" id="top">
+  <div>
+    <p class="org">抽屜裡生活雜貨　四間門市</p>
+    <h1>總部戰情室</h1>
+  </div>
+  <div class="meta">
+    <span class="num" id="today"></span>
+    <span class="pill fake">示範資料，數字都是假的</span>
+    <button class="live" id="live" type="button" aria-pressed="true"><i></i><span id="liveTx">示範進單中，按一下暫停</span></button>
+  </div>
+</header>
+
+<div class="filters" id="filters" role="group" aria-label="選門市"></div>
+
+<section class="kpis" id="kpis" aria-label="今天的重點數字"></section>
+
+<div class="grid">
+  <section class="panel">
+    <div class="ph"><h2>各店今天</h2><span>點一家店，整頁只看那家</span></div>
+    <div class="stores" id="stores"></div>
+    <div class="legend"><span><i class="k1"></i>今天到現在的營業額</span><span><i class="k2"></i>今天的目標</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>要你看一下的事</h2><span id="alertCount"></span></div>
+    <ul class="list" id="alerts"></ul>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>近 14 天營業額</h2><span id="trendScope"></span></div>
+    <p class="sub">算到昨天關帳為止。滑過或點圖上任何一天可以看數字。</p>
+    <div class="chart" id="chart" tabindex="0" role="img" aria-label="近 14 天每天的營業額折線圖，方向鍵可以逐天查看，數字在下面的表格"></div>
+    <details class="tbl"><summary>看每天的數字</summary><div id="trendTable"></div></details>
+  </section>
+
+  <section class="panel feed">
+    <div class="ph"><h2>剛進來的單</h2><span>店員一登打，這裡就出現</span></div>
+    <ul class="list" id="feed" aria-live="off"></ul>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>關帳後的修改</h2><span>近 7 天</span></div>
+    <p class="sub">關帳後要改，只能另外加一筆更正並寫原因。原本那筆還在，誰改的、什麼時候改的都看得到。</p>
+    <ul class="list" id="audit"></ul>
+  </section>
+
+  <section class="panel stock">
+    <div class="ph"><h2>快見底的品項</h2><span>現量／安全量</span></div>
+    <ul class="list" id="stock"></ul>
+  </section>
+</div>
+
+<section class="about">
+  <h2>這個畫面的數字從哪裡來</h2>
+  <ol class="steps">
+    <li><h3>各店照平常記</h3><p>店員用手機登打每一筆進貨、銷貨，打烊時點現金、關帳。</p></li>
+    <li><h3>都進同一份試算表</h3><p>每一筆都帶著時間、門市和登打的人。關帳後要改，就是多一筆更正，原本的不會被蓋掉。</p></li>
+    <li><h3>戰情室自己整理</h3><p>打開這一頁，看到的就是各店現在的數字，手機也能看。要放哪些數字，照你每天最想先知道的事來排。</p></li>
+  </ol>
+  <div class="cta">
+    <div class="who"><img src="../../logo.png?v=2" alt="" width="48" height="48"><p>這一頁是按一下工作室做的示範。想把自己幾家店、幾條業務的數字放在同一個畫面，跟我說說你現在怎麼記。</p></div>
+    <div class="row"><a class="btn go" href="../../">回按一下工作室</a><a class="btn lite" href="../">看其他示範</a></div>
+  </div>
+</section>
+
+<footer><div class="in">
+  <span>示範版：「抽屜裡生活雜貨」為虛構店名，門市、品項、金額和紀錄都是假資料。</span>
+  <span>製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a></span>
+</div></footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== 假資料：全部寫在這裡，沒有連到任何真的系統 ===== */
+var STORES=[
+  {id:"bq",name:"板橋店",target:16000,rev:11840,cnt:31,lastWeek:10950,cashDiff:0},
+  {id:"xz",name:"新莊店",target:14000,rev:9260,cnt:24,lastWeek:9710,cashDiff:0},
+  {id:"tc",name:"土城店",target:12000,rev:7430,cnt:19,lastWeek:6880,cashDiff:-320},
+  {id:"sl",name:"樹林店",target:10000,rev:5120,cnt:14,lastWeek:5560,cashDiff:0}
+];
+var GOODS=[["陶瓷馬克杯（白）",420],["香氛蠟燭（雪松）",580],["帆布托特袋",390],["手工皂禮盒",680],["線香 20 入",260],["棉麻餐墊",180],["木質杯墊",120],["玻璃花器",760],["手帳本",320],["擴香瓶",890]];
+var ALERTS=[
+  {id:"a1",store:"tc",sev:"crit",label:"有問題",tx:"昨天關帳，現金比系統少 320 元，店長還沒填原因。"},
+  {id:"a2",store:"xz",sev:"warn",label:"注意",tx:"昨天關帳後改了 2 筆銷貨，其中 1 筆還在等總部確認。"},
+  {id:"a3",store:"bq",sev:"warn",label:"注意",tx:"香氛蠟燭（雪松）剩 3 個，低於安全量 10 個。"},
+  {id:"a4",store:"xz",sev:"warn",label:"注意",tx:"今天有 1 筆退貨 1,280 元，超過單筆 1,000 元的提醒線。"},
+  {id:"a5",store:"sl",sev:"warn",label:"注意",tx:"手工皂禮盒剩 2 盒，低於安全量 8 盒。"}
+];
+var AUDIT=[
+  {store:"xz",when:"昨天 21:52",who:"晚班店員",doc:"銷貨單 X-0412",what:"香氛蠟燭（雪松）數量",from:"3",to:"1",why:"打錯數量",sev:"good",state:"店長已同意"},
+  {store:"xz",when:"昨天 21:55",who:"晚班店員",doc:"銷貨單 X-0415",what:"金額",from:"680",to:"580",why:"折扣沒按到",sev:"warn",state:"等總部確認"},
+  {store:"tc",when:"4 天前 22:10",who:"店長",doc:"進貨單 T-0098",what:"帆布托特袋進貨量",from:"40",to:"30",why:"廠商少送 10 個",sev:"good",state:"總部已同意"}
+];
+var STOCK=[
+  {store:"sl",name:"手工皂禮盒",have:2,safe:8},
+  {store:"bq",name:"香氛蠟燭（雪松）",have:3,safe:10},
+  {store:"tc",name:"帆布托特袋",have:4,safe:12},
+  {store:"xz",name:"陶瓷馬克杯（白）",have:5,safe:12},
+  {store:"bq",name:"線香 20 入",have:6,safe:15},
+  {store:"xz",name:"棉麻餐墊",have:7,safe:15}
+];
+
+/* ===== 小工具 ===== */
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function icon(name,cls){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","ic"+(cls?" "+cls:""));s.setAttribute("aria-hidden","true");var u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#i-"+name);s.appendChild(u);return s}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function byId(id){for(var i=0;i<STORES.length;i++)if(STORES[i].id===id)return STORES[i];return null}
+function inScope(x){return scope==="all"||x.store===scope}
+function sevIcon(sev){return sev==="crit"?"crit":sev==="warn"?"warn":"ok"}
+function sevTag(sev,label){var s=el("span","sev "+sev);s.appendChild(icon(sevIcon(sev)));s.appendChild(document.createTextNode(label));return s}
+var WD=["日","一","二","三","四","五","六"];
+function rand(seed){var t=seed+0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+
+/* ===== 近 14 天（到昨天）：同一天每次打開數字都一樣 ===== */
+var DAYF=[1.35,.85,.8,.9,.95,1.15,1.45];
+var now=new Date();
+var day0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var DAYS=[];
+for(var k=14;k>=1;k--){
+  var d=new Date(day0.getTime());d.setDate(d.getDate()-k);
+  var dn=Math.floor(d.getTime()/864e5);
+  var row={date:d,vals:{}};
+  STORES.forEach(function(s,i){row.vals[s.id]=Math.round(s.target*.95*DAYF[d.getDay()]*(.9+.2*rand(dn*7+i))/10)*10});
+  DAYS.push(row);
+}
+function dayLabel(d,withWd){return (d.getMonth()+1)+"/"+d.getDate()+(withWd?"（"+WD[d.getDay()]+"）":"")}
+
+/* ===== 狀態 ===== */
+var scope="all";
+var seen={};
+var feed=[];
+var t0=Date.now();
+(function seedFeed(){
+  var mins=[1,3,4,7,9,12];
+  mins.forEach(function(m,i){var g=GOODS[(i*3+1)%GOODS.length];feed.push({store:STORES[i%4].id,name:g[0],qty:i===3?2:1,amt:g[1]*(i===3?2:1),at:t0-m*6e4})});
+})();
+
+/* ===== 門市篩選 ===== */
+function renderFilters(){
+  var box=$("filters");box.textContent="";
+  [{id:"all",name:"全部門市"}].concat(STORES).forEach(function(s){
+    var b=el("button","chip",s.name);b.type="button";b.setAttribute("aria-pressed",String(scope===s.id));
+    b.addEventListener("click",function(){setScope(s.id)});box.appendChild(b);
+  });
+}
+function setScope(id){scope=id;renderAll()}
+
+/* ===== 數字卡 ===== */
+function kpi(label,value,unit,noteNode){
+  var c=el("div","kpi");c.appendChild(el("span","lb",label));
+  var v=el("span","v num",value);if(unit)v.appendChild(el("small",null,unit));c.appendChild(v);
+  if(noteNode)c.appendChild(noteNode);return c;
+}
+function note(iconName,cls,text){var d=el("span","d");if(iconName)d.appendChild(icon(iconName,cls));d.appendChild(document.createTextNode(text));return d}
+function renderKpis(){
+  var list=STORES.filter(function(s){return scope==="all"||s.id===scope});
+  var rev=0,cnt=0,lw=0,cash=0;
+  list.forEach(function(s){rev+=s.rev;cnt+=s.cnt;lw+=s.lastWeek;cash+=s.cashDiff});
+  var pct=Math.round((rev-lw)/lw*100);
+  var box=$("kpis");box.textContent="";
+  box.appendChild(kpi("今天到現在的營業額",money(rev),null,
+    note(pct>=0?"up":"down",pct>=0?"st-good":"st-crit",(pct>=0?"比上週同一天這時候多 ":"比上週同一天這時候少 ")+Math.abs(pct)+"%")));
+  box.appendChild(kpi("今天筆數",String(cnt),"筆",note(null,null,"平均一筆 "+money(rev/cnt))));
+  box.appendChild(kpi("昨天關帳現金",cash===0?"相符":(cash<0?"少 ":"多 ")+Math.abs(cash).toLocaleString("en-US"),cash===0?null:"元",
+    cash===0?note("ok","st-good","點到的現金和系統一樣"):note("crit","st-crit",scope==="all"?"有門市對不起來":"和系統的數字對不起來")));
+  var low=STOCK.filter(inScope).length;
+  box.appendChild(kpi("快見底的品項",String(low),"項",low?note("warn","st-warn","低於安全量"):note("ok","st-good","庫存都夠")));
+  var ed=AUDIT.filter(inScope),wait=ed.filter(function(a){return a.sev==="warn"}).length;
+  box.appendChild(kpi("關帳後修改（近 7 天）",String(ed.length),"筆",
+    wait?note("warn","st-warn",wait+" 筆等總部確認"):note("ok","st-good",ed.length?"都確認過了":"沒有人改帳")));
+}
+
+/* ===== 各店今天 ===== */
+function renderStores(){
+  var box=$("stores");box.textContent="";
+  var max=0;STORES.forEach(function(s){max=Math.max(max,s.target*1.15,s.rev*1.04)});
+  STORES.forEach(function(s){
+    var b=el("button","store"+(scope===s.id?" sel":"")+(scope!=="all"&&scope!==s.id?" dim":""));b.type="button";
+    b.setAttribute("aria-pressed",String(scope===s.id));
+    var pct=Math.round(s.rev/s.target*100);
+    b.title=s.name+"：今天 "+money(s.rev)+"，目標 "+money(s.target)+" 的 "+pct+"%";
+    var nm=el("span","nm",s.name);
+    var st=el("span","tagst");st.appendChild(icon("ok","st-good"));st.appendChild(document.createTextNode("營業中"));nm.appendChild(st);
+    b.appendChild(nm);b.appendChild(el("span","rev num",money(s.rev)));
+    var bar=el("span","bar");bar.appendChild(el("span","tr"));
+    var fl=el("span","fl");fl.style.width=(s.rev/max*100).toFixed(2)+"%";bar.appendChild(fl);
+    var tg=el("span","tg");tg.style.left=(s.target/max*100).toFixed(2)+"%";bar.appendChild(tg);b.appendChild(bar);
+    var ft=el("span","ft");
+    ft.appendChild(el("span","num",s.cnt+" 筆　目標 "+money(s.target)+" 的 "+pct+"%"));
+    var c=el("span","tagst");
+    if(s.cashDiff===0){c.appendChild(icon("ok","st-good"));c.appendChild(document.createTextNode("昨天現金相符"))}
+    else{c.appendChild(icon("crit","st-crit"));c.appendChild(document.createTextNode("昨天現金"+(s.cashDiff<0?"少 ":"多 ")+Math.abs(s.cashDiff)+" 元"))}
+    ft.appendChild(c);b.appendChild(ft);
+    b.addEventListener("click",function(){setScope(scope===s.id?"all":s.id)});
+    box.appendChild(b);
+  });
+}
+
+/* ===== 要你看一下的事 ===== */
+function renderAlerts(){
+  var box=$("alerts");box.textContent="";
+  var list=ALERTS.filter(inScope),open=0;
+  list.forEach(function(a){
+    var done=!!seen[a.id];if(!done)open++;
+    var li=el("li","item alert"+(done?" done":""));
+    var body=el("div");var hd=el("div","hd");hd.appendChild(sevTag(a.sev,a.label));hd.appendChild(el("b",null,byId(a.store).name));body.appendChild(hd);
+    body.appendChild(el("p","tx",a.tx));li.appendChild(body);
+    var btn=el("button","mini",done?"改回沒看過":"看過了");btn.type="button";
+    btn.addEventListener("click",function(){seen[a.id]=!seen[a.id];renderAlerts()});
+    li.appendChild(btn);box.appendChild(li);
+  });
+  if(!list.length)box.appendChild(el("li","empty","這家店今天沒有要你看的事。"));
+  $("alertCount").textContent=list.length?(open?"還有 "+open+" 件沒看":"都看過了"):"";
+}
+
+/* ===== 剛進來的單 ===== */
+function ago(ts){var m=Math.floor((Date.now()-ts)/6e4);return m<1?"剛剛":m+" 分鐘前"}
+function renderFeed(freshFirst){
+  var box=$("feed");box.textContent="";
+  var list=feed.filter(inScope).slice(0,6);
+  list.forEach(function(f,i){
+    var li=el("li","item"+(freshFirst&&i===0?" new":""));
+    var body=el("div");var hd=el("div","hd");hd.appendChild(el("b",null,byId(f.store).name));hd.appendChild(el("span",null,ago(f.at)));body.appendChild(hd);
+    body.appendChild(el("p","tx",f.name+" × "+f.qty));li.appendChild(body);
+    li.appendChild(el("span","amt num",money(f.amt)));box.appendChild(li);
+  });
+  if(!list.length)box.appendChild(el("li","empty","這家店這幾分鐘還沒有新的單。"));
+}
+
+/* ===== 關帳後的修改 ===== */
+function renderAudit(){
+  var box=$("audit");box.textContent="";
+  var list=AUDIT.filter(inScope);
+  list.forEach(function(a){
+    var li=el("li","item");
+    var hd=el("div","hd");hd.appendChild(el("b",null,byId(a.store).name));hd.appendChild(el("span",null,a.when+"　"+a.who));hd.appendChild(sevTag(a.sev,a.state));li.appendChild(hd);
+    var tx=el("p","tx chg num");tx.appendChild(document.createTextNode(a.doc+"　"+a.what+" "));
+    tx.appendChild(el("s",null,a.from));tx.appendChild(document.createTextNode("→"));tx.appendChild(el("b",null,a.to));li.appendChild(tx);
+    li.appendChild(el("p","rs","原因："+a.why));box.appendChild(li);
+  });
+  if(!list.length)box.appendChild(el("li","empty","這家店近 7 天關帳後沒有人改帳。"));
+}
+
+/* ===== 快見底的品項 ===== */
+function renderStock(){
+  var box=$("stock");box.textContent="";
+  var list=STOCK.filter(inScope);
+  list.forEach(function(s){
+    var low=s.have/s.safe<=.3;
+    var li=el("li","item"+(low?" low":""));
+    var body=el("div");var hd=el("div","hd");hd.appendChild(sevTag(low?"crit":"warn",low?"快沒了":"偏低"));hd.appendChild(el("b",null,byId(s.store).name));body.appendChild(hd);
+    body.appendChild(el("p","tx",s.name));li.appendChild(body);
+    var q=el("span","q num");q.appendChild(el("b",null,String(s.have)));q.appendChild(document.createTextNode(" / "+s.safe));li.appendChild(q);
+    var m=el("span","m");var f=el("i");f.style.width=Math.round(s.have/s.safe*100)+"%";m.appendChild(f);li.appendChild(m);
+    box.appendChild(li);
+  });
+  if(!list.length)box.appendChild(el("li","empty","這家店的庫存都在安全量以上。"));
+}
+
+/* ===== 趨勢圖 ===== */
+var NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);return n}
+function series(){return DAYS.map(function(r){var v=0;STORES.forEach(function(s){if(scope==="all"||s.id===scope)v+=r.vals[s.id]});return v})}
+function niceStep(max){var raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function compact(v,top){return top>=10000?(v?(v/1000)+"K":"0"):v.toLocaleString("en-US")}
+var chartState=null;
+function renderTrend(){
+  var box=$("chart");box.textContent="";
+  var W=Math.max(260,Math.floor(box.clientWidth)),H=W<520?210:250;
+  var m={l:42,r:14,t:26,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  var vals=series(),max=Math.max.apply(null,vals),step=niceStep(max),top=Math.ceil(max/step)*step;
+  var x=function(i){return m.l+pw*i/(vals.length-1)},y=function(v){return m.t+ph*(1-v/top)};
+  var svg=sv("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,"aria-hidden":"true"});
+  for(var v=0;v<=top+1;v+=step){
+    svg.appendChild(sv("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--grid)","stroke-width":1}));
+    var t=sv("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end"});t.textContent=compact(v,top);svg.appendChild(t);
+  }
+  var every=W<420?3:2;
+  vals.forEach(function(_,i){
+    if((vals.length-1-i)%every)return;
+    var t=sv("text",{x:x(i),y:H-6,"text-anchor":i===vals.length-1?"end":"middle"});t.textContent=dayLabel(DAYS[i].date);svg.appendChild(t);
+  });
+  var path=vals.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)}).join("");
+  svg.appendChild(sv("path",{d:path+"L"+x(vals.length-1)+" "+y(0)+"L"+x(0)+" "+y(0)+"Z",fill:"var(--acc)","fill-opacity":.1}));
+  svg.appendChild(sv("path",{d:path,fill:"none",stroke:"var(--acc)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  var last=vals.length-1;
+  var cross=sv("line",{y1:m.t,y2:m.t+ph,stroke:"var(--on2)","stroke-width":1,opacity:0});svg.appendChild(cross);
+  svg.appendChild(sv("circle",{cx:x(last),cy:y(vals[last]),r:4.5,fill:"var(--acc)",stroke:"var(--d1)","stroke-width":2}));
+  var hov=sv("circle",{r:4.5,fill:"var(--acc)",stroke:"var(--d1)","stroke-width":2,opacity:0});svg.appendChild(hov);
+  var ly=y(vals[last]);vals.forEach(function(v,i){if(x(last)-x(i)<=92)ly=Math.min(ly,y(v))});
+  var endl=sv("text",{x:x(last),y:Math.max(14,ly-12),"text-anchor":"end","class":"endl"});endl.textContent="昨天 "+money(vals[last]);svg.appendChild(endl);
+  box.appendChild(svg);
+  var tip=el("div","tip");var tb=el("b","num");var ts=el("span");ts.appendChild(el("i"));var tl=document.createTextNode("");ts.appendChild(tl);tip.appendChild(tb);tip.appendChild(ts);box.appendChild(tip);
+  chartState={i:-1,show:function(i){
+    i=Math.max(0,Math.min(last,i));this.i=i;
+    cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("opacity",.5);
+    hov.setAttribute("cx",x(i));hov.setAttribute("cy",y(vals[i]));hov.setAttribute("opacity",1);
+    tb.textContent=money(vals[i]);tl.textContent=dayLabel(DAYS[i].date,true);
+    tip.style.opacity=1;var tw=tip.offsetWidth,lx=x(i)+12;if(lx+tw>W)lx=x(i)-12-tw;
+    tip.style.transform="translate("+Math.max(0,lx)+"px,"+Math.max(0,y(vals[i])-52)+"px)";
+  },hide:function(){this.i=-1;cross.setAttribute("opacity",0);hov.setAttribute("opacity",0);tip.style.opacity=0},
+  at:function(px){return Math.round((px-m.l)/pw*last)}};
+  $("trendScope").textContent=scope==="all"?"四間門市合計":byId(scope).name;
+  var tw=$("trendTable");tw.textContent="";
+  var tbl=el("table");var hr=el("tr");hr.appendChild(el("th",null,"日期"));hr.appendChild(el("th",null,"營業額"));tbl.appendChild(hr);
+  vals.forEach(function(v,i){var r=el("tr");r.appendChild(el("td",null,dayLabel(DAYS[i].date,true)));r.appendChild(el("td",null,money(v)));tbl.appendChild(r)});
+  tw.appendChild(tbl);
+}
+(function bindChart(){
+  var box=$("chart");
+  function move(e){if(!chartState)return;var r=box.getBoundingClientRect();chartState.show(chartState.at(e.clientX-r.left))}
+  box.addEventListener("pointermove",move);box.addEventListener("pointerdown",move);
+  box.addEventListener("pointerleave",function(e){if(chartState&&e.pointerType==="mouse")chartState.hide()});
+  box.addEventListener("blur",function(){if(chartState)chartState.hide()});
+  box.addEventListener("keydown",function(e){
+    if(!chartState)return;
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();var i=chartState.i<0?DAYS.length-1:chartState.i+(e.key==="ArrowLeft"?-1:1);chartState.show(i)}
+    else if(e.key==="Escape")chartState.hide();
+  });
+  var lastW=0;
+  if("ResizeObserver" in window)new ResizeObserver(function(){var w=Math.floor(box.clientWidth);if(w&&w!==lastW){lastW=w;renderTrend()}}).observe(box);
+  else window.addEventListener("resize",renderTrend);
+})();
+
+/* ===== 示範進單：每幾秒加一筆假的銷貨，跑 30 筆後自己停 ===== */
+var running=true,added=0,timer=null,tick=0;
+function addSale(){
+  tick++;
+  var r1=rand(t0%100000+tick*13),r2=rand(t0%100000+tick*29+7),r3=rand(t0%100000+tick*41+3);
+  var w=[.36,.28,.21,.15],acc=0,si=0;for(var i=0;i<4;i++){acc+=w[i];if(r1<acc){si=i;break}}
+  var s=STORES[si],g=GOODS[Math.floor(r2*GOODS.length)],qty=r3>.82?2:1;
+  s.rev+=g[1]*qty;s.cnt+=1;
+  feed.unshift({store:s.id,name:g[0],qty:qty,amt:g[1]*qty,at:Date.now()});if(feed.length>40)feed.pop();
+  renderKpis();renderStores();renderFeed(scope==="all"||scope===s.id);
+  if(++added>=30)setLive(false,true);
+}
+function setLive(on,auto){
+  running=on;clearInterval(timer);
+  if(on){added=0;timer=setInterval(addSale,4500)}
+  $("live").setAttribute("aria-pressed",String(on));
+  $("liveTx").textContent=on?"示範進單中，按一下暫停":(auto?"示範先跑到這裡，按一下再跑":"已暫停，按一下繼續");
+}
+$("live").addEventListener("click",function(){setLive(!running)});
+document.addEventListener("visibilitychange",function(){if(document.hidden){clearInterval(timer)}else if(running){clearInterval(timer);timer=setInterval(addSale,4500)}});
+setInterval(function(){renderFeed(false)},3e4);
+
+function renderAll(){renderFilters();renderKpis();renderStores();renderAlerts();renderTrend();renderFeed(false);renderAudit();renderStock()}
+$("today").textContent=dayLabel(now,true);
+renderAll();
+setLive(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+})();
+</script>
+</body>
+</html>
