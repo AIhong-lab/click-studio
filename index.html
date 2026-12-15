@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>按一下工作室｜一個人開公司，雜事不用一個人扛完</title>
+<title>按一下工作室｜一個人開公司，營運工作不用一個人扛完</title>
 <meta name="description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<meta property="og:title" content="按一下工作室｜一個人開公司，雜事不用一個人扛完">
+<meta property="og:title" content="按一下工作室｜一個人開公司，營運工作不用一個人扛完">
 <meta property="og:description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=2">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
@@ -192,6 +192,19 @@ nav .btn{min-height:36px;padding:0 var(--s2);font-size:var(--t-xs)}
 .list div:first-child{border-color:var(--acc)}
 .list small{display:block;color:var(--sub);font-size:var(--t-s);line-height:1.75;font-weight:400;margin-top:4px}
 /* 流程 */
+.how{background:var(--bg);border-top:1px solid var(--line)}
+.how .kick{font-size:var(--t-xs);font-weight:500;line-height:20px;color:var(--acc);margin-bottom:var(--s1)}
+.how h2{margin-bottom:var(--s2)}
+.how .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:0 0 var(--s5);max-width:32em}
+.how .care{display:grid;gap:var(--s2);margin-top:var(--s5);padding:var(--s3);border:1px solid var(--line2);border-radius:12px;max-width:40em}
+.how .care p{font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+.how .care b{color:var(--ink);font-weight:700;margin-right:var(--s1)}
+.how .start{margin-top:var(--s5)}
+.how .start p{font-size:var(--t-m);line-height:1.75;font-weight:700;margin-bottom:var(--s1)}
+.how .start ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.how .start li{font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+.how .start a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line2)}
+.how .row{margin-top:var(--s5)}
 .steps{background:var(--bg)}
 .steps h2{margin-bottom:var(--s5)}
 .st3{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(192px,1fr));counter-reset:s}
@@ -266,7 +279,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 <header class="band hero on-dark" id="top"><div class="in">
   <div class="reveal">
     <img class="mark" src="logo.png?v=2" alt="按一下工作室" width="120" height="120">
-    <h1><span>一個人開公司，</span><br><span>雜事不用一個人扛完</span></h1>
+    <h1><span>一個人開公司，</span><br><span>營運工作不用一個人扛完</span></h1>
     <p class="sub">報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。</p>
     <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。</p>
     <div class="row">
@@ -292,6 +305,31 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     <div class="card reveal" style="--d:.2s"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
   </div>
   <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，加 LINE@ 聊聊</a></div>
+</div></section>
+
+<section class="band how" id="how"><div class="in">
+  <p class="kick reveal">我的做法</p>
+  <h2 class="reveal">陪你把營運工作整理成系統</h2>
+  <p class="lead reveal" style="--d:.08s">每天要處理的營運工作散在 LINE、表單、備忘錄，還有你的腦袋裡。我陪你一件一件收好。</p>
+  <div class="st3">
+    <div class="reveal"><b>盤點營運工作</b><p>先一起列出每週重複做的事，挑最煩的那件先做。</p></div>
+    <div class="reveal" style="--d:.08s"><b>交出去</b><p>能交給 AI 和小系統的，我來串好。要你決定的，留給你。</p></div>
+    <div class="reveal" style="--d:.16s"><b>看得懂的儀表板</b><p>報名、收款、對帳放在同一頁，打開就知道今天要處理什麼。資料在你自己的 Google 帳號。</p></div>
+    <div class="reveal" style="--d:.24s"><b>驗收，教你用</b><p>交件那天，你自己操作一遍，順手了才算交件。交件前，我先跑一輪安全檢查，查了什麼、沒查什麼、風險在哪，都寫給你看。</p></div>
+  </div>
+  <div class="care reveal">
+    <p><b>交件後陪跑</b>最多一個月，含 2 次、每次 30 分鐘遠端。</p>
+    <p><b>回覆時間</b>工作日晚上回。</p>
+  </div>
+  <div class="start reveal">
+    <p>從哪裡開始都可以：</p>
+    <ul>
+      <li>想先自己動手，<a data-link="portaly" href="#">看電子書</a>。</li>
+      <li>想學會自己做，到<a href="https://mairoom.tw/academy/courses" target="_blank" rel="noopener">邁入學院</a>，現場做出第一版。</li>
+      <li>想直接交給人做，找按一下工作室代建。</li>
+    </ul>
+  </div>
+  <div class="row reveal"><a class="btn go" href="questionnaire/">說說你最想先交出去的那件</a></div>
 </div></section>
 
 <section class="band services" id="services"><div class="in">
@@ -320,7 +358,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
   <div class="st3">
     <div class="reveal"><b>先填問卷說說需求</b><p>我看過再跟你聊。問卷只填跟你有關的那一段。</p></div>
     <div class="reveal" style="--d:.08s"><b>我把系統建好</b><p>確認範圍、簽同意書，收到資料後開工，做好就交給你驗收。</p></div>
-    <div class="reveal" style="--d:.16s"><b>你驗收</b><p>交件前可以改 2 次。交件後 14 天內免費修錯，只修錯，不改功能或範圍，也教你自己維護。</p></div>
+    <div class="reveal" style="--d:.16s"><b>你驗收</b><p>一個月內一週改一次。交件後 14 天內修錯，只修錯，不改功能或範圍，也教你自己維護。</p></div>
   </div>
   <div class="row reveal"><a class="btn go" href="questionnaire/">先說說你的需求</a><a class="btn lite" data-link="dm" href="#">加 LINE@ 聊聊</a></div>
 </div></section>
@@ -341,9 +379,9 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 <section class="band demos" id="demos"><div class="in">
   <div>
     <h2><span class="nw">網站做出來長怎樣？</span><span class="nw">先看示範</span></h2>
-    <p class="lead">我做了十二個示範站，有報名表、點餐、訂購、預約，也有一頁式和品牌形象官網，還有一個把各店數字放在同一個畫面的戰情室。店名都是編的，每一頁都標了示範版。網站製作請私訊，另外報價。</p>
+    <p class="lead">我做了十二個示範站，有報名表、點餐、訂購、預約，也有一頁式和品牌形象官網，還有一個把各店數字放在同一個畫面的儀表板。店名都是編的，每一頁都標了示範版。網站製作請私訊，另外報價。</p>
     <ul class="kinds" aria-label="示範站類型">
-      <li><a href="demo/beauty/">一人美甲工作室</a></li><li><a href="demo/bakery/">手作甜點</a></li><li><a href="demo/shop/">茶葉小店</a></li><li><a href="demo/art-class/">美術教室</a></li><li><a href="demo/dance/">舞蹈教室</a></li><li><a href="demo/music/">音樂教室</a></li><li><a href="demo/flower/">花店</a></li><li><a href="demo/bnb/">民宿</a></li><li><a href="demo/food/">麵店</a></li><li><a href="demo/wedding/">婚禮邀請</a></li><li><a href="demo/brand/">建設公司</a></li><li><a href="demo/warroom/">多門市戰情室</a></li>
+      <li><a href="demo/beauty/">一人美甲工作室</a></li><li><a href="demo/bakery/">手作甜點</a></li><li><a href="demo/shop/">茶葉小店</a></li><li><a href="demo/art-class/">美術教室</a></li><li><a href="demo/dance/">舞蹈教室</a></li><li><a href="demo/music/">音樂教室</a></li><li><a href="demo/flower/">花店</a></li><li><a href="demo/bnb/">民宿</a></li><li><a href="demo/food/">麵店</a></li><li><a href="demo/wedding/">婚禮邀請</a></li><li><a href="demo/brand/">建設公司</a></li><li><a href="demo/warroom/">多門市儀表板</a></li>
     </ul>
   </div>
   <a class="btn go" href="demo/">看十二個示範站</a>
@@ -385,8 +423,8 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     ['文字能自己改嗎？', '可以。表單題目、確認信內容、試算表欄位，都在你自己的 Google 帳號裡，打字就能改。交件時給操作說明，再做一次遠端教學。'],
     ['費用怎麼算？', '先填需求，我看過範圍再私訊報價。小系統本身沒有月費。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。'],
     ['小系統和網站差在哪？', '小系統是報名表單、收款試算表和確認信，放在你的 Google 帳號裡。網站是給客人看的介紹頁，有一頁式、加表單、品牌形象官網三種做法，另外報價。網站一次買斷，網站和網域都放在你名下，維護另外選。'],
-    ['要給你我的 Google 密碼嗎？', '不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。14 天修錯期結束後，就移除權限，或改成你另外同意的權限。'],
-    ['你會看到我客人的資料嗎？', '製作時，請你給我去掉個資的範例資料來測試。交件後到修錯期結束前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯才打開，不會另外複製或使用。修錯期結束就移除權限，或改成你同意的權限。'],
+    ['要給你我的 Google 密碼嗎？', '不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。14 天修錯期結束後，就移除權限，或改成你另外同意的權限。有交件後陪跑的，最晚在陪跑結束那天移除。'],
+    ['你會看到我客人的資料嗎？', '製作時，請你給我去掉個資的範例資料來測試。交件後到修錯期結束前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯才打開，不會另外複製或使用。修錯期結束就移除權限，或改成你同意的權限。有交件後陪跑的，最晚在陪跑結束那天移除。'],
     ['可以幫我做點名系統嗎？', '可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。'],
     ['影片可以請你剪嗎？', '可以。影片你自己拍，剪輯和上字幕交給我。拍好的素材先傳過來，我看過再私訊報價。']
   ];
