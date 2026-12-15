@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="想做小系統或網站，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
+<meta name="description" content="想做小系統、網站或短影音代剪，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -172,6 +172,7 @@ footer a:hover{color:var(--on)}
   const SYS = '小系統';
   const WEB = '網站';
   const BOTH = '兩個都想做';
+  const VID = '短影音代剪';
   const TALK = '還不確定，想先聊聊';
   const GROUPS = [
     { id: 'base', title: '先認識一下', qs: [
@@ -184,6 +185,7 @@ footer a:hover{color:var(--on)}
         [SYS, '把報名、收款、進貨銷貨、庫存這類事整理起來'],
         [WEB, '讓客人找得到你、看得懂你在做什麼'],
         [BOTH, ''],
+        [VID, '影片你自己拍，剪輯和上字幕交給我'],
         [TALK, ''] ] }
     ] },
     { id: 'sys', title: '小系統', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
