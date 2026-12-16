@@ -6,6 +6,14 @@
 <meta name="robots" content="noindex">
 <title>【示範版】三樓小麵館｜按一下工作室網站範例</title>
 <meta name="description" content="按一下工作室做的麵店一頁式網站＋點餐表單示範，店名與內容為虛構。">
+<meta property="og:title" content="【示範版】三樓小麵館｜按一下工作室網站範例">
+<meta property="og:description" content="按一下工作室做的麵店一頁式網站＋點餐表單示範，店名與內容為虛構。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/demo/food/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/demo/food/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -25,7 +33,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
@@ -40,7 +48,7 @@ p{margin:0;text-wrap:pretty}
 .demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
 .demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
 .demo-bar a{color:#fffdf9;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn.go{background:var(--acc);color:#fffdf9}
 .btn.go:hover{background:var(--acc-hover)}
@@ -55,7 +63,7 @@ nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:v
 nav ul a{text-decoration:none;color:var(--sub)}
 nav ul a:hover{color:var(--ink)}
 @media(min-width:880px){nav ul{display:flex}}
-nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
+nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
 .hero{padding-top:clamp(40px,6vw,80px)}
 .hero .in{display:grid;gap:var(--s5);align-items:center}
 @media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
@@ -67,12 +75,12 @@ nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
 .photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
 .photo span{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
-.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
 .card h3{margin-bottom:var(--s1)}
 .card p{font-size:var(--t-s);color:var(--sub)}
 .card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));counter-reset:s}
 .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .steps h3{font-size:var(--t-m)}
@@ -109,9 +117,9 @@ nav .btn{min-height:40px;padding:0 var(--s2);font-size:var(--t-xs)}
 .map{aspect-ratio:16/10}
 footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
 footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
-footer a{color:#efe7da;text-underline-offset:3px}
+footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-offset:3px}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
-.mbar .btn{flex:1;min-height:44px}
+.mbar .btn{flex:1;min-height:44px;padding:0 var(--s1)}
 @media(min-width:880px){.mbar{display:none}}
 @media(max-width:879px){body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
