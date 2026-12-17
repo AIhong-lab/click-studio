@@ -131,7 +131,7 @@ nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
 .svc .tag{align-self:flex-start;margin-top:var(--s3);font-size:var(--t-xs);line-height:20px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--raised);color:var(--sub)}
 .svc .tag.ok{background:var(--acc-soft);color:var(--acc)}
 .services .row{margin-top:var(--s5)}
-/* 其他服務：網站、短影音代剪、較大的系統、LINE 報名入口（可單獨做，也可加購） */
+/* 其他服務：網站、較大的系統、LINE 報名入口（可單獨做，也可加購） */
 .more{background:var(--bg2);border-top:1px solid var(--line)}
 .more h2{margin-bottom:var(--s2)}
 .more .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:0 0 var(--s5);max-width:32em}
@@ -139,7 +139,7 @@ nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
 .more .svc .ic::before{content:none}
 .more .svc .textlink{align-self:flex-start;margin-top:var(--s1)}
 .more .row{margin-top:var(--s5)}
-@media(min-width:600px){.more .gatelist{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:600px){.more .gatelist{grid-template-columns:repeat(2,1fr)}.more .gatelist>:last-child:nth-child(odd){grid-column:1/-1}}
 /* 網站示範 */
 .demos{background:var(--bg);border-bottom:1px solid var(--line)}
 .demos .in{display:grid;gap:var(--s4)}
@@ -338,12 +338,11 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 
 <section class="band more" id="more"><div class="in">
   <h2 class="reveal">大一點的事，也可以談</h2>
-  <p class="lead reveal" style="--d:.08s">小系統之外，這四項也接。每一項都先看範圍，再私訊報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
+  <p class="lead reveal" style="--d:.08s">小系統之外，這三項也接。每一項都先看範圍，再私訊報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
   <div class="gatelist">
     <div class="gate svc reveal"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>網站製作</h3><p>一頁式網站、加上表單的網站，或品牌形象官網。報名、點餐、預約、訂購的表單都能加，手機也好讀。網站一次買斷，網站和網域都放在你名下，之後要人幫忙維護再另外選。</p><a class="textlink" href="#demos">先看示範站</a><span class="tag">另外報價</span></div>
-    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>短影音代剪</h3><p>影片你自己拍，剪輯和上字幕交給我。拍好的素材傳過來，我剪成能直接發的短影音。</p><a class="textlink" data-link="dm" href="#">加 LINE@ 聊聊</a><span class="tag">先看素材，再私訊報價</span></div>
-    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>較大的客製系統</h3><p>好幾個人一起用、好幾張表要串在一起的系統，類似 ERP 那種。範圍比較大，先填需求，我評估過再跟你說接不接、怎麼做。</p><span class="tag">先評估，再回覆</span></div>
-    <div class="gate svc reveal" style="--d:.3s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4"/></svg></div><h3>LINE 報名入口</h3><p>聊天室下方的圖文選單，用程式一次裝好，當成客人找你的入口。客人點報名、回報匯款，填好的表單資料直接進你的試算表，儀表板跟著更新。每一格也可以開網頁，或送出一句話，你把內容填好就行。按一下工作室自己的官方帳號，選單就是這樣裝的。可以單獨請我裝，也可以加在小系統上一起做。</p><a class="textlink" data-link="line" href="#">加好友，看實際的選單</a><span class="tag">可單獨做，也可加購｜先聊過，再評估範圍</span></div>
+    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>較大的客製系統</h3><p>好幾個人一起用、好幾張表要串在一起的系統，類似 ERP 那種。範圍比較大，先填需求，我評估過再跟你說接不接、怎麼做。</p><span class="tag">先評估，再回覆</span></div>
+    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4"/></svg></div><h3>LINE 報名入口</h3><p>聊天室下方的圖文選單，用程式一次裝好，當成客人找你的入口。客人點報名、回報匯款，填好的表單資料直接進你的試算表，儀表板跟著更新。每一格也可以開網頁，或送出一句話，你把內容填好就行。按一下工作室自己的官方帳號，選單就是這樣裝的。可以單獨請我裝，也可以加在小系統上一起做。</p><a class="textlink" data-link="line" href="#">加好友，看實際的選單</a><span class="tag">可單獨做，也可加購｜先聊過，再評估範圍</span></div>
   </div>
 </div></section>
 
@@ -419,8 +418,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
     ['小系統和網站差在哪？', '小系統是報名表單、收款試算表和確認信，放在你的 Google 帳號裡。網站是給客人看的介紹頁，有一頁式、加表單、品牌形象官網三種做法，另外報價。網站一次買斷，網站和網域都放在你名下，維護另外選。'],
     ['要給你我的 Google 密碼嗎？', '不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。陪跑一個月結束後，就移除權限，或改成你另外同意的權限。'],
     ['你會看到我客人的資料嗎？', '製作時，請你給我去掉個資的範例資料來測試。交件後到陪跑結束前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯和教學才打開，不會另外複製或使用。陪跑結束就移除權限，或改成你同意的權限。'],
-    ['可以幫我做點名系統嗎？', '可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。'],
-    ['影片可以請你剪嗎？', '可以。影片你自己拍，剪輯和上字幕交給我。拍好的素材先傳過來，我看過再私訊報價。']
+    ['可以幫我做點名系統嗎？', '可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。']
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) =>
