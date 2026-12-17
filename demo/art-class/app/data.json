@@ -1,0 +1,14 @@
+{
+  "note": "示範資料：小畫桌兒童美術教室是虛構店名，名字、班別和金額都是假的。正式版會從店家的 Google 試算表讀。",
+  "shop": "小畫桌兒童美術教室",
+  "students": [
+    {"id": "S01", "child": "林◯◯", "cls": "小手塗鴉班", "daysAgo": 0, "fee": 1200, "paid": 0},
+    {"id": "S02", "child": "陳◯◯", "cls": "觀察素描班", "daysAgo": 0, "fee": 2400, "paid": 2400},
+    {"id": "S03", "child": "黃◯◯", "cls": "小手塗鴉班", "daysAgo": 0, "fee": 1200, "paid": 600},
+    {"id": "S04", "child": "張◯◯", "cls": "創意水彩班", "daysAgo": 1, "fee": 1800, "paid": 0},
+    {"id": "S05", "child": "李◯◯", "cls": "觀察素描班", "daysAgo": 1, "fee": 2400, "paid": 2400},
+    {"id": "S06", "child": "吳◯◯", "cls": "創意水彩班", "daysAgo": 2, "fee": 1800, "paid": 1800},
+    {"id": "S07", "child": "王◯◯", "cls": "小手塗鴉班", "daysAgo": 3, "fee": 1200, "paid": 0},
+    {"id": "S08", "child": "蔡◯◯", "cls": "創意水彩班", "daysAgo": 4, "fee": 1800, "paid": 1800}
+  ]
+}
