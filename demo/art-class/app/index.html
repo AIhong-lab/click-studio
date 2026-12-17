@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f4ec">
+<title>【示範版】小畫桌 報名收款｜老闆手機版範例</title>
+<meta name="description" content="按一下工作室做的報名收款手機版示範：今天報名幾筆、誰還沒付清，可以加到手機主畫面，像 App 一樣打開。店名、名字和金額都是假資料。">
+<meta property="og:title" content="【示範版】小畫桌 報名收款｜老闆手機版範例">
+<meta property="og:description" content="今天報名幾筆、誰還沒付清，一打開就看到。可以加到手機主畫面，像 App 一樣用。資料都是假的。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/demo/art-class/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/demo/art-class/app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="小畫桌報名">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 示範版：小畫桌兒童美術教室的老闆手機版（報名收款）
+   顏色沿用小畫桌示範站：暖紙色底、一個陶土橘強調色、綠色只給「已付清」。
+   狀態一律是圖示＋文字，不只靠顏色。數字用等寬數字，改狀態時不跳動。 */
+:root{
+  color-scheme:light;
+  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
+  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
+  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
+  --acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9;
+  --ok:#2f6b4f;--ok-soft:#e1ece4;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;
+  --t-xs:14px;--t-s:16px;--t-m:18px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-s)/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance;font-weight:700}
+p{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));text-align:center}
+.demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
+.demo-bar a{color:#fffdf9;text-underline-offset:3px;white-space:nowrap}
+
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.top{padding:var(--s3) 0 var(--s2)}
+.top .shop{font-size:var(--t-xs);color:var(--muted);line-height:20px}
+.top h1{font-size:28px;line-height:1.3;margin-top:2px}
+.top .date{font-size:var(--t-xs);color:var(--sub);margin-top:4px}
+.offline{display:none;margin-top:var(--s1);font-size:var(--t-xs);color:var(--sub);background:var(--raised);border-radius:8px;padding:6px 10px}
+.offline.on{display:inline-flex;align-items:center;gap:6px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .k{font-size:var(--t-xs);color:var(--sub);line-height:20px}
+.stat .v{font-size:34px;line-height:1.2;font-weight:700;margin-top:2px}
+.stat .v small{font-size:var(--t-s);font-weight:500;margin-left:4px;color:var(--sub)}
+.stat .s{font-size:var(--t-xs);color:var(--sub);line-height:20px;margin-top:2px}
+.stat.owe .v{color:var(--acc)}
+
+.tabs{display:flex;gap:8px;margin:var(--s3) 0 12px}
+.tab{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:var(--t-s);font-weight:500;cursor:pointer;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fffdf9;border-color:var(--ink)}
+
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .who{font-size:var(--t-m);font-weight:500;line-height:1.4}
+.row .meta{font-size:var(--t-xs);color:var(--sub);line-height:20px}
+.row .amt{text-align:right;font-size:var(--t-s);line-height:1.4}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:500;white-space:nowrap}
+.st.paid{color:var(--ok)}
+.st.owe{color:var(--acc)}
+.row .act{grid-column:1 / -1;display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:var(--t-s);font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.go{background:var(--acc);border-color:var(--acc);color:#fffdf9}
+.btn.go:hover{background:var(--acc-hover)}
+.empty{padding:var(--s3) 16px;text-align:center;color:var(--sub)}
+
+.howto{margin:var(--s4) 0;background:var(--bg2);border-radius:14px;padding:var(--s2)}
+.howto h2{font-size:20px;line-height:1.4}
+.howto p{font-size:var(--t-s);color:var(--sub);margin-top:6px}
+.howto ol{margin:10px 0 0;padding-left:1.3em}
+.howto li{margin-top:4px}
+.howto h3{font-size:var(--t-s);font-weight:700;margin-top:14px}
+.howto .installed{display:none;color:var(--ok);font-weight:500;margin-top:10px}
+#install{margin-top:12px;width:100%}
+[hidden]{display:none !important}
+.note{font-size:var(--t-xs);color:var(--muted);line-height:22px;margin-bottom:var(--s3)}
+
+footer{background:#221c15;color:#a39c90;padding:var(--s3) 16px calc(var(--s3) + env(safe-area-inset-bottom));font-size:var(--t-xs);line-height:22px}
+footer .in{max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-offset:3px}
+
+/* 從主畫面打開時（像 App 的模式），把教人安裝的說明收起來 */
+@media (display-mode: standalone){ .howto .steps{display:none} .howto .installed{display:block} #install{display:none} }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>示範版</b>小畫桌是虛構的店，名字和金額都是假資料。<a href="../">回小畫桌示範站</a></div>
+
+<main class="wrap">
+  <header class="top">
+    <p class="shop">小畫桌兒童美術教室</p>
+    <h1>報名收款</h1>
+    <p class="date num" id="today">今天</p>
+    <p class="offline" id="offline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.5-1.8M12 20h.01"/></svg>沒有網路，先顯示上次的資料</p>
+  </header>
+
+  <section class="stats" aria-label="今天的數字">
+    <div class="stat"><p class="k">今天新報名</p><p class="v num"><span id="nToday">0</span><small>筆</small></p><p class="s num" id="nAll">全部 0 筆</p></div>
+    <div class="stat owe"><p class="k">還沒付清</p><p class="v num"><span id="nOwe">0</span><small>位</small></p><p class="s num" id="sumOwe">共差 0 元</p></div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="名單篩選">
+    <button class="tab" type="button" data-f="owe" aria-pressed="true">還沒付清</button>
+    <button class="tab" type="button" data-f="all" aria-pressed="false">全部名單</button>
+  </div>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+
+  <section class="howto" aria-labelledby="howto-h">
+    <h2 id="howto-h">把它放到手機主畫面</h2>
+    <p class="installed">你已經從主畫面打開了，之後點圖示就能看。</p>
+    <div class="steps">
+      <p>放好之後，點主畫面的圖示就會打開這一頁，看起來像一個 App，不用上架、不用下載。</p>
+      <h3>iPhone（用 Safari 打開）</h3>
+      <ol>
+        <li>按畫面下方的分享按鈕（方框加向上箭頭）。</li>
+        <li>往下找「加入主畫面」。</li>
+        <li>如果有「以網頁 App 打開」的開關，保持開著，再按「加入」。</li>
+      </ol>
+      <h3>Android（用 Chrome 打開）</h3>
+      <ol>
+        <li>按右上角三個點。</li>
+        <li>選「加到主畫面」或「安裝應用程式」。</li>
+      </ol>
+      <button class="btn go" type="button" id="install" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>安裝到這支手機
+      </button>
+    </div>
+  </section>
+
+  <p class="note">示範版的「標成已付」只記在這支手機，不會送出任何資料，按「改回未付」就能復原。正式版會改讀店家自己的 Google 試算表。</p>
+</main>
+
+<footer><div class="in">
+  <span>示範版：「小畫桌兒童美術教室」為虛構店名，名單內容皆為範例。</span>
+  <span>製作：<a href="../../../">按一下工作室</a>　<a href="../../">看其他示範</a></span>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
