@@ -39,18 +39,6 @@ p{margin:0;text-wrap:pretty}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s2)}
 
 /* 導覽列：和首頁一樣深底、青綠 logo */
-nav{position:sticky;top:0;z-index:9;background:var(--d1);color:var(--on);border-bottom:1px solid var(--on-line)}
-nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:var(--t-m);line-height:1;color:var(--on);text-decoration:none;white-space:nowrap}
-.logo img{width:36px;height:36px;border-radius:50%;display:block}
-.navr{display:flex;align-items:center;gap:4px}
-.navr .nl{font-size:var(--t-xs);line-height:20px;font-weight:500;color:var(--on2);text-decoration:none;padding:12px 8px;white-space:nowrap}
-.navr .nl:hover,.navr .nl[aria-current]{color:var(--on)}
-.navr .nl[aria-current]{text-decoration:underline;text-underline-offset:6px}
-nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs);background:var(--brand);color:#0d1414}
-nav .btn:hover{background:var(--brand-hover)}
-@media(max-width:480px){.logo span{display:none}.navr .nl{padding:12px 6px}}
-@media(max-width:360px){.in{padding:0 16px}.navr .nl{padding:12px 4px}nav .btn{padding:0 10px}}
 
 /* 草稿提示條：文字寫明「草稿」，不只靠顏色 */
 .draftbar{background:var(--warn-soft);color:var(--warn);font-size:var(--t-xs);line-height:1.7;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -105,11 +93,6 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .cta .btn.lite{color:var(--on);border-color:rgba(239,233,222,.3)}
 .cta .btn.lite:hover{background:var(--d3)}
 
-footer{background:var(--d0);color:var(--on3);padding:var(--s4) 0;font-size:var(--t-xs);line-height:20px;margin-top:var(--s6)}
-footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between;align-items:center}
-footer a{display:inline-block;padding-block:12px;color:var(--on2)}
-footer a:hover{color:var(--on)}
-footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 
 @media(max-width:600px){
   .btn{width:100%}nav .btn{width:auto}
@@ -120,3 +103,5 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+/* 頁尾改用全站共用的 site.css，這裡只留文章頁和頁尾之間的距離 */
+.sitefoot{margin-top:var(--s6)}

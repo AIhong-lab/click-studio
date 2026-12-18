@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1">
 <style>
 /* 12/11 v5：去 AI 味精修版
    設計參考：unslop by Damir Sokolovsky（@heydamir），CC BY 4.0，https://github.com/heydamir/unslop
@@ -72,16 +73,8 @@ p{margin:0;text-wrap:pretty}
 .textlink{display:inline-block;margin-top:6px;padding-block:10px;font-size:var(--t-s);line-height:24px;color:var(--sub);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line2);transition:color .15s var(--ease)}
 .textlink:hover{color:var(--ink)}
 /* 導覽列 */
-nav{position:sticky;top:0;z-index:9;background:var(--d1);color:var(--on);padding:0 max(5vw,24px);border-bottom:1px solid var(--on-line)}
-nav .in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:var(--t-m);line-height:1;text-decoration:none}
 /* 主視覺：青綠圓底手指「按一下」 */
-.logo img{width:36px;height:36px;border-radius:50%;display:block}
 .hero .mark{display:block;width:clamp(88px,12vw,120px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s4);box-shadow:0 0 0 6px rgba(23,166,170,.18)}
-nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
-.navr{display:flex;align-items:center;gap:var(--s2)}
-.navr .nl{font-size:var(--t-xs);line-height:20px;font-weight:500;color:var(--on2);text-decoration:none;padding:12px 4px;transition:color .15s var(--ease)}
-.navr .nl:hover{color:var(--on)}
 /* 開頭 */
 .hero{background:var(--d1);color:var(--on);padding-top:clamp(48px,7vw,96px)}
 .hero .in{display:grid;gap:var(--s8);align-items:center}
@@ -239,11 +232,6 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
 .end h2{font-size:clamp(36px,5vw,56px);line-height:1.2;letter-spacing:-.02em}
 .end p{font-size:var(--t-m);line-height:1.75;max-width:28em;color:var(--sub)}
 .disclaimer{font-size:var(--t-xs)!important;line-height:20px!important;color:var(--muted)!important}
-footer{background:var(--d0);color:var(--on3);padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:20px}
-footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between;align-items:center}
-footer a{display:inline-block;padding-block:12px;color:var(--on2);text-underline-offset:4px;text-decoration-thickness:1px;transition:color .15s var(--ease)}
-footer a:hover{color:var(--on)}
-footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 /* 動效：只留開頭一次淡入；其他區塊直接出現 */
 .js .hero .reveal{opacity:0;translate:0 8px;transition:opacity .4s var(--ease) var(--d,0s),translate .4s var(--ease) var(--d,0s)}
 .js .hero .reveal.in-view{opacity:1;translate:0 0}
@@ -266,13 +254,29 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="#top"><img src="logo.png?v=2" alt="" width="36" height="36">按一下工作室</a>
-  <div class="navr">
-    <a class="nl" href="demo/">網站示範</a>
-    <a class="btn go" data-link="dm" href="#">加 LINE@</a>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="#services">服務</a></li>
+      <li><a href="demo/">作品示範</a></li>
+      <li><a href="blog/">文章</a></li>
+      <li><a href="books/">書</a></li>
+    </ul>
+    <a class="sb-cta" href="questionnaire/">先說說你的需求</a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
+      <div class="sb-panel"><ul>
+        <li><a href="#services">服務</a></li>
+        <li><a href="demo/">作品示範</a></li>
+        <li><a href="blog/">文章</a></li>
+        <li><a href="books/">書</a></li>
+      </ul></div>
+    </details>
   </div>
-</div></nav>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
 
 <header class="band hero on-dark" id="top"><div class="in">
   <div class="reveal">
@@ -396,7 +400,26 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3)}
   </div>
 </div></section>
 
-<footer><div class="in"><span>按一下工作室｜Rick</span><span class="flinks"><a data-link="line" href="#">加 LINE@ 好友</a><a data-link="portaly" href="#">到我的 Portaly 首頁看看</a></span></div></footer>
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
+    <div><h2>看看</h2><ul>
+          <li><a href="#services">服務</a></li>
+          <li><a href="demo/">作品示範</a></li>
+          <li><a href="blog/">文章</a></li>
+          <li><a href="books/">書</a></li>
+        </ul></div>
+    <div><h2>聯絡</h2><ul>
+          <li><a href="questionnaire/">先說說你的需求</a></li>
+          <li><a href="https://reurl.cc/V763yy" target="_blank" rel="noopener">私訊聊聊</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a></li>
+          <li><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
+</div></footer>
+<!-- /site:foot -->
 
 <script>
 {

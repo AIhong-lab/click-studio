@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1">
 <style>
 /* 製作前問卷頁。顏色、字級、按鈕都沿用首頁那一組，只多了表單要用的樣式。 */
 :root{
@@ -46,12 +47,6 @@ h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .in{max-width:720px;margin:0 auto}
 /* 導覽列：和首頁同一條 */
-nav{position:sticky;top:0;z-index:9;background:var(--d1);color:var(--on);padding:0 max(5vw,20px);border-bottom:1px solid var(--on-line)}
-nav .in{max-width:1120px;display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:var(--t-m);line-height:1;text-decoration:none}
-.logo img{width:36px;height:36px;border-radius:50%;display:block}
-.nl{font-size:var(--t-xs);line-height:20px;font-weight:500;color:var(--on2);text-decoration:none;padding:12px 4px;transition:color .15s var(--ease)}
-.nl:hover{color:var(--on)}
 /* 開頭說明 */
 .top{background:var(--d1);color:var(--on);padding:clamp(40px,7vw,72px) max(5vw,20px) clamp(40px,6vw,64px)}
 .top h1{font-size:clamp(32px,7vw,48px);line-height:1.2;letter-spacing:-.02em;margin-bottom:var(--s2)}
@@ -111,19 +106,19 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 .recap dl{margin:0;font-size:var(--t-xs);line-height:22px}
 .recap dt{color:var(--muted);margin-top:12px}
 .recap dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{background:var(--d0);color:var(--on3);padding:var(--s4) max(5vw,20px);font-size:var(--t-xs);line-height:20px}
-footer .in{max-width:1120px;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between;align-items:center}
-footer a{display:inline-block;padding-block:12px;color:var(--on2);text-underline-offset:4px;text-decoration-thickness:1px}
-footer a:hover{color:var(--on)}
 @media(max-width:600px){.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="../"><img src="../logo.png" alt="" width="36" height="36">按一下工作室</a>
-  <a class="nl" href="../">回首頁</a>
-</div></nav>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
+  <div class="sb-right">
+    <a class="sb-back" href="../">回首頁</a>
+  </div>
+</nav></header>
+<!-- /site:nav -->
 
 <p class="preview" id="preview" hidden>預覽模式：還沒接上試算表，按送出不會存下任何資料。</p>
 
@@ -162,7 +157,26 @@ footer a:hover{color:var(--on)}
   </section>
 </div></main>
 
-<footer><div class="in"><span>按一下工作室｜Rick</span><a href="../">回首頁</a></div></footer>
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
+    <div><h2>看看</h2><ul>
+          <li><a href="../#services">服務</a></li>
+          <li><a href="../demo/">作品示範</a></li>
+          <li><a href="../blog/">文章</a></li>
+          <li><a href="../books/">書</a></li>
+        </ul></div>
+    <div><h2>聯絡</h2><ul>
+          <li><a href="../questionnaire/">先說說你的需求</a></li>
+          <li><a href="https://reurl.cc/V763yy" target="_blank" rel="noopener">私訊聊聊</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a></li>
+          <li><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
+</div></footer>
+<!-- /site:foot -->
 
 <script>
 {
