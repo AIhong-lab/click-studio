@@ -2,12 +2,13 @@
 """把 _content/blog/*.md 轉成文章網頁，順便重做文章列表和 sitemap.xml。
 
 用法（在儲存庫根目錄）：python3 _tools/build_blog.py
-不用另外裝套件，只用 Python 內建的東西。
+不用另外裝套件；有裝 PyYAML 會用它讀欄位（網頁後台存的格式），GitHub 上的自動流程會裝。
 
 會寫出：
   blog/英文短名/index.html   每篇文章一頁（不要直接改，改 .md 再重跑）
   blog/index.html             文章列表（分類篩選、照系列分段）
   sitemap.xml                 全站正式頁：沒有 noindex 的頁，草稿和示範站不列
+  books/index.html            書頁上每本書的系列文章清單（<!-- blog:series 英文短名 --> 之間）
 跑完會接著跑 site_chrome，把導覽和頁尾寫進去。
 
 文章格式看 _content/blog/README.md。截圖放 blog/英文短名/img/，寬高會自己讀。
