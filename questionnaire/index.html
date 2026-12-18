@@ -92,6 +92,13 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.progress{scroll-margin-top:96px;margin-bottom:var(--s4)}
+.progress p{font-size:var(--t-s);line-height:24px;font-weight:500;color:var(--ink);margin-bottom:var(--s1)}
+.progress .bar{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.progress .bar span{display:block;height:100%;width:0;border-radius:999px;background:var(--acc);transition:width .3s var(--ease)}
+.group>h2:focus{outline:none}
+.group>h2:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.stepnav{margin-top:var(--s3)}
 .sendnote{font-size:var(--t-xs);line-height:22px;color:var(--muted);margin-top:var(--s2)}
 .fail{margin-top:var(--s3);padding:var(--s2) 20px;border:1px solid var(--neg);border-radius:12px;background:var(--neg-soft);color:var(--neg);font-size:var(--t-s);line-height:1.75}
 .fail .row{margin-top:var(--s2)}
@@ -105,7 +112,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 .recap dl{margin:0;font-size:var(--t-xs);line-height:22px}
 .recap dt{color:var(--muted);margin-top:12px}
 .recap dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:600px){.btn{width:100%}}
+@media(max-width:600px){.btn{width:100%}.stepnav{flex-direction:column-reverse}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -130,9 +137,15 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 <main><div class="in">
   <noscript><p>這一頁需要開啟 JavaScript 才能填寫。也可以直接<a href="https://lin.ee/9hOlnh2">加 LINE@ 私訊我</a>。</p></noscript>
   <form id="form" novalidate>
+    <!-- 一次填一段：上面是進度，下面是上一步／下一步，最後一段才出現送出 -->
+    <div class="progress" id="progress"><p id="stepText" aria-live="polite"></p><div class="bar" aria-hidden="true"><span id="stepBar"></span></div></div>
     <div id="groups"></div>
     <div class="hp" aria-hidden="true"><label>這一格請留空<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn go" type="submit" id="send">送出</button>
+    <div class="row stepnav">
+      <button class="btn lite" type="button" id="prev" hidden>上一步</button>
+      <button class="btn go" type="button" id="next">下一步</button>
+      <button class="btn go" type="submit" id="send" hidden>送出</button>
+    </div>
     <p class="sendnote">你填的內容只用來了解需求和跟你聯絡。</p>
     <div class="fail" id="fail" hidden role="alert">
       <p>沒有送成功。你的答案還在這一頁，可以再按一次送出。還是不行的話，按下面的按鈕複製答案，直接私訊貼給我。</p>
@@ -147,6 +160,8 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
     <p>我看過你的需求之後，會用你留的聯絡方式回你。想先聊的話，也可以直接私訊。</p>
     <div class="row">
       <a class="btn go" data-link="dm" href="#">加 LINE@</a>
+      <a class="btn lite" href="../demo/">先看示範</a>
+      <a class="btn lite" href="../blog/">看文章</a>
       <a class="btn lite" href="../">回首頁</a>
     </div>
     <div class="recap" id="recap" hidden>
@@ -275,7 +290,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
     return `<fieldset class="q" data-k="${q.k}"><legend>${esc(q.q)}${reqTag(q)}</legend>${help}<div class="opts">${opts}</div>${other}</fieldset>`;
   }
   document.getElementById('groups').innerHTML = GROUPS.map(g =>
-    `<section class="group" id="g-${g.id}"${g.show ? ' hidden' : ''}><h2>${esc(g.title)}</h2>${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}${g.qs.map(fieldHtml).join('')}</section>`
+    `<section class="group" id="g-${g.id}" hidden><h2 tabindex="-1">${esc(g.title)}</h2>${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}${g.qs.map(fieldHtml).join('')}</section>`
   ).join('');
 
   document.querySelectorAll('[data-link="dm"]').forEach(a => { a.href = DM_URL; a.target = '_blank'; a.rel = 'noopener'; });
@@ -303,10 +318,53 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
   // 打開問卷的時間：送出時附上「填了多久」，後台用來分辨一打開就送出的機器
   const openedAt = Date.now();
 
-  // ===== 畫面連動：選了想做什麼，才出現對應的題組；選「其他」才出現那一格 =====
+  // ===== 一次一段：選了想做什麼，才多出對應的段落；選「其他」才出現那一格 =====
+  let step = 0;
+  const steps = () => GROUPS.filter(visible);
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  function render(moved) {
+    const list = steps();
+    if (step > list.length - 1) step = list.length - 1;
+    const cur = list[step];
+    const last = step === list.length - 1;
+    GROUPS.forEach(g => { document.getElementById('g-' + g.id).hidden = g !== cur; });
+    // 還沒選「想做什麼」之前，段數先照最多的算；選了之後只算要填的段落
+    const total = checked('want').length ? list.length : GROUPS.length;
+    document.getElementById('stepText').textContent = `第 ${step + 1}／${total} 段：${cur.title}`;
+    document.getElementById('stepBar').style.width = ((step + 1) / total * 100) + '%';
+    prevBtn.hidden = step === 0;
+    nextBtn.hidden = last;
+    sendBtn.hidden = !last;
+    if (moved) {
+      fail.hidden = true;
+      document.getElementById('progress').scrollIntoView({ block: 'start' });
+      document.querySelector(`#g-${cur.id} h2`).focus({ preventScroll: true });
+    }
+  }
   function sync() {
-    GROUPS.forEach(g => { if (g.show) document.getElementById('g-' + g.id).hidden = !visible(g); });
     ALL.filter(q => q.other).forEach(q => { form.elements[q.k + '_other'].hidden = !checked(q.k).includes('其他'); });
+    render(false);
+  }
+  function goTo(q) {
+    // 有題目沒填：跳到那一段，捲到那一題，錯誤寫在題目正下方
+    const i = steps().findIndex(g => g.qs.includes(q));
+    if (i >= 0 && i !== step) { step = i; render(false); }
+    const box = form.querySelector(`.q[data-k="${q.k}"]`);
+    box.scrollIntoView({ block: 'center' });
+    const el = box.querySelector('input,textarea,select');
+    if (el) el.focus({ preventScroll: true });
+  }
+  function validateStep() {
+    let first = null;
+    steps()[step].qs.forEach(q => { const msg = problem(q); setError(q, msg); if (msg && !first) first = q; });
+    return first;
+  }
+  function next() {
+    const bad = validateStep();
+    if (bad) { goTo(bad); return; }
+    step++;
+    render(true);
   }
 
   // ===== 草稿：填到一半切去別的 App 再回來，答案還在（只存在這支手機的瀏覽器裡）=====
@@ -383,14 +441,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
   }
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
+    if (sendBtn.disabled) return;                       // 送出中再按一次不會重送
+    if (step < steps().length - 1) { next(); return; }  // 中間的段落按 Enter 等於下一步
     const bad = validate();
-    if (bad) {
-      const box = form.querySelector(`.q[data-k="${bad.k}"]`);
-      box.scrollIntoView({ block: 'center' });
-      const el = box.querySelector('input,textarea,select');
-      if (el) el.focus({ preventScroll: true });
-      return;
-    }
+    if (bad) { goTo(bad); return; }
     const data = collect();
     fail.hidden = true;
     if (!ENDPOINT) { showDone(data); return; }
@@ -424,6 +478,8 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
     }
   });
 
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', () => { if (step > 0) { step--; render(true); } });
   form.addEventListener('input', () => { sync(); saveDraft(); });
   form.addEventListener('change', ev => {
     sync(); saveDraft();
