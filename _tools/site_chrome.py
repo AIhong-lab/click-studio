@@ -90,7 +90,7 @@ def foot_html(prefix, section):
           <li><a href="{LINE_URL}"{ext}>加 LINE 好友</a></li>
         </ul></div>
   </div>
-  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p></div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
 </div></footer>
 <!-- /site:foot -->'''
 
