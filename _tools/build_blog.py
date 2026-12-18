@@ -26,6 +26,10 @@ SITE = "https://aihong-lab.github.io/click-studio/"
 CATEGORIES = [("signup", "報名"), ("pay", "收款"), ("ledger", "對帳"),
               ("dash", "儀表板"), ("web", "網站"), ("line", "LINE")]
 CAT_KEY = {label: key for key, label in CATEGORIES}
+# 每個分類在文章結尾接哪一項服務：(服務頁上的錨點, 服務名稱)
+CAT_SERVICE = {"報名": ("dashboard", "看得懂的儀表板"), "收款": ("dashboard", "看得懂的儀表板"),
+               "對帳": ("dashboard", "看得懂的儀表板"), "儀表板": ("dashboard", "看得懂的儀表板"),
+               "網站": ("website", "網站"), "LINE": ("line", "LINE 報名入口")}
 
 # 草稿要不要出現在列表頁（標「草稿」）。規劃 Doc 寫草稿不上列表；
 # 現在只有一篇而且是草稿，關掉的話文章頁會是空的，所以先開著。整個網誌區在第一篇正式上線前都不給搜尋收錄。
@@ -351,6 +355,7 @@ def article_page(p, series, siblings):
 
     buy = (f'<div class="row"><a class="btn go" href="{escape(s["portaly"])}"{EXT}>到 Portaly 看這本書</a></div>'
            if s["portaly"] else f'<p>{escape(s["about"])}電子書準備中。</p>')
+    svc_id, svc_name = CAT_SERVICE[p["category"]]
     demo = p["demo_info"]
     demo_html = ""
     if demo:
@@ -397,11 +402,12 @@ def article_page(p, series, siblings):
 
   <div class="cta">
     <h2 class="h3like">不想自己做？</h2>
-    <p>把報名、收款、對帳交給按一下工作室，整理成你看得懂的系統。{COST_NOTE}</p>
+    <p>這篇講的事，交給按一下工作室，可以直接做成「{svc_name}」。{COST_NOTE}</p>
     <div class="row">
       <a class="btn go" href="{prefix}questionnaire/">先說說你的需求</a>
       <a class="btn lite" href="{LINE_URL}"{EXT}>加 LINE@ 好友</a>
     </div>
+    <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>
   </div>
 </div>
 </main>

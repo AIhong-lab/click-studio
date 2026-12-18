@@ -53,6 +53,16 @@
 .case img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
 .case .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
 .case .body p{margin-bottom:var(--s1)}
+/* 痛點卡底下的「建議從哪裡開始」、服務卡的「適合」、示範卡的「原本／現在」 */
+.pain .card .more{margin-top:auto;padding-top:var(--s2);text-wrap:pretty}
+.card[id]{scroll-margin-top:96px}
+.card .fit{margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--line);color:var(--ink)}
+.card .fit b{font-weight:700}
+.ba{margin:0 0 var(--s1);display:grid;gap:var(--s1)}
+.ba div{display:grid;grid-template-columns:auto 1fr;gap:var(--s1);align-items:baseline}
+.ba dt{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ba dd{margin:0;font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+.end .ease{font-size:var(--t-s)}
 /* 分流：自己學、交給我 */
 .split .card .row{margin-top:auto;padding-top:var(--s3)}
 </style>
@@ -110,9 +120,9 @@
     <p class="lead">報名在表單、收款在帳戶、提醒在 LINE。資料都在，就是沒有一頁告訴你今天該處理什麼。</p>
   </div>
   <div class="cards c3">
-    <div class="card"><div class="big">23:07</div><p>晚上還在回訊息，一邊對誰報名了、誰匯款了。</p></div>
-    <div class="card"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p></div>
-    <div class="card"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
+    <div class="card"><div class="big">23:07</div><p>晚上還在回訊息，一邊對誰報名了、誰匯款了。</p><a class="textlink more" href="#svc-line">建議從儀表板＋LINE 報名入口開始</a></div>
+    <div class="card"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p><a class="textlink more" href="#svc-web">建議從網站開始</a></div>
+    <div class="card"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p><a class="textlink more" href="#svc-dash">建議從儀表板開始</a></div>
   </div>
 </div></section>
 
@@ -122,20 +132,23 @@
     <p class="lead">每一項都先看範圍，再私訊報價。</p>
   </div>
   <div class="cards c3">
-    <div class="card">
+    <div class="card" id="svc-web">
       <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
       <h3>網站</h3>
       <p>客人想知道你在做什麼、怎麼報名，打開就看得到。一頁式、加上報名或預約表單，或品牌形象官網，網站和網域都放在你名下。</p>
+      <p class="fit"><b>適合：</b>客人常問「怎麼報名」「在哪裡」，資訊只散在貼文裡的小店和教室。</p>
     </div>
-    <div class="card">
+    <div class="card" id="svc-dash">
       <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
       <h3>看得懂的儀表板</h3>
       <p>報名自動進同一張 Google 試算表，自動寄確認信，已收、未收自動加總。報名人數和收款放在同一頁，打開就知道今天要處理哪幾件。</p>
+      <p class="fit"><b>適合：</b>報名和收款散在好幾個地方，月底對帳要花一個晚上的人。</p>
     </div>
-    <div class="card">
+    <div class="card" id="svc-line">
       <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4"/></svg></div>
       <h3>LINE 報名入口 <span class="tag acc">加購</span></h3>
       <p>聊天室下方的圖文選單，客人點報名、回報匯款，資料直接進你的表，儀表板跟著更新。加在網站或儀表板上一起做。</p>
+      <p class="fit"><b>適合：</b>還在用 LINE 一則一則收報名、收匯款截圖的教室和小店。</p>
     </div>
   </div>
   <div class="row"><a class="btn line" href="services/">看服務細節</a></div>
@@ -157,12 +170,12 @@
 <section class="band" id="cases"><div class="in">
   <div class="head">
     <h2>做出來長這樣</h2>
-    <p class="lead">下面是示範站，店名和數字都是編的。</p>
+    <p class="lead">下面是示範站，店名和數字都是編的；「原本」寫的是小店常見的做法。</p>
   </div>
   <div class="cards c3">
-    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜課程教室</span><h3>兒童美術教室</h3><p>年齡班、上課時段表、體驗課報名表，另有老闆手機版。</p><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜餐飲</span><h3>麵店外帶點餐</h3><p>選份數和取餐時間，單子直接進試算表。</p><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜儀表板</span><h3>多門市儀表板</h3><p>各店今天的營業額、現金和庫存，一個畫面看完。</p><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜課程教室</span><h3>兒童美術教室</h3><dl class="ba"><div><dt>原本</dt><dd>家長私訊問哪天有課，一則一則回，再抄進本子。</dd></div><div><dt>現在</dt><dd>時段表和體驗課報名表放同一頁，家長自己看、自己填。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜餐飲</span><h3>麵店外帶點餐</h3><dl class="ba"><div><dt>原本</dt><dd>外帶單靠電話和訊息，邊煮邊手寫。</dd></div><div><dt>現在</dt><dd>客人選好份數和取餐時間，單子直接進試算表。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜儀表板</span><h3>多門市儀表板</h3><dl class="ba"><div><dt>原本</dt><dd>每晚等各店回報營業額，再一家一家加起來。</dd></div><div><dt>現在</dt><dd>各店今天的營業額、現金和庫存，一個畫面看完。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
   </div>
   <div class="row"><a class="btn line" href="demo/">看全部 12 個示範站</a></div>
 </div></section>
@@ -197,6 +210,7 @@
 <section class="band end"><div class="in">
   <h2>今晚，早點收工</h2>
   <p>說說你現在怎麼收報名、怎麼對帳，我幫你看能不能按一下就好。</p>
+  <p class="ease">不用先整理好，用你平常的說法講就可以。看過範圍，你再決定要不要做。</p>
   <p class="disclaimer">實際成效依每個人的工作內容而定。</p>
   <div class="row">
     <a class="btn go" href="questionnaire/">先說說你的需求</a>
