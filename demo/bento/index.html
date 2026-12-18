@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff1df">
+<title>【示範版】示範便當店 點餐叫號｜按一下工作室點餐叫號範例</title>
+<meta name="description" content="按一下工作室做的便當店點餐叫號示範：櫃台點完自動給號，廚房看單按完成就叫號，取餐口螢幕大字顯示。店名、品項和價格都是假資料。">
+<meta property="og:title" content="【示範版】示範便當店 點餐叫號｜按一下工作室點餐叫號範例">
+<meta property="og:description" content="按一下工作室做的便當店點餐叫號示範：櫃台點完自動給號，廚房看單按完成就叫號，取餐口螢幕大字顯示。店名、品項和價格都是假資料。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/demo/bento/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/demo/bento/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 示範版：便當店點餐叫號。店名「示範便當店」為虛構，品項、價格、號碼都是寫在這頁程式裡的假資料，只存在這台瀏覽器。
+   淺色為主；強調色只用橘色；狀態一律搭配圖示和文字，不只靠顏色。圓角統一 12px，間距用 4 的倍數。 */
+:root{color-scheme:light;
+--bg:light-dark(#faf6ee,#1a1612);--card:light-dark(#ffffff,#25201b);--ink:light-dark(#2a1f16,#f3ece2);
+--soft:light-dark(#6b5a4a,#c9bba9);--line:light-dark(#e6dccb,#3a322a);--soy:light-dark(#5a3a22,#e8c9a6);
+--soyfill:light-dark(#5a3a22,#6e4a2e);--egg:light-dark(#f08a24,#f5a04a);--eggsoft:light-dark(#fde8d1,#3d2a18);
+--ok:#5a3a22;--oksoft:#fffdf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid var(--egg);outline-offset:2px}
+.num,.big,.price,.qty{font-variant-numeric:tabular-nums}
+header{background:#fff1df;color:var(--soy);border-bottom:1px solid var(--line);padding:16px max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.top{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.1;font-weight:900;text-wrap:balance}
+.tag{font-size:16px;opacity:.9}
+nav{max-width:1240px;margin:12px auto 0;display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px 12px 0 0;color:var(--soft);text-decoration:none;font-weight:700;font-size:17px;background:rgba(90,58,34,.08)}
+nav a[aria-current=page]{background:var(--bg);color:var(--soy);box-shadow:inset 0 3px 0 var(--egg)}
+main{max-width:1240px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 32px max(16px,env(safe-area-inset-right))}
+.note{margin:0 0 16px;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);font-size:16px}
+section[hidden]{display:none}
+h2{font-size:22px;margin:0 0 12px;text-wrap:balance}
+p,li{text-wrap:pretty}.order h3,.item b{text-wrap:balance}
+/* counter */
+.counter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.counter{grid-template-columns:minmax(0,1fr)}}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{display:grid;grid-template-rows:auto auto 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;min-height:150px}
+.item svg{width:100%;height:64px;display:block}
+.item b{font-size:18px}
+.item .price{color:var(--soft)}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:end}
+.step{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:700;line-height:1}
+.step.add{background:var(--egg);border-color:var(--egg);color:#2a1606}
+.qty{font-size:20px;font-weight:700;min-width:2ch;text-align:center}
+.cart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start;position:sticky;top:12px}
+.cart ul{list-style:none;margin:0 0 12px;padding:0}
+.cart li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.empty{color:var(--soft)}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--soy);background:var(--eggsoft)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:700;margin:8px 0 12px}
+.go{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--soyfill);color:#fff8ee;font-size:20px;font-weight:900}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ticket{margin-top:16px;padding:16px;border-radius:12px;background:var(--eggsoft);text-align:center}
+.ticket .big{font-size:56px;font-weight:900;line-height:1;color:var(--soy)}
+/* kitchen */
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.order.ready{background:var(--oksoft);border:3px solid var(--ok)}
+.order h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:28px}
+.badge{font-size:16px;font-weight:700;padding:4px 12px;border-radius:12px;border:2px solid currentColor;white-space:nowrap}
+.badge.wait{color:var(--egg)}.badge.done{color:var(--ok)}
+.order ul{margin:0;padding-left:20px}
+.meta{color:var(--soft);font-size:16px}
+.act{min-height:48px;border-radius:12px;border:0;font-weight:700;font-size:18px;background:var(--ok);color:#fff}
+.act.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.stats{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.bar i{display:block;height:18px;border-radius:12px;background:var(--egg)}
+.bar span:last-child{text-align:right;font-weight:700}
+.sum{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:12px}
+.sum div{font-size:16px;color:var(--soft)}.sum b{display:block;font-size:30px;color:var(--ink)}
+/* screen */
+.screen{background:#fffdf8;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,36px);min-height:60vh;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+.screen .lab{font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--soy)}
+.now{font-size:clamp(96px,22vw,220px);font-weight:900;line-height:1;text-align:center;color:var(--soy)}
+.nowsub{text-align:center;font-size:clamp(20px,3vw,28px)}
+.list{display:flex;flex-wrap:wrap;gap:12px}
+.list span{font-size:clamp(28px,5vw,44px);font-weight:900;padding:4px 16px;border-radius:12px;background:var(--eggsoft);color:var(--soy)}
+.wait{color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.tools button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+footer{max-width:1240px;margin:0 auto;padding:24px 16px 40px;color:var(--soft);font-size:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--soy);display:inline-block;padding-block:12px;text-underline-offset:3px}
+.demo-bar{background:#2a1f16;color:#f3ece2;font-size:16px;line-height:24px;padding:12px 16px;text-align:center}
+.demo-bar b{font-weight:500;color:#2a1606;background:var(--egg);border-radius:12px;padding:0 8px;margin-right:8px}
+.demo-bar a{color:#fffdf8;text-underline-offset:3px;display:inline-block;padding:12px 4px;margin:-12px 0;white-space:nowrap}
+svg.ic{width:16px;height:16px;flex:none;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .1s}button:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>示範站</b>店名、品項和價格都是編的。<a href="../">回作品</a></div>
+<header>
+  <div class="top"><h1>示範便當店</h1><span class="tag">點完自動給號，廚房做好就叫號</span></div>
+  <nav aria-label="畫面切換">
+    <a href="#counter" id="t-counter">櫃台點餐</a>
+    <a href="#kitchen" id="t-kitchen">廚房看單</a>
+    <a href="#screen" id="t-screen">叫號螢幕</a>
+  </nav>
+</header>
+<main>
+  <p class="note">櫃台、廚房、取餐口各放一台平板，點完單三邊同時看到。這個示範的資料只存在這台瀏覽器，正式版存在 Google 試算表。</p>
+
+  <section id="v-counter" aria-labelledby="h-counter">
+    <h2 id="h-counter">點便當，送出就給號碼</h2>
+    <div class="counter">
+      <div class="menu" id="menu"></div>
+      <aside class="cart" aria-live="polite">
+        <h2>這一單</h2>
+        <ul id="cartList"></ul>
+        <div class="seg" role="group" aria-label="內用或外帶">
+          <button id="m-out" aria-pressed="true">外帶</button>
+          <button id="m-in" aria-pressed="false">內用</button>
+        </div>
+        <div class="total"><span>合計</span><span class="price" id="total">$0</span></div>
+        <button class="go" id="submit" disabled>送出，給號碼</button>
+        <div id="ticket"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-kitchen" aria-labelledby="h-kitchen" hidden>
+    <h2 id="h-kitchen">廚房看單，做好按一下就叫號</h2>
+    <div class="orders" id="orders"></div>
+    <div class="stats">
+      <h2>今日單量</h2>
+      <div class="sum" id="sum"></div>
+      <div class="bars" id="bars"></div>
+      <p class="meta">正式版每天自動整理成試算表報表。</p>
+    </div>
+  </section>
+
+  <section id="v-screen" aria-labelledby="h-screen" hidden>
+    <h2 id="h-screen">叫號螢幕，掛在取餐口</h2>
+    <div class="screen">
+      <div class="lab">請取餐</div>
+      <div><div class="now num" id="now">—</div><div class="nowsub" id="nowsub">目前沒有可以取的餐</div></div>
+      <div><div class="lab">準備中</div><div class="list wait" id="waitList"></div></div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <button id="demoFill">加三張示範單</button>
+    <button id="reset">清空示範資料</button>
+  </div>
+</main>
+<footer><span>示範版：「示範便當店」為虛構店名，品項、價格和號碼都是假資料。</span><span>製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a></span></footer>
+
+<script>
+{
+const MENU=[
+ {id:'leg',name:'雞腿便當',price:120,c:'#c8742e'},
+ {id:'pork',name:'排骨便當',price:110,c:'#a65a2a'},
+ {id:'braise',name:'控肉便當',price:110,c:'#7a3e1c'},
+ {id:'fish',name:'鯖魚便當',price:115,c:'#8a8f96'},
+ {id:'veg',name:'蔬食便當',price:100,c:'#5f8a3e'},
+ {id:'egg',name:'加滷蛋',price:15,c:'#b9772f'}
+];
+const KEY='bento-demo-v1';
+const ICON_OK='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+const ICON_WAIT='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 5v3l2 1.5"/></svg>';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db={day:today(),seq:0,orders:[]};
+let cart={},mode='外帶',lastNo=null,resetArm=false;
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.orders)&&typeof s.seq==='number')db=s}catch(e){}
+ if(db.day!==today())db={day:today(),seq:0,orders:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+const fmt=n=>String(n).padStart(3,'0');
+const byId=id=>MENU.find(m=>m.id===id);
+
+function box(c){return '<svg viewBox="0 0 160 64" aria-hidden="true"><rect x="6" y="12" width="148" height="46" rx="8" fill="#2b2118"/><rect x="10" y="16" width="140" height="38" rx="6" fill="#f6efe2"/><rect x="14" y="20" width="62" height="30" rx="5" fill="#fffaf2"/><ellipse cx="45" cy="35" rx="24" ry="11" fill="#fffdf8" stroke="#e7dcc8"/><rect x="80" y="20" width="66" height="30" rx="5" fill="'+c+'"/><ellipse cx="113" cy="31" rx="22" ry="6" fill="#fff" opacity=".18"/><rect x="6" y="54" width="148" height="4" rx="2" fill="#000" opacity=".15"/></svg>'}
+
+function renderMenu(){
+ $('menu').innerHTML=MENU.map(m=>'<div class="item">'+box(m.c)+'<div><b>'+esc(m.name)+'</b><div class="price">$'+m.price+'</div></div><div class="row"><button class="step" data-sub="'+m.id+'" aria-label="'+esc(m.name)+'少一個">−</button><span class="qty" id="q-'+m.id+'">'+(cart[m.id]||0)+'</span><button class="step add" data-add="'+m.id+'" aria-label="'+esc(m.name)+'多一個">＋</button></div></div>').join('');
+}
+function renderCart(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ $('cartList').innerHTML=ids.length?ids.map(k=>{const m=byId(k);return '<li><span>'+esc(m.name)+' × '+cart[k]+'</span><span class="price">$'+m.price*cart[k]+'</span></li>'}).join(''):'<li class="empty">還沒點，按品項上的＋</li>';
+ const t=ids.reduce((s,k)=>s+byId(k).price*cart[k],0);
+ $('total').textContent='$'+t;$('submit').disabled=!ids.length;
+ MENU.forEach(m=>{const q=$('q-'+m.id);if(q)q.textContent=cart[m.id]||0});
+ $('m-out').setAttribute('aria-pressed',mode==='外帶');$('m-in').setAttribute('aria-pressed',mode==='內用');
+ $('ticket').innerHTML=lastNo?'<div class="ticket"><div>你的取餐號碼</div><div class="big">'+fmt(lastNo)+'</div><div class="meta">已送到廚房，叫號螢幕會顯示</div></div>':'';
+}
+function addOrder(items,m){
+ db.seq+=1;const no=db.seq;
+ const now=new Date();
+ db.orders.push({no,items,mode:m,time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),status:'wait'});
+ save();return no;
+}
+function renderKitchen(){
+ const open=db.orders.filter(o=>o.status!=='picked');
+ $('orders').innerHTML=open.length?open.map(o=>{const ready=o.status==='ready';return '<div class="order'+(ready?' ready':'')+'"><h3><span class="num">'+fmt(o.no)+'</span><span class="badge '+(ready?'done':'wait')+'">'+(ready?ICON_OK+'可取餐':ICON_WAIT+'製作中')+'</span></h3><ul>'+Object.keys(o.items).map(k=>'<li>'+esc(byId(k)?.name||k)+' × '+(o.items[k]|0)+'</li>').join('')+'</ul><div class="meta">'+esc(o.mode)+'｜'+esc(o.time)+' 點</div>'+(ready?'<button class="act sec" data-pick="'+o.no+'">客人已取餐</button>':'<button class="act" data-done="'+o.no+'">完成，叫號</button>')+'</div>'}).join(''):'<p class="empty">目前沒有單。到「櫃台點餐」點一份，或按下面「加三張示範單」。</p>';
+ const cnt={};let boxes=0,rev=0;
+ db.orders.forEach(o=>Object.keys(o.items).forEach(k=>{const m=byId(k);if(!m)return;const q=o.items[k]|0;cnt[k]=(cnt[k]||0)+q;rev+=m.price*q;if(k!=='egg')boxes+=q}));
+ $('sum').innerHTML='<div>今日單數<b class="num">'+db.orders.length+'</b></div><div>便當份數<b class="num">'+boxes+'</b></div><div>營業額（示範）<b class="num">$'+rev+'</b></div>';
+ const max=Math.max(1,...MENU.map(m=>cnt[m.id]||0));
+ $('bars').innerHTML=MENU.map(m=>'<div class="bar"><span>'+esc(m.name)+'</span><i style="width:'+((cnt[m.id]||0)/max*100)+'%"></i><span class="num">'+(cnt[m.id]||0)+'</span></div>').join('');
+}
+function renderScreen(){
+ const ready=db.orders.filter(o=>o.status==='ready');
+ const wait=db.orders.filter(o=>o.status==='wait');
+ const last=ready.slice().sort((a,b)=>(b.readyAt||0)-(a.readyAt||0))[0];
+ $('now').textContent=last?fmt(last.no):'—';
+ $('nowsub').textContent=last?(ready.length>1?'也可以取：'+ready.filter(o=>o!==last).map(o=>fmt(o.no)).join('、'):'請到櫃台取餐'):'目前沒有可以取的餐';
+ $('waitList').innerHTML=wait.length?wait.map(o=>'<span class="num">'+fmt(o.no)+'</span>').join(''):'<span style="background:none;padding:0;font-size:20px;font-weight:400">沒有</span>';
+}
+function renderAll(){renderCart();renderKitchen();renderScreen()}
+
+const VIEWS=['counter','kitchen','screen'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'counter';
+ VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;lastNo=null;renderCart();snap();return}
+ if(b.dataset.sub){const k=b.dataset.sub;cart[k]=Math.max(0,(cart[k]||0)-1);renderCart();snap();return}
+ if(b.dataset.done){const o=db.orders.find(x=>x.no===+b.dataset.done);if(o){o.status='ready';o.readyAt=Date.now();save();renderAll()}return}
+ if(b.dataset.pick){const o=db.orders.find(x=>x.no===+b.dataset.pick);if(o){o.status='picked';save();renderAll()}return}
+ if(b.id==='m-out'||b.id==='m-in'){mode=b.id==='m-in'?'內用':'外帶';renderCart();snap();return}
+ if(b.id==='submit'){const items={};Object.keys(cart).forEach(k=>{if(cart[k]>0&&byId(k))items[k]=cart[k]});if(!Object.keys(items).length)return;lastNo=addOrder(items,mode);cart={};renderAll();snap();return}
+ if(b.id==='demoFill'){addOrder({leg:2,egg:1},'外帶');addOrder({braise:1,veg:1},'內用');addOrder({fish:3},'外帶');renderAll();return}
+ if(b.id==='reset'){if(!resetArm){resetArm=true;b.textContent='再按一次確定清空';setTimeout(()=>{resetArm=false;b.textContent='清空示範資料'},4000);return}
+  resetArm=false;b.textContent='清空示範資料';db={day:today(),seq:0,orders:[]};cart={};lastNo=null;save();renderAll();return}
+});
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===KEY){load();renderAll()}});
+
+function snap(){}
+function start(d){d=d||{};if(d.cart&&typeof d.cart==='object'){cart={};Object.keys(d.cart).forEach(k=>{if(byId(k))cart[k]=Math.max(0,d.cart[k]|0)})}if(d.mode==='內用'||d.mode==='外帶')mode=d.mode;
+ load();renderMenu();route();renderAll();snap()}
+start({});
+}
+</script>
+</body>
+</html>
