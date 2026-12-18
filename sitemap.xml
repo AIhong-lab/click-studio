@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 只放要被搜尋收錄的頁面。網誌區的文章、列表、書頁還是草稿（noindex），正式上線那天再加進來。 -->
+<!-- 由 _tools/build_blog.py 產生：列出所有沒有 noindex 的正式頁。草稿、示範站不列。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aihong-lab.github.io/click-studio/</loc></url>
+  <url><loc>https://aihong-lab.github.io/click-studio/services/</loc></url>
 </urlset>

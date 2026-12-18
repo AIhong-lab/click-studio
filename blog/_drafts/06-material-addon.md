@@ -16,4 +16,4 @@
 ## 寫初稿前
 - 步驟和按鈕文字要對《看就會做》現行版，書裡沒有的做法不寫。
 - 截圖用示範檔，個資遮掉，由 Rick 補。
-- 寫好後照 ../_template.html 做成 ../material-addon/index.html，Rick 看過再上。
+- 寫好後照 _content/blog/_template.md 開新檔，跑 _tools/build_blog.py，Rick 看過再上。
