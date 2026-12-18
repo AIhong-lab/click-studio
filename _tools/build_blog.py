@@ -38,7 +38,7 @@ SHOW_DRAFTS_IN_LIST = True
 REQUIRED = ["title", "slug", "series", "order", "category", "summary", "answer", "status", "date", "updated"]
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "4"
+CSS_V = "5"
 EXT = ' target="_blank" rel="noopener"'
 
 
