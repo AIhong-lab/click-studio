@@ -130,12 +130,12 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 
 <header class="top"><div class="in">
   <h1>先說說你的需求</h1>
-  <p class="sub">私訊之前先填這一頁，我看過再跟你聊，可以少來回好幾次。大約 5 分鐘，多數題目用選的。</p>
-  <p class="fine">沒有標「必填」的題目可以跳過，不確定就選「不確定」。不用填任何密碼。</p>
+  <p class="sub">5 分鐘，大多用點的。填完我就知道怎麼幫你，不用一問一答好幾天。</p>
+  <p class="fine">沒標必填的可以跳過，不確定就選「不確定」。不會問你任何密碼。</p>
 </div></header>
 
 <main><div class="in">
-  <noscript><p>這一頁需要開啟 JavaScript 才能填寫。也可以直接<a href="https://lin.ee/9hOlnh2">加 LINE@ 私訊我</a>。</p></noscript>
+  <noscript><p>這一頁需要開啟 JavaScript 才能填寫。也可以直接<a href="https://lin.ee/9hOlnh2">加 LINE 好友私訊我</a>。</p></noscript>
   <form id="form" novalidate>
     <!-- 一次填一段：上面是進度，下面是上一步／下一步，最後一段才出現送出 -->
     <div class="progress" id="progress"><p id="stepText" aria-live="polite"></p><div class="bar" aria-hidden="true"><span id="stepBar"></span></div></div>
@@ -146,20 +146,20 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
       <button class="btn go" type="button" id="next">下一步</button>
       <button class="btn go" type="submit" id="send" hidden>送出</button>
     </div>
-    <p class="sendnote">你填的內容只用來了解需求和跟你聯絡。</p>
+    <p class="sendnote">你填的東西只用來回你，不會拿去做別的。</p>
     <div class="fail" id="fail" hidden role="alert">
-      <p>沒有送成功。你的答案還在這一頁，可以再按一次送出。還是不行的話，按下面的按鈕複製答案，直接私訊貼給我。</p>
+      <p>沒送出去，答案還在。再按一次送出；還是不行，就複製答案傳 LINE 給我。</p>
       <div class="row">
-        <button class="btn lite" type="button" id="copy">複製我的答案</button>
-        <a class="btn lite" data-link="dm" href="#">加 LINE@</a>
+        <button class="btn lite" type="button" id="copy">複製答案</button>
+        <a class="btn lite" data-link="dm" href="#">加 LINE 好友</a>
       </div>
     </div>
   </form>
   <section class="done" id="done" hidden tabindex="-1">
     <h2>收到了，謝謝你</h2>
-    <p>我看過你的需求之後，會用你留的聯絡方式回你。想先聊的話，也可以直接私訊。</p>
+    <p>我看完會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
     <div class="row">
-      <a class="btn go" data-link="dm" href="#">加 LINE@</a>
+      <a class="btn go" data-link="dm" href="#">加 LINE 好友</a>
       <a class="btn lite" href="../demo/">先看示範</a>
       <a class="btn lite" href="../blog/">看文章</a>
       <a class="btn lite" href="../">回首頁</a>
@@ -174,18 +174,16 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 <!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
-    <div><h2>看看</h2><ul>
+    <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
+    <div><h2>逛逛</h2><ul>
           <li><a href="../services/">服務</a></li>
-          <li><a href="../demo/">作品示範</a></li>
+          <li><a href="../demo/">作品</a></li>
           <li><a href="../blog/">文章</a></li>
           <li><a href="../books/">書</a></li>
         </ul></div>
-    <div><h2>聯絡</h2><ul>
+    <div><h2>找我</h2><ul>
           <li><a href="../questionnaire/">先說說你的需求</a></li>
-          <li><a href="https://reurl.cc/V763yy" target="_blank" rel="noopener">私訊聊聊</a></li>
-          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a></li>
-          <li><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE 好友</a></li>
         </ul></div>
   </div>
   <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
@@ -214,54 +212,54 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
       { k: 'name', t: 'text', req: true, q: '怎麼稱呼你？', ph: '例：陳小姐、阿明' },
       { k: 'contact', t: 'contact', req: true, q: '怎麼聯絡你比較方便？',
         opts: ['LINE', 'Threads', 'Email', '電話'], ph: 'LINE ID、Threads 帳號、Email 或電話' },
-      { k: 'biz', t: 'text', req: true, q: '你的店或公司主要在做什麼？', ph: '例：兩家飲料店、一個人的烘焙工作室' },
-      { k: 'pain', t: 'area', req: true, q: '現在最想解決的是哪一件事？', ph: '例：每天打烊對帳要花很久；想要一個讓客人可以預約的網頁' },
-      { k: 'want', t: 'radio', req: true, q: '這次想做什麼？', opts: [
+      { k: 'biz', t: 'text', req: true, q: '你的店在做什麼？', ph: '例：兒童美術、麵店、美甲' },
+      { k: 'pain', t: 'area', req: true, q: '現在最讓你頭痛的是哪件事？', ph: '例：每天打烊對帳要花很久；想要一個讓客人可以預約的網頁' },
+      { k: 'want', t: 'radio', req: true, q: '想先做哪一個？', opts: [
         [SYS, '把報名、收款、進貨銷貨、庫存這類事整理起來'],
         [WEB, '讓客人找得到你、看得懂你在做什麼'],
         [BOTH, ''],
         [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在小系統上'],
         [TALK, ''] ] }
     ] },
-    { id: 'sys', title: '小系統', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
-      { k: 'sys_scope', t: 'check', req: true, other: true, q: '想用系統管哪些事？',
-        opts: ['報名或訂單', '收款和對帳', '進貨和銷貨', '庫存', '每天的現金收支', '客戶紀錄', '其他'] },
-      { k: 'sys_buy', t: 'radio', q: '你們的「進貨」是哪一種？',
+    { id: 'sys', title: '幫你管帳和名單', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
+      { k: 'sys_scope', t: 'check', req: true, other: true, q: '想讓哪些事自己跑？',
+        opts: ['報名或訂單', '收款和對帳', '進貨和賣出', '庫存', '每天收多少、花多少', '客戶紀錄', '其他'] },
+      { k: 'sys_buy', t: 'radio', q: '你的貨從哪裡來？',
         opts: ['跟廠商進貨', '跟客人收購（例如二手、回收）', '兩種都有', '沒有進貨', '不確定'] },
       { k: 'sys_stores', t: 'radio', req: true, q: '總共有幾家店或據點？', opts: ['1 家', '2 到 3 家', '4 到 10 家', '10 家以上'] },
-      { k: 'sys_staff', t: 'radio', req: true, q: '每家店大概幾個人會操作？', opts: ['只有我', '2 到 3 人', '4 到 10 人', '10 人以上'] },
-      { k: 'sys_volume', t: 'radio', req: true, q: '一家店一天大概幾筆交易？', opts: ['20 筆以內', '20 到 100 筆', '100 到 300 筆', '300 筆以上', '不確定'] },
-      { k: 'sys_items', t: 'radio', q: '品項大概有幾種？', opts: ['50 種以內', '50 到 500 種', '500 種以上', '不確定'] },
-      { k: 'sys_now', t: 'check', req: true, other: true, q: '現在各店用什麼記帳和結帳？',
+      { k: 'sys_staff', t: 'radio', req: true, q: '每家店幾個人會用？', opts: ['只有我', '2 到 3 人', '4 到 10 人', '10 人以上'] },
+      { k: 'sys_volume', t: 'radio', req: true, q: '一家店一天大概賣幾筆？', opts: ['20 筆以內', '20 到 100 筆', '100 到 300 筆', '300 筆以上', '不確定'] },
+      { k: 'sys_items', t: 'radio', q: '大概賣幾種東西？', opts: ['50 種以內', '50 到 500 種', '500 種以上', '不確定'] },
+      { k: 'sys_now', t: 'check', req: true, other: true, q: '現在用什麼記帳？',
         opts: ['紙本或手寫', 'Excel 或 Google 試算表', '收銀機或 POS', '現成的進銷存或會計軟體', 'LINE 或手機記事本', '其他'] },
       { k: 'sys_invoice', t: 'radio', req: true, q: '結帳時要同時開發票嗎？', opts: ['要，開電子發票', '要，手開或收銀機發票', '不用開發票', '不確定'] },
-      { k: 'sys_accounts', t: 'radio', req: true, q: '每個店員可以有自己的登入帳號嗎？', opts: ['可以，一人一個帳號', '希望大家共用一個帳號', '不確定'] },
-      { k: 'sys_checkout', t: 'radio', q: '你說的「結帳」比較接近哪一種？', opts: ['每一筆交易收錢', '每天打烊的關帳', '兩種都要', '不確定'] },
-      { k: 'sys_edit', t: 'radio', q: '結帳後的紀錄可以修改嗎？', opts: ['完全不能改', '可以改，但要留下誰改、改了什麼', '可以直接改', '不確定'] },
-      { k: 'sys_stock', t: 'radio', q: '要管庫存數量嗎？多久盤點一次？', opts: ['要，每天盤點', '要，每週盤點', '要，每月盤點', '要，多久盤點還沒定', '不用管庫存'] },
-      { k: 'sys_mismatch', t: 'area', q: '以前有過帳對不起來的情況嗎？當時怎麼發現的？', ph: '沒有的話可以空著' },
-      { k: 'sys_report', t: 'area', q: '誰會看整體的數字？每天想看到哪幾個數字？', ph: '例：老闆每天看各店營業額、現金和庫存異動' }
+      { k: 'sys_accounts', t: 'radio', req: true, q: '每個店員都有自己的帳號嗎？', opts: ['可以，一人一個帳號', '希望大家共用一個帳號', '不確定'] },
+      { k: 'sys_checkout', t: 'radio', q: '你說的「結帳」是哪一種？', opts: ['每一筆交易收錢', '每天打烊的關帳', '兩種都要', '不確定'] },
+      { k: 'sys_edit', t: 'radio', q: '結完帳，還能改嗎？', opts: ['完全不能改', '可以改，但要留下誰改、改了什麼', '可以直接改', '不確定'] },
+      { k: 'sys_stock', t: 'radio', q: '要記庫存嗎？多久清點一次？', opts: ['要，每天盤點', '要，每週盤點', '要，每月盤點', '要，多久盤點還沒定', '不用管庫存'] },
+      { k: 'sys_mismatch', t: 'area', q: '帳對不起來過嗎？那次怎麼發現的？', ph: '沒有的話可以空著' },
+      { k: 'sys_report', t: 'area', q: '誰要看數字？每天最想看哪幾個？', ph: '例：老闆每天看各店營業額、現金和庫存異動' }
     ] },
     { id: 'web', title: '網站', lead: '這幾題會決定網站要放什麼、做到哪裡。', show: w => w === WEB || w === BOTH, qs: [
-      { k: 'web_goal', t: 'radio', req: true, other: true, q: '最希望客人在網站上做哪件事？',
+      { k: 'web_goal', t: 'radio', req: true, other: true, q: '客人打開網站，你最希望他做什麼？',
         opts: ['私訊或加 LINE 詢問', '填表報名或預約', '直接下單購買', '打電話或到店', '先認識你就好（形象介紹）', '其他'] },
-      { k: 'web_audience', t: 'area', q: '主要客人是誰？通常從哪裡找到你？', ph: '例：附近的家長，多半從 Google 地圖或朋友介紹' },
-      { k: 'web_content', t: 'check', req: true, q: '手上已經有哪些內容？',
+      { k: 'web_audience', t: 'area', q: '客人是誰？通常從哪裡找到你？', ph: '例：附近的家長，多半從 Google 地圖或朋友介紹' },
+      { k: 'web_content', t: 'check', req: true, q: '手上有哪些東西可以放？（照片、介紹、價目表…）',
         opts: ['文字介紹', '照片', 'logo', '服務項目或價目', '都還沒有，需要協助'] },
-      { k: 'web_brand', t: 'area', q: '有固定的品牌顏色，或喜歡的網站可以參考嗎？', ph: '可以貼網址，沒有就空著' },
+      { k: 'web_brand', t: 'area', q: '有固定的顏色，或喜歡的網站嗎？', ph: '可以貼網址，沒有就空著' },
       { k: 'web_features', t: 'check', req: true, q: '需要哪些功能？',
         opts: ['只要介紹頁', '報名或預約表單', '線上訂購', '地圖和營業時間', '作品或照片集', '常見問題', '還不確定'] },
       { k: 'web_contact', t: 'check', other: true, q: '客人要怎麼聯絡你？', help: '網站上的按鈕會連到這裡。',
         opts: ['LINE', '電話', 'Instagram 或 Facebook', 'Threads', 'Email', '其他'] },
       { k: 'web_existing', t: 'text', q: '目前有網站、粉專或 IG 嗎？', ph: '可以貼連結，沒有就空著' },
-      { k: 'web_owner', t: 'radio', q: '上線後誰來更新內容？', opts: ['我自己改', '想請你幫忙改', '還不確定'] },
+      { k: 'web_owner', t: 'radio', q: '之後誰來改網站上的字？', opts: ['我自己改', '想請你幫忙改', '還不確定'] },
       { k: 'web_update', t: 'radio', q: '大概多久會改一次內容？', opts: ['幾乎不改', '每個月一兩次', '每週都會', '不確定'] }
     ] },
     { id: 'end', title: '時間和其他', qs: [
-      { k: 'when', t: 'radio', req: true, other: true, q: '希望什麼時候開始用或上線？',
+      { k: 'when', t: 'radio', req: true, other: true, q: '希望什麼時候能用？',
         opts: ['越快越好', '一個月內', '一到三個月內', '不急，先了解', '其他'], otherPh: '例：配合開幕日期' },
       { k: 'budget', t: 'text', q: '預算大概抓多少？', help: '建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。', ph: '還沒想好可以空著' },
-      { k: 'note', t: 'area', q: '還有什麼想先讓我知道的？', ph: '' }
+      { k: 'note', t: 'area', q: '還有什麼想先跟我說的？', ph: '' }
     ] }
   ];
   const ALL = GROUPS.flatMap(g => g.qs);
