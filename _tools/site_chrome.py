@@ -37,6 +37,8 @@ PAGES = [
     ("blog/index.html", "blog", "full"),
     ("books/index.html", "books", "full"),
     ("questionnaire/index.html", "questionnaire", "focus"),
+    ("privacy/index.html", "privacy", "full"),   # 12/18 隱私權政策頁
+    ("member/index.html", "member", "full"),     # 12/18 會員專區（GAS 版會員系統第 1 階段）
 ]
 # 每篇文章 blog/英文短名/index.html 由 _tools/build_blog.py 產生，這裡自動找，不用一篇一篇加。
 # ─────────────────────────────────────────────
@@ -94,7 +96,7 @@ def foot_html(prefix, section):
           <li><a href="{LINE_URL}"{ext}>加 LINE 好友</a></li>
         </ul></div>
   </div>
-  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p><p><a href="{escape(prefix + "privacy/")}">隱私權政策</a></p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
 </div></footer>
 <!-- /site:foot -->'''
 
