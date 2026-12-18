@@ -6,7 +6,7 @@ order:
 category: 
 summary: 
 answer: 
-status: draft
+status: writing
 date: 
 updated: 
 demo: 
@@ -17,7 +17,7 @@ og_image:
 ## 步驟
 
 1. **第一步** 說明……
-   ![畫面說明]()
+   截圖待補：畫面說明
 2. **第二步** 說明……
 
 ## 常見卡關

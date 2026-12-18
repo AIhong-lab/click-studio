@@ -2,35 +2,40 @@
 
 底線開頭的資料夾 GitHub Pages 不會發布，所以 `_content/` 裡的東西不會出現在網站上。
 
-## 流程（Rick 12/18 第 6 題選 A）
-1. Rick 把草稿交給 Claude。
-2. Claude 照下面的欄位整理成 `_content/blog/英文短名.md`，截圖放 `blog/英文短名/img/`。
-3. 跑 `python3 _tools/build_blog.py`，文章頁、文章列表、sitemap.xml 會一起更新。
-4. 開 PR 給 Rick 看成品，Rick 說合併才上線。
+## 流程
+**網頁後台（12/18 起，Rick 自己寫）**
+1. 打開 https://app.pagescms.org ，用 GitHub 登入，選 click-studio → 文章。
+2. 新文章預設「寫作中」：只存起來，官網看不到。
+3. 要給人看就把狀態改「草稿」（上官網、標草稿、搜尋不到），定稿改「正式上線」。
+4. 存檔後 GitHub 會自動跑 `_tools/build_blog.py`（.github/workflows/build-blog.yml），幾分鐘後官網的文章頁、列表、書頁清單、sitemap 一起更新。
+5. 圖用內文的圖片按鈕上傳，會放在 `blog/img/`，文章裡寫成 `/click-studio/blog/img/檔名`。
+6. 產生失敗時，到 GitHub 儲存庫的 Actions 頁看「產生文章頁」那次的說明，官網會維持上一版。
+
+**交給 Claude**：照下面的欄位整理成 `_content/blog/英文短名.md`，截圖放 `blog/英文短名/img/` 或 `blog/img/`，跑程式、開 PR。
 
 ## 欄位
 ```
 ---
 title: 才藝課報名表怎麼做？用 Google 表單一步一步建
-slug: google-form-registration   # 網址 /blog/這個名字/，檔名也要一樣，上線後不改
+slug: google-form-registration   # 網址 /blog/這個名字/。網址照檔名走，上線後不改
 series: kanjiuhuizuo             # 哪本書的系列，名字在 _content/series.json
-order: 1                         # 系列裡第幾篇
+order: 1                         # 系列裡第幾篇，沒填排最後
 category: 報名                    # 報名／收款／對帳／儀表板／網站／LINE
 summary: 列表卡和分享預覽用的一句話，60 字內
 answer: 「先說答案」那一段
-status: draft                    # draft：網頁加 noindex、標草稿、不進 sitemap；published：正式上線
+status: draft                    # writing：寫作中，不產生網頁；draft：網頁加 noindex、標草稿、不進 sitemap；published：正式上線
 date: 2026-12-18                 # 第一次上線的日期
-updated: 2026-12-18              # 最後修改的日期
+updated: 2026-12-18              # 最後修改的日期，沒填就用 date
 demo: demo/art-class/            # 相關示範，可以空著
-og_image:                        # 空著就用全站 og.png；要用專屬圖就寫 img/檔名.png（1200×630）
+og_image:                        # 空著就用全站 og.png；要用專屬圖就寫 img/檔名.png 或 /click-studio/blog/img/檔名.png（1200×630）
 ---
 ```
 
 ## 內文寫法
-- `## 標題`、`### 小標題`。只用這兩層。
+- `## 標題`、`### 小標題`。只用這兩層（寫成 # 會當 ##，#### 以下當 ###）。
 - 步驟用 `1. **步驟名稱** 說明……`，每一步都用粗體開頭，網頁會畫成圓圈數字。
 - 截圖寫在那一步底下、縮排三格：`   ![畫面說明](img/new-form.png)`。寬高程式會自己讀，不用寫。
-- 截圖還沒有時寫 `![畫面說明]()`，網頁先顯示「截圖待補」框。
+- 截圖還沒有時寫一行 `截圖待補：畫面說明`，網頁先顯示「截圖待補」框（舊寫法 `![畫面說明]()` 也可以，但網頁後台存檔時可能被拿掉）。
 - `## 常見卡關` 底下的每個 `### 問題` 加一段說明，會變成提醒框。
 - `## 常見問題` 底下的每個 `### 問題` 加一段回答，會變成可以點開的問答。不加 FAQPage 標記。
 - `**粗體**`、`[連結文字](網址)`。外部網址只接受 https 開頭。

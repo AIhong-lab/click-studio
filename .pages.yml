@@ -1,0 +1,127 @@
+# 網頁後台（Pages CMS，https://app.pagescms.org）的設定。
+# 只有能改這個儲存庫的 GitHub 帳號登得進去。存檔後 GitHub 會自動跑 _tools/build_blog.py，
+# 幾分鐘後官網的文章頁、文章列表、書頁和 sitemap 一起更新（.github/workflows/build-blog.yml）。
+media:
+  - name: images
+    label: 文章圖片
+    input: blog/img
+    output: /click-studio/blog/img
+    extensions: [png, jpg, jpeg, webp]
+    rename: random
+    maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: _content/blog
+    format: yaml-frontmatter
+    exclude: [README.md, _template.md]
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, status, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: slug
+        label: 網址名稱
+        description: 英文小寫、數字和 -，例如 google-form-registration。第一次存檔後就固定，之後改這格網址也不會變。
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 只能用英文小寫、數字和 -，例如 google-form-registration
+      - name: status
+        label: 狀態
+        description: 寫作中只存起來，官網看不到。草稿會上官網、標「草稿」、搜尋不到。正式上線才會被搜尋到。
+        type: select
+        required: true
+        default: writing
+        options:
+          values:
+            - { value: writing, label: 寫作中（官網看不到） }
+            - { value: draft, label: 草稿（上官網，標草稿） }
+            - { value: published, label: 正式上線 }
+      - name: series
+        label: 哪一本書
+        type: select
+        required: true
+        default: kanjiuhuizuo
+        options:
+          values:
+            - { value: kanjiuhuizuo, label: 看就會做 }
+      - name: order
+        label: 這本書的第幾篇
+        description: 沒填就排在最後。
+        type: number
+      - name: category
+        label: 分類
+        type: select
+        required: true
+        options:
+          values: [報名, 收款, 對帳, 儀表板, 網站, LINE]
+      - name: summary
+        label: 一句話介紹
+        description: 列表卡片和分享預覽用，60 字內。
+        type: text
+        required: true
+        options:
+          maxlength: 60
+      - name: answer
+        label: 先說答案
+        description: 文章最上面那一段，一兩句說完結論。
+        type: text
+        required: true
+      - name: date
+        label: 第一次上線日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: 最後修改日期
+        description: 沒填就用第一次上線日期。
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: demo
+        label: 相關示範
+        type: select
+        options:
+          values:
+            - { value: demo/art-class/, label: 小畫桌兒童美術教室 }
+            - { value: demo/dance/, label: 踮腳尖舞蹈教室 }
+            - { value: demo/music/, label: 半拍音樂教室 }
+            - { value: demo/food/, label: 三樓小麵館 }
+            - { value: demo/beauty/, label: 指尖光美甲 }
+            - { value: demo/bakery/, label: 轉角烤箱 }
+            - { value: demo/flower/, label: 小葉子花店 }
+            - { value: demo/bnb/, label: 山腰小屋民宿 }
+            - { value: demo/wedding/, label: 婚禮邀請 }
+            - { value: demo/shop/, label: 山霧小茶園 }
+            - { value: demo/brand/, label: 青簷建設 }
+            - { value: demo/dashboard/, label: 多門市儀表板 }
+      - name: og_image
+        label: 分享預覽圖
+        description: 選填，1200×630 的圖。沒放就用全站的圖。
+        type: image
+        options:
+          media: images
+          extensions: [png, jpg, jpeg]
+      - name: body
+        label: 內文
+        description: 用「## 標題」分段；步驟用 1. 開頭、步驟名稱設粗體；截圖用圖片按鈕插入。
+        type: rich-text
+        options:
+          media: images
