@@ -348,14 +348,17 @@ def article_page(p, series, siblings):
     next_p = siblings[i + 1] if i + 1 < len(siblings) else None
 
     def pn(q, label, cls):
-        if not q:   # 第一篇沒有上一篇就不放；最後一篇的下一篇寫準備中
-            return "" if cls == "prev" else f'<div class="pn {cls} none"><span>{label}</span><p>準備中</p></div>'
+        if not q:   # 第一篇沒有上一篇就不放；最後一篇的下一篇寫還在寫
+            return "" if cls == "prev" else f'<div class="pn {cls} none"><span>{label}</span><p>還在寫</p></div>'
         return (f'<a class="pn {cls}" href="../{q["slug"]}/"><span>{label}</span>'
                 f'<p>{escape(q["title"])}{"（草稿）" if q["status"] == "draft" else ""}</p></a>')
 
     buy = (f'<div class="row"><a class="btn go" href="{escape(s["portaly"])}"{EXT}>到 Portaly 看這本書</a></div>'
-           if s["portaly"] else f'<p>{escape(s["about"])}電子書準備中。</p>')
+           if s["portaly"] else f'<p>{escape(s["about"])}這本還在寫。</p>')
     svc_id, svc_name = CAT_SERVICE[p["category"]]
+    # 12/18 文字改寫：文章結尾接著讀者剛學完的那件事講
+    cta_text = ("剛剛這幾步，我可以直接幫你做好，再加一頁儀表板，誰報名、誰付了一眼看完。"
+                if svc_id == "dashboard" else f"剛剛這幾步，我可以直接幫你做好，做成「{svc_name}」。")
     demo = p["demo_info"]
     demo_html = ""
     if demo:
@@ -363,7 +366,7 @@ def article_page(p, series, siblings):
   <section class="related" aria-labelledby="demo-h">
     <h2 id="demo-h">相關示範</h2>
     <a class="democard" href="{prefix}{demo["path"]}"><span class="tag">{demo["kind"]}</span><b>{demo["name"]}</b><span class="where">{demo["where"]}</span><span class="more">打開示範</span></a>
-    <p class="fine">示範站的店名和內容都是虛構的。</p>
+    <p class="fine">示範站的店名和內容是編的。</p>
   </section>'''
     draftbar = ('<div class="draftbar"><div class="in narrow">草稿：步驟還要對照書和截圖，正式上線前會再修改。</div></div>\n'
                 if draft else "")
@@ -401,11 +404,11 @@ def article_page(p, series, siblings):
   </nav>
 
   <div class="cta">
-    <h2 class="h3like">不想自己做？</h2>
-    <p>這篇講的事，交給按一下工作室，可以直接做成「{svc_name}」。{COST_NOTE}</p>
+    <h2 class="h3like">沒空自己做？</h2>
+    <p>{cta_text}{COST_NOTE}</p>
     <div class="row">
       <a class="btn go" href="{prefix}questionnaire/">先說說你的需求</a>
-      <a class="btn lite" href="{LINE_URL}"{EXT}>加 LINE@ 好友</a>
+      <a class="btn lite" href="{LINE_URL}"{EXT}>加 LINE 好友</a>
     </div>
     <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>
   </div>
@@ -422,11 +425,12 @@ def article_page(p, series, siblings):
 def list_page(posts, series):
     shown = [p for p in posts if p["status"] == "published" or SHOW_DRAFTS_IN_LIST]
     any_pub = any(p["status"] == "published" for p in posts)
-    desc = "報名、收款、對帳，一篇回答一個問題。步驟都來自瑞爸自己做過的系統和書。"
+    desc = "報名、收款、對帳，一篇教一件事。步驟都是瑞爸自己做過的。"
     counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
     btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
+    # 12/18 文字改寫：還沒有文章的分類先不出現，有文章才放按鈕
     btns += [f'<li><button type="button" data-f="{k}" aria-pressed="false">{l}<small>{counts[k]}</small></button></li>'
-             for k, l in CATEGORIES]
+             for k, l in CATEGORIES if counts[k]]
     sections = []
     for sk, s in series.items():
         ps = sorted((p for p in shown if p["series"] == sk), key=lambda p: p["order"])
@@ -440,13 +444,13 @@ def list_page(posts, series):
             f'<span class="mins">約 {p["minutes"]} 分鐘讀完</span></a></li>' for p in ps)
         sections.append(f'''  <section class="series" id="{sk}" aria-labelledby="{sk}-h">
     <h2 id="{sk}-h">《{escape(s["title"])}》系列</h2>
-    <p class="lead">出自《{escape(s["title"])}》，{escape(s["for"])}{"" if s["portaly"] else "電子書準備中。"}</p>
+    <p class="lead">{escape(s["for"])}{"" if s["portaly"] else f"之後會整理成書《{escape(s['title'])}》。"}</p>
     <ul class="posts">
       {cards}
     </ul>
   </section>''')
     if not sections:
-        sections.append('  <p class="empty">文章準備中。</p>')
+        sections.append('  <p class="empty">文章還在寫。</p>')
     return f'''{head("文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=2")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -455,7 +459,7 @@ def list_page(posts, series):
 <main>
 <header class="head"><div class="in">
   <h1>文章</h1>
-  <p>一本書一個系列，一篇回答一個問題。步驟都來自瑞爸自己做過的系統和書。</p>
+  <p>一篇教一件事。步驟都是瑞爸自己做過的。</p>
 </div></header>
 
 <div class="in blk">
@@ -464,11 +468,11 @@ def list_page(posts, series):
   </ul>
   <p class="sr" role="status" id="status"></p>
 {chr(10).join(sections)}
-  <div class="empty" id="empty" hidden><p>這個分類還沒有文章。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
+  <div class="empty" id="empty" hidden><p>這類還在寫。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
 
   <div class="cta">
-    <h2 class="h3like">不想自己做？</h2>
-    <p>把報名、收款、對帳交給按一下工作室，整理成你看得懂的系統。{COST_NOTE}</p>
+    <h2 class="h3like">沒空自己做？</h2>
+    <p>報名、收款、對帳，我幫你做好，你打開就會用。{COST_NOTE}</p>
     <div class="row"><a class="btn go" href="../questionnaire/">先說說你的需求</a></div>
   </div>
 </div>

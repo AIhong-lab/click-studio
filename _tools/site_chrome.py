@@ -18,7 +18,7 @@ CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "quest
 # (key, 顯示文字, 相對網站根目錄的路徑)
 MENU = [
     ("services", "服務", "services/"),   # 12/18 第 2 步：服務頁上線
-    ("demo", "作品示範", "demo/"),
+    ("demo", "作品", "demo/"),   # 12/18 文字改寫：作品示範→作品
     ("blog", "文章", "blog/"),
     ("books", "書", "books/"),
 ]
@@ -81,15 +81,13 @@ def foot_html(prefix, section):
     return f'''<!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
-    <div><h2>看看</h2><ul>
+    <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
+    <div><h2>逛逛</h2><ul>
           {look}
         </ul></div>
-    <div><h2>聯絡</h2><ul>
+    <div><h2>找我</h2><ul>
           <li><a href="{escape(prefix + CTA["path"])}">{escape(CTA["label"])}</a></li>
-          <li><a href="{DM_URL}"{ext}>私訊聊聊</a></li>
-          <li><a href="{LINE_URL}"{ext}>加 LINE@ 好友</a></li>
-          <li><a href="{PORTALY_URL}"{ext}>到我的 Portaly 首頁看看</a></li>
+          <li><a href="{LINE_URL}"{ext}>加 LINE 好友</a></li>
         </ul></div>
   </div>
   <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p></div>
