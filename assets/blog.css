@@ -92,6 +92,7 @@ summary{cursor:pointer;padding:14px 0;font-weight:500;line-height:1.6}
 details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .bookcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:var(--s5)}
 .bookcard.book{margin-top:0;height:100%}
+.bookcard .series{margin-top:12px;font-size:var(--t-xs);color:var(--sub)}
 .cover{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,var(--acc),var(--brand));color:#fffdf9;font-weight:700;font-size:var(--t-xs);line-height:1.4;padding:10px;display:flex;align-items:flex-end}
 .bookcard p{color:var(--sub);font-size:var(--t-s)}
 .cta{background:var(--d1);color:var(--on);border-radius:12px;padding:var(--s3);margin-top:var(--s3)}
