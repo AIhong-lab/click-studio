@@ -13,11 +13,11 @@ from html import escape
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ── 設定 ─────────────────────────────────────────
-# 12/18 Rick 還在想第 5 題，先沿用現在的「先說說你的需求」（連問卷）。
+# 12/18 Rick 第 8 題選 A：右上主要按鈕定「先說說你的需求」（連問卷）。
 CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "questionnaire"}
 # (key, 顯示文字, 相對網站根目錄的路徑)
 MENU = [
-    ("services", "服務", "#services"),   # 第 2 步做好服務頁後改成 services/
+    ("services", "服務", "services/"),   # 12/18 第 2 步：服務頁上線
     ("demo", "作品示範", "demo/"),
     ("blog", "文章", "blog/"),
     ("books", "書", "books/"),
@@ -30,6 +30,7 @@ COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用�
 # (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
 PAGES = [
     ("index.html", "home", "full"),
+    ("services/index.html", "services", "full"),
     ("demo/index.html", "demo", "full"),
     ("blog/index.html", "blog", "full"),
     ("blog/google-form-registration/index.html", "blog", "full"),

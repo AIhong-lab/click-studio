@@ -1,0 +1,108 @@
+/* 按一下工作室：首頁和服務頁共用的版面
+   12/18 官網改版第 2 步（規劃文件第二版第四段）：全站淺色、暖米白底、青綠只給按鈕和強調。
+   字最小 16px、內文 17px；標題手機 28／24／20，電腦 40／32／22；按鈕至少 48px 高、不折行。
+   導覽和頁尾在 site.css，這裡不管。 */
+:root{
+  color-scheme:light;
+  --bg:#f7f4ee;--bg2:#efe9df;--card:#fdfbf7;--raised:#efe9df;
+  --ink:#1f1b16;--sub:#5e554a;--muted:#655c51;
+  --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.20);
+  --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
+  --brand:#17a6aa;
+  --neg:#9c2f22;--neg-soft:#f4e2dc;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
+  --t-s:16px;--t-m:17px;--t-l:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto}
+
+/* 區塊 */
+.band{padding:clamp(56px,8vw,96px) max(5vw,20px)}
+.band.alt{background:var(--bg2)}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance;color:var(--ink)}
+h1{font-size:28px;line-height:1.3;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.4}
+h3{font-size:20px;line-height:1.5}
+@media(min-width:768px){h1{font-size:40px;line-height:1.25}h2{font-size:32px;line-height:1.35}h3{font-size:22px}}
+p{margin:0;text-wrap:pretty}
+.nw{white-space:nowrap}
+.kick{font-size:var(--t-s);line-height:24px;font-weight:500;color:var(--acc);margin-bottom:var(--s1)}
+.lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:var(--s2) 0 0;max-width:36em}
+.head{margin-bottom:var(--s5)}
+
+/* 按鈕：主要（青綠底白字）、次要（青綠框線） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.btn.go{background:var(--acc);color:#fff}
+.btn.go:hover{background:var(--acc-hover)}
+.btn.line{background:transparent;color:var(--acc);border-color:var(--acc)}
+.btn.line:hover{background:var(--acc-soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px var(--s2);margin-top:var(--s5)}
+.textlink{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t-s);line-height:24px;color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.textlink:hover{color:var(--acc-hover)}
+
+/* 卡片：細框線、很淡的陰影、圓角 14px */
+.cards{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media(min-width:768px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s4) var(--s3);box-shadow:0 1px 2px rgba(31,27,22,.04);display:flex;flex-direction:column}
+.card h3{margin-bottom:var(--s1)}
+.card p{font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+.card .ic{display:flex;align-items:center;height:24px;color:var(--acc);margin-bottom:var(--s2)}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tag{align-self:flex-start;display:inline-block;font-size:var(--t-s);line-height:24px;font-weight:500;padding:2px 10px;border-radius:6px;background:var(--raised);color:var(--sub)}
+.tag.acc{background:var(--acc-soft);color:var(--acc)}
+.card .tag{margin-bottom:var(--s2)}
+.card .more{margin-top:auto;padding-top:var(--s2)}
+.h3like{font-size:20px;line-height:1.5;margin-bottom:var(--s1)}
+@media(min-width:768px){.h3like{font-size:22px}}
+h3 .tag{margin:0 0 0 6px;vertical-align:2px;font-size:var(--t-s)}
+/* 解決什麼、交付什麼、適合誰 */
+.facts{margin:0;display:grid;gap:12px}
+.facts div{padding-top:12px;border-top:1px solid var(--line)}
+.facts dt{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--ink)}
+.facts dd{margin:2px 0 0;font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+
+/* 流程：編號四步 */
+.steps{display:grid;gap:var(--s3);grid-template-columns:1fr;counter-reset:s;margin:0;padding:0;list-style:none}
+@media(min-width:768px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{counter-increment:s;padding-top:var(--s2);border-top:2px solid var(--line2)}
+.steps li:first-child{border-color:var(--acc)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-s);font-weight:700;line-height:24px;color:var(--acc);margin-bottom:var(--s1);font-variant-numeric:tabular-nums}
+.steps b{display:block;font-size:var(--t-l);line-height:1.5;margin-bottom:4px}
+.steps p{color:var(--sub);font-size:var(--t-s);line-height:1.75}
+
+/* 費用說明 */
+.costnote{margin-top:var(--s4);padding-left:var(--s2);border-left:2px solid var(--line2);color:var(--sub);font-size:var(--t-s);line-height:1.75;max-width:40em}
+
+/* 常見問題 */
+.faq .in{max-width:800px}
+.qa details{border-bottom:1px solid var(--line2)}
+.qa details:first-child{border-top:1px solid var(--line2)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:56px;padding:12px 0;font-size:var(--t-m);line-height:1.6;font-weight:500;transition:color .15s var(--ease)}
+.qa summary:hover{color:var(--acc)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--acc);transition:transform .2s var(--ease)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-height:1.8;max-width:40em}
+
+/* 結尾 */
+.end{background:var(--bg2);border-top:1px solid var(--line)}
+.end p{font-size:var(--t-m);line-height:1.75;max-width:30em;color:var(--sub);margin-top:var(--s2)}
+.disclaimer{font-size:var(--t-s)!important;line-height:24px!important;color:var(--muted)!important}
+
+/* 手機 */
+@media(max-width:600px){
+  .btn{width:100%}
+  .card{padding:var(--s3) 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
