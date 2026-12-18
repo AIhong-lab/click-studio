@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="../assets/page.css?v=2">
 <style>
 /* 會員專區：一張卡片，依登入狀態換內容。最小字 16px、按鈕至少 48px 高。 */
+/* 卡片本身是 display:flex，會蓋過 hidden；這行讓沒輪到的狀態真的藏起來 */
+#cm-root [hidden]{display:none!important}
 .top{padding-bottom:var(--s4)}
 .cm{max-width:640px}
 .cm .card{gap:var(--s2)}
