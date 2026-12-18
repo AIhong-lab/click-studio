@@ -51,7 +51,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "5"
+CSS_V = "6"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -293,7 +293,7 @@ def item_html(parts, slug, steps):
 
 def render_body(md, slug):
     """一般段落照寫；「常見卡關」底下的 ### 變成提醒框，「常見問題」底下的 ### 變成可以點開的問答。"""
-    html, section, group = [], "", []
+    html, section, group, toc = [], "", [], []
 
     def close_group():
         nonlocal group
@@ -311,7 +311,8 @@ def render_body(md, slug):
 
     for kind, val in blocks(md):
         if kind == "h2":
-            close_group(); section = val; html.append(f"<h2>{inline(val)}</h2>"); continue
+            close_group(); section = val; toc.append((f"s{len(toc) + 1}", val))
+            html.append(f'<h2 id="{toc[-1][0]}">{inline(val)}</h2>'); continue
         if section in ("常見卡關", "常見問題"):
             if kind == "h3":
                 group.append((val, [])); continue
@@ -331,7 +332,7 @@ def render_body(md, slug):
             tag = '<ol class="steps">' if steps else f"<{kind}>"
             html.append(tag + "\n      " + "\n      ".join(item_html(it, slug, steps) for it in items) + f"\n    </{kind}>")
     close_group()
-    return "\n    ".join(html)
+    return "\n    ".join(html), toc
 
 
 def read_minutes(text):
@@ -382,7 +383,7 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{prefix}assets/site.css?v=2">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=3">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}</head>'''
 
@@ -403,7 +404,7 @@ def fmt_date(d):
 
 
 # ── 文章頁 ───────────────────────────────────────
-def article_page(p, series, siblings):
+def article_page(p, series, siblings, same_cat):
     slug, prefix = p["slug"], "../../"
     url = f"{SITE}blog/{slug}/"
     draft = p["status"] == "draft"
@@ -415,7 +416,7 @@ def article_page(p, series, siblings):
     s = series[p["series"]]
     post = {
         "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "inLanguage": "zh-Hant-TW",
-        "author": {"@type": "Person", "name": "瑞爸", "url": SITE},
+        "author": {"@type": "Person", "name": "Rick", "url": SITE},
         "publisher": {"@type": "Organization", "name": "按一下工作室",
                       "logo": {"@type": "ImageObject", "url": f"{SITE}logo.png"}},
         "image": og.split("?")[0], "mainEntityOfPage": url,
@@ -456,23 +457,56 @@ def article_page(p, series, siblings):
     draftbar = ('<div class="draftbar"><div class="in narrow">草稿：步驟還要對照書和截圖，正式上線前會再修改。</div></div>\n'
                 if draft else "")
     tags = f'<span class="tag">{escape(p["category"])}</span>' + (' <span class="tag draft">草稿</span>' if draft else "")
+    # 12/18 Rick「照這樣做」：文章頁改成一般部落格的樣子。寬螢幕右邊放目錄，手機放在答案底下、點開才看。
+    toc = p["toc"]
+    toc_items = "".join(f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in toc)
+    toc_m = (f'\n  <details class="toc-m"><summary>這篇在講（{len(toc)} 段）</summary><ol>{toc_items}</ol></details>\n'
+             if len(toc) >= 2 else "")
+    toc_side = (f'\n<aside class="toc" aria-label="這篇在講"><div class="tocbox"><p class="tochead">這篇在講</p><ol>{toc_items}</ol>'
+                f'<a class="totop" href="#top">回到最上面</a></div></aside>' if len(toc) >= 2 else "")
+    same_html = ""
+    if same_cat:
+        same_html = f'''
+  <section class="samecat" aria-labelledby="same-h">
+    <h2 id="same-h" class="h3like">同分類的文章</h2>
+    <ul class="posts">
+      ''' + "\n      ".join(
+            f'<li><a class="post" href="../{q["slug"]}/"><span class="tag">{escape(q["category"])}</span>'
+            + (' <span class="tag draft">草稿</span>' if q["status"] == "draft" else "")
+            + f'<h3>{escape(q["title"])}</h3><span class="mins">約 {q["minutes"]} 分鐘讀完</span></a></li>'
+            for q in same_cat) + "\n    </ul>\n  </section>"
     return f'''{head(p["title"] + "｜按一下工作室", p["summary"], url, prefix, "article", draft, og, ld, p["title"])}
 <body>
 {draftbar}{CHROME_TOP}
 
-<main class="in narrow">
-<div class="blk">
+<main class="in artwrap" id="top">
+<div class="art{" hastoc" if toc_side else ""}">
+<div class="blk artmain">
   <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">《{escape(s["title"])}》系列</a></p>
   <p class="tags">{tags}</p>
   <h1>{escape(p["title"])}</h1>
-  <p class="meta">瑞爸｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
+  <p class="meta"><img class="ava" src="{prefix}logo.png?v=2" alt="" width="28" height="28">Rick｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
 
   <div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>
-
+{toc_m}
   <article>
     {p["body_html"]}
   </article>
 
+  <section class="author" aria-label="作者">
+    <img src="{prefix}logo.png?v=2" alt="" width="64" height="64">
+    <div>
+      <p class="aname">Rick｜按一下工作室</p>
+      <p>我幫小店把報名、收款、對帳，做成自己打開就會用的工具。文章裡的每一步，我都先自己做過一次。</p>
+      <a class="textlink" href="{prefix}">認識按一下工作室</a>
+    </div>
+  </section>
+
+  <nav class="prevnext" aria-label="同系列的上一篇、下一篇">
+    {pn(prev_p, "上一篇", "prev")}
+    {pn(next_p, "下一篇", "next")}
+  </nav>
+{same_html}
   <section class="bookcard" aria-labelledby="book-h">
     <div class="cover" aria-hidden="true">{escape(s["title"])}</div>
     <div>
@@ -483,11 +517,6 @@ def article_page(p, series, siblings):
     </div>
   </section>
 {demo_html}
-  <nav class="prevnext" aria-label="同系列的上一篇、下一篇">
-    {pn(prev_p, "上一篇", "prev")}
-    {pn(next_p, "下一篇", "next")}
-  </nav>
-
   <div class="cta">
     <h2 class="h3like">沒空自己做？</h2>
     <p>{cta_text}{COST_NOTE}</p>
@@ -497,6 +526,7 @@ def article_page(p, series, siblings):
     </div>
     <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>
   </div>
+</div>{toc_side}
 </div>
 </main>
 
@@ -510,7 +540,7 @@ def article_page(p, series, siblings):
 def list_page(posts, series):
     shown = [p for p in posts if p["status"] == "published" or SHOW_DRAFTS_IN_LIST]
     any_pub = any(p["status"] == "published" for p in posts)
-    desc = "報名、收款、對帳，一篇教一件事。步驟都是瑞爸自己做過的。"
+    desc = "報名、收款、對帳，一篇教一件事。步驟都是 Rick 自己做過的。"
     counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
     btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
     # 12/18 文字改寫：還沒有文章的分類先不出現，有文章才放按鈕
@@ -544,7 +574,7 @@ def list_page(posts, series):
 <main>
 <header class="head"><div class="in">
   <h1>文章</h1>
-  <p>一篇教一件事。步驟都是瑞爸自己做過的。</p>
+  <p>一篇教一件事。步驟都是 Rick 自己做過的。</p>
 </div></header>
 
 <div class="in blk">
@@ -634,6 +664,28 @@ def update_books(posts, series):
     return new != html
 
 
+def update_home(posts):
+    """首頁「想自己做」那段 <!-- blog:latest --> 和 <!-- /blog:latest --> 之間，放最新 3 篇正式文章。
+    12/18 Rick 定：還沒有正式文章時整排不出現，第 1 篇正式上線才出現。草稿不放。"""
+    f = ROOT / "index.html"
+    html = f.read_text(encoding="utf-8")
+    pub = sorted((p for p in posts if p["status"] == "published"),
+                 key=lambda p: (p["date"], p["updated"]), reverse=True)[:3]
+    inner = ""
+    if pub:
+        cards = "\n      ".join(
+            f'<li><a class="lpost" href="blog/{p["slug"]}/"><span class="tag">{escape(p["category"])}</span>'
+            f'<b>{escape(p["title"])}</b><span class="mins">約 {p["minutes"]} 分鐘讀完</span></a></li>' for p in pub)
+        inner = (f'\n  <div class="latest">\n    <h3>最新文章</h3>\n    <ul class="lposts">\n      {cards}\n    </ul>\n  </div>\n  ')
+    new = re.sub(r"<!-- blog:latest -->.*?<!-- /blog:latest -->",
+                 lambda m: f"<!-- blog:latest -->{inner}<!-- /blog:latest -->", html, count=1, flags=re.S)
+    if "<!-- blog:latest -->" not in html:
+        raise BuildError("index.html 少了 <!-- blog:latest --> 標記")
+    if new != html:
+        f.write_text(new, encoding="utf-8")
+    return new != html
+
+
 def main():
     series = json.loads((ROOT / "_content" / "series.json").read_text(encoding="utf-8"))
     series.pop("_說明", None)
@@ -647,7 +699,7 @@ def main():
         if meta["series"] not in series:
             raise BuildError(f"{f.name}：series 要是 _content/series.json 裡有的（{'、'.join(series)}）")
         meta.setdefault("demo", ""); meta.setdefault("og_image", "")
-        meta["body_html"] = render_body(body, meta["slug"])
+        meta["body_html"], meta["toc"] = render_body(body, meta["slug"])
         meta["minutes"] = read_minutes(meta["answer"] + body)
         meta["demo_info"] = demo_info(meta["demo"])
         posts.append(meta)
@@ -666,9 +718,13 @@ def main():
                       and (q["status"] == "published" or p["status"] == "draft")), key=lambda q: q["order"])
         if p not in sib:
             sib.append(p)
+        # 同分類的文章：看得到的規則和上一篇下一篇一樣（正式文章只連正式文章，草稿頁才連草稿），最多 3 篇，新的先
+        same = sorted((q for q in posts if q is not p and q["category"] == p["category"]
+                       and (q["status"] == "published" or p["status"] == "draft")),
+                      key=lambda q: (q["updated"], q["date"]), reverse=True)[:3]
         out = ROOT / "blog" / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(article_page(p, series, sib), encoding="utf-8")
+        out.write_text(article_page(p, series, sib, same), encoding="utf-8")
         written.append(out.relative_to(ROOT).as_posix())
     (ROOT / "blog" / "index.html").write_text(list_page(posts, series), encoding="utf-8")
     written.append("blog/index.html")
@@ -686,6 +742,8 @@ def main():
             print(f"提醒：blog/{f.parent.name}/ 沒有對應的 .md，網頁還在，要不要留請決定")
     if update_books(posts, series):
         written.append("books/index.html")
+    if update_home(posts):
+        written.append("index.html")
     urls = build_sitemap(posts)
     print("文章：" + "、".join(f"{p['slug']}（{'草稿' if p['status'] == 'draft' else '上線'}）" for p in posts)
           + "".join(f"、{h}（寫作中，不上網）" for h in hidden))

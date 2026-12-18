@@ -18,7 +18,7 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -134,6 +134,37 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .cta .btn.go:hover{background:var(--acc-hover)}
 .cta .btn.lite{color:var(--acc);border-color:var(--acc)}
 .cta .btn.lite:hover{background:var(--card)}
+
+/* 12/18 文章頁改成一般部落格的樣子：作者框、目錄、同分類文章。
+   內文一行還是最寬 680px；寬螢幕右邊多一欄目錄，跟著捲動。 */
+.artwrap{max-width:calc(680px + 2 * max(5vw,24px))}
+.meta{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}
+.meta .ava{width:28px;height:28px;border-radius:50%;margin-right:8px;flex:none}
+.toc-m{margin:0 0 var(--s4);border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:0 20px}
+.toc-m:first-of-type{border-top:1px solid var(--line2)}
+.toc-m summary{min-height:48px;display:flex;align-items:center;padding:12px 0}
+.toc-m ol,.toc ol{margin:0;padding:0 0 12px 22px}
+.toc-m li a,.toc li a{display:flex;align-items:center;min-height:48px;line-height:1.5;color:var(--ink);text-decoration:none;font-size:var(--t-s)}
+.toc-m li a:hover,.toc li a:hover{color:var(--acc);text-decoration:underline}
+.toc{display:none}
+.author{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:var(--s5)}
+.author img{width:64px;height:64px;border-radius:50%;display:block}
+.author .aname{font-weight:700;color:var(--ink);font-size:var(--t-m)}
+.author p{color:var(--sub);font-size:var(--t-s);line-height:1.75;margin-top:4px}
+.author .aname{margin-top:0}
+.author .textlink{margin-top:4px}
+.samecat{margin-top:var(--s5)}
+.samecat .posts{margin-top:12px}
+@media(min-width:1080px){
+  .artwrap{max-width:calc(680px + 48px + 260px + 2 * max(5vw,24px))}
+  .art.hastoc{display:grid;grid-template-columns:minmax(0,680px) 260px;gap:48px;justify-content:center}
+  .art.hastoc .toc-m{display:none}
+  .toc{display:block;padding-top:48px}
+  .tocbox{position:sticky;top:100px;border-left:2px solid var(--line2);padding-left:20px}
+  .tochead{font-weight:700;font-size:var(--t-s);color:var(--ink)}
+  .toc ol{padding:4px 0 8px 20px;color:var(--sub)}
+  .toc .totop{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t-s)}
+}
 
 
 @media(max-width:600px){

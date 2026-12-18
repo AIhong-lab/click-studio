@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <link rel="stylesheet" href="assets/page.css?v=1">
 <style>
 /* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
@@ -65,22 +65,33 @@
 .names a::after{content:"→";margin-left:auto;color:var(--acc);font-weight:500;flex:none}
 .names a:hover{border-color:var(--acc)}
 .names .tag{font-size:var(--t-s);align-self:center}
+/* 最新文章：由 _tools/build_blog.py 放進來，還沒有正式文章時這排不出現 */
+.latest{margin-top:var(--s5)}
+.latest h3{font-size:var(--t-l);line-height:1.5}
+.lposts{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:768px){.lposts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lpost{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .15s var(--ease)}
+.lpost:hover{border-color:var(--acc)}
+.lpost b{font-size:var(--t-m);line-height:1.6;text-wrap:balance}
+.lpost .mins{margin-top:auto;font-size:var(--t-s);color:var(--sub)}
 </style>
 </head>
 <body>
 <!-- site:nav -->
 <header class="sitebar"><nav class="sb-in" aria-label="主選單">
-  <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
+  <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>報名、收款、對帳</small></span></a>
   <div class="sb-right">
     <ul class="sb-links">
+      <li><a href="./" aria-current="page">首頁</a></li>
       <li><a href="services/">服務</a></li>
       <li><a href="demo/">作品</a></li>
       <li><a href="blog/">文章</a></li>
       <li><a href="books/">書</a></li>
     </ul>
     <a class="sb-cta" href="questionnaire/">先說說你的需求</a>
-    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>
       <div class="sb-panel"><ul>
+        <li><a href="./" aria-current="page">首頁</a></li>
         <li><a href="services/">服務</a></li>
         <li><a href="demo/">作品</a></li>
         <li><a href="blog/">文章</a></li>
@@ -149,6 +160,7 @@
     <li><a href="books/">書</a></li>
     <li><a href="https://mairoom.tw/academy/courses" target="_blank" rel="noopener">邁入學院<span class="tag acc">合作夥伴</span></a></li>
   </ul>
+  <!-- blog:latest --><!-- /blog:latest -->
 </div></section>
 
 <section class="band" id="services"><div class="in">
@@ -177,6 +189,7 @@
   <div class="sf-cols">
     <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
     <div><h2>逛逛</h2><ul>
+          <li><a href="./">首頁</a></li>
           <li><a href="services/">服務</a></li>
           <li><a href="demo/">作品</a></li>
           <li><a href="blog/">文章</a></li>

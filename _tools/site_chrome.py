@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "questionnaire"}
 # (key, 顯示文字, 相對網站根目錄的路徑)
 MENU = [
+    ("home", "首頁", ""),   # 12/18 頁首改成一般網站的樣子：選單有首頁
     ("services", "服務", "services/"),   # 12/18 第 2 步：服務頁上線
     ("demo", "作品", "demo/"),   # 12/18 文字改寫：作品示範→作品
     ("blog", "文章", "blog/"),
@@ -25,6 +26,7 @@ MENU = [
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
+TAGLINE = "報名、收款、對帳"                # 頁首站名底下那行小字（寬螢幕才出現）
 COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
 
 # (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
@@ -47,14 +49,16 @@ def all_pages():
     return pages
 
 def href(prefix, path, section):
+    if not path:
+        return prefix or "./"
     if path.startswith("#"):
         return path if section == "home" else (prefix or "./") + path
     return prefix + path
 
 def nav_html(prefix, section, layout):
     home = prefix or "./"
-    logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo.png?v=2" alt="" width="36" height="36">'
-            f'<span>按一下工作室</span></a>')
+    logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo.png?v=2" alt="" width="44" height="44">'
+            f'<span class="sb-name"><b>按一下工作室</b><small>{escape(TAGLINE)}</small></span></a>')
     if layout == "focus":
         right = f'<a class="sb-back" href="{home}">回首頁</a>'
     else:
@@ -66,7 +70,7 @@ def nav_html(prefix, section, layout):
         cta = f'<a class="sb-cta" href="{escape(prefix + CTA["path"])}"{cta_cur}>{escape(CTA["label"])}</a>'
         links = "\n      ".join(items)
         right = (f'<ul class="sb-links">\n      {links}\n    </ul>\n    {cta}\n'
-                 f'    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>\n'
+                 f'    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>\n'
                  f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(items) + '\n      </ul></div>\n    </details>')
     return (f'<!-- site:nav -->\n<header class="sitebar"><nav class="sb-in" aria-label="主選單">\n  {logo}\n'
             f'  <div class="sb-right">\n    {right}\n  </div>\n</nav></header>\n'
