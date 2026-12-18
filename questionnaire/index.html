@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="想做小系統、網站或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
+<meta name="description" content="想做網站、管帳和名單，或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
 <meta property="og:title" content="先說說你的需求｜按一下工作室">
-<meta property="og:description" content="想做小系統、網站或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
+<meta property="og:description" content="想做網站、管帳和名單，或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -202,7 +202,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
   // ===== 題目 =====
   // k：欄位代號（要和 Code.gs 的 FIELDS 一致）　t：題型　req：必填
   // other：選「其他」時多一格可以打字　show：哪種需求才出現這一組
-  const SYS = '小系統';
+  const SYS = '幫你管帳和名單';
   const WEB = '網站';
   const BOTH = '兩個都想做';
   const LINE_OA = 'LINE 報名入口';
@@ -215,10 +215,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
       { k: 'biz', t: 'text', req: true, q: '你的店在做什麼？', ph: '例：兒童美術、麵店、美甲' },
       { k: 'pain', t: 'area', req: true, q: '現在最讓你頭痛的是哪件事？', ph: '例：每天打烊對帳要花很久；想要一個讓客人可以預約的網頁' },
       { k: 'want', t: 'radio', req: true, q: '想先做哪一個？', opts: [
-        [SYS, '把報名、收款、進貨銷貨、庫存這類事整理起來'],
+        [SYS, '報名、收款、對帳、庫存，整理成一打開就看得懂的表'],
         [WEB, '讓客人找得到你、看得懂你在做什麼'],
         [BOTH, ''],
-        [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在小系統上'],
+        [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在管帳和名單上'],
         [TALK, ''] ] }
     ] },
     { id: 'sys', title: '幫你管帳和名單', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
