@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>會員專區｜按一下工作室</title>
+<meta name="description" content="用 Google 或 LINE 帳號登入，看會員文章、管理你的會員資料。">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://aihong-lab.github.io/click-studio/member/">
+<meta property="og:title" content="會員專區｜按一下工作室">
+<meta property="og:description" content="用 Google 或 LINE 帳號登入，看會員文章、管理你的會員資料。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=2">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/member/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/page.css?v=2">
+<style>
+/* 會員專區：一張卡片，依登入狀態換內容。最小字 16px、按鈕至少 48px 高。 */
+.top{padding-bottom:var(--s4)}
+.cm{max-width:640px}
+.cm .card{gap:var(--s2)}
+.cm .card p{font-size:var(--t-m);line-height:1.75}
+.cm .card h2{font-size:24px;line-height:1.4}
+.cm .row{margin-top:var(--s1)}
+.login-opts{display:grid;gap:12px;margin-top:var(--s1)}
+#cm-google{min-height:48px;display:flex;align-items:center}
+.btn.danger{background:var(--neg);color:#fff}
+.btn.danger:disabled{opacity:.5;cursor:not-allowed}
+.facts.me div:first-child{border-top:0;padding-top:0}
+.small{font-size:var(--t-s)!important;color:var(--muted)!important}
+.small a{color:var(--acc);text-underline-offset:4px}
+.grants{margin:0;padding-left:1.2em;color:var(--sub);line-height:1.8}
+.cm-msg{min-height:28px;margin-top:var(--s2);font-weight:500;color:var(--acc)}
+.del summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--neg);font-weight:500}
+.del label{display:block;font-size:var(--t-s);color:var(--sub);margin:var(--s1) 0}
+/* 16px 以上：iPhone 點輸入框不會自動放大 */
+.del input{width:100%;max-width:240px;min-height:48px;font:inherit;font-size:17px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink)}
+.data dl{margin:0;display:grid;gap:0;border-top:1px solid var(--line2)}
+.data dl div{padding:12px 0;border-bottom:1px solid var(--line2)}
+.data dt{font-weight:700;font-size:var(--t-s)}
+.data dd{margin:4px 0 0;color:var(--sub);overflow-wrap:anywhere}
+.data h3{margin-top:var(--s3)}
+.data ul{margin:var(--s1) 0 0;padding-left:1.2em;color:var(--sub);font-size:var(--t-s);line-height:1.8;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>報名、收款、對帳</small></span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="../">首頁</a></li>
+      <li><a href="../services/">服務</a></li>
+      <li><a href="../demo/">作品</a></li>
+      <li><a href="../blog/">文章</a></li>
+      <li><a href="../books/">書</a></li>
+    </ul>
+    <a class="sb-cta" href="../questionnaire/">先說說你的需求</a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>
+      <div class="sb-panel"><ul>
+        <li><a href="../">首頁</a></li>
+        <li><a href="../services/">服務</a></li>
+        <li><a href="../demo/">作品</a></li>
+        <li><a href="../blog/">文章</a></li>
+        <li><a href="../books/">書</a></li>
+      </ul></div>
+    </details>
+  </div>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
+
+<main>
+<section class="band top"><div class="in">
+  <p class="kick">會員專區</p>
+  <h1>登入看會員內容</h1>
+  <p class="lead">用 Google 或 LINE 帳號登入，看會員文章，也可以在這裡查看或刪除你的會員資料。</p>
+</div></section>
+
+<section class="band alt"><div class="in cm" id="cm-root">
+  <noscript><div class="card"><p>這一頁需要開啟 JavaScript 才能登入。</p></div></noscript>
+
+  <div class="card" id="cm-loading"><p>讀取中…</p></div>
+
+  <div class="card" id="cm-soon" hidden>
+    <h2>會員登入準備中</h2>
+    <p>開放之後，會在這裡用 Google 或 LINE 帳號登入。現在可以先看公開的文章。</p>
+    <div class="row"><a class="btn line" href="../blog/">看文章</a></div>
+  </div>
+
+  <div class="card" id="cm-out" hidden>
+    <h2>登入會員</h2>
+    <p>選一種你常用的帳號登入。我們拿不到你的密碼。</p>
+    <div class="login-opts">
+      <div id="cm-google-wrap" hidden><div id="cm-google"></div></div>
+      <div id="cm-line-wrap" hidden><button class="btn go" type="button" id="cm-line">用 LINE 登入</button></div>
+    </div>
+    <p class="small">登入就表示你看過並同意<a href="../privacy/">隱私權政策</a>。</p>
+  </div>
+
+  <div class="card" id="cm-in" hidden>
+    <h2>你好，<span id="cm-name"></span></h2>
+    <dl class="facts me">
+      <div><dt>登入方式</dt><dd id="cm-provider"></dd></div>
+      <div><dt>會員狀態</dt><dd id="cm-status"></dd></div>
+      <div><dt>已開通的內容</dt><dd><ul class="grants" id="cm-grants"></ul></dd></div>
+    </dl>
+    <div class="row">
+      <button class="btn line" type="button" id="cm-show-data">看我的資料</button>
+      <button class="btn line" type="button" id="cm-logout">登出</button>
+    </div>
+    <details class="del">
+      <summary>刪除我的會員資料</summary>
+      <p class="small">會刪掉你的會員資料、閱讀權限和讀取紀錄，沒辦法復原。付費開通後才有的訂單資料，依法要保存一段時間，不會一起刪。</p>
+      <label for="cm-confirm">確定要刪除，請在下面輸入「刪除」兩個字</label>
+      <input id="cm-confirm" type="text" autocomplete="off" inputmode="text">
+      <div class="row"><button class="btn danger" type="button" id="cm-delete" disabled>刪除我的資料</button></div>
+    </details>
+  </div>
+
+  <p class="cm-msg" id="cm-msg" role="status" aria-live="polite"></p>
+
+  <div class="card data" id="cm-data" hidden>
+    <h2>我的資料</h2>
+    <p class="small">這是會員系統存的你的全部資料。</p>
+    <dl id="cm-data-list"></dl>
+    <h3>閱讀權限</h3>
+    <ul id="cm-data-grants"></ul>
+    <h3>讀取紀錄</h3>
+    <p class="small" id="cm-data-count"></p>
+    <ul id="cm-data-logs"></ul>
+    <div class="row"><button class="btn line" type="button" id="cm-download">下載我的資料</button></div>
+  </div>
+</div></section>
+</main>
+
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
+    <div><h2>逛逛</h2><ul>
+          <li><a href="../">首頁</a></li>
+          <li><a href="../services/">服務</a></li>
+          <li><a href="../demo/">作品</a></li>
+          <li><a href="../blog/">文章</a></li>
+          <li><a href="../books/">書</a></li>
+        </ul></div>
+    <div><h2>找我</h2><ul>
+          <li><a href="../questionnaire/">先說說你的需求</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE 好友</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
+</div></footer>
+<!-- /site:foot -->
+<script src="../assets/member-config.js?v=1"></script>
+<script src="../assets/member.js?v=1" defer></script>
+</body>
+</html>
