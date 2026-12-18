@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/page.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/page.css?v=2">
 <style>
 /* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
 .hero{padding-top:clamp(40px,6vw,80px)}
@@ -28,14 +28,14 @@
 .hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500;max-width:28em}
 .hero .fine{color:var(--sub);font-size:var(--t-s);line-height:1.75;margin-top:var(--s2);max-width:34em}
 .hero .row{margin-top:var(--s4)}
-/* 示意試算表：開頁時把四筆從「未付」翻成「已付」一次，翻完就停 */
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(31,27,22,.08);overflow:hidden;font-size:var(--t-s)}
+/* 示意試算表：靜態，已收和未收各自加總 */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.08);overflow:hidden;font-size:var(--t-s)}
 .sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--bg2);padding:var(--s1) var(--s2);line-height:24px;color:var(--sub)}
 .sheet .bar i{font-style:normal;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
 .grid>div{padding:var(--s1) var(--s2);line-height:28px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .h{color:var(--muted);font-weight:500}
-.st{display:inline-block;border-radius:6px;padding:0 10px;font-weight:500;line-height:28px;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.st{display:inline-block;border-radius:8px;padding:0 12px;font-weight:500;line-height:28px}
 .st.no{background:var(--neg-soft);color:var(--neg)}
 .st.ok{background:var(--acc-soft);color:var(--acc)}
 .tot{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
@@ -61,7 +61,7 @@
 /* 分流：自己學、交給我 */
 .names{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:768px){.names{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.names a{display:flex;align-items:center;gap:8px;min-height:64px;padding:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:var(--t-l);font-weight:700;line-height:1.4;text-decoration:none;transition:border-color .15s var(--ease)}
+.names a{display:flex;align-items:center;gap:8px;min-height:64px;padding:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:var(--t-l);font-weight:700;line-height:1.4;text-decoration:none;transition:border-color .15s var(--ease)}
 .names a::after{content:"→";margin-left:auto;color:var(--acc);font-weight:500;flex:none}
 .names a:hover{border-color:var(--acc)}
 .names .tag{font-size:var(--t-s);align-self:center}
@@ -70,7 +70,7 @@
 .latest h3{font-size:var(--t-l);line-height:1.5}
 .lposts{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:768px){.lposts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.lpost{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .15s var(--ease)}
+.lpost{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .15s var(--ease)}
 .lpost:hover{border-color:var(--acc)}
 .lpost b{font-size:var(--t-m);line-height:1.6;text-wrap:balance}
 .lpost .mins{margin-top:auto;font-size:var(--t-s);color:var(--sub)}
@@ -117,9 +117,17 @@
   </div>
   <div>
     <div class="sheet" role="img" aria-label="示意：報名收款試算表，已收和未收自動加總">
-      <div class="bar"><span>本週訂單｜收款名單</span><i id="clock">23:07</i></div>
-      <div class="grid" id="grid"></div>
-      <div class="tot"><div class="g"><small>已收</small><b id="paid">0</b></div><div class="r"><small>未收</small><b id="unpaid">0</b></div></div>
+      <div class="bar"><span>本週訂單｜收款名單</span><i>23:11</i></div>
+      <div class="grid">
+        <div class="h">姓名</div><div class="h">應收</div><div class="h">付款</div>
+        <div>陳小姐</div><div>800</div><div><span class="st ok">已付</span></div>
+        <div>林先生</div><div>800</div><div><span class="st no">未付</span></div>
+        <div>黃小姐</div><div>1,200</div><div><span class="st ok">已付</span></div>
+        <div>張小姐</div><div>800</div><div><span class="st ok">已付</span></div>
+        <div>吳先生</div><div>1,200</div><div><span class="st no">未付</span></div>
+        <div>李小姐</div><div>800</div><div><span class="st ok">已付</span></div>
+      </div>
+      <div class="tot"><div class="g"><small>已收</small><b>3,600</b></div><div class="r"><small>未收</small><b>2,000</b></div></div>
     </div>
     <p class="cap">示意圖，名字和金額是編的。</p>
   </div>
@@ -143,9 +151,9 @@
     <p class="lead">下面是示範站。「原本」是小店常見的做法。</p>
   </div>
   <div class="cards c3">
-    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜課程教室</span><h3>兒童美術教室</h3><dl class="ba"><div><dt>原本</dt><dd>家長私訊問哪天有課，一則一則回，再抄進本子。</dd></div><div><dt>現在</dt><dd>時段表和體驗課報名表放同一頁，家長自己看、自己填。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜餐飲</span><h3>麵店外帶點餐</h3><dl class="ba"><div><dt>原本</dt><dd>外帶單靠電話和訊息，邊煮邊手寫。</dd></div><div><dt>現在</dt><dd>客人選好份數和取餐時間，單子直接進試算表。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg?v=2" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜儀表板</span><h3>多門市儀表板</h3><dl class="ba"><div><dt>原本</dt><dd>每晚等各店回報營業額，再一家一家加起來。</dd></div><div><dt>現在</dt><dd>各店今天的營業額、現金和庫存，一個畫面看完。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">課程教室</span><h3>兒童美術教室</h3><dl class="ba"><div><dt>原本</dt><dd>家長私訊問哪天有課，一則一則回，再抄進本子。</dd></div><div><dt>現在</dt><dd>時段表和體驗課報名表放同一頁，家長自己看、自己填。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">餐飲</span><h3>麵店外帶點餐</h3><dl class="ba"><div><dt>原本</dt><dd>外帶單靠電話和訊息，邊煮邊手寫。</dd></div><div><dt>現在</dt><dd>客人選好份數和取餐時間，單子直接進試算表。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg?v=2" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">儀表板</span><h3>多門市儀表板</h3><dl class="ba"><div><dt>原本</dt><dd>每晚等各店回報營業額，再一家一家加起來。</dd></div><div><dt>現在</dt><dd>各店今天的營業額、現金和庫存，一個畫面看完。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
   </div>
   <div class="row"><a class="btn line" href="demo/">看全部 12 個示範站</a></div>
 </div></section>
@@ -204,39 +212,5 @@
 </div></footer>
 <!-- /site:foot -->
 
-<script>
-{
-  // 示意試算表：開頁時四筆依序從「未付」翻成「已付」，翻完停在最後的樣子。
-  // 喜歡少動畫的裝置直接顯示翻完的樣子。
-  const ROWS = [['陳小姐', 800], ['林先生', 800], ['黃小姐', 1200], ['張小姐', 800], ['吳先生', 1200], ['李小姐', 800]];
-  const paid = ROWS.map(() => false);
-  const grid = document.getElementById('grid');
-  const fmt = n => n.toLocaleString('zh-TW');
-  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function draw() {
-    grid.innerHTML = '<div class="h">姓名</div><div class="h">應收</div><div class="h">付款</div>' +
-      ROWS.map(([n, m], i) => `<div>${esc(n)}</div><div>${fmt(m)}</div><div><span class="st ${paid[i] ? 'ok' : 'no'}">${paid[i] ? '已付' : '未付'}</span></div>`).join('');
-    const p = ROWS.reduce((s, r, i) => s + (paid[i] ? r[1] : 0), 0);
-    const all = ROWS.reduce((s, r) => s + r[1], 0);
-    document.getElementById('paid').textContent = fmt(p);
-    document.getElementById('unpaid').textContent = fmt(all - p);
-  }
-  const order = [0, 2, 3, 5];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    order.forEach(i => paid[i] = true);
-    document.getElementById('clock').textContent = '23:11';
-    draw();
-  } else {
-    draw();
-    let step = 0;
-    const timer = setInterval(() => {
-      paid[order[step++]] = true;
-      document.getElementById('clock').textContent = '23:' + String(7 + step).padStart(2, '0');
-      draw();
-      if (step >= order.length) clearInterval(timer);
-    }, 1400);
-  }
-}
-</script>
 </body>
 </html>

@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
 /* 製作前問卷頁。顏色、字級、按鈕都沿用首頁那一組，只多了表單要用的樣式。 */
 :root{
@@ -53,25 +53,25 @@ p{margin:0;text-wrap:pretty}
 .top .fine{margin-top:var(--s2);padding-left:var(--s2);border-left:2px solid var(--line2);font-size:var(--t-s);line-height:1.75;color:var(--sub);max-width:34em}
 .top .fine+.fine{margin-top:var(--s1)}
 /* 預覽模式提示：ENDPOINT 還沒填時才出現 */
-.preview{background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;padding:10px max(5vw,20px);text-align:center}
+.preview{background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;padding:12px max(5vw,20px);text-align:center}
 /* 表單 */
 main{padding:var(--s5) max(5vw,20px) var(--s8)}
 .group{margin-bottom:var(--s6)}
 .group>h2{font-size:clamp(24px,5vw,30px);line-height:1.35;margin-bottom:var(--s1)}
 .group>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3)}
 .group>h2+.q{margin-top:var(--s3)}
-.q{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2)}
+.q{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2)}
 .q legend,.q .ql{display:block;float:left;width:100%;padding:0;margin:0 0 12px;font-size:var(--t-m);line-height:1.6;font-weight:500}
 .q legend+*,.q .ql+*{clear:both}
-.req{display:inline-block;margin-left:8px;padding:0 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;vertical-align:1px;white-space:nowrap}
+.req{display:inline-block;margin-left:8px;padding:0 8px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;vertical-align:1px;white-space:nowrap}
 .help{clear:both;font-size:var(--t-xs);line-height:22px;color:var(--muted);margin:-4px 0 12px}
 .opts{clear:both;display:grid;gap:var(--s1)}
-.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);font-size:var(--t-s);line-height:1.5;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);font-size:var(--t-s);line-height:1.5;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
 .opt:hover{border-color:var(--acc)}
 .opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
 .opt:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
 .opt small{display:block;font-size:var(--t-xs);line-height:24px;color:var(--muted)}
-input[type=text],textarea,select{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:var(--t-s);line-height:1.6}
+input[type=text],textarea,select{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:var(--t-s);line-height:1.6}
 textarea{min-height:112px;resize:vertical}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e554a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}
 input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
@@ -84,7 +84,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 /* 隱藏欄位：真人看不到也不會填，機器人才會填 */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* 按鈕：和首頁同一種 */
-.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font:inherit;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:8px;font:inherit;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn.go{background:var(--acc);color:#fffdf9}
 .btn.go:hover{background:var(--acc-hover)}
@@ -107,7 +107,9 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 .done h2{font-size:clamp(28px,6vw,40px);line-height:1.25;margin-bottom:var(--s2)}
 .done p{font-size:var(--t-m);line-height:1.75;color:var(--sub);max-width:30em}
 .done .row{margin-top:var(--s4)}
-.recap{margin-top:var(--s5);border:1px solid var(--line);border-radius:16px;background:var(--card);padding:var(--s3) 20px}
+.done .more{margin-top:var(--s3)}
+.done .more a{color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.recap{margin-top:var(--s5);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px}
 .recap h3{font-size:var(--t-s);line-height:1.6;margin-bottom:var(--s1)}
 .recap dl{margin:0;font-size:var(--t-xs);line-height:22px}
 .recap dt{color:var(--muted);margin-top:12px}
@@ -160,10 +162,9 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
     <p>我看完會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
     <div class="row">
       <a class="btn go" data-link="dm" href="#">加 LINE 好友</a>
-      <a class="btn lite" href="../demo/">先看示範</a>
-      <a class="btn lite" href="../blog/">看文章</a>
       <a class="btn lite" href="../">回首頁</a>
     </div>
+    <p class="more">等我回覆的時候，可以先<a href="../demo/">看示範站</a>，或<a href="../blog/">看文章</a>。</p>
     <div class="recap" id="recap" hidden>
       <h3>預覽模式：接上試算表後，會寫進去的就是這些</h3>
       <dl id="recapList"></dl>
