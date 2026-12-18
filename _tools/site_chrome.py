@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""把全站共用的導覽列和頁尾寫進每一頁。
+
+用法（在儲存庫根目錄）：python3 _tools/site_chrome.py
+每一頁裡 <!-- site:nav --> … <!-- /site:nav --> 和 <!-- site:foot --> … <!-- /site:foot --> 之間的內容
+會整段換掉，標記以外的東西不動。底線開頭的資料夾不會發布到網站上。
+
+要換右上主要按鈕的字或連到哪裡，只改下面 CTA 兩行；要加減選單項目，改 MENU。
+"""
+import pathlib, re, sys
+from html import escape
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# ── 設定 ─────────────────────────────────────────
+# 12/18 Rick 還在想第 5 題，先沿用現在的「先說說你的需求」（連問卷）。
+CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "questionnaire"}
+# (key, 顯示文字, 相對網站根目錄的路徑)
+MENU = [
+    ("services", "服務", "#services"),   # 第 2 步做好服務頁後改成 services/
+    ("demo", "作品示範", "demo/"),
+    ("blog", "文章", "blog/"),
+    ("books", "書", "books/"),
+]
+DM_URL = "https://reurl.cc/V763yy"         # 私訊
+LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
+PORTALY_URL = "https://portaly.cc/h2healthy"
+COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
+
+# (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
+PAGES = [
+    ("index.html", "home", "full"),
+    ("demo/index.html", "demo", "full"),
+    ("blog/index.html", "blog", "full"),
+    ("blog/google-form-registration/index.html", "blog", "full"),
+    ("blog/_template.html", "blog", "full"),   # 範本：複製到 blog/文章網址/index.html 用，深度照兩層算
+    ("books/index.html", "books", "full"),
+    ("questionnaire/index.html", "questionnaire", "focus"),
+]
+# ─────────────────────────────────────────────
+
+def href(prefix, path, section):
+    if path.startswith("#"):
+        return path if section == "home" else (prefix or "./") + path
+    return prefix + path
+
+def nav_html(prefix, section, layout):
+    home = prefix or "./"
+    logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo.png?v=2" alt="" width="36" height="36">'
+            f'<span>按一下工作室</span></a>')
+    if layout == "focus":
+        right = f'<a class="sb-back" href="{home}">回首頁</a>'
+    else:
+        items = []
+        for key, label, path in MENU:
+            cur = ' aria-current="page"' if key == section else ""
+            items.append(f'<li><a href="{escape(href(prefix, path, section))}"{cur}>{escape(label)}</a></li>')
+        cta_cur = ' aria-current="page"' if CTA["key"] == section else ""
+        cta = f'<a class="sb-cta" href="{escape(prefix + CTA["path"])}"{cta_cur}>{escape(CTA["label"])}</a>'
+        links = "\n      ".join(items)
+        right = (f'<ul class="sb-links">\n      {links}\n    </ul>\n    {cta}\n'
+                 f'    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>\n'
+                 f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(items) + '\n      </ul></div>\n    </details>')
+    return (f'<!-- site:nav -->\n<header class="sitebar"><nav class="sb-in" aria-label="主選單">\n  {logo}\n'
+            f'  <div class="sb-right">\n    {right}\n  </div>\n</nav></header>\n'
+            + ('' if layout == "focus" else
+               "<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>\n")
+            + '<!-- /site:nav -->')
+
+def foot_html(prefix, section):
+    look = "\n          ".join(
+        f'<li><a href="{escape(href(prefix, p, section))}">{escape(l)}</a></li>' for _, l, p in MENU)
+    ext = ' target="_blank" rel="noopener"'
+    return f'''<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
+    <div><h2>看看</h2><ul>
+          {look}
+        </ul></div>
+    <div><h2>聯絡</h2><ul>
+          <li><a href="{escape(prefix + CTA["path"])}">{escape(CTA["label"])}</a></li>
+          <li><a href="{DM_URL}"{ext}>私訊聊聊</a></li>
+          <li><a href="{LINE_URL}"{ext}>加 LINE@ 好友</a></li>
+          <li><a href="{PORTALY_URL}"{ext}>到我的 Portaly 首頁看看</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p></div>
+</div></footer>
+<!-- /site:foot -->'''
+
+def main():
+    bad = 0
+    for rel, section, layout in PAGES:
+        f = ROOT / rel
+        depth = 2 if rel == "blog/_template.html" else rel.count("/")
+        prefix = "../" * depth
+        s = f.read_text(encoding="utf-8")
+        for tag, new in (("nav", nav_html(prefix, section, layout)), ("foot", foot_html(prefix, section))):
+            pat = re.compile(r"<!-- site:%s -->.*?<!-- /site:%s -->" % (tag, tag), re.S)
+            if not pat.search(s):
+                print(f"缺少標記 site:{tag}：{rel}"); bad += 1; continue
+            s = pat.sub(lambda m: new, s, count=1)
+        f.write_text(s, encoding="utf-8")
+        print("更新", rel)
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main()

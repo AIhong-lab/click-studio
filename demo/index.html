@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1">
 <style>
 /* 示範作品總覽：列出所有示範站，店名都是虛構的 */
 :root{--acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9}
@@ -53,15 +54,6 @@ p{margin:0;text-wrap:pretty}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-nav{position:sticky;top:0;z-index:9;background:rgba(248,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,24px)}
-nav .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-m);text-decoration:none;white-space:nowrap}
-.logo i{display:block;width:24px;height:24px;border-radius:6px;background:var(--acc)}
-nav ul{display:none;list-style:none;margin:0;padding:0;gap:var(--s3);font-size:var(--t-s)}
-nav ul a{text-decoration:none;color:var(--sub)}
-nav ul a:hover{color:var(--ink)}
-@media(min-width:880px){nav ul{display:flex}}
-nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
 .hero{padding-top:clamp(40px,6vw,80px)}
 .hero .in{display:grid;gap:var(--s5);align-items:center}
 @media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
@@ -113,9 +105,6 @@ nav .btn{min-height:44px;padding:0 var(--s2);font-size:var(--t-xs)}
 .visit dd{margin:0}
 .visit .row{margin-top:var(--s4)}
 .map{aspect-ratio:16/10}
-footer{background:#221c15;color:#a39c90;padding:var(--s4) max(5vw,24px);font-size:var(--t-xs);line-height:22px}
-footer .in{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between}
-footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-offset:3px}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
 .mbar .btn{flex:1;min-height:44px;padding:0 var(--s1)}
 @media(min-width:880px){.mbar{display:none}}
@@ -132,9 +121,34 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
 .grid2{display:grid;gap:var(--s3)}
 @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 @media(min-width:1040px){.grid2{grid-template-columns:1fr 1fr 1fr}}
+.demo-note{margin:0;padding:var(--s3) max(5vw,24px);background:var(--bg2);color:var(--sub);font-size:var(--t-xs);line-height:22px}
+.demo-note .in{display:block}
 </style>
 </head>
 <body>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="../#services">服務</a></li>
+      <li><a href="../demo/" aria-current="page">作品示範</a></li>
+      <li><a href="../blog/">文章</a></li>
+      <li><a href="../books/">書</a></li>
+    </ul>
+    <a class="sb-cta" href="../questionnaire/">先說說你的需求</a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
+      <div class="sb-panel"><ul>
+        <li><a href="../#services">服務</a></li>
+        <li><a href="../demo/" aria-current="page">作品示範</a></li>
+        <li><a href="../blog/">文章</a></li>
+        <li><a href="../books/">書</a></li>
+      </ul></div>
+    </details>
+  </div>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
 
 <div class="demo-bar"><b>示範版</b>下面十二個示範都是按一下工作室做的範例，店名和內容都是虛構的。<a href="../">回按一下工作室</a></div>
 
@@ -162,10 +176,28 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   </div>
 </div></section>
 
-<footer><div class="in">
-  <span>示範網站的店名、公司名、人名、課程、品項、建案、時段、數字都是虛構的，不是客戶作品。</span>
-  <span><a href="../">按一下工作室</a></span>
+<p class="demo-note"><span class="in">示範網站的店名、公司名、人名、課程、品項、建案、時段、數字都是虛構的，不是客戶作品。</span></p>
+
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
+    <div><h2>看看</h2><ul>
+          <li><a href="../#services">服務</a></li>
+          <li><a href="../demo/">作品示範</a></li>
+          <li><a href="../blog/">文章</a></li>
+          <li><a href="../books/">書</a></li>
+        </ul></div>
+    <div><h2>聯絡</h2><ul>
+          <li><a href="../questionnaire/">先說說你的需求</a></li>
+          <li><a href="https://reurl.cc/V763yy" target="_blank" rel="noopener">私訊聊聊</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a></li>
+          <li><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
 </div></footer>
+<!-- /site:foot -->
 
 </body>
 </html>

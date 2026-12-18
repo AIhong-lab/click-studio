@@ -21,18 +21,33 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1">
 <link rel="stylesheet" href="../assets/blog.css?v=2">
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
-  <div class="navr">
-    <a class="nl" href="../demo/">網站示範</a>
-    <a class="nl" href="./" aria-current="page">文章</a>
-    <a class="nl" href="../books/">書</a>
-    <a class="btn" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@</a>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="../#services">服務</a></li>
+      <li><a href="../demo/">作品示範</a></li>
+      <li><a href="../blog/" aria-current="page">文章</a></li>
+      <li><a href="../books/">書</a></li>
+    </ul>
+    <a class="sb-cta" href="../questionnaire/">先說說你的需求</a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
+      <div class="sb-panel"><ul>
+        <li><a href="../#services">服務</a></li>
+        <li><a href="../demo/">作品示範</a></li>
+        <li><a href="../blog/" aria-current="page">文章</a></li>
+        <li><a href="../books/">書</a></li>
+      </ul></div>
+    </details>
   </div>
-</div></nav>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
 
 <main>
 <header class="head"><div class="in">
@@ -56,6 +71,25 @@
 </div>
 </main>
 
-<footer><div class="in"><span>按一下工作室｜Rick</span><span class="flinks"><a href="./">文章</a><a href="../books/">書</a><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></span></div></footer>
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
+    <div><h2>看看</h2><ul>
+          <li><a href="../#services">服務</a></li>
+          <li><a href="../demo/">作品示範</a></li>
+          <li><a href="../blog/">文章</a></li>
+          <li><a href="../books/">書</a></li>
+        </ul></div>
+    <div><h2>聯絡</h2><ul>
+          <li><a href="../questionnaire/">先說說你的需求</a></li>
+          <li><a href="https://reurl.cc/V763yy" target="_blank" rel="noopener">私訊聊聊</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a></li>
+          <li><a href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到我的 Portaly 首頁看看</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
+</div></footer>
+<!-- /site:foot -->
 </body>
 </html>
