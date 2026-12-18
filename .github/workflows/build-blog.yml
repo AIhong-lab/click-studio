@@ -1,4 +1,4 @@
-# 文章有新增或修改（網頁後台存檔、或直接改 _content/），就重新產生文章頁、文章列表、書頁的文章清單和 sitemap，
+# 文章有新增或修改（網頁後台存檔、或直接改 _content/），就重新產生文章頁、文章列表、書頁的文章清單、首頁最新文章和 sitemap，
 # 再把產生的網頁存回 main。寫作中的文章不產生網頁。
 name: 產生文章頁
 
@@ -47,7 +47,7 @@ jobs:
       - name: 存回 main
         id: save
         run: |
-          git add -A blog books sitemap.xml
+          git add -A blog books sitemap.xml index.html
           if git diff --cached --quiet; then
             echo "網頁沒有變動。" >> "$GITHUB_STEP_SUMMARY"
             echo "changed=false" >> "$GITHUB_OUTPUT"

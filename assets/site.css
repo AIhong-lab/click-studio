@@ -10,47 +10,66 @@
   --sc-brand:#0c6f72;--sc-brand-h:#0a5d60;--sc-cta-ink:#fff;--sc-focus:#0c6f72;
   --sc-ease:cubic-bezier(.22,1,.36,1);
 }
-html{scroll-padding-top:80px}
+html{scroll-padding-top:96px}
 
-/* ── 導覽列 ── */
-.sitebar{position:sticky;top:0;z-index:50;background:rgba(253,251,247,.96);color:var(--sc-on);border-bottom:1px solid var(--sc-line);font-family:inherit;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ── 導覽列 ──
+   12/18 Rick「像 WordPress 那樣」：左上 logo＋站名（寬螢幕多一行小字），選單有首頁，右邊主要按鈕不變。 */
+.sitebar{position:sticky;top:0;z-index:50;background:rgba(253,251,247,.96);color:var(--sc-on);border-bottom:1px solid var(--sc-line);box-shadow:0 1px 0 rgba(255,255,255,.6) inset;font-family:inherit;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sitebar *{box-sizing:border-box}
-.sitebar .sb-in{position:relative;max-width:1200px;margin:0 auto;padding:0 max(5vw,20px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sb-logo{display:flex;align-items:center;gap:10px;color:var(--sc-on);text-decoration:none;font-weight:500;font-size:18px;line-height:1;white-space:nowrap;min-height:48px}
-.sb-logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}
-.sb-right{display:flex;align-items:center;gap:8px}
-.sb-links{display:none;list-style:none;margin:0;padding:0;gap:4px}
-.sb-links a,.sb-back{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:var(--sc-on2);text-decoration:none;font-size:16px;line-height:20px;font-weight:500;white-space:nowrap;transition:color .15s var(--sc-ease)}
-.sb-links a:hover,.sb-back:hover{color:var(--sc-on)}
-.sb-links a[aria-current]{color:var(--sc-brand);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
-.sb-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:var(--sc-brand);color:var(--sc-cta-ink);font-size:16px;line-height:20px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--sc-ease)}
+.sitebar .sb-in{position:relative;max-width:1200px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sb-logo{display:flex;align-items:center;gap:8px;color:var(--sc-on);text-decoration:none;white-space:nowrap;min-height:48px;min-width:0}
+.sb-logo img{width:32px;height:32px;border-radius:50%;display:block;flex:none}
+.sb-name{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sb-name b{font-size:16px;line-height:22px;font-weight:700;overflow:hidden;text-overflow:clip}
+.sb-name small{display:none;font-size:16px;line-height:20px;font-weight:400;color:var(--sc-on3)}
+.sb-right{display:flex;align-items:center;gap:8px;flex:none}
+.sb-links{display:none;list-style:none;margin:0;padding:0;gap:2px}
+.sb-links a,.sb-back{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:8px;color:var(--sc-on2);text-decoration:none;font-size:16px;line-height:20px;font-weight:500;white-space:nowrap;transition:color .15s var(--sc-ease),background-color .15s var(--sc-ease)}
+.sb-links a:hover,.sb-back:hover{color:var(--sc-on);background:var(--sc-raised)}
+.sb-links a[aria-current]{color:var(--sc-brand);box-shadow:inset 0 -3px 0 var(--sc-brand);border-radius:8px 8px 0 0}
+.sb-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:10px;background:var(--sc-brand);color:var(--sc-cta-ink);font-size:16px;line-height:20px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--sc-ease)}
 .sb-cta:hover{background:var(--sc-brand-h)}
 .sb-cta[aria-current]{background:transparent;color:var(--sc-brand);box-shadow:inset 0 0 0 1px var(--sc-brand)}
 /* 手機選單：HTML 內建的展開元件，不靠程式也能開關 */
 .sitebar .sb-menu{position:static;border:0;margin:0;padding:0}
-.sb-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;padding:0 10px;border-radius:10px;color:var(--sc-on);cursor:pointer;font-size:16px;font-weight:500;border:1px solid var(--sc-line)}
+.sb-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;padding:0 12px;border-radius:10px;color:var(--sc-on);cursor:pointer;font-size:16px;line-height:20px;font-weight:500;border:1px solid var(--sc-line);background:transparent}
 .sb-menu>summary::-webkit-details-marker{display:none}
 .sitebar .sb-menu>summary::after{content:none;display:none}
-.sitebar .sb-menu>summary{justify-content:center;line-height:20px;background:transparent}
-.sb-menu>summary svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.sb-menu[open]>summary{background:var(--sc-raised)}
-.sitebar .sb-menu>summary:hover{color:var(--sc-on);background:var(--sc-raised)}
-.sb-panel{position:absolute;left:0;right:0;top:64px;background:var(--sc-bg);border-bottom:1px solid var(--sc-line);padding:8px max(5vw,20px) 16px;box-shadow:0 12px 24px rgba(31,27,22,.10)}
+.sb-menu>summary svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.sb-menu[open]>summary,.sitebar .sb-menu>summary:hover{background:var(--sc-raised)}
+.sb-panel{position:absolute;left:0;right:0;top:64px;background:var(--sc-bg);border-bottom:1px solid var(--sc-line);padding:8px 16px 16px;box-shadow:0 12px 24px rgba(31,27,22,.10)}
 .sb-panel ul{list-style:none;margin:0 auto;padding:0;max-width:1200px}
 .sb-panel li+li{border-top:1px solid var(--sc-line)}
 .sb-panel a{display:flex;align-items:center;min-height:52px;color:var(--sc-on);text-decoration:none;font-size:17px;font-weight:500}
 .sb-panel a[aria-current]{color:var(--sc-brand)}
 .sb-panel a[aria-current]::after{content:"目前這頁";margin-left:auto;font-size:16px;color:var(--sc-on3);font-weight:400}
 .sitebar :focus-visible,.sitefoot :focus-visible{outline:2px solid var(--sc-focus);outline-offset:3px;border-radius:6px}
-@media(min-width:900px){
+/* 手機：選單鈕只留三條線（字給讀螢幕的人），站名一直看得到 */
+@media(max-width:599px){
+  .sb-mtext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sb-menu>summary{padding:0}
+}
+/* 很窄的手機（不到 375）：站名放進替代文字，只留圓形 logo，免得左右滑 */
+@media(max-width:374px){
+  .sb-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media(min-width:600px){
+  .sitebar .sb-in{gap:16px;padding:0 max(5vw,20px)}
+  .sb-logo img{width:36px;height:36px}
+  .sb-name b{font-size:18px}
+  .sb-cta{padding:0 16px}
+}
+/* 寬螢幕：logo 放大、站名底下加一行小字、選單攤開 */
+@media(min-width:960px){
+  .sitebar .sb-in{height:76px}
+  .sb-panel{top:76px}
+  .sb-logo{gap:12px}
+  .sb-logo img{width:44px;height:44px}
+  .sb-name b{font-size:20px;line-height:26px;letter-spacing:.02em}
+  .sb-name small{display:block}
   .sb-links{display:flex}
   .sb-menu{display:none}
-  .sb-right{gap:16px}
-}
-/* 窄手機：只留圓形 logo，字放進替代文字，免得左右滑 */
-@media(max-width:460px){
-  .sb-logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .sb-cta{padding:0 12px}
+  .sb-right{gap:12px}
 }
 
 /* ── 頁尾 ── */
