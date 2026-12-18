@@ -1,0 +1,73 @@
+# 文章有新增或修改（網頁後台存檔、或直接改 _content/），就重新產生文章頁、文章列表、書頁的文章清單和 sitemap，
+# 再把產生的網頁存回 main。寫作中的文章不產生網頁。
+name: 產生文章頁
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_content/**"
+      - "blog/img/**"
+      - "blog/*/img/**"
+      - "_tools/**"
+      - ".github/workflows/build-blog.yml"
+  workflow_dispatch:
+
+# 只給需要的權限：存回產生的網頁、請 GitHub Pages 重新發布
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-blog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安裝讀欄位用的套件
+        run: python3 -m pip install --user --disable-pip-version-check pyyaml==6.0.2
+
+      - name: 產生網頁
+        run: |
+          set -o pipefail
+          {
+            echo '## 產生文章頁'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          python3 _tools/build_blog.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 存回 main
+        id: save
+        run: |
+          git add -A blog books sitemap.xml
+          if git diff --cached --quiet; then
+            echo "網頁沒有變動。" >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動產生文章頁"
+          ok=false
+          for i in 1 2 3; do
+            if git pull --rebase --quiet origin main && git push origin HEAD:main; then ok=true; break; fi
+            sleep 5
+          done
+          if [ "$ok" != true ]; then echo "存回失敗，請再跑一次這個流程。" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 請 GitHub Pages 重新發布
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$REPO/pages/builds" --silent

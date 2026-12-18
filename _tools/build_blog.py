@@ -11,8 +11,13 @@
 跑完會接著跑 site_chrome，把導覽和頁尾寫進去。
 
 文章格式看 _content/blog/README.md。截圖放 blog/英文短名/img/，寬高會自己讀。
+網頁後台（.pages.yml）存檔後，GitHub Actions 會自動跑這支程式；status: writing 的文章不產生網頁。
 """
 import datetime, json, math, pathlib, re, struct, sys
+try:
+    import yaml  # 網頁後台存檔用正規 YAML（可能加引號、長句換行），有裝就用它讀
+except ImportError:  # 本機沒裝也能跑，只認一行一個欄位的寫法
+    yaml = None
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -35,7 +40,14 @@ CAT_SERVICE = {"報名": ("dashboard", "看得懂的儀表板"), "收款": ("das
 # 現在只有一篇而且是草稿，關掉的話文章頁會是空的，所以先開著。整個網誌區在第一篇正式上線前都不給搜尋收錄。
 SHOW_DRAFTS_IN_LIST = True
 
-REQUIRED = ["title", "slug", "series", "order", "category", "summary", "answer", "status", "date", "updated"]
+REQUIRED = ["title", "series", "category", "summary", "answer", "status", "date"]
+# 文章狀態：writing＝寫作中，只存在 _content，不產生網頁、不進列表和 sitemap（網頁後台新文章的預設）；
+# draft＝上官網但標「草稿」、加 noindex、不進 sitemap；published＝正式上線。
+STATUSES = ("writing", "draft", "published")
+# 網頁後台（Pages CMS）上傳的圖都放這個資料夾，文章裡寫成 /click-studio/blog/img/檔名
+MEDIA_DIR = "blog/img"
+MEDIA_URL = "/click-studio/blog/img/"
+GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
 CSS_V = "5"
@@ -47,36 +59,74 @@ class BuildError(Exception):
 
 
 # ── 讀檔 ─────────────────────────────────────────
-def parse_front(text, name):
-    if not text.startswith("---\n"):
-        raise BuildError(f"{name}：開頭要是 --- 欄位區")
-    end = text.find("\n---\n", 4)
-    if end < 0:
-        raise BuildError(f"{name}：欄位區少了結尾的 ---")
+def _plain_front(block, name):
     meta = {}
-    for line in text[4:end].splitlines():
+    for line in block.splitlines():
         if not line.strip():
             continue
         line = re.sub(r"\s+#.*$", "", line)          # 行尾註解
         if ":" not in line:
             raise BuildError(f"{name}：看不懂這行「{line}」")
         k, v = line.split(":", 1)
-        meta[k.strip()] = v.strip()
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+            v = v[1:-1]
+        meta[k.strip()] = v
+    return meta
+
+
+def _to_text(v):
+    if v is None:
+        return ""
+    if isinstance(v, (datetime.date, datetime.datetime)):
+        return v.strftime("%Y-%m-%d")
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v).strip()
+
+
+def parse_front(text, name):
+    text = text.replace("\r\n", "\n").lstrip("\ufeff")
+    if not text.startswith("---\n"):
+        raise BuildError(f"{name}：開頭要是 --- 欄位區")
+    end = text.find("\n---", 3)
+    if end < 0 or text[end + 4:end + 5] not in ("\n", ""):
+        raise BuildError(f"{name}：欄位區少了結尾的 ---")
+    block = text[4:end]
+    if yaml:
+        try:
+            raw = yaml.safe_load(block) or {}
+        except yaml.YAMLError:
+            raise BuildError(f"{name}：欄位區看不懂，請檢查有沒有少引號")
+        if not isinstance(raw, dict):
+            raise BuildError(f"{name}：欄位區看不懂")
+        meta = {str(k): _to_text(v) for k, v in raw.items()}
+    else:
+        meta = _plain_front(block, name)
     body = re.sub(r"<!--.*?-->", "", text[end + 5:], flags=re.S)   # 給自己看的備註不上網頁
+    meta.setdefault("status", "")
+    if meta["status"] not in STATUSES:
+        raise BuildError(f"{name}：status 只能是 writing、draft 或 published")
+    # 網址照檔名走：網頁後台建立時用網址名稱當檔名，之後改網址名稱欄位不會換網址
+    stem = name[:-3]
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", stem):
+        raise BuildError(f"{name}：網址名稱（檔名）只能用小寫英文、數字和 -")
+    if meta.get("slug") and meta["slug"] != stem:
+        print(f"提醒：{name} 的網址名稱欄位寫 {meta['slug']}，網址還是用檔名 {stem}")
+    meta["slug"] = stem
+    if meta["status"] == "writing":      # 寫作中：不產生網頁，其他欄位先不檢查
+        return meta, body
     for k in REQUIRED:
         if not meta.get(k):
             raise BuildError(f"{name}：少了 {k}")
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", meta["slug"]):
-        raise BuildError(f"{name}：slug 只能用小寫英文、數字和 -")
-    if meta["slug"] + ".md" != name:
-        raise BuildError(f"{name}：檔名要和 slug 一樣（{meta['slug']}.md）")
     if meta["category"] not in CAT_KEY:
         raise BuildError(f"{name}：category 要是 {'、'.join(l for _, l in CATEGORIES)} 其中一個")
-    if meta["status"] not in ("draft", "published"):
-        raise BuildError(f"{name}：status 只能是 draft 或 published")
-    if not meta["order"].isdigit():
-        raise BuildError(f"{name}：order 要是數字")
-    meta["order"] = int(meta["order"])
+    order = meta.get("order", "")
+    if order and not order.isdigit():
+        raise BuildError(f"{name}：系列第幾篇要是數字")
+    meta["order"] = int(order) if order else 999     # 沒填排最後
+    if not meta.get("updated"):
+        meta["updated"] = meta["date"]
     for k in ("date", "updated"):
         try:
             datetime.date.fromisoformat(meta[k])
@@ -119,29 +169,54 @@ def safe_url(u):
     raise BuildError(f"連結網址不接受：{u}")
 
 
+ESC = re.compile(r"\\([\\`*_{}\[\]()#+\-.!>~|<])")   # 網頁後台會在符號前加 \，例如 1\. 或 \*
+
+
 def inline(s):
+    keep = []
+
+    def hold(m):
+        keep.append(m.group(1)); return f"\ue000{len(keep) - 1}\ue001"
+    s = ESC.sub(hold, s)
     s = escape(s, quote=True)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"__(.+?)__", r"<b>\1</b>", s)
+    s = re.sub(r"(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])", r"<i>\1</i>", s)
 
     def link(m):
         u = safe_url(m.group(2))
         ext = EXT if u.startswith("http") else ""
         return f'<a href="{u}"{ext}>{m.group(1)}</a>'
-    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)", link, s)
+    return re.sub("\ue000(\\d+)\ue001", lambda m: escape(keep[int(m.group(1))], quote=True), s)
 
 
-IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]*)\)")
+IMG = re.compile(r"!\[([^\]]*)\]\(<?([^)\s>]*)>?(?:\s+\"[^\"]*\")?\)")
+
+
+def media_file(src, slug, exts="png|jpe?g|webp"):
+    """文章用的圖：這篇自己的 img/檔名，或網頁後台上傳的 /click-studio/blog/img/檔名。只收英文檔名的圖片。"""
+    if re.fullmatch(rf"img/[A-Za-z0-9_.-]+\.({exts})", src, re.I):
+        f = ROOT / "blog" / slug / src
+    elif re.fullmatch(rf"{re.escape(MEDIA_URL)}[A-Za-z0-9_.-]+\.({exts})", src, re.I):
+        f = ROOT / MEDIA_DIR / src[len(MEDIA_URL):]
+    else:
+        raise BuildError(f"{slug}：圖片要用網頁後台上傳，或放在這篇的 img/ 資料夾、用英文檔名（{src}）")
+    if not f.is_file():
+        raise BuildError(f"{slug}：找不到圖片 {f.relative_to(ROOT).as_posix()}")
+    return f
+
+
+SHOT = re.compile(r"[【\[]?截圖待補[:：]\s*(.+?)[】\]]?")   # 還沒有截圖時寫一行「截圖待補：說明」
 
 
 def image(alt, src, slug):
     if not src:
         return f'<div class="shot">截圖待補：{escape(alt)}</div>'
-    if not re.fullmatch(r"img/[A-Za-z0-9_.-]+\.(png|jpe?g|webp)", src):
-        raise BuildError(f"{slug}：截圖要放在 img/ 資料夾，用英文檔名（{src}）")
-    f = ROOT / "blog" / slug / src
-    if not f.exists():
-        raise BuildError(f"{slug}：找不到截圖 blog/{slug}/{src}")
+    f = media_file(src, slug)
+    if src.startswith(MEDIA_URL):
+        src = "../img/" + src[len(MEDIA_URL):]      # 網頁後台上傳的圖：從文章頁往上一層找
     w, h = img_size(f)
     return (f'<figure class="pic"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy">'
             + (f'<figcaption>{escape(alt)}</figcaption>' if alt else "") + "</figure>")
@@ -158,7 +233,16 @@ def blocks(md):
         if lst:
             out.append(lst); lst = None
     for raw in md.splitlines():
+        raw = re.sub(r"(\\| {2,})$", "", raw.rstrip("\n"))   # 網頁後台的換行記號
+        raw = re.sub(r"<br\s*/?>\s*$", "", raw)
         line = raw.rstrip()
+        if re.fullmatch(r"\s*([-*_])(\s*\1){2,}\s*", line):    # 分隔線：略過
+            if para:
+                out.append(("p", " ".join(para))); para = []
+            continue
+        hm = re.match(r"(#{1,6})\s+(.+?)\s*#*$", line)          # # 當 ##，#### 以下當 ###
+        if hm:
+            line = ("##" if len(hm.group(1)) <= 2 else "###") + " " + hm.group(2)
         if not line.strip():
             if para:
                 out.append(("p", " ".join(para))); para = []
@@ -175,7 +259,7 @@ def blocks(md):
             if not lst or lst[0] != "ol":
                 flush(); lst = ("ol", [])
             lst[1].append([m.group(1)]); continue
-        m = re.match(r"[-*] (.+)", line)
+        m = re.match(r"[-*+] (.+)", line)
         if m:
             if para:
                 out.append(("p", " ".join(para))); para = []
@@ -186,8 +270,6 @@ def blocks(md):
             flush()
         if IMG.fullmatch(line.strip()):
             flush(); out.append(("img", line.strip())); continue
-        if line.startswith("#"):
-            raise BuildError(f"標題只用 ## 和 ###：{line}")
         para.append(line.strip())
     flush()
     return out
@@ -202,8 +284,9 @@ def item_html(parts, slug, steps):
         head = inline(first)
     extra = []
     for r in rest:
-        im = IMG.fullmatch(r)
-        extra.append(image(im.group(1), im.group(2), slug) if im else f"<p>{inline(r)}</p>")
+        im, sh = IMG.fullmatch(r), SHOT.fullmatch(r)
+        extra.append(image(im.group(1), im.group(2), slug) if im
+                     else image(ESC.sub(r"\1", sh.group(1)), "", slug) if sh else f"<p>{inline(r)}</p>")
     return "<li>" + head + "".join(extra) + "</li>"
 
 
@@ -237,7 +320,8 @@ def render_body(md, slug):
         if kind == "h3":
             html.append(f"<h3>{inline(val)}</h3>")
         elif kind == "p":
-            html.append(f"<p>{inline(val)}</p>")
+            sh = SHOT.fullmatch(val)
+            html.append(image(ESC.sub(r"\1", sh.group(1)), "", slug) if sh else f"<p>{inline(val)}</p>")
         elif kind == "img":
             im = IMG.fullmatch(val); html.append(image(im.group(1), im.group(2), slug))
         else:
@@ -324,9 +408,9 @@ def article_page(p, series, siblings):
     draft = p["status"] == "draft"
     og = p["og_image"] or f"{SITE}og.png?v=2"
     if p["og_image"]:
-        if not re.fullmatch(r"img/[A-Za-z0-9_.-]+\.(png|jpe?g)", p["og_image"]):
-            raise BuildError(f"{slug}：og_image 要放在這篇的 img/ 資料夾")
-        og = f"{SITE}blog/{slug}/{p['og_image']}"
+        media_file(p["og_image"], slug, "png|jpe?g")
+        og = (f"{SITE}{MEDIA_DIR}/{p['og_image'][len(MEDIA_URL):]}" if p["og_image"].startswith(MEDIA_URL)
+              else f"{SITE}blog/{slug}/{p['og_image']}")
     s = series[p["series"]]
     post = {
         "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "inLanguage": "zh-Hant-TW",
@@ -529,14 +613,36 @@ def build_sitemap(posts):
     return [u.split("<loc>")[1].split("</loc>")[0] for u in urls]
 
 
+def update_books(posts, series):
+    """書頁上 <!-- blog:series 英文短名 --> 和 <!-- /blog:series --> 之間，換成那個系列的文章清單。"""
+    f = ROOT / "books" / "index.html"
+    html = f.read_text(encoding="utf-8")
+
+    def fill(m):
+        sk, ind = m.group(2), m.group(1)
+        ps = [p for p in posts if p["series"] == sk]
+        items = [f'<li><a href="../blog/{p["slug"]}/">{escape(p["title"])}</a>'
+                 + ("（草稿）" if p["status"] == "draft" else "") + "</li>" for p in ps]
+        if sk in series and not series[sk].get("portaly"):
+            items.append("<li>其他還在寫</li>")
+        return (f"{ind}<!-- blog:series {sk} -->\n"
+                + "".join(f"{ind}{i}\n" for i in items) + f"{ind}<!-- /blog:series -->")
+    new = re.sub(r"([ \t]*)<!-- blog:series ([a-z0-9-]+) -->.*?[ \t]*<!-- /blog:series -->", fill, html, flags=re.S)
+    if new != html:
+        f.write_text(new, encoding="utf-8")
+    return new != html
+
+
 def main():
     series = json.loads((ROOT / "_content" / "series.json").read_text(encoding="utf-8"))
     series.pop("_說明", None)
-    posts = []
+    posts, hidden = [], []
     for f in sorted(SRC.glob("*.md")):
         if f.name.startswith("_") or f.name == "README.md":
             continue
         meta, body = parse_front(f.read_text(encoding="utf-8"), f.name)
+        if meta["status"] == "writing":
+            hidden.append(meta["slug"]); continue
         if meta["series"] not in series:
             raise BuildError(f"{f.name}：series 要是 _content/series.json 裡有的（{'、'.join(series)}）")
         meta.setdefault("demo", ""); meta.setdefault("og_image", "")
@@ -547,10 +653,11 @@ def main():
     slugs = [p["slug"] for p in posts]
     if len(set(slugs)) != len(slugs):
         raise BuildError("有兩篇 slug 一樣")
+    # 系列裡第幾篇：同號或沒填的，照日期再照網址名稱排
+    posts.sort(key=lambda p: (p["order"], p["date"], p["slug"]))
     for sk in series:
-        orders = [p["order"] for p in posts if p["series"] == sk]
-        if len(set(orders)) != len(orders):
-            raise BuildError(f"{sk} 系列有兩篇 order 一樣")
+        for i, p in enumerate(q for q in posts if q["series"] == sk):
+            p["order"] = i + 1
 
     written = []
     for p in posts:
@@ -567,12 +674,20 @@ def main():
     for rel in written:
         if not site_chrome.apply(rel, "blog", "full"):
             raise BuildError(f"{rel} 寫導覽頁尾失敗")
+    # 改回「寫作中」的文章：拿掉這支程式產生的網頁（截圖留著）
+    for sl in hidden:
+        f = ROOT / "blog" / sl / "index.html"
+        if f.is_file() and GEN_MARK in f.read_text(encoding="utf-8"):
+            f.unlink(); print(f"寫作中，拿掉網頁：blog/{sl}/")
     # 改過 slug 或拿掉的文章，舊網頁還在：只提醒，不自動刪（舊網址要不要留，請 Rick 決定）
     for f in sorted((ROOT / "blog").glob("*/index.html")):
-        if not f.parent.name.startswith("_") and f.parent.name not in slugs:
+        if not f.parent.name.startswith("_") and f.parent.name not in slugs + hidden:
             print(f"提醒：blog/{f.parent.name}/ 沒有對應的 .md，網頁還在，要不要留請決定")
+    if update_books(posts, series):
+        written.append("books/index.html")
     urls = build_sitemap(posts)
-    print("文章：" + "、".join(f"{p['slug']}（{'草稿' if p['status'] == 'draft' else '上線'}）" for p in posts))
+    print("文章：" + "、".join(f"{p['slug']}（{'草稿' if p['status'] == 'draft' else '上線'}）" for p in posts)
+          + "".join(f"、{h}（寫作中，不上網）" for h in hidden))
     print("產生：" + "、".join(written))
     print("sitemap：" + "、".join(urls))
 
