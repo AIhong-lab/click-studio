@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>網站示範作品｜按一下工作室</title>
 <meta name="description" content="按一下工作室做的一人工作室、小店、小教室網站示範，店名與內容皆為虛構。">
@@ -17,113 +17,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="stylesheet" href="../assets/page.css?v=1">
 <style>
-/* 示範作品總覽：列出所有示範站，店名都是虛構的 */
-:root{--acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9}
-:root{
-  color-scheme:light;
-  --bg:#f8f4ec;--bg2:#f0e9dd;--card:#fffdf9;--raised:#efe7da;
-  --ink:#221c15;--sub:#5f554a;--muted:#6e6458;
-  --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
-  --ok:#2f6b4f;--ok-soft:#e1ece4;
-  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
-  --t-xs:16px;--t-s:16px;--t-m:18px;--t-l:20px;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;letter-spacing:-.01em;margin-bottom:var(--s2)}
-h3{font-size:var(--t-l);line-height:1.5}
-p{margin:0;text-wrap:pretty}
-.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,24px)}
-.alt{background:var(--bg2)}
-.in{max-width:1080px;margin:0 auto}
-.lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
-.demo-bar{background:var(--bg2);color:var(--sub);border-bottom:1px solid var(--line);font-size:var(--t-xs);line-height:24px;padding:10px max(5vw,24px);text-align:center}
-.demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
-.demo-bar a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding-block:12px}
-.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.btn:active{transform:scale(.98)}
-.btn.go{background:var(--acc);color:#fffdf9}
-.btn.go:hover{background:var(--acc-hover)}
-.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn.lite:hover{background:var(--raised)}
-.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.hero{padding-top:clamp(40px,6vw,80px)}
-.hero .in{display:grid;gap:var(--s5);align-items:center}
-@media(min-width:900px){.hero .in{grid-template-columns:1.05fr .95fr}}
-.kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
-.hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
-.facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
-.facts li{font-size:var(--t-xs);line-height:24px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
-.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:24px;padding:var(--s3)}
-.photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
-.photo span{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
-.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.tag{display:inline-block;font-size:var(--t-xs);font-weight:500;line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);margin-bottom:var(--s2)}
-.card h3{margin-bottom:var(--s1)}
-.card p{font-size:var(--t-s);color:var(--sub)}
-.card ul{margin:var(--s2) 0 0;padding-left:1.2em;font-size:var(--t-s);color:var(--sub);line-height:1.8}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:var(--s2)}
-.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
-.steps h3{font-size:var(--t-m)}
-.steps p{font-size:var(--t-s);color:var(--sub)}
-.person .in{display:grid;gap:var(--s4);align-items:center}
-@media(min-width:800px){.person .in{grid-template-columns:280px 1fr}}
-.person .photo{aspect-ratio:1}
-.person p+p{margin-top:var(--s2)}
-.note{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3)}
-.tablewrap{overflow-x:auto;border-radius:16px}
-.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:var(--t-s);font-variant-numeric:tabular-nums}
-.table th,.table td{text-align:left;padding:12px var(--s2);border-bottom:1px solid var(--line);line-height:24px}
-.table th{font-size:var(--t-xs);color:var(--muted);font-weight:500;background:var(--raised)}
-.table tr:last-child td{border-bottom:0}
-.table td{white-space:nowrap}
-.table td b{display:block;font-weight:500}
-.table td span{color:var(--sub);font-size:var(--t-xs)}
-@media(max-width:480px){.table th,.table td{padding:12px 10px}}
-.seat{font-size:var(--t-xs);font-weight:500;padding:2px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
-.seat.few{background:var(--acc-soft);color:var(--acc)}
-.small{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
-.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
-.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--muted);font-weight:400}
-.faq details[open] summary::after{content:"−"}
-.faq details p{color:var(--sub);font-size:var(--t-s);margin-top:var(--s1);max-width:40em}
-.visit .in{display:grid;gap:var(--s4)}
-@media(min-width:800px){.visit .in{grid-template-columns:1fr 1fr;align-items:center}}
-.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);font-size:var(--t-s)}
-.visit dt{color:var(--muted)}
-.visit dd{margin:0}
-.visit .row{margin-top:var(--s4)}
-.map{aspect-ratio:16/10}
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,244,236,.96);border-top:1px solid var(--line);display:flex;gap:10px}
-.mbar .btn{flex:1;min-height:44px;padding:0 var(--s1)}
-@media(min-width:880px){.mbar{display:none}}
-@media(max-width:879px){body{padding-bottom:72px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.nw{display:inline-block}
-
-.demo{position:relative;display:flex;flex-direction:column;gap:var(--s1)}
-.demo .thumb{display:block;width:calc(100% + 2*var(--s3));max-width:none;margin:calc(-1*var(--s4)) calc(-1*var(--s3)) var(--s2);aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:16px 16px 0 0;background:var(--line)}
-.demo .tag{align-self:flex-start;margin-bottom:0}
-.demo .where{color:var(--sub);font-size:var(--t-s)}
-.demo p:not(.where){font-size:var(--t-s);flex:1}
-.demo .btn{align-self:flex-start;margin-top:var(--s2)}
-.grid2{display:grid;gap:var(--s3)}
-@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-@media(min-width:1040px){.grid2{grid-template-columns:1fr 1fr 1fr}}
-.demo-note{margin:0;padding:var(--s3) max(5vw,24px);background:var(--bg2);color:var(--sub);font-size:var(--t-xs);line-height:22px}
-.demo-note .in{display:block}
+/* 作品示範總覽：12 個示範站，可以照類型篩選。店名都是虛構的。共用版面在 assets/page.css。 */
+.filters{display:none;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s4);padding:0;list-style:none}
+.js .filters{display:flex}
+.filters button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:var(--t-s);font-weight:500;line-height:24px;white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.filters button:hover{border-color:var(--acc)}
+.filters button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters small{font-size:var(--t-s);font-weight:400;margin-left:4px;font-variant-numeric:tabular-nums}
+.demo{padding:0;overflow:hidden}
+.demo .thumb{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
+.demo>*:not(.thumb){margin-left:var(--s3);margin-right:var(--s3)}
+.demo .tag{margin-top:var(--s3)}
+.demo .where{color:var(--ink);font-weight:500;margin-bottom:4px}
+.demo p a{color:var(--acc)}
+.demo .more{margin-bottom:var(--s2)}
+.demo[hidden]{display:none}
+.empty{margin-top:var(--s3);color:var(--sub)}
+.empty[hidden]{display:none}
+.status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{margin-top:var(--s4);padding-left:var(--s2);border-left:2px solid var(--line2);color:var(--sub);font-size:var(--t-s);line-height:1.75;max-width:40em}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <!-- site:nav -->
@@ -150,33 +66,53 @@ p{margin:0;text-wrap:pretty}
 <script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
 <!-- /site:nav -->
 
-<div class="demo-bar"><b>示範版</b>下面十二個示範都是按一下工作室做的範例，店名和內容都是虛構的。<a href="../">回按一下工作室</a></div>
-
-<header class="band" id="top"><div class="in">
-  <h1><span class="nw">小店和小教室的網站</span><span class="nw">可以長這樣</span></h1>
-  <p class="sub" style="margin-top:var(--s2);max-width:32em;color:var(--sub)">每一個都用手機打開看最準，因為你的客人大多也是用手機找到你。看到喜歡的樣子，跟我們說你在做什麼，我們照你的服務、課程和照片做一個。</p>
-</div></header>
-
-<section class="band alt" id="list"><div class="in">
-  <h2>十二個示範</h2>
-  <p class="lead">分兩種：只要讓人看懂、加 LINE 的一頁式網站，和多一張表單（報名、點餐、訂購、預約、訂房、出席回覆）、資料直接進試算表的版本。最後一個是給老闆自己看的儀表板，各店的數字放在同一個畫面。</p>
-  <div class="grid2">
-    <article class="card demo"><img class="thumb" src="art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋報名表</span><h3>小畫桌兒童美術教室</h3><p class="where">板橋，兒童美術</p><p>三個年齡班、上課時段表、體驗課報名表。另有<a href="art-class/app/">老闆手機版</a>，今天的報名和誰還沒付清，可以加到手機主畫面。</p><a class="btn lite" href="art-class/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="dance/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋報名表</span><h3>踮腳尖舞蹈教室</h3><p class="where">板橋，芭蕾、街舞、成人伸展</p><p>大人小孩都收，表單分開填上課的人和聯絡人。</p><a class="btn lite" href="dance/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="music/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站</span><h3>半拍音樂教室</h3><p class="where">樹林，鋼琴、烏克麗麗</p><p>不放表單，按鈕都導到 LINE 問時段。</p><a class="btn lite" href="music/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋點餐表單</span><h3>三樓小麵館</h3><p class="where">新莊，麵店外帶</p><p>選份數和取餐時間，單子直接進試算表，中午不用排隊。</p><a class="btn lite" href="food/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="beauty/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋預約表單</span><h3>指尖光美甲</h3><p class="where">板橋，一人美甲工作室</p><p>選項目、日子和時段，美甲師再用 LINE 確認。</p><a class="btn lite" href="beauty/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="bakery/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站</span><h3>轉角烤箱</h3><p class="where">土城，手作甜點</p><p>這週品項、三步驟 LINE 預訂、取貨時間。</p><a class="btn lite" href="bakery/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="flower/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站</span><h3>小葉子花店</h3><p class="where">新莊，花束、盆栽</p><p>說用途和顏色就能訂，做好先拍照確認。</p><a class="btn lite" href="flower/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="bnb/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋訂房詢問表</span><h3>山腰小屋民宿</h3><p class="where">三峽，三間房的小民宿</p><p>填日子、房型和人數，民宿主人回覆空房和房價。</p><a class="btn lite" href="bnb/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="wedding/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋出席回覆表</span><h3>阿哲 ＆ 小雨</h3><p class="where">婚禮邀請</p><p>時間地點一頁看完，賓客回覆人數和素食，自動整理成名單。</p><a class="btn lite" href="wedding/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="shop/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">一頁式網站＋訂購表單</span><h3>山霧小茶園</h3><p class="where">坪林，自家種的茶葉小店</p><p>選茶品和份數、宅配或取貨，訂單直接進試算表。</p><a class="btn lite" href="shop/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="brand/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">品牌形象官網＋預約賞屋表</span><h3>青簷建設</h3><p class="where">新北，小型住宅建設</p><p>滿版大圖和大字的形象風，看建案、預約賞屋。</p><a class="btn lite" href="brand/">打開示範</a></article>
-    <article class="card demo"><img class="thumb" src="dashboard/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">多門市儀表板</span><h3>抽屜裡生活雜貨</h3><p class="where">四間門市的生活雜貨店</p><p>各店今天的營業額、現金、庫存和關帳後的修改紀錄，一個畫面看完。數字都是假資料。</p><a class="btn lite" href="dashboard/">打開示範</a></article>
-  </div>
+<main>
+<section class="band" id="top"><div class="in">
+  <p class="kick">作品示範</p>
+  <h1><span class="nw">小店和小教室的網站，</span><span class="nw">可以長這樣</span></h1>
+  <p class="lead">用手機打開看最準，因為你的客人大多也是用手機找到你。看到喜歡的樣子，跟我說你在做什麼，我照你的服務、課程和照片做一個。</p>
 </div></section>
 
-<p class="demo-note"><span class="in">示範網站的店名、公司名、人名、課程、品項、建案、時段、數字都是虛構的，不是客戶作品。</span></p>
+<section class="band alt" id="list"><div class="in">
+  <div class="head">
+    <h2>12 個示範</h2>
+    <p class="lead">有只放介紹和 LINE 按鈕的一頁式網站，也有多一張表單（報名、點餐、訂購、預約、訂房、出席回覆）、資料直接進試算表的版本。最後一個是給老闆自己看的多門市儀表板。</p>
+  </div>
+  <ul class="filters" aria-label="照類型篩選">
+    <li><button type="button" data-f="all" aria-pressed="true">全部<small></small></button></li>
+    <li><button type="button" data-f="class" aria-pressed="false">課程教室<small></small></button></li>
+    <li><button type="button" data-f="shop" aria-pressed="false">吃的和小店<small></small></button></li>
+    <li><button type="button" data-f="book" aria-pressed="false">預約和住宿<small></small></button></li>
+    <li><button type="button" data-f="other" aria-pressed="false">其他<small></small></button></li>
+  </ul>
+  <p class="status" role="status" id="status"></p>
+  <div class="cards c3" id="demos">
+    <article class="card demo" data-cat="class"><img class="thumb" src="art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋報名表</span><h3>小畫桌兒童美術教室</h3><p class="where">板橋，兒童美術</p><p>三個年齡班、上課時段表、體驗課報名表。另有<a href="art-class/app/">老闆手機版</a>，今天的報名和誰還沒付清，可以加到手機主畫面。</p><a class="textlink more" href="art-class/">打開示範</a></article>
+    <article class="card demo" data-cat="class"><img class="thumb" src="dance/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋報名表</span><h3>踮腳尖舞蹈教室</h3><p class="where">板橋，芭蕾、街舞、成人伸展</p><p>大人小孩都收，表單分開填上課的人和聯絡人。</p><a class="textlink more" href="dance/">打開示範</a></article>
+    <article class="card demo" data-cat="class"><img class="thumb" src="music/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站</span><h3>半拍音樂教室</h3><p class="where">樹林，鋼琴、烏克麗麗</p><p>不放表單，按鈕都導到 LINE 問時段。</p><a class="textlink more" href="music/">打開示範</a></article>
+    <article class="card demo" data-cat="shop"><img class="thumb" src="food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋點餐表單</span><h3>三樓小麵館</h3><p class="where">新莊，麵店外帶</p><p>選份數和取餐時間，單子直接進試算表，中午不用排隊。</p><a class="textlink more" href="food/">打開示範</a></article>
+    <article class="card demo" data-cat="book"><img class="thumb" src="beauty/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋預約表單</span><h3>指尖光美甲</h3><p class="where">板橋，一人美甲工作室</p><p>選項目、日子和時段，美甲師再用 LINE 確認。</p><a class="textlink more" href="beauty/">打開示範</a></article>
+    <article class="card demo" data-cat="shop"><img class="thumb" src="bakery/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站</span><h3>轉角烤箱</h3><p class="where">土城，手作甜點</p><p>這週品項、三步驟 LINE 預訂、取貨時間。</p><a class="textlink more" href="bakery/">打開示範</a></article>
+    <article class="card demo" data-cat="shop"><img class="thumb" src="flower/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站</span><h3>小葉子花店</h3><p class="where">新莊，花束、盆栽</p><p>說用途和顏色就能訂，做好先拍照確認。</p><a class="textlink more" href="flower/">打開示範</a></article>
+    <article class="card demo" data-cat="book"><img class="thumb" src="bnb/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋訂房詢問表</span><h3>山腰小屋民宿</h3><p class="where">三峽，三間房的小民宿</p><p>填日子、房型和人數，民宿主人回覆空房和房價。</p><a class="textlink more" href="bnb/">打開示範</a></article>
+    <article class="card demo" data-cat="other"><img class="thumb" src="wedding/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋出席回覆表</span><h3>阿哲 ＆ 小雨</h3><p class="where">婚禮邀請</p><p>時間地點一頁看完，賓客回覆人數和素食，自動整理成名單。</p><a class="textlink more" href="wedding/">打開示範</a></article>
+    <article class="card demo" data-cat="shop"><img class="thumb" src="shop/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜一頁式網站＋訂購表單</span><h3>山霧小茶園</h3><p class="where">坪林，自家種的茶葉小店</p><p>選茶品和份數、宅配或取貨，訂單直接進試算表。</p><a class="textlink more" href="shop/">打開示範</a></article>
+    <article class="card demo" data-cat="other"><img class="thumb" src="brand/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜品牌形象官網＋預約賞屋表</span><h3>青簷建設</h3><p class="where">新北，小型住宅建設</p><p>滿版大圖和大字的形象風，看建案、預約賞屋。</p><a class="textlink more" href="brand/">打開示範</a></article>
+    <article class="card demo" data-cat="other"><img class="thumb" src="dashboard/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="tag">示範｜多門市儀表板</span><h3>抽屜裡生活雜貨</h3><p class="where">四間門市的生活雜貨店</p><p>各店今天的營業額、現金、庫存和關帳後的修改紀錄，一個畫面看完。數字都是假資料。</p><a class="textlink more" href="dashboard/">打開示範</a></article>
+  </div>
+  <p class="empty" id="empty" hidden>這一類還沒有示範。<button type="button" class="textlink" data-f="all" style="background:none;border:0;padding:0;font:inherit;cursor:pointer">看全部</button></p>
+  <p class="note">示範網站的店名、公司名、人名、課程、品項、建案、時段、數字都是虛構的，不是客戶作品。</p>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2>想要一個像這樣的？</h2>
+  <p>說說你在做什麼、想讓客人在網站上做什麼，我看過再跟你聊。網站製作另外報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
+  <div class="row">
+    <a class="btn go" href="../questionnaire/">先說說你的需求</a>
+    <a class="btn line" href="../services/#website">看網站服務</a>
+  </div>
+</div></section>
+</main>
 
 <!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
@@ -199,5 +135,29 @@ p{margin:0;text-wrap:pretty}
 </div></footer>
 <!-- /site:foot -->
 
+<script>
+{
+  // 照類型篩選：點一個分類，只留那一類的卡片。程式沒跑時，篩選鈕不出現，全部卡片照樣看得到。
+  const cards = [...document.querySelectorAll('#demos .demo')];
+  const btns = [...document.querySelectorAll('.filters button')];
+  const empty = document.getElementById('empty');
+  const status = document.getElementById('status');
+  btns.forEach(b => {
+    const n = b.dataset.f === 'all' ? cards.length : cards.filter(c => c.dataset.cat === b.dataset.f).length;
+    b.querySelector('small').textContent = n;
+  });
+  function show(f) {
+    let n = 0;
+    cards.forEach(c => { const on = f === 'all' || c.dataset.cat === f; c.hidden = !on; if (on) n++; });
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    empty.hidden = n > 0;
+    status.textContent = '顯示 ' + n + ' 個示範';
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (b) show(b.dataset.f);
+  });
+}
+</script>
 </body>
 </html>
