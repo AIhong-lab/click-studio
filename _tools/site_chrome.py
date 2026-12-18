@@ -33,12 +33,18 @@ PAGES = [
     ("services/index.html", "services", "full"),
     ("demo/index.html", "demo", "full"),
     ("blog/index.html", "blog", "full"),
-    ("blog/google-form-registration/index.html", "blog", "full"),
-    ("blog/_template.html", "blog", "full"),   # 範本：複製到 blog/文章網址/index.html 用，深度照兩層算
     ("books/index.html", "books", "full"),
     ("questionnaire/index.html", "questionnaire", "focus"),
 ]
+# 每篇文章 blog/英文短名/index.html 由 _tools/build_blog.py 產生，這裡自動找，不用一篇一篇加。
 # ─────────────────────────────────────────────
+
+def all_pages():
+    pages = list(PAGES)
+    for f in sorted((ROOT / "blog").glob("*/index.html")):
+        if not f.parent.name.startswith("_"):
+            pages.append((f.relative_to(ROOT).as_posix(), "blog", "full"))
+    return pages
 
 def href(prefix, path, section):
     if path.startswith("#"):
@@ -90,21 +96,28 @@ def foot_html(prefix, section):
 </div></footer>
 <!-- /site:foot -->'''
 
+def apply(rel, section, layout):
+    """把導覽和頁尾寫進一頁；缺標記就回傳 False。"""
+    f = ROOT / rel
+    prefix = "../" * rel.count("/")
+    s = f.read_text(encoding="utf-8")
+    ok = True
+    for tag, new in (("nav", nav_html(prefix, section, layout)), ("foot", foot_html(prefix, section))):
+        pat = re.compile(r"<!-- site:%s -->.*?<!-- /site:%s -->" % (tag, tag), re.S)
+        if not pat.search(s):
+            print(f"缺少標記 site:{tag}：{rel}"); ok = False; continue
+        s = pat.sub(lambda m: new, s, count=1)
+    f.write_text(s, encoding="utf-8")
+    return ok
+
 def main():
     bad = 0
-    for rel, section, layout in PAGES:
-        f = ROOT / rel
-        depth = 2 if rel == "blog/_template.html" else rel.count("/")
-        prefix = "../" * depth
-        s = f.read_text(encoding="utf-8")
-        for tag, new in (("nav", nav_html(prefix, section, layout)), ("foot", foot_html(prefix, section))):
-            pat = re.compile(r"<!-- site:%s -->.*?<!-- /site:%s -->" % (tag, tag), re.S)
-            if not pat.search(s):
-                print(f"缺少標記 site:{tag}：{rel}"); bad += 1; continue
-            s = pat.sub(lambda m: new, s, count=1)
-        f.write_text(s, encoding="utf-8")
-        print("更新", rel)
-    sys.exit(1 if bad else 0)
+    for rel, section, layout in all_pages():
+        if apply(rel, section, layout):
+            print("更新", rel)
+        else:
+            bad += 1
+    return bad
 
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

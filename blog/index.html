@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 第一篇文章還是草稿，整個網誌區先不讓搜尋收錄。第一篇正式上線那天，拿掉這行並把網址加進 sitemap.xml。 -->
+<!-- 這頁由 _tools/build_blog.py 產生。要改內容請改 _content/ 裡的檔案，再重跑那支程式。 -->
 <meta name="robots" content="noindex">
 <title>文章｜按一下工作室</title>
 <meta name="description" content="報名、收款、對帳，一篇回答一個問題。步驟都來自瑞爸自己做過的系統和書。">
@@ -22,9 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=2">
-<link rel="stylesheet" href="../assets/blog.css?v=3">
+<link rel="stylesheet" href="../assets/blog.css?v=4">
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <!-- site:nav -->
 <header class="sitebar"><nav class="sb-in" aria-label="主選單">
   <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
@@ -55,19 +56,31 @@
   <p>一本書一個系列，一篇回答一個問題。步驟都來自瑞爸自己做過的系統和書。</p>
 </div></header>
 
-<div class="in">
-  <!-- 一本書＝一個系列（Rick 12/18）。每個系列一段，id 用書的英文短名；還沒有文章的書先不放段落，有第一篇再加。 -->
-  <section class="blk" id="kanjiuhuizuo" aria-labelledby="kanjiuhuizuo-h">
+<div class="in blk">
+  <ul class="filters" aria-label="照分類篩選">
+    <li><button type="button" data-f="all" aria-pressed="true">全部<small>1</small></button></li>
+    <li><button type="button" data-f="signup" aria-pressed="false">報名<small>1</small></button></li>
+    <li><button type="button" data-f="pay" aria-pressed="false">收款<small>0</small></button></li>
+    <li><button type="button" data-f="ledger" aria-pressed="false">對帳<small>0</small></button></li>
+    <li><button type="button" data-f="dash" aria-pressed="false">儀表板<small>0</small></button></li>
+    <li><button type="button" data-f="web" aria-pressed="false">網站<small>0</small></button></li>
+    <li><button type="button" data-f="line" aria-pressed="false">LINE<small>0</small></button></li>
+  </ul>
+  <p class="sr" role="status" id="status"></p>
+  <section class="series" id="kanjiuhuizuo" aria-labelledby="kanjiuhuizuo-h">
     <h2 id="kanjiuhuizuo-h">《看就會做》系列</h2>
-    <p>出自《看就會做》，寫給第一次自己做報名表、收款表的才藝課老師和小店家。電子書準備中。</p>
+    <p class="lead">出自《看就會做》，寫給第一次自己做報名表、收款表的才藝課老師和小店家。電子書準備中。</p>
     <ul class="posts">
-      <li><a class="post" href="google-form-registration/">
-        <span class="tag draft">草稿</span>
-        <h3>才藝課報名表怎麼做？用 Google 表單一步一步建</h3>
-        <p>開一份表單、設好題目、連到試算表就能收報名。</p>
-      </a></li>
+      <li class="postitem" data-cat="signup"><a class="post" href="google-form-registration/"><span class="tag">報名</span> <span class="tag draft">草稿</span><h3>才藝課報名表怎麼做？用 Google 表單一步一步建</h3><p>開一份 Google 表單，設好題目和必填，把回覆連到試算表，報名資料就會一列一列自動進來。</p><span class="mins">約 2 分鐘讀完</span></a></li>
     </ul>
   </section>
+  <div class="empty" id="empty" hidden><p>這個分類還沒有文章。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
+
+  <div class="cta">
+    <h2 class="h3like">不想自己做？</h2>
+    <p>把報名、收款、對帳交給按一下工作室，整理成你看得懂的系統。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
+    <div class="row"><a class="btn go" href="../questionnaire/">先說說你的需求</a></div>
+  </div>
 </div>
 </main>
 
@@ -91,5 +104,27 @@
   <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
 </div></footer>
 <!-- /site:foot -->
+<script>
+{
+  // 照分類篩選：點一個分類只留那一類的文章；整段系列都沒有就把那段藏起來。程式沒跑時篩選鈕不出現，文章全部看得到。
+  const items = [...document.querySelectorAll('.postitem')];
+  const sections = [...document.querySelectorAll('section.series')];
+  const btns = [...document.querySelectorAll('.filters button')];
+  const empty = document.getElementById('empty');
+  const status = document.getElementById('status');
+  function show(f) {
+    let n = 0;
+    items.forEach(li => { const on = f === 'all' || li.dataset.cat === f; li.hidden = !on; if (on) n++; });
+    sections.forEach(s => { s.hidden = !s.querySelector('.postitem:not([hidden])'); });
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    empty.hidden = n > 0;
+    status.textContent = '顯示 ' + n + ' 篇文章';
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (b) show(b.dataset.f);
+  });
+}
+</script>
 </body>
 </html>

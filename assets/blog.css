@@ -1,5 +1,6 @@
 /* 網誌區（文章、書）共用樣式：沿用首頁的暖紙色和青綠強調色，主視覺 logo 不換。
-   照 AI 網站破綻 10 點：標題 text-wrap:balance 不留孤字、小字至少 14px 且用 --sub 深色、
+   文章頁和列表頁由 _tools/build_blog.py 產生。
+   照 AI 網站破綻 10 點：標題 text-wrap:balance 不留孤字、小字至少 16px 且用 --sub 深色、
    沒有跳動數字、只用一組強調色、狀態都有文字標示、手機不左右滑、按鈕不折行且至少 48px 高、
    圖片和截圖位預留尺寸。 */
 :root{
@@ -13,7 +14,7 @@
   --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
   --warn:#8a4b00;--warn-soft:#fbeedd;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;
-  --t-xs:16px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --t-xs:16px;--t-s:16px;--t-m:17px;--t-l:20px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;min-width:0}
@@ -23,12 +24,15 @@ a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.25;letter-spacing:-.01em}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.35}
-h3{font-size:var(--t-l);line-height:1.5}
+h1{font-size:28px;line-height:1.35;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.4}
+h3,.h3like{font-size:var(--t-l);line-height:1.5}
+@media(min-width:768px){h1{font-size:40px;line-height:1.3}h2{font-size:32px;line-height:1.35}h3,.h3like{font-size:22px}}
 p{margin:0;text-wrap:pretty}
-.in{max-width:1120px;margin:0 auto;padding:0 max(5vw,24px)}
-.narrow{max-width:768px}
+.in{max-width:1200px;margin:0 auto;padding:0 max(5vw,24px)}
+/* 文章內文一行最寬 680px */
+.narrow{max-width:calc(680px + 2 * max(5vw,24px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 按鈕：和首頁同一組 */
 .btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
@@ -59,7 +63,45 @@ p{margin:0;text-wrap:pretty}
 .post p{color:var(--sub);font-size:var(--t-s);line-height:1.7}
 .empty{color:var(--sub);font-size:var(--t-s);margin-top:var(--s2);padding:20px;border:1px dashed var(--line2);border-radius:12px;background:var(--card)}
 
+/* 列表頁：分類篩選（程式沒跑時不出現，文章全部看得到）、系列分段 */
+.filters{display:none;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s2);padding:0;list-style:none}
+.js .filters{display:flex}
+.filters button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:var(--t-s);font-weight:500;line-height:24px;white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.filters button:hover{border-color:var(--acc)}
+.filters button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters small{font-size:var(--t-s);font-weight:400;margin-left:4px;font-variant-numeric:tabular-nums}
+.series{padding-top:var(--s4)}
+.series .lead{color:var(--sub);margin-top:6px;font-size:var(--t-s);max-width:40em}
+.post .mins{display:block;margin-top:12px;font-size:var(--t-xs);color:var(--sub)}
+button.btn{font:inherit;font-size:var(--t-s);font-weight:500;cursor:pointer}
+.empty .row{margin-top:12px}
+
 /* 文章頁 */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.blk>h1{margin-top:12px}
+.meta .dot{margin:0 8px}
+article p{margin-top:12px}
+article ul,article ol:not(.steps){padding-left:24px;margin:12px 0 0}
+.pic{margin:12px 0 0}
+.pic img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.pic figcaption{font-size:var(--t-xs);color:var(--sub);margin-top:6px}
+.textlink{display:inline-flex;align-items:center;min-height:48px;font-weight:500;font-size:var(--t-s)}
+.related{margin-top:var(--s5)}
+.related h2{font-size:var(--t-l);margin-bottom:12px}
+.democard{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--ink);text-decoration:none;transition:border-color .15s var(--ease)}
+.democard:hover{border-color:var(--acc)}
+.democard b{font-size:var(--t-l);line-height:1.5}
+.democard .tag{justify-self:start}
+.democard .where{color:var(--sub);font-size:var(--t-s)}
+.democard .more{color:var(--acc);font-weight:500;font-size:var(--t-s)}
+.fine{font-size:var(--t-xs);color:var(--sub);margin-top:8px}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:var(--s5)}
+.pn{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--ink);text-decoration:none;min-height:48px}
+a.pn:hover{border-color:var(--acc)}
+.pn span{display:block;font-size:var(--t-xs);color:var(--sub)}
+.pn p{font-weight:500;line-height:1.6;margin-top:4px}
+.pn.none p{color:var(--sub);font-weight:400}
+.pn.next{text-align:right;grid-column:2}
 .meta{font-size:var(--t-s);color:var(--sub);margin-top:var(--s2)}
 .answer{background:var(--acc-soft);border-radius:12px;padding:20px;margin:var(--s4) 0}
 .answer b{display:block;color:var(--acc);font-size:var(--t-s);margin-bottom:4px}
@@ -96,6 +138,8 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 
 @media(max-width:600px){
   .btn{width:100%}nav .btn{width:auto}
+  .prevnext{grid-template-columns:1fr}
+  .pn.next{text-align:left;grid-column:auto}
   .bookcard{grid-template-columns:72px minmax(0,1fr)}
   .head{padding:40px 0 32px}
 }
@@ -105,3 +149,4 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 }
 /* 頁尾改用全站共用的 site.css，這裡只留文章頁和頁尾之間的距離 */
 .sitefoot{margin-top:var(--s6)}
+.bookcard .h3like{margin-top:8px}
