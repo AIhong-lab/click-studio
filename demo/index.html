@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
 /* 示範作品總覽：列出所有示範站，店名都是虛構的 */
 :root{--acc:#a8492a;--acc-hover:#8f3d22;--acc-soft:#f5e3d9}
@@ -27,7 +27,7 @@
   --line:rgba(34,28,21,.10);--line2:rgba(34,28,21,.18);
   --ok:#2f6b4f;--ok-soft:#e1ece4;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;
-  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --t-xs:16px;--t-s:16px;--t-m:18px;--t-l:20px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;min-width:0}
@@ -44,9 +44,9 @@ p{margin:0;text-wrap:pretty}
 .alt{background:var(--bg2)}
 .in{max-width:1080px;margin:0 auto}
 .lead{color:var(--sub);max-width:32em;margin-bottom:var(--s5)}
-.demo-bar{background:#221c15;color:#efe7da;font-size:var(--t-xs);line-height:20px;padding:10px max(5vw,24px);text-align:center}
+.demo-bar{background:var(--bg2);color:var(--sub);border-bottom:1px solid var(--line);font-size:var(--t-xs);line-height:24px;padding:10px max(5vw,24px);text-align:center}
 .demo-bar b{font-weight:500;color:#fffdf9;background:var(--acc);border-radius:4px;padding:1px 8px;margin-right:6px}
-.demo-bar a{color:#fffdf9;text-underline-offset:3px}
+.demo-bar a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding-block:12px}
 .btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn.go{background:var(--acc);color:#fffdf9}
@@ -60,8 +60,8 @@ p{margin:0;text-wrap:pretty}
 .kicker{font-size:var(--t-s);color:var(--acc);font-weight:500;margin-bottom:var(--s2)}
 .hero .sub{color:var(--sub);margin:var(--s3) 0 var(--s4);max-width:28em}
 .facts{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
-.facts li{font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
-.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:20px;padding:var(--s3)}
+.facts li{font-size:var(--t-xs);line-height:24px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.photo{aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:var(--t-xs);line-height:24px;padding:var(--s3)}
 .photo svg{width:min(78%,360px);height:auto;margin-bottom:var(--s2)}
 .photo span{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
@@ -131,7 +131,7 @@ p{margin:0;text-wrap:pretty}
   <a class="sb-logo" href="../"><img src="../logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
   <div class="sb-right">
     <ul class="sb-links">
-      <li><a href="../#services">服務</a></li>
+      <li><a href="../services/">服務</a></li>
       <li><a href="../demo/" aria-current="page">作品示範</a></li>
       <li><a href="../blog/">文章</a></li>
       <li><a href="../books/">書</a></li>
@@ -139,7 +139,7 @@ p{margin:0;text-wrap:pretty}
     <a class="sb-cta" href="../questionnaire/">先說說你的需求</a>
     <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
       <div class="sb-panel"><ul>
-        <li><a href="../#services">服務</a></li>
+        <li><a href="../services/">服務</a></li>
         <li><a href="../demo/" aria-current="page">作品示範</a></li>
         <li><a href="../blog/">文章</a></li>
         <li><a href="../books/">書</a></li>
@@ -183,7 +183,7 @@ p{margin:0;text-wrap:pretty}
   <div class="sf-cols">
     <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
     <div><h2>看看</h2><ul>
-          <li><a href="../#services">服務</a></li>
+          <li><a href="../services/">服務</a></li>
           <li><a href="../demo/">作品示範</a></li>
           <li><a href="../blog/">文章</a></li>
           <li><a href="../books/">書</a></li>

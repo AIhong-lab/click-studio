@@ -2,45 +2,46 @@
    12/18 Rick 定「官網概念」（規劃文件第 1 步）。每一頁都用這一份，改這裡全站一起換。
    導覽和頁尾的 HTML 由 _tools/site_chrome.py 寫進每一頁（標記 site:nav / site:foot 之間），
    要換按鈕字、加減選單項目，改那支程式最上面的設定再跑一次。
-   這裡的顏色用自己的 --sc- 變數，不吃各頁自己的配色，示範總覽頁換色也不會影響導覽。 */
+   這裡的顏色用自己的 --sc- 變數，不吃各頁自己的配色，示範總覽頁換色也不會影響導覽。
+   12/18 第 2 步（Rick 第 5 題選 A）：導覽和頁尾改成米白淺色，最小字 16px。 */
 :root{
-  --sc-bg:#161513;--sc-bg0:#12110f;--sc-raised:#262421;
-  --sc-on:#efe9de;--sc-on2:#c9c2b6;--sc-on3:#a39c90;--sc-line:rgba(239,233,222,.14);
-  --sc-brand:#17a6aa;--sc-brand-h:#3fc1c4;--sc-cta-ink:#0d1414;
+  --sc-bg:#fdfbf7;--sc-bg0:#efe9df;--sc-raised:#efe9df;
+  --sc-on:#1f1b16;--sc-on2:#4a423a;--sc-on3:#5e554a;--sc-line:rgba(31,27,22,.14);
+  --sc-brand:#0c6f72;--sc-brand-h:#0a5d60;--sc-cta-ink:#fff;--sc-focus:#0c6f72;
   --sc-ease:cubic-bezier(.22,1,.36,1);
 }
 html{scroll-padding-top:80px}
 
 /* ── 導覽列 ── */
-.sitebar{position:sticky;top:0;z-index:50;background:var(--sc-bg);color:var(--sc-on);border-bottom:1px solid var(--sc-line);font-family:inherit}
+.sitebar{position:sticky;top:0;z-index:50;background:rgba(253,251,247,.96);color:var(--sc-on);border-bottom:1px solid var(--sc-line);font-family:inherit;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sitebar *{box-sizing:border-box}
-.sitebar .sb-in{position:relative;max-width:1120px;margin:0 auto;padding:0 max(5vw,20px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sitebar .sb-in{position:relative;max-width:1200px;margin:0 auto;padding:0 max(5vw,20px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sb-logo{display:flex;align-items:center;gap:10px;color:var(--sc-on);text-decoration:none;font-weight:500;font-size:18px;line-height:1;white-space:nowrap;min-height:48px}
 .sb-logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}
 .sb-right{display:flex;align-items:center;gap:8px}
 .sb-links{display:none;list-style:none;margin:0;padding:0;gap:4px}
 .sb-links a,.sb-back{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:var(--sc-on2);text-decoration:none;font-size:16px;line-height:20px;font-weight:500;white-space:nowrap;transition:color .15s var(--sc-ease)}
 .sb-links a:hover,.sb-back:hover{color:var(--sc-on)}
-.sb-links a[aria-current]{color:var(--sc-on);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
-.sb-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--sc-brand);color:var(--sc-cta-ink);font-size:15px;line-height:20px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--sc-ease)}
+.sb-links a[aria-current]{color:var(--sc-brand);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.sb-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:var(--sc-brand);color:var(--sc-cta-ink);font-size:16px;line-height:20px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s var(--sc-ease)}
 .sb-cta:hover{background:var(--sc-brand-h)}
-.sb-cta[aria-current]{background:transparent;color:var(--sc-on);box-shadow:inset 0 0 0 1px var(--sc-line)}
+.sb-cta[aria-current]{background:transparent;color:var(--sc-brand);box-shadow:inset 0 0 0 1px var(--sc-brand)}
 /* 手機選單：HTML 內建的展開元件，不靠程式也能開關 */
 .sitebar .sb-menu{position:static;border:0;margin:0;padding:0}
-.sb-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;padding:0 10px;border-radius:10px;color:var(--sc-on);cursor:pointer;font-size:15px;font-weight:500;border:1px solid var(--sc-line)}
+.sb-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;padding:0 10px;border-radius:10px;color:var(--sc-on);cursor:pointer;font-size:16px;font-weight:500;border:1px solid var(--sc-line)}
 .sb-menu>summary::-webkit-details-marker{display:none}
 .sitebar .sb-menu>summary::after{content:none;display:none}
 .sitebar .sb-menu>summary{justify-content:center;line-height:20px;background:transparent}
 .sb-menu>summary svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .sb-menu[open]>summary{background:var(--sc-raised)}
 .sitebar .sb-menu>summary:hover{color:var(--sc-on);background:var(--sc-raised)}
-.sb-panel{position:absolute;left:0;right:0;top:64px;background:var(--sc-bg);border-bottom:1px solid var(--sc-line);padding:8px max(5vw,20px) 16px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
-.sb-panel ul{list-style:none;margin:0 auto;padding:0;max-width:1120px}
+.sb-panel{position:absolute;left:0;right:0;top:64px;background:var(--sc-bg);border-bottom:1px solid var(--sc-line);padding:8px max(5vw,20px) 16px;box-shadow:0 12px 24px rgba(31,27,22,.10)}
+.sb-panel ul{list-style:none;margin:0 auto;padding:0;max-width:1200px}
 .sb-panel li+li{border-top:1px solid var(--sc-line)}
 .sb-panel a{display:flex;align-items:center;min-height:52px;color:var(--sc-on);text-decoration:none;font-size:17px;font-weight:500}
-.sb-panel a[aria-current]{color:var(--sc-brand-h)}
-.sb-panel a[aria-current]::after{content:"目前這頁";margin-left:auto;font-size:14px;color:var(--sc-on3);font-weight:400}
-.sitebar :focus-visible,.sitefoot :focus-visible{outline:2px solid var(--sc-brand-h);outline-offset:3px;border-radius:6px}
+.sb-panel a[aria-current]{color:var(--sc-brand)}
+.sb-panel a[aria-current]::after{content:"目前這頁";margin-left:auto;font-size:16px;color:var(--sc-on3);font-weight:400}
+.sitebar :focus-visible,.sitefoot :focus-visible{outline:2px solid var(--sc-focus);outline-offset:3px;border-radius:6px}
 @media(min-width:900px){
   .sb-links{display:flex}
   .sb-menu{display:none}
@@ -53,13 +54,13 @@ html{scroll-padding-top:80px}
 }
 
 /* ── 頁尾 ── */
-.sitefoot{background:var(--sc-bg0);color:var(--sc-on3);font-size:15px;line-height:24px;font-family:inherit}
+.sitefoot{background:var(--sc-bg0);color:var(--sc-on3);border-top:1px solid var(--sc-line);font-size:16px;line-height:26px;font-family:inherit}
 .sitefoot *{box-sizing:border-box}
-.sitefoot .sf-in{max-width:1120px;margin:0 auto;padding:40px max(5vw,20px) 32px;display:grid;gap:32px}
+.sitefoot .sf-in{max-width:1200px;margin:0 auto;padding:40px max(5vw,20px) 32px;display:grid;gap:32px}
 .sitefoot .sf-cols{display:grid;gap:24px;grid-template-columns:1fr 1fr}
-.sitefoot h2{letter-spacing:0;text-wrap:wrap;margin:0 0 4px;font-size:15px;line-height:24px;font-weight:700;color:var(--sc-on)}
+.sitefoot h2{letter-spacing:0;text-wrap:wrap;margin:0 0 4px;font-size:16px;line-height:26px;font-weight:700;color:var(--sc-on)}
 .sitefoot ul{list-style:none;margin:0;padding:0}
-.sitefoot a{display:inline-flex;align-items:center;min-height:44px;color:var(--sc-on2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--sc-line);transition:color .15s var(--sc-ease)}
+.sitefoot a{display:inline-flex;align-items:center;min-height:48px;color:var(--sc-on2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(31,27,22,.3);transition:color .15s var(--sc-ease)}
 .sitefoot a:hover{color:var(--sc-on);text-decoration-color:currentColor}
 .sitefoot .sf-note{margin:0;padding-top:24px;border-top:1px solid var(--sc-line);display:grid;gap:4px}
 .sitefoot .sf-note p{margin:0}

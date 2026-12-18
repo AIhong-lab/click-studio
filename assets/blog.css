@@ -13,7 +13,7 @@
   --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
   --warn:#8a4b00;--warn-soft:#fbeedd;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;
-  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
+  --t-xs:16px;--t-s:16px;--t-m:18px;--t-l:20px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;min-width:0}
@@ -21,7 +21,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-nav :focus-visible,footer :focus-visible,.cta :focus-visible{outline-color:var(--brand)}
+
 h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.25;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.35}
@@ -42,7 +42,7 @@ p{margin:0;text-wrap:pretty}
 
 /* 草稿提示條：文字寫明「草稿」，不只靠顏色 */
 .draftbar{background:var(--warn-soft);color:var(--warn);font-size:var(--t-xs);line-height:1.7;padding:10px 0;border-bottom:1px solid var(--line)}
-.tag{display:inline-block;font-size:var(--t-xs);line-height:20px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-weight:500}
+.tag{display:inline-block;font-size:var(--t-xs);line-height:24px;padding:2px 10px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-weight:500}
 .tag.draft{background:var(--warn-soft);color:var(--warn)}
 
 /* 列表頁、書頁開頭 */
@@ -86,12 +86,12 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .bookcard .serieslist li+li{margin-top:4px}
 .cover{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,var(--acc),var(--brand));color:#fffdf9;font-weight:700;font-size:var(--t-xs);line-height:1.4;padding:10px;display:flex;align-items:flex-end}
 .bookcard p{color:var(--sub);font-size:var(--t-s)}
-.cta{background:var(--d1);color:var(--on);border-radius:12px;padding:var(--s3);margin-top:var(--s3)}
-.cta p{color:var(--on2);font-size:var(--t-s);margin-top:6px}
-.cta .btn.go{background:var(--brand);color:#0d1414}
-.cta .btn.go:hover{background:var(--brand-hover)}
-.cta .btn.lite{color:var(--on);border-color:rgba(239,233,222,.3)}
-.cta .btn.lite:hover{background:var(--d3)}
+.cta{background:var(--acc-soft);color:var(--ink);border:1px solid rgba(12,111,114,.2);border-radius:14px;padding:var(--s3);margin-top:var(--s3)}
+.cta p{color:var(--sub);font-size:var(--t-s);margin-top:6px}
+.cta .btn.go{background:var(--acc);color:#fff}
+.cta .btn.go:hover{background:var(--acc-hover)}
+.cta .btn.lite{color:var(--acc);border-color:var(--acc)}
+.cta .btn.lite:hover{background:var(--card)}
 
 
 @media(max-width:600px){

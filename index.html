@@ -2,256 +2,60 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>按一下工作室｜影響收入的工作，整理成會自己跑的系統</title>
-<meta name="description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
+<meta name="description" content="寫給一人公司和小店家：把每天要處理的營運工作，做成你看得懂的網站和儀表板。">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://aihong-lab.github.io/click-studio/">
 <meta property="og:title" content="按一下工作室｜影響收入的工作，整理成會自己跑的系統">
-<meta property="og:description" content="報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。">
+<meta property="og:description" content="寫給一人公司和小店家：把每天要處理的營運工作，做成你看得懂的網站和儀表板。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=2">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/page.css?v=1">
 <style>
-/* 12/11 v5：去 AI 味精修版
-   設計參考：unslop by Damir Sokolovsky（@heydamir），CC BY 4.0，https://github.com/heydamir/unslop
-   只借原則，沒有用它的程式：一組暖紙色中性色、一個強調色（鼠尾草深綠）、字重 400/500/700、
-   4px 間距格、卡片不浮起、不跑馬燈、不旋轉貼紙，唯一的亮點是開頭那張會自己翻成「已付」的試算表。
-   12/14 改版：主視覺換成青綠圓底手指「按一下」logo，強調色改成 logo 的青綠。 */
-:root{
-  color-scheme:light;
-  /* 亮色：暖紙 */
-  --bg:#f7f4ee;--bg2:#efe9df;--card:#fdfbf7;--raised:#efe9df;
-  --ink:#1f1b16;--sub:#5e554a;--muted:#6b6257;
-  --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.18);
-  /* 強調色只有一個 */
-  --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
-  --brand:#17a6aa;--brand-hover:#3fc1c4;
-  /* 暗色：同一組暖色調 */
-  --d0:#12110f;--d1:#161513;--d3:#262421;
-  --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
-  --acc-on-dark:#17a6aa;
-  /* 語意色：只用在「未付」 */
-  --neg:#9c2f22;--neg-soft:#f4e2dc;--neg-on-dark:#e8a398;
-  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
-  --t-xs:14px;--t-s:16px;--t-m:18px;--t-l:20px;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.on-dark :focus-visible,nav :focus-visible,footer :focus-visible,.own :focus-visible{outline-color:var(--acc-on-dark)}
-.band{padding-block:clamp(64px,8vw,112px);padding-left:max(5vw,24px);padding-right:max(5vw,24px)}
-.in{max-width:1120px;margin:0 auto}
-h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.15;letter-spacing:-.02em}
+/* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:1024px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.hero .mark{display:block;width:clamp(80px,10vw,104px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s3);box-shadow:0 0 0 6px rgba(23,166,170,.16)}
 .hero h1{margin-bottom:var(--s3)}
 .hero h1 span{white-space:nowrap}
-@media(max-width:400px){.hero h1{font-size:min(40px,8.4vw)}}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.3;letter-spacing:-.01em}
-h3{font-size:var(--t-l);line-height:1.5}
-p{margin:0;text-wrap:pretty}
-.ic svg,.ticks svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-/* 按鈕：一種主要樣式、一種次要樣式；hover 只換顏色，按下微縮 */
-.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:10px;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
-.btn:active{transform:scale(.98)}
-.btn .ar{font-size:var(--t-m);line-height:1}
-.btn.go,.btn.dark{background:var(--acc);color:#fffdf9}
-.btn.go:hover,.btn.dark:hover{background:var(--acc-hover)}
-.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn.lite:hover{background:var(--raised)}
-.on-dark .btn.go,nav .btn.go{background:var(--brand);color:#0d1414}
-.on-dark .btn.go:hover,nav .btn.go:hover{background:var(--brand-hover)}
-.on-dark .btn.lite{color:var(--on);border-color:var(--on-line)}
-.on-dark .btn.lite:hover{background:var(--d3)}
-.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.textlink{display:inline-block;margin-top:6px;padding-block:10px;font-size:var(--t-s);line-height:24px;color:var(--sub);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line2);transition:color .15s var(--ease)}
-.textlink:hover{color:var(--ink)}
-/* 導覽列 */
-/* 主視覺：青綠圓底手指「按一下」 */
-.hero .mark{display:block;width:clamp(88px,12vw,120px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s4);box-shadow:0 0 0 6px rgba(23,166,170,.18)}
-/* 開頭 */
-.hero{background:var(--d1);color:var(--on);padding-top:clamp(48px,7vw,96px)}
-.hero .in{display:grid;gap:var(--s8);align-items:center}
-@media(min-width:960px){.hero .in{grid-template-columns:1.1fr .9fr}.hero h1{font-size:min(56px,4.4vw)}}
-.hero h1 em{font-style:normal;color:var(--acc-on-dark)}
-.hero .annoy{list-style:none;margin:var(--s3) 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
-.hero .annoy li{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);line-height:20px;padding:6px 12px;border:1px solid var(--on-line);border-radius:6px;color:var(--on2)}
-.hero .annoy li::before{content:"";width:12px;height:12px;flex:none;background:var(--on3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero .sub{font-size:var(--t-l);line-height:1.6;color:var(--on);margin:0 0 var(--s1);max-width:30em;font-weight:500}
-.hero .fine{color:var(--on3);font-size:var(--t-s);line-height:1.7;margin-bottom:var(--s4)}
-.hero .fine strong{color:var(--on2);font-weight:500}
-/* 亮點：示意試算表 */
-.wrapsheet{position:relative}
-.sheet{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.36);overflow:hidden;font-size:var(--t-s)}
-.sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--raised);padding:var(--s1) var(--s2);font-size:var(--t-xs);line-height:24px;color:var(--sub)}
+.hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500;max-width:28em}
+.hero .fine{color:var(--sub);font-size:var(--t-s);line-height:1.75;margin-top:var(--s2);max-width:34em}
+.hero .row{margin-top:var(--s4)}
+/* 示意試算表：開頁時把四筆從「未付」翻成「已付」一次，翻完就停 */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(31,27,22,.08);overflow:hidden;font-size:var(--t-s)}
+.sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--bg2);padding:var(--s1) var(--s2);line-height:24px;color:var(--sub)}
 .sheet .bar i{font-style:normal;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.sheet .dots{display:flex;gap:6px}.sheet .dots s{width:10px;height:10px;border-radius:50%;background:rgba(31,27,22,.16)}
 .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
-.grid>div{padding:var(--s1) var(--s2);line-height:24px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid .h{color:var(--muted);font-size:var(--t-xs);font-weight:500}
-.st{display:inline-block;border-radius:6px;padding:0 10px;font-weight:500;font-size:var(--t-xs);line-height:24px;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.grid>div{padding:var(--s1) var(--s2);line-height:28px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .h{color:var(--muted);font-weight:500}
+.st{display:inline-block;border-radius:6px;padding:0 10px;font-weight:500;line-height:28px;transition:background-color .3s var(--ease),color .3s var(--ease)}
 .st.no{background:var(--neg-soft);color:var(--neg)}
 .st.ok{background:var(--acc-soft);color:var(--acc)}
-.tot{display:grid;grid-template-columns:1fr 1fr;background:var(--d3);color:var(--on)}
+.tot{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
 .tot div{padding:var(--s2)}
-.tot small{display:block;color:var(--on3);font-size:var(--t-xs);line-height:20px}
-.tot b{font-size:28px;line-height:40px;font-weight:500;font-variant-numeric:tabular-nums}
-.tot .g b{color:var(--acc-on-dark)}.tot .r b{color:var(--neg-on-dark)}
-.cap{color:var(--on3);font-size:var(--t-xs);line-height:20px;margin-top:var(--s2);text-align:right}
-/* 共用卡片：細框線、不浮起 */
-.gate,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s4) var(--s3)}
-.gatelist,.cards{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(256px,100%),1fr))}
-/* 三個門檻 */
-.gates{background:var(--bg2)}
-.gates h2,.services h2,.pain h2{margin-bottom:var(--s2)}
-.gates .lead,.services .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:0 0 var(--s5);max-width:32em}
-.pain h2{margin-bottom:var(--s5)}
-.gate .ic{display:flex;align-items:center;height:20px;color:var(--acc);margin-bottom:var(--s2)}
-.gate h3{margin-bottom:4px}
-.gate p{font-size:var(--t-s);line-height:1.75;color:var(--sub)}
-/* 服務項目 */
-.services{background:var(--bg2)}
-.svc{display:flex;flex-direction:column}
-.svc p{flex:1}
-.svc .ic{color:var(--muted);font-size:var(--t-xs);font-weight:500;font-variant-numeric:tabular-nums}
-.svc .ic::before{content:"0"}
-.svc .tag{align-self:flex-start;margin-top:var(--s3);font-size:var(--t-xs);line-height:20px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--raised);color:var(--sub)}
-.svc .tag.ok{background:var(--acc-soft);color:var(--acc)}
-.services .row{margin-top:var(--s5)}
-/* 其他服務：網站、較大的系統、LINE 報名入口（可單獨做，也可加購） */
-.more{background:var(--bg2);border-top:1px solid var(--line)}
-.more h2{margin-bottom:var(--s2)}
-.more .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:0 0 var(--s5);max-width:32em}
-.more .svc .ic{color:var(--acc)}
-.more .svc .ic::before{content:none}
-.more .svc .textlink{align-self:flex-start;margin-top:var(--s1)}
-.more .row{margin-top:var(--s5)}
-@media(min-width:600px){.more .gatelist{grid-template-columns:repeat(2,1fr)}.more .gatelist>:last-child:nth-child(odd){grid-column:1/-1}}
-/* 網站示範 */
-.demos{background:var(--bg);border-bottom:1px solid var(--line)}
-.demos .in{display:grid;gap:var(--s4)}
-@media(min-width:900px){.demos .in{grid-template-columns:1fr auto;align-items:end;gap:var(--s6)}}
-.demos h2{margin-bottom:var(--s2)}
-.demos h2 .nw{display:inline-block}
-.demos .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);max-width:32em}
-.kinds{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1)}
-.kinds li{font-size:var(--t-xs);line-height:20px}
-.kinds a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);background:var(--card);font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
-.kinds a::after{content:"\203A";color:var(--acc);font-size:var(--t-s);line-height:1}
-.kinds a:hover{background:var(--raised);border-color:var(--acc)}
-.kinds a:active{transform:scale(.98)}
-/* 原本的跑馬燈：改成靜止的一行重點 */
-.tape{background:var(--bg);color:var(--sub);border-block:1px solid var(--line);padding:var(--s2) max(5vw,24px);font-size:var(--t-s);line-height:24px;font-weight:500}
-.tape div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;max-width:1120px;margin:0 auto}
-.tape span+span::before{content:"·";margin:0 12px;color:var(--muted)}
+.tot small{display:block;color:var(--sub);font-size:var(--t-s);line-height:24px}
+.tot b{display:inline-block;min-width:5ch;font-size:28px;line-height:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.tot .g b{color:var(--acc)}.tot .r b{color:var(--neg)}
+.cap{color:var(--muted);font-size:var(--t-s);line-height:24px;margin-top:var(--s2)}
+@media(max-width:600px){.grid>div{padding:var(--s1) 12px}}
 /* 痛點 */
-.pain{background:var(--bg)}
-.card .big{font-size:clamp(36px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:var(--s2);font-variant-numeric:tabular-nums;color:var(--ink)}
-.card p{font-size:var(--t-m);line-height:1.7;font-weight:500;color:var(--sub)}
-.after{margin-top:var(--s5);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
-.after p{font-size:var(--t-l);line-height:1.6;font-weight:700}
-.costnote{margin-top:var(--s4);padding-left:var(--s2);border-left:2px solid var(--line2);color:var(--sub);font-size:var(--t-s);line-height:1.75;max-width:36em}
-/* 適合誰 */
-.fit{background:var(--bg2)}
-.fit .in{display:grid;gap:var(--s6)}
-@media(min-width:900px){.fit .in{grid-template-columns:.8fr 1.2fr;align-items:start}}
-.fit h2 em{font-style:normal}
-.fit h2 .nw{white-space:nowrap}
-.fit .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin-top:var(--s2)}
-.fitlist{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1);counter-reset:f}
-.fitlist li{counter-increment:f;display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-s);line-height:28px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.fitlist li::before{content:counter(f);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--raised);color:var(--muted);font-weight:500;font-size:var(--t-xs);font-variant-numeric:tabular-nums}
-.fit .row{margin-top:var(--s4)}
-/* 做什麼 */
-.what{background:var(--bg)}
-.what .in{display:grid;gap:var(--s6);align-items:center}
-@media(min-width:900px){.what .in{grid-template-columns:1fr 1fr}}
-.flip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s2);align-items:stretch}
-.flip>div{border-radius:16px;padding:var(--s3);border:1px solid var(--line)}
-.flip .b4{background:var(--raised);color:var(--muted)}
-.flip .b4 li{text-decoration:line-through;text-decoration-color:var(--line2);text-decoration-thickness:1px}
-.flip .af{background:var(--card)}
-.flip .af h3{color:var(--acc)}
-.flip h3{margin:0 0 var(--s1);font-size:var(--t-xs);line-height:20px;font-weight:500;color:var(--muted)}
-.flip ul{margin:0;padding-left:1.1em;font-size:var(--t-s);line-height:2}
-.flip .mid{display:grid;place-items:center;font-size:var(--t-l);color:var(--muted);border:0;padding:0}
-.list{display:grid;gap:var(--s3);margin:var(--s4) 0 var(--s5)}
-.list div{font-size:var(--t-m);line-height:1.6;font-weight:700;padding-left:var(--s2);border-left:2px solid var(--line2)}
-.list div:first-child{border-color:var(--acc)}
-.list small{display:block;color:var(--sub);font-size:var(--t-s);line-height:1.75;font-weight:400;margin-top:4px}
-/* 流程 */
-.how{background:var(--bg);border-top:1px solid var(--line)}
-.how .kick{font-size:var(--t-xs);font-weight:500;line-height:20px;color:var(--acc);margin-bottom:var(--s1)}
-.how h2{margin-bottom:var(--s2)}
-.how .lead{font-size:var(--t-m);line-height:1.75;color:var(--sub);margin:0 0 var(--s5);max-width:32em}
-.how .start{margin-top:var(--s5)}
-.how .start p{font-size:var(--t-m);line-height:1.75;font-weight:700;margin-bottom:var(--s1)}
-.how .start ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.how .start li{font-size:var(--t-s);line-height:1.75;color:var(--sub)}
-.how .start a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line2)}
-.how .row{margin-top:var(--s5)}
-.steps{background:var(--bg)}
-.steps h2{margin-bottom:var(--s5)}
-.st3{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));counter-reset:s}
-.st3 div{counter-increment:s;padding-top:var(--s2);border-top:1px solid var(--line2)}
-.st3 div::before{content:counter(s,decimal-leading-zero);display:block;font-size:var(--t-xs);font-weight:500;line-height:20px;color:var(--acc);margin-bottom:var(--s1);font-variant-numeric:tabular-nums}
-.st3 b{display:block;font-size:var(--t-m);line-height:1.6;font-weight:700;margin-bottom:4px}
-.st3 p{color:var(--sub);font-size:var(--t-s);line-height:1.75}
-.steps .row{margin-top:var(--s5)}
-/* 你的工具 */
-.own{background:var(--d1);color:var(--on)}
-.own .in{display:grid;gap:var(--s6)}
-@media(min-width:900px){.own .in{grid-template-columns:1.15fr .85fr;align-items:center}}
-.own h2{margin-bottom:var(--s3)}
-.own h2 em{font-style:normal;color:var(--acc-on-dark)}
-.quote{font-size:var(--t-m);line-height:1.8;color:var(--on2);border-left:2px solid var(--on-line);padding-left:var(--s2);max-width:34em}
-.ticks{display:grid;gap:0;border-top:1px solid var(--on-line)}
-.ticks div{display:flex;align-items:center;gap:12px;font-size:var(--t-m);line-height:28px;font-weight:500;padding:var(--s2) 0;border-bottom:1px solid var(--on-line)}
-.ticks div::before{content:"";width:20px;height:20px;flex:none;background:var(--acc-on-dark);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
-/* 常見問題 */
-.faq{background:var(--bg)}
-.faq .in{max-width:800px}
-.faq h2{margin-bottom:var(--s4)}
-details{border-bottom:1px solid var(--line2)}
-details:first-child{border-top:1px solid var(--line2)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) 0;font-size:var(--t-m);line-height:1.6;font-weight:500;transition:color .15s var(--ease)}
-summary:hover{color:var(--acc)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;font-size:var(--t-l);line-height:1;color:var(--muted);transition:transform .2s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-height:1.8;max-width:40em}
-/* 結尾 */
-.end{background:var(--bg2);color:var(--ink);border-top:1px solid var(--line)}
-.end .in{display:grid;gap:var(--s3)}
-.end h2{font-size:clamp(36px,5vw,56px);line-height:1.2;letter-spacing:-.02em}
-.end p{font-size:var(--t-m);line-height:1.75;max-width:28em;color:var(--sub)}
-.disclaimer{font-size:var(--t-xs)!important;line-height:20px!important;color:var(--muted)!important}
-/* 動效：只留開頭一次淡入；其他區塊直接出現 */
-.js .hero .reveal{opacity:0;translate:0 8px;transition:opacity .4s var(--ease) var(--d,0s),translate .4s var(--ease) var(--d,0s)}
-.js .hero .reveal.in-view{opacity:1;translate:0 0}
-/* 手機 */
-@media(max-width:600px){
-  h1{font-size:min(40px,8.6vw)}
-  .btn{width:100%}nav .btn{width:auto}
-  .flip{grid-template-columns:1fr}.flip .mid{transform:rotate(90deg)}
-  .grid>div{padding:var(--s1) 12px}
-  .band{padding-left:20px;padding-right:20px}
-  .gate,.card{padding:var(--s3) 20px}
-  .tape span+span::before{margin:0 8px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .hero .reveal{opacity:1;translate:none}
-}
+.pain .card .big{font-size:32px;font-weight:700;line-height:1.25;margin-bottom:var(--s1);font-variant-numeric:tabular-nums}
+/* 案例：示範站截圖卡 */
+.case{padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
+.case:hover{border-color:var(--acc)}
+.case img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
+.case .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
+.case .body p{margin-bottom:var(--s1)}
+/* 分流：自己學、交給我 */
+.split .card .row{margin-top:auto;padding-top:var(--s3)}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <!-- site:nav -->
@@ -259,7 +63,7 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
   <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="36" height="36"><span>按一下工作室</span></a>
   <div class="sb-right">
     <ul class="sb-links">
-      <li><a href="#services">服務</a></li>
+      <li><a href="services/">服務</a></li>
       <li><a href="demo/">作品示範</a></li>
       <li><a href="blog/">文章</a></li>
       <li><a href="books/">書</a></li>
@@ -267,7 +71,7 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
     <a class="sb-cta" href="questionnaire/">先說說你的需求</a>
     <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
       <div class="sb-panel"><ul>
-        <li><a href="#services">服務</a></li>
+        <li><a href="services/">服務</a></li>
         <li><a href="demo/">作品示範</a></li>
         <li><a href="blog/">文章</a></li>
         <li><a href="books/">書</a></li>
@@ -278,134 +82,135 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
 <script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
 <!-- /site:nav -->
 
-<header class="band hero on-dark" id="top"><div class="in">
-  <div class="reveal">
-    <img class="mark" src="logo.png?v=2" alt="按一下工作室" width="120" height="120">
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <img class="mark" src="logo.png?v=2" alt="按一下工作室" width="104" height="104">
     <h1><span>影響收入的工作，</span><br><span>整理成</span><span>會自己跑的系統</span></h1>
-    <p class="sub">報名、收款、回覆、對帳，先交給小系統整理好，你只看需要你決定的那幾件。</p>
+    <p class="sub">寫給一人公司和小店家：把每天要處理的營運工作，做成你看得懂的網站和儀表板。</p>
     <p class="fine">資料在你自己的 Google 帳號，沒有系統月費。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
     <div class="row">
       <a class="btn go" href="questionnaire/">先說說你的需求</a>
-      <a class="btn lite" data-link="dm" href="#">加 LINE@ 聊聊</a>
+      <a class="btn line" href="#cases">看案例</a>
     </div>
   </div>
-  <div class="wrapsheet reveal" style="--d:.15s">
-    <div class="sheet" aria-label="示意：報名收款試算表">
+  <div>
+    <div class="sheet" role="img" aria-label="示意：報名收款試算表，已收和未收自動加總">
       <div class="bar"><span>本週訂單｜收款名單</span><i id="clock">23:07</i></div>
       <div class="grid" id="grid"></div>
       <div class="tot"><div class="g"><small>已收</small><b id="paid">0</b></div><div class="r"><small>未收</small><b id="unpaid">0</b></div></div>
     </div>
-    <p class="cap">示意畫面：做出來就是這張表。名字和金額都是虛構的</p>
+    <p class="cap">示意畫面，名字和金額都是虛構的。</p>
   </div>
-</div></header>
+</div></section>
 
-<section class="band pain"><div class="in">
-  <h2 class="reveal">你是不是也這樣？</h2>
+<section class="band alt pain"><div class="in">
+  <div class="head">
+    <h2>你是不是也這樣？</h2>
+    <p class="lead">報名在表單、收款在帳戶、提醒在 LINE。資料都在，就是沒有一頁告訴你今天該處理什麼。</p>
+  </div>
+  <div class="cards c3">
+    <div class="card"><div class="big">23:07</div><p>晚上還在回訊息，一邊對誰報名了、誰匯款了。</p></div>
+    <div class="card"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p></div>
+    <div class="card"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <div class="head">
+    <h2>三種做法，挑最急的先做</h2>
+    <p class="lead">每一項都先看範圍，再私訊報價。</p>
+  </div>
+  <div class="cards c3">
+    <div class="card">
+      <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+      <h3>網站</h3>
+      <p>客人想知道你在做什麼、怎麼報名，打開就看得到。一頁式、加上報名或預約表單，或品牌形象官網，網站和網域都放在你名下。</p>
+    </div>
+    <div class="card">
+      <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+      <h3>看得懂的儀表板</h3>
+      <p>報名自動進同一張 Google 試算表，自動寄確認信，已收、未收自動加總。報名人數和收款放在同一頁，打開就知道今天要處理哪幾件。</p>
+    </div>
+    <div class="card">
+      <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4"/></svg></div>
+      <h3>LINE 報名入口 <span class="tag acc">加購</span></h3>
+      <p>聊天室下方的圖文選單，客人點報名、回報匯款，資料直接進你的表，儀表板跟著更新。加在網站或儀表板上一起做。</p>
+    </div>
+  </div>
+  <div class="row"><a class="btn line" href="services/">看服務細節</a></div>
+</div></section>
+
+<section class="band alt" id="how"><div class="in">
+  <div class="head">
+    <p class="kick">做法</p>
+    <h2>四步，把營運工作整理成系統</h2>
+  </div>
+  <ol class="steps">
+    <li><b>盤點</b><p>先說說你的需求，一起列出每週重複做的事，挑最煩的那件先做。</p></li>
+    <li><b>交代 AI</b><p>能交給 AI 和小系統的，我來串好。要你決定的，留給你。</p></li>
+    <li><b>建置</b><p>確認範圍、簽同意書，收到資料後開工。系統做在你自己的 Google 帳號裡。</p></li>
+    <li><b>驗收，教你用</b><p>交件那天你自己操作一遍，順手了才算交件。交件前我先跑一輪安全檢查，查了什麼、沒查什麼、風險在哪，都寫給你看。</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="cases"><div class="in">
+  <div class="head">
+    <h2>做出來長這樣</h2>
+    <p class="lead">下面是示範站，店名和數字都是編的。</p>
+  </div>
+  <div class="cards c3">
+    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜課程教室</span><h3>兒童美術教室</h3><p>年齡班、上課時段表、體驗課報名表，另有老闆手機版。</p><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜餐飲</span><h3>麵店外帶點餐</h3><p>選份數和取餐時間，單子直接進試算表。</p><span class="textlink more">打開示範</span></div></a>
+    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">示範｜儀表板</span><h3>多門市儀表板</h3><p>各店今天的營業額、現金和庫存，一個畫面看完。</p><span class="textlink more">打開示範</span></div></a>
+  </div>
+  <div class="row"><a class="btn line" href="demo/">看全部 12 個示範站</a></div>
+</div></section>
+
+<section class="band alt split"><div class="in">
+  <div class="head"><h2>自己學著做，或交給我</h2></div>
   <div class="cards">
-    <div class="card reveal"><div class="big">23:07</div><p>晚上還在回訊息，一邊對誰報名了、誰匯款了。</p></div>
-    <div class="card reveal" style="--d:.1s"><div class="big">又一次</div><p>「怎麼報名？」「錢匯到哪？」同一句回覆，一天打好幾次。</p></div>
-    <div class="card reveal" style="--d:.2s"><div class="big">月底</div><p>收款紀錄散在網銀、LINE 和筆記本，對帳要翻好幾個地方。</p></div>
-  </div>
-  <div class="after reveal"><p>有一題你點頭了？我們該聊聊。</p><a class="btn dark" data-link="dm" href="#">這就是我，加 LINE@ 聊聊</a></div>
-</div></section>
-
-<section class="band how" id="how"><div class="in">
-  <p class="kick reveal">我的做法</p>
-  <h2 class="reveal">陪你把營運工作整理成系統</h2>
-  <p class="lead reveal" style="--d:.08s">每天要處理的營運工作散在 LINE、表單、備忘錄，還有你的腦袋裡。我陪你一件一件收好。</p>
-  <div class="st3">
-    <div class="reveal"><b>盤點營運工作</b><p>先一起列出每週重複做的事，挑最煩的那件先做。</p></div>
-    <div class="reveal" style="--d:.08s"><b>交出去</b><p>能交給 AI 和小系統的，我來串好。要你決定的，留給你。</p></div>
-    <div class="reveal" style="--d:.16s"><b>看得懂的儀表板</b><p>報名、收款、對帳放在同一頁，打開就知道今天要處理什麼。資料在你自己的 Google 帳號。</p></div>
-    <div class="reveal" style="--d:.24s"><b>驗收，教你用</b><p>交件那天，你自己操作一遍，順手了才算交件。交件前，我先跑一輪安全檢查，查了什麼、沒查什麼、風險在哪，都寫給你看。</p></div>
-  </div>
-  <div class="start reveal">
-    <p>從哪裡開始都可以：</p>
-    <ul>
-      <li>想先自己動手，<a data-link="portaly" href="#">看電子書</a>。</li>
-      <li>想學會自己做，到<a href="https://mairoom.tw/academy/courses" target="_blank" rel="noopener">邁入學院</a>，現場做出第一版。</li>
-      <li>想直接交給人做，找按一下工作室代建。</li>
-    </ul>
-  </div>
-  <div class="row reveal"><a class="btn go" href="questionnaire/">說說你最想先交出去的那件</a></div>
-</div></section>
-
-<section class="band services" id="services"><div class="in">
-  <h2 class="reveal">三件小事，先交出去</h2>
-  <p class="lead reveal" style="--d:.08s">先從你最煩的那一件做起，其他的之後再加。小系統做好，也可以加購 LINE 報名入口，客人在聊天室下方的選單報名、回報匯款，資料一樣進你的表。</p>
-  <div class="gatelist">
-    <div class="gate svc reveal"><div class="ic" aria-hidden="true">1</div><h3>報名收款同一張表</h3><p>報名自動進表，自動寄確認信。誰付了、誰還沒付，同一張 Google 試算表看得到。</p><span class="tag ok">可以先做這件</span></div>
-    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true">2</div><h3>對帳整理</h3><p>每筆收款記在同一張表，已收、未收自動加總，月底不用再翻好幾個地方核對。</p><span class="tag ok">可以先做這件</span></div>
-    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true">3</div><h3>一頁看懂的儀表板</h3><p>報名人數、已收、未收放在同一頁，打開就知道今天要處理哪幾件。資料從你的報名收款表自動更新。</p><span class="tag">接在報名收款表上一起做</span></div>
+    <div class="card">
+      <h3>想學會自己做</h3>
+      <p>先看電子書自己動手，或到邁入學院上課，現場做出第一版。</p>
+      <div class="row"><a class="btn line" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">看電子書</a><a class="btn line" href="https://mairoom.tw/academy/courses" target="_blank" rel="noopener">邁入學院</a></div>
+    </div>
+    <div class="card">
+      <h3>想省下時間</h3>
+      <p>交給按一下工作室代建，你只要說清楚現在怎麼做、想先解決哪一件。</p>
+      <div class="row"><a class="btn go" href="questionnaire/">先說說你的需求</a></div>
+    </div>
   </div>
 </div></section>
 
-<section class="band more" id="more"><div class="in">
-  <h2 class="reveal">大一點的事，也可以談</h2>
-  <p class="lead reveal" style="--d:.08s">小系統之外，這三項也接。每一項都先看範圍，再私訊報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
-  <div class="gatelist">
-    <div class="gate svc reveal"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>網站製作</h3><p>一頁式網站、加上表單的網站，或品牌形象官網。報名、點餐、預約、訂購的表單都能加，手機也好讀。網站一次買斷，網站和網域都放在你名下，之後要人幫忙維護再另外選。</p><a class="textlink" href="#demos">先看示範站</a><span class="tag">另外報價</span></div>
-    <div class="gate svc reveal" style="--d:.1s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>較大的客製系統</h3><p>好幾個人一起用、好幾張表要串在一起的系統，類似 ERP 那種。範圍比較大，先填需求，我評估過再跟你說接不接、怎麼做。</p><span class="tag">先評估，再回覆</span></div>
-    <div class="gate svc reveal" style="--d:.2s"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4"/></svg></div><h3>LINE 報名入口</h3><p>聊天室下方的圖文選單，用程式一次裝好，當成客人找你的入口。客人點報名、回報匯款，填好的表單資料直接進你的試算表，儀表板跟著更新。每一格也可以開網頁，或送出一句話，你把內容填好就行。按一下工作室自己的官方帳號，選單就是這樣裝的。可以單獨請我裝，也可以加在小系統上一起做。</p><a class="textlink" data-link="line" href="#">加好友，看實際的選單</a><span class="tag">可單獨做，也可加購｜先聊過，再評估範圍</span></div>
+<section class="band faq" id="faq"><div class="in">
+  <div class="head"><h2>常見問題</h2></div>
+  <div class="qa">
+    <details open><summary>需要準備什麼？</summary><p>一個 Google 帳號就可以開始。再告訴我你現在怎麼收報名、收款：表單要問哪些資料、有哪些場次或商品、各收多少。測試用去掉個資的範例資料就好。</p></details>
+    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看儀表板、自己改欄位，日常使用你自己就會。交件後想要人幫忙維護，可以另外選。</p></details>
+    <details><summary>之後想加功能，怎麼算？</summary><p>新增功能另外報價。跟我說想加什麼，我看過範圍再私訊報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></details>
+    <details><summary>怎麼開始？</summary><p>先填需求問卷，只填跟你有關的那一段就好。我看過再跟你聊。</p></details>
   </div>
-</div></section>
-
-<section class="band steps"><div class="in">
-  <h2 class="reveal">三步，就搞定</h2>
-  <div class="st3">
-    <div class="reveal"><b>先填問卷說說需求</b><p>我看過再跟你聊。問卷只填跟你有關的那一段。</p></div>
-    <div class="reveal" style="--d:.08s"><b>我把系統建好</b><p>確認範圍、簽同意書，收到資料後開工，做好就交給你驗收。</p></div>
-    <div class="reveal" style="--d:.16s"><b>你驗收</b><p>交件時給操作說明，教你看儀表板、自己改欄位。新增功能另外報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></div>
-  </div>
-  <div class="row reveal"><a class="btn go" href="questionnaire/">先說說你的需求</a><a class="btn lite" data-link="dm" href="#">加 LINE@ 聊聊</a></div>
-</div></section>
-
-<section class="band own on-dark"><div class="in">
-  <div class="reveal">
-    <h2>做完，<br>就是你的工具</h2>
-    <p class="quote">系統做在你自己的 Google 帳號裡，交件後你可以自由使用和修改。我只會沿用做法，不會拿走你的資料。</p>
-  </div>
-  <div class="ticks reveal" style="--d:.1s">
-    <div>沒有系統月費</div>
-    <div>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</div>
-    <div>日常使用你自己就會</div>
-    <div>交件後要人幫忙維護，可以另外選</div>
-  </div>
-</div></section>
-
-<section class="band demos" id="demos"><div class="in">
-  <div>
-    <h2><span class="nw">網站做出來長怎樣？</span><span class="nw">先看示範</span></h2>
-    <p class="lead">我做了十二個示範站，有報名表、點餐、訂購、預約，也有一頁式和品牌形象官網，還有一個把各店數字放在同一個畫面的儀表板。店名都是編的，每一頁都標了示範版。網站製作請私訊，另外報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
-    <ul class="kinds" aria-label="示範站類型">
-      <li><a href="demo/beauty/">一人美甲工作室</a></li><li><a href="demo/bakery/">手作甜點</a></li><li><a href="demo/shop/">茶葉小店</a></li><li><a href="demo/art-class/">美術教室</a></li><li><a href="demo/dance/">舞蹈教室</a></li><li><a href="demo/music/">音樂教室</a></li><li><a href="demo/flower/">花店</a></li><li><a href="demo/bnb/">民宿</a></li><li><a href="demo/food/">麵店</a></li><li><a href="demo/wedding/">婚禮邀請</a></li><li><a href="demo/brand/">建設公司</a></li><li><a href="demo/dashboard/">多門市儀表板</a></li>
-    </ul>
-  </div>
-  <a class="btn go" href="demo/">看十二個示範站</a>
-</div></section>
-
-<section class="band faq"><div class="in">
-  <h2 class="reveal">常見問題</h2>
-  <div id="faq" class="reveal" style="--d:.08s"></div>
+  <a class="textlink" href="services/#faq">看全部常見問題</a>
 </div></section>
 
 <section class="band end"><div class="in">
-  <h2 class="reveal">今晚，早點收工</h2>
-  <p class="reveal" style="--d:.08s">說說你現在怎麼收報名、怎麼對帳，我幫你看能不能按一下就好。</p>
-  <p class="disclaimer reveal" style="--d:.12s">實際成效依每個人的工作內容而定。</p>
-  <div class="row reveal" style="--d:.16s">
-    <a class="btn dark" href="questionnaire/">先說說你的需求</a>
-    <a class="btn lite" data-link="line" href="#">加 LINE@ 好友</a>
-    <a class="btn lite" data-link="portaly" href="#">到我的 Portaly 首頁看看</a>
+  <h2>今晚，早點收工</h2>
+  <p>說說你現在怎麼收報名、怎麼對帳，我幫你看能不能按一下就好。</p>
+  <p class="disclaimer">實際成效依每個人的工作內容而定。</p>
+  <div class="row">
+    <a class="btn go" href="questionnaire/">先說說你的需求</a>
+    <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE@ 好友</a>
   </div>
 </div></section>
+</main>
 
 <!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
     <div class="sf-about"><h2>按一下工作室</h2><p>把報名、收款、對帳這些每天要處理的營運工作，整理成會自己跑的系統。</p></div>
     <div><h2>看看</h2><ul>
-          <li><a href="#services">服務</a></li>
+          <li><a href="services/">服務</a></li>
           <li><a href="demo/">作品示範</a></li>
           <li><a href="blog/">文章</a></li>
           <li><a href="books/">書</a></li>
@@ -423,34 +228,13 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
 
 <script>
 {
-  // PORTALY_HOME_URL 是「首頁」連結（不是收款按鈕）。Rick 的 Portaly 個人首頁。
-  const PORTALY_HOME_URL = 'https://portaly.cc/h2healthy';
-  const LINE_ADD_FRIEND_URL = 'https://lin.ee/9hOlnh2';
-  const LINKS = { dm: LINE_ADD_FRIEND_URL, line: LINE_ADD_FRIEND_URL, portaly: PORTALY_HOME_URL };
-  document.querySelectorAll('[data-link]').forEach(a => {
-    a.href = LINKS[a.dataset.link];
-    if (LINKS[a.dataset.link] !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
-  });
-
-  const FAQ = [
-    ['需要準備什麼？', '一個 Google 帳號就可以開始。再告訴我你現在怎麼收報名、收款：表單要問哪些資料、有哪些場次或商品、各收多少。測試用去掉個資的範例資料就好。'],
-    ['可以加線上報名嗎？', '可以，會做一份 Google 報名表單。客人填完，資料自動進試算表，也會自動寄確認信。'],
-    ['文字能自己改嗎？', '可以。表單題目、確認信內容、試算表欄位，都在你自己的 Google 帳號裡，打字就能改。交件時給操作說明，也會教你自己改。'],
-    ['費用怎麼算？', '先填需求，我看過範圍再私訊報價。小系統本身沒有月費。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。'],
-    ['小系統和網站差在哪？', '小系統是報名表單、收款試算表和確認信，放在你的 Google 帳號裡。網站是給客人看的介紹頁，有一頁式、加表單、品牌形象官網三種做法，另外報價。網站一次買斷，網站和網域都放在你名下，維護另外選。'],
-    ['要給你我的 Google 密碼嗎？', '不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。驗收完成後，就移除權限，或改成你另外同意的權限。'],
-    ['你會看到我客人的資料嗎？', '製作時，請你給我去掉個資的範例資料來測試。交件後到驗收完成前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯和教學才打開，不會另外複製或使用。驗收完成就移除權限，或改成你同意的權限。'],
-    ['可以幫我做點名系統嗎？', '可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。']
-  ];
-  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) =>
-    `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-
-  // 示意試算表：一列一列從「未付」翻成「已付」
+  // 示意試算表：開頁時四筆依序從「未付」翻成「已付」，翻完停在最後的樣子。
+  // 喜歡少動畫的裝置直接顯示翻完的樣子。
   const ROWS = [['陳小姐', 800], ['林先生', 800], ['黃小姐', 1200], ['張小姐', 800], ['吳先生', 1200], ['李小姐', 800]];
   const paid = ROWS.map(() => false);
   const grid = document.getElementById('grid');
   const fmt = n => n.toLocaleString('zh-TW');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function draw() {
     grid.innerHTML = '<div class="h">姓名</div><div class="h">應收</div><div class="h">付款</div>' +
       ROWS.map(([n, m], i) => `<div>${esc(n)}</div><div>${fmt(m)}</div><div><span class="st ${paid[i] ? 'ok' : 'no'}">${paid[i] ? '已付' : '未付'}</span></div>`).join('');
@@ -459,25 +243,19 @@ details p{padding:0 0 var(--s3);color:var(--sub);font-size:var(--t-s);line-heigh
     document.getElementById('paid').textContent = fmt(p);
     document.getElementById('unpaid').textContent = fmt(all - p);
   }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // 微動效：區塊捲進畫面時淡入上移（原生 IntersectionObserver，不用任何套件）
-  if (document.documentElement.classList.contains('js')) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  }
   const order = [0, 2, 3, 5];
-  let step = 0, minute = 7;
-  if (still) { order.forEach(i => paid[i] = true); draw(); }
-  else {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    order.forEach(i => paid[i] = true);
+    document.getElementById('clock').textContent = '23:11';
     draw();
+  } else {
+    draw();
+    let step = 0;
     const timer = setInterval(() => {
-      if (step < order.length) { paid[order[step++]] = true; minute++; }
-      else { step = 0; minute = 7; paid.fill(false); }
-      document.getElementById('clock').textContent = '23:' + String(minute).padStart(2, '0');
+      paid[order[step++]] = true;
+      document.getElementById('clock').textContent = '23:' + String(7 + step).padStart(2, '0');
       draw();
+      if (step >= order.length) clearInterval(timer);
     }, 1400);
   }
 }
