@@ -51,7 +51,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "6"
+CSS_V = "7"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -383,7 +383,7 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{prefix}assets/site.css?v=3">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=4">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}</head>'''
 
