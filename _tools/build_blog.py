@@ -33,8 +33,8 @@ CATEGORIES = [("signup", "報名"), ("pay", "收款"), ("ledger", "對帳"),
               ("dash", "儀表板"), ("web", "網站"), ("line", "LINE")]
 CAT_KEY = {label: key for key, label in CATEGORIES}
 # 每個分類在文章結尾接哪一項服務：(服務頁上的錨點, 服務名稱)
-CAT_SERVICE = {"報名": ("dashboard", "看得懂的儀表板"), "收款": ("dashboard", "看得懂的儀表板"),
-               "對帳": ("dashboard", "看得懂的儀表板"), "儀表板": ("dashboard", "看得懂的儀表板"),
+CAT_SERVICE = {"報名": ("dashboard", "收款對帳表"), "收款": ("dashboard", "收款對帳表"),
+               "對帳": ("dashboard", "收款對帳表"), "儀表板": ("dashboard", "收款對帳表"),
                "網站": ("website", "網站"), "LINE": ("line", "LINE 報名入口")}
 
 # 草稿要不要出現在列表頁（標「草稿」）。規劃 Doc 寫草稿不上列表；
@@ -51,7 +51,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "7"
+CSS_V = "8"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -408,7 +408,7 @@ def article_page(p, series, siblings, same_cat):
     slug, prefix = p["slug"], "../../"
     url = f"{SITE}blog/{slug}/"
     draft = p["status"] == "draft"
-    og = p["og_image"] or f"{SITE}og.png?v=2"
+    og = p["og_image"] or f"{SITE}og.png?v=3"
     if p["og_image"]:
         media_file(p["og_image"], slug, "png|jpe?g")
         og = (f"{SITE}{MEDIA_DIR}/{p['og_image'][len(MEDIA_URL):]}" if p["og_image"].startswith(MEDIA_URL)
@@ -443,7 +443,7 @@ def article_page(p, series, siblings, same_cat):
            if s["portaly"] else f'<p>{escape(s["about"])}這本還在寫。</p>')
     svc_id, svc_name = CAT_SERVICE[p["category"]]
     # 12/18 文字改寫：文章結尾接著讀者剛學完的那件事講
-    cta_text = ("剛剛這幾步，我可以直接幫你做好，再加一頁儀表板，誰報名、誰付了一眼看完。"
+    cta_text = ("剛剛這幾步，我可以直接幫你做好，再接一張收款對帳表，誰報名、誰付了一眼看完。"
                 if svc_id == "dashboard" else f"剛剛這幾步，我可以直接幫你做好，做成「{svc_name}」。")
     demo = p["demo_info"]
     demo_html = ""
@@ -566,7 +566,7 @@ def list_page(posts, series):
   </section>''')
     if not sections:
         sections.append('  <p class="empty">文章還在寫。</p>')
-    return f'''{head("文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=2")}
+    return f'''{head("文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 {CHROME_TOP}

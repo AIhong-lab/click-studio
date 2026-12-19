@@ -26,7 +26,7 @@ MENU = [
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
-TAGLINE = "報名、收款、對帳"                # 頁首站名底下那行小字（寬螢幕才出現）
+TAGLINE = "今晚，早點收工。"                # 頁首站名底下那行小字（寬螢幕才出現）
 COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
 
 # (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
@@ -87,7 +87,7 @@ def foot_html(prefix, section):
     return f'''<!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
+    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，我幫你接成一張表。</p></div>
     <div><h2>逛逛</h2><ul>
           {look}
         </ul></div>

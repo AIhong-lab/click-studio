@@ -3,28 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>按一下工作室｜報名、收款、對帳，按一下就好</title>
-<meta name="description" content="給一個人顧店、顧教室的你：同一套報名收款表，照著做，或交給我做。">
+<title>按一下工作室｜今晚，早點收工｜報名收款對帳表</title>
+<meta name="description" content="今晚，早點收工。報名、收款、對帳，我幫一個人顧店、顧教室的你接成一張表。">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://aihong-lab.github.io/click-studio/">
-<meta property="og:title" content="按一下工作室｜報名、收款、對帳，按一下就好">
-<meta property="og:description" content="給一個人顧店、顧教室的你：同一套報名收款表，照著做，或交給我做。">
-<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=2">
+<meta property="og:title" content="按一下工作室｜今晚，早點收工。">
+<meta property="og:description" content="報名、收款、對帳，我幫一個人顧店、顧教室的你接成一張表。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=4">
-<link rel="stylesheet" href="assets/page.css?v=2">
+<link rel="stylesheet" href="assets/page.css?v=3">
 <style>
 /* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
 .hero{padding-top:clamp(40px,6vw,80px)}
 .hero .in{display:grid;gap:var(--s6);align-items:center}
 @media(min-width:1024px){.hero .in{grid-template-columns:1.05fr .95fr}}
-.hero .mark{display:block;width:clamp(80px,10vw,104px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s3);box-shadow:0 0 0 6px rgba(23,166,170,.16)}
-.hero h1{margin-bottom:var(--s3)}
+.hero .mark{display:block;width:clamp(80px,10vw,104px);height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:var(--s3);box-shadow:0 0 0 6px var(--acc-soft)}
+.hero h1{margin-bottom:var(--s3);font-size:clamp(36px,9vw,64px);line-height:1.15;letter-spacing:-.02em}
 .hero h1 span{white-space:nowrap}
+.hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-m);line-height:1.7}
 .hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500;max-width:28em}
 .hero .row{margin-top:var(--s4)}
 /* 示意試算表：靜態，已收和未收各自加總 */
@@ -73,12 +74,15 @@
 .lpost:hover{border-color:var(--acc)}
 .lpost b{font-size:var(--t-m);line-height:1.6;text-wrap:balance}
 .lpost .mins{margin-top:auto;font-size:var(--t-s);color:var(--sub)}
+/* 交給我：三張服務卡，整張可點 */
+.svcl{text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
+.svcl:hover{border-color:var(--acc)}
 </style>
 </head>
 <body>
 <!-- site:nav -->
 <header class="sitebar"><nav class="sb-in" aria-label="主選單">
-  <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>報名、收款、對帳</small></span></a>
+  <a class="sb-logo" href="./"><img src="logo.png?v=2" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>今晚，早點收工。</small></span></a>
   <div class="sb-right">
     <ul class="sb-links">
       <li><a href="./" aria-current="page">首頁</a></li>
@@ -106,8 +110,9 @@
 <section class="band hero"><div class="in">
   <div>
     <img class="mark" src="logo.png?v=2" alt="按一下工作室" width="104" height="104">
-    <h1><span>同一套報名收款表，</span><br><span>照著做，或交給我做。</span></h1>
-    <p class="sub">給一個人顧店、顧教室的你。</p>
+    <h1><span>今晚，</span><span>早點收工。</span></h1>
+    <p class="sub">報名、收款、對帳，<span class="nw">接成一張你看得懂的表。</span></p>
+    <p class="who">給一個人顧店、顧教室的你。可以照著做，也可以交給我做。</p>
     <div class="row">
       <a class="btn go" href="questionnaire/">交給我做</a>
       <a class="btn line" href="#diy">我想自己做</a>
@@ -128,6 +133,19 @@
       <div class="tot"><div class="g"><small>已收</small><b>3,600</b></div><div class="r"><small>未收</small><b>2,000</b></div></div>
     </div>
     <p class="cap">示意圖，名字和金額是編的。</p>
+  </div>
+</div></section>
+
+<section class="band me" id="me"><div class="in">
+  <div class="head">
+    <h2>第一個例子，就是我自己</h2>
+    <p class="lead">按一下工作室也是一個人在顧。我每天收需求、回訊息，用的就是同一套做法。</p>
+  </div>
+  <!-- 照片位置：Rick 給工作照後放這裡（寬 640、高 480，記得寫寬高），沒給之前不放圖 -->
+  <div class="cards c3">
+    <div class="card"><h3>需求問卷</h3><p>你在這個網站填的需求問卷，送出後直接進我的試算表，我不用一則一則抄。</p><a class="textlink more" href="questionnaire/">填填看</a></div>
+    <div class="card"><h3>LINE 官方帳號</h3><p>聊天室下面那排按鈕，是我用程式一次裝好的。你加好友就能點點看。</p><a class="textlink more" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加好友，點點看</a></div>
+    <div class="card"><h3>照著做的那條路</h3><p>這些我是一步一步自己做出來的。做法正在寫成文章和書，你也可以照著做。</p><a class="textlink more" href="#diy">看怎麼自己做</a></div>
   </div>
 </div></section>
 
@@ -174,15 +192,15 @@
     <h2>沒空做，就交給我</h2>
     <p class="lead">這三件，我幫你做好。</p>
   </div>
-  <ul class="names">
-    <li><a href="services/#website">網站</a></li>
-    <li><a href="services/#dashboard">看得懂的儀表板</a></li>
-    <li><a href="services/#line">LINE 報名入口</a></li>
-  </ul>
+  <div class="cards c3">
+    <a class="card svcl" href="services/#dashboard"><h3>收款對帳表</h3><p>有人報名，確認信自己寄出；誰還沒付，一眼看完。</p><span class="textlink more">看做法</span></a>
+    <a class="card svcl" href="services/#website"><h3>網站</h3><p>客人打開就知道怎麼報名、點餐、預約，資料直接進你的表。</p><span class="textlink more">看做法</span></a>
+    <a class="card svcl" href="services/#line"><h3>LINE 報名入口<span class="tag acc">加購</span></h3><p>客人在 LINE 點「報名」「回報匯款」，不用再一則一則問。</p><span class="textlink more">看做法</span></a>
+  </div>
 </div></section>
 
 <section class="band end"><div class="in">
-  <h2>今晚，早點收工</h2>
+  <h2>想今晚就早點收工？</h2>
   <p>跟我說你現在怎麼收報名、怎麼對帳。不用先整理，想到什麼說什麼。</p>
   <div class="row">
     <a class="btn go" href="questionnaire/">先說說你的需求</a>
@@ -193,7 +211,7 @@
 <!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>報名、收款、對帳，我幫小店做成按一下就好。</p></div>
+    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，我幫你接成一張表。</p></div>
     <div><h2>逛逛</h2><ul>
           <li><a href="./">首頁</a></li>
           <li><a href="services/">服務</a></li>
