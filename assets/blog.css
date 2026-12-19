@@ -9,7 +9,6 @@
   --ink:#1f1b16;--sub:#5e554a;--muted:#6b6257;
   --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.18);
   --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
-  --brand:#17a6aa;--brand-hover:#3fc1c4;
   --d0:#12110f;--d1:#161513;--d3:#262421;
   --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
   --warn:#8a4b00;--warn-soft:#fbeedd;
@@ -126,7 +125,7 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .bookcard .serieslist{list-style:disc;margin:8px 0 0;padding-left:20px;font-size:var(--t-xs);color:var(--sub);line-height:1.7}
 .bookcard .serieslist a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .bookcard .serieslist li+li{margin-top:4px}
-.cover{aspect-ratio:3/4;border-radius:8px;background:linear-gradient(160deg,var(--acc),var(--brand));color:#fffdf9;font-weight:700;font-size:var(--t-xs);line-height:1.4;padding:12px;display:flex;align-items:flex-end}
+.cover{aspect-ratio:3/4;border-radius:8px;background:var(--acc);color:#fffdf9;font-weight:700;font-size:var(--t-xs);line-height:1.4;padding:12px;display:flex;align-items:flex-end}
 .bookcard p{color:var(--sub);font-size:var(--t-s)}
 .cta{background:var(--acc-soft);color:var(--ink);border:1px solid rgba(12,111,114,.2);border-radius:12px;padding:var(--s3);margin-top:var(--s3)}
 .cta p{color:var(--sub);font-size:var(--t-s);margin-top:8px}
