@@ -5,7 +5,7 @@ series: shuiqian
 order: 1
 category: 連載小說
 summary: 女兒睡了，爸爸給自己十分鐘，用 AI 排好明天。瑞爸連載小說，虛構故事。
-status: draft
+status: published
 date: 2026-12-19
 updated: 2026-12-19
 og_image:
