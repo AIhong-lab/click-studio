@@ -61,6 +61,7 @@ content:
         options:
           values:
             - { value: kanjiuhuizuo, label: 看就會做 }
+            - { value: shuiqian, label: 睡前十分鐘（連載小說） }
       - name: order
         label: 這本書的第幾篇
         description: 沒填就排在最後。
@@ -70,7 +71,7 @@ content:
         type: select
         required: true
         options:
-          values: [報名, 收款, 對帳, 儀表板, 網站, LINE]
+          values: [報名, 收款, 對帳, 儀表板, 網站, LINE, 連載小說]
       - name: summary
         label: 一句話介紹
         description: 列表卡片和分享預覽用，60 字內。
@@ -80,9 +81,8 @@ content:
           maxlength: 60
       - name: answer
         label: 先說答案
-        description: 文章最上面那一段，一兩句說完結論。
+        description: 文章最上面那一段，一兩句說完結論。連載小說不用填（填了會接在「虛構故事，每週一回。」後面）。
         type: text
-        required: true
       - name: date
         label: 第一次上線日期
         type: date

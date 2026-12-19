@@ -30,7 +30,7 @@ SITE = "https://aihong-lab.github.io/click-studio/"
 
 # 分類：順序就是列表頁篩選鈕的順序；key 只用在網頁裡。
 CATEGORIES = [("signup", "報名"), ("pay", "收款"), ("ledger", "對帳"),
-              ("dash", "儀表板"), ("web", "網站"), ("line", "LINE")]
+              ("dash", "儀表板"), ("web", "網站"), ("line", "LINE"), ("story", "連載小說")]
 CAT_KEY = {label: key for key, label in CATEGORIES}
 # 每個分類在文章結尾接哪一項服務：(服務頁上的錨點, 服務名稱)
 CAT_SERVICE = {"報名": ("dashboard", "收款對帳表"), "收款": ("dashboard", "收款對帳表"),
@@ -41,7 +41,9 @@ CAT_SERVICE = {"報名": ("dashboard", "收款對帳表"), "收款": ("dashboard
 # 現在只有一篇而且是草稿，關掉的話文章頁會是空的，所以先開著。整個網誌區在第一篇正式上線前都不給搜尋收錄。
 SHOW_DRAFTS_IN_LIST = True
 
-REQUIRED = ["title", "series", "category", "summary", "answer", "status", "date"]
+# answer（先說答案）在 main 裡看系列再檢查：連載小說（series.json 的 kind: story）不用填
+REQUIRED = ["title", "series", "category", "summary", "status", "date"]
+STORY_CAT = "連載小說"
 # 文章狀態：writing＝寫作中，只存在 _content，不產生網頁、不進列表和 sitemap（網頁後台新文章的預設）；
 # draft＝上官網但標「草稿」、加 noindex、不進 sitemap；published＝正式上線。
 STATUSES = ("writing", "draft", "published")
@@ -414,13 +416,17 @@ def article_page(p, series, siblings, same_cat):
         og = (f"{SITE}{MEDIA_DIR}/{p['og_image'][len(MEDIA_URL):]}" if p["og_image"].startswith(MEDIA_URL)
               else f"{SITE}blog/{slug}/{p['og_image']}")
     s = series[p["series"]]
+    story = s.get("kind") == "story"   # 12/19 連載小說：瑞爸署名、不放「先說答案」和服務的結尾
     post = {
         "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "inLanguage": "zh-Hant-TW",
-        "author": {"@type": "Person", "name": "Rick", "url": SITE},
+        "author": {"@type": "Person", "name": "瑞爸" if story else "Rick", "url": SITE},
         "publisher": {"@type": "Organization", "name": "按一下工作室",
                       "logo": {"@type": "ImageObject", "url": f"{SITE}logo.png"}},
         "image": og.split("?")[0], "mainEntityOfPage": url,
     }
+    if story:
+        post["genre"] = "連載小說"
+        post["isPartOf"] = {"@type": "CreativeWorkSeries", "name": s["title"]}
     if not draft:
         post["datePublished"], post["dateModified"] = p["date"], p["updated"]
     ld = ld_json({"@context": "https://schema.org", "@graph": [post, {
@@ -434,14 +440,14 @@ def article_page(p, series, siblings, same_cat):
     next_p = siblings[i + 1] if i + 1 < len(siblings) else None
 
     def pn(q, label, cls):
-        if not q:   # 第一篇沒有上一篇就不放；最後一篇的下一篇寫還在寫
-            return "" if cls == "prev" else f'<div class="pn {cls} none"><span>{label}</span><p>還在寫</p></div>'
+        if not q:   # 第一篇沒有上一篇就不放；最後一篇的下一篇寫還在寫（連載寫下週更新）
+            return "" if cls == "prev" else f'<div class="pn {cls} none"><span>{label}</span><p>{"下週更新" if story else "還在寫"}</p></div>'
         return (f'<a class="pn {cls}" href="../{q["slug"]}/"><span>{label}</span>'
                 f'<p>{escape(q["title"])}{"（草稿）" if q["status"] == "draft" else ""}</p></a>')
 
     buy = (f'<div class="row"><a class="btn go" href="{escape(s["portaly"])}"{EXT}>到 Portaly 看這本書</a></div>'
            if s["portaly"] else f'<p>{escape(s["about"])}這本還在寫。</p>')
-    svc_id, svc_name = CAT_SERVICE[p["category"]]
+    svc_id, svc_name = CAT_SERVICE.get(p["category"], ("", ""))
     # 12/18 文字改寫：文章結尾接著讀者剛學完的那件事講
     cta_text = ("剛剛這幾步，我可以直接幫你做好，再接一張收款對帳表，誰報名、誰付了一眼看完。"
                 if svc_id == "dashboard" else f"剛剛這幾步，我可以直接幫你做好，做成「{svc_name}」。")
@@ -454,7 +460,7 @@ def article_page(p, series, siblings, same_cat):
     <a class="democard" href="{prefix}{demo["path"]}"><span class="tag">{demo["kind"]}</span><b>{demo["name"]}</b><span class="where">{demo["where"]}</span><span class="more">打開示範</span></a>
     <p class="fine">示範站的店名和內容是編的。</p>
   </section>'''
-    draftbar = ('<div class="draftbar"><div class="in narrow">草稿：步驟還要對照書和截圖，正式上線前會再修改。</div></div>\n'
+    draftbar = (f'<div class="draftbar"><div class="in narrow">{"草稿：這一回還沒正式公開，正式上線前可能再修改。" if story else "草稿：步驟還要對照書和截圖，正式上線前會再修改。"}</div></div>\n'
                 if draft else "")
     tags = f'<span class="tag">{escape(p["category"])}</span>' + (' <span class="tag draft">草稿</span>' if draft else "")
     # 12/18 Rick「照這樣做」：文章頁改成一般部落格的樣子。寬螢幕右邊放目錄，手機放在答案底下、點開才看。
@@ -465,7 +471,7 @@ def article_page(p, series, siblings, same_cat):
     toc_side = (f'\n<aside class="toc" aria-label="這篇在講"><div class="tocbox"><p class="tochead">這篇在講</p><ol>{toc_items}</ol>'
                 f'<a class="totop" href="#top">回到最上面</a></div></aside>' if len(toc) >= 2 else "")
     same_html = ""
-    if same_cat:
+    if same_cat and not story:   # 連載的其他回已經在上一回、下一回
         same_html = f'''
   <section class="samecat" aria-labelledby="same-h">
     <h2 id="same-h" class="h3like">同分類的文章</h2>
@@ -475,38 +481,38 @@ def article_page(p, series, siblings, same_cat):
             + (' <span class="tag draft">草稿</span>' if q["status"] == "draft" else "")
             + f'<h3>{escape(q["title"])}</h3><span class="mins">約 {q["minutes"]} 分鐘讀完</span></a></li>'
             for q in same_cat) + "\n    </ul>\n  </section>"
-    return f'''{head(p["title"] + "｜按一下工作室", p["summary"], url, prefix, "article", draft, og, ld, p["title"])}
-<body>
-{draftbar}{CHROME_TOP}
-
-<main class="in artwrap" id="top">
-<div class="art{" hastoc" if toc_side else ""}">
-<div class="blk artmain">
-  <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">《{escape(s["title"])}》系列</a></p>
-  <p class="tags">{tags}</p>
-  <h1>{escape(p["title"])}</h1>
-  <p class="meta"><img class="ava" src="{prefix}logo.png?v=2" alt="" width="28" height="28">Rick｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
-
-  <div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>
-{toc_m}
-  <article>
-    {p["body_html"]}
-  </article>
-
-  <section class="author" aria-label="作者">
+    if story:
+        top_box = (f'<div class="answer"><b>瑞爸連載小說</b><p>虛構故事，每週一回。'
+                   f'{inline(p["answer"]) if p["answer"] else ""}</p></div>')
+        author_html = f'''<section class="author" aria-label="作者">
+    <img src="{prefix}logo.png?v=2" alt="" width="64" height="64">
+    <div>
+      <p class="aname">瑞爸｜按一下工作室</p>
+      <p>《{escape(s["title"])}》是瑞爸寫的連載小說，故事和人物都是虛構的，每週一回。</p>
+      <a class="textlink" href="../#{p["series"]}">看全部回數</a>
+    </div>
+  </section>'''
+        book_html = f'''
+  <section class="bookcard" aria-labelledby="book-h">
+    <div class="cover" aria-hidden="true">{escape(s["title"])}</div>
+    <div>
+      <span class="tag">連載中</span>
+      <h2 id="book-h" class="h3like">《{escape(s["title"])}》</h2>
+      <p>{escape(s["about"])}</p>
+    </div>
+  </section>'''
+        cta_html = ""
+    else:
+        top_box = f'<div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>'
+        author_html = f'''<section class="author" aria-label="作者">
     <img src="{prefix}logo.png?v=2" alt="" width="64" height="64">
     <div>
       <p class="aname">Rick｜按一下工作室</p>
       <p>我幫小店把報名、收款、對帳，做成自己打開就會用的工具。文章裡的每一步，我都先自己做過一次。</p>
       <a class="textlink" href="{prefix}">認識按一下工作室</a>
     </div>
-  </section>
-
-  <nav class="prevnext" aria-label="同系列的上一篇、下一篇">
-    {pn(prev_p, "上一篇", "prev")}
-    {pn(next_p, "下一篇", "next")}
-  </nav>
-{same_html}
+  </section>'''
+        book_html = f'''
   <section class="bookcard" aria-labelledby="book-h">
     <div class="cover" aria-hidden="true">{escape(s["title"])}</div>
     <div>
@@ -516,7 +522,8 @@ def article_page(p, series, siblings, same_cat):
       <a class="textlink" href="{prefix}books/">到書頁看這本書</a>
     </div>
   </section>
-{demo_html}
+'''
+        cta_html = f'''
   <div class="cta">
     <h2 class="h3like">沒空自己做？</h2>
     <p>{cta_text}{COST_NOTE}</p>
@@ -525,7 +532,32 @@ def article_page(p, series, siblings, same_cat):
       <a class="btn lite" href="{LINE_URL}"{EXT}>加 LINE 好友</a>
     </div>
     <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>
-  </div>
+  </div>'''
+    return f'''{head(p["title"] + "｜按一下工作室", p["summary"], url, prefix, "article", draft, og, ld, p["title"])}
+<body>
+{draftbar}{CHROME_TOP}
+
+<main class="in artwrap" id="top">
+<div class="art{" hastoc" if toc_side else ""}">
+<div class="blk artmain">
+  <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">《{escape(s["title"])}》{"連載" if story else "系列"}</a></p>
+  <p class="tags">{tags}</p>
+  <h1>{escape(p["title"])}</h1>
+  <p class="meta"><img class="ava" src="{prefix}logo.png?v=2" alt="" width="28" height="28">{"瑞爸" if story else "Rick"}｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
+
+  {top_box}
+{toc_m}
+  <article>
+    {p["body_html"]}
+  </article>
+
+  {author_html}
+
+  <nav class="prevnext" aria-label="{"同一部連載的上一回、下一回" if story else "同系列的上一篇、下一篇"}">
+    {pn(prev_p, "上一回" if story else "上一篇", "prev")}
+    {pn(next_p, "下一回" if story else "下一篇", "next")}
+  </nav>
+{same_html}{book_html}{demo_html}{cta_html}
 </div>{toc_side}
 </div>
 </main>
@@ -558,7 +590,7 @@ def list_page(posts, series):
             + f'<h3>{escape(p["title"])}</h3><p>{escape(p["summary"])}</p>'
             f'<span class="mins">約 {p["minutes"]} 分鐘讀完</span></a></li>' for p in ps)
         sections.append(f'''  <section class="series" id="{sk}" aria-labelledby="{sk}-h">
-    <h2 id="{sk}-h">《{escape(s["title"])}》系列</h2>
+    <h2 id="{sk}-h">《{escape(s["title"])}》{"連載小說" if s.get("kind") == "story" else "系列"}</h2>
     <p class="lead">{escape(s["for"])}{"" if s["portaly"] else f"之後會整理成書《{escape(s['title'])}》。"}</p>
     <ul class="posts">
       {cards}
@@ -574,7 +606,7 @@ def list_page(posts, series):
 <main>
 <header class="head"><div class="in">
   <h1>文章</h1>
-  <p>一篇教一件事。步驟都是 Rick 自己做過的。</p>
+  <p>一篇教一件事。步驟都是 Rick 自己做過的。{"另有瑞爸寫的連載小說。" if any(series[p["series"]].get("kind") == "story" for p in shown) else ""}</p>
 </div></header>
 
 <div class="in blk">
@@ -698,6 +730,12 @@ def main():
             hidden.append(meta["slug"]); continue
         if meta["series"] not in series:
             raise BuildError(f"{f.name}：series 要是 _content/series.json 裡有的（{'、'.join(series)}）")
+        story = series[meta["series"]].get("kind") == "story"
+        if not story and not meta.get("answer"):
+            raise BuildError(f"{f.name}：少了 answer")
+        if story != (meta["category"] == STORY_CAT):
+            raise BuildError(f"{f.name}：連載小說的系列分類要寫「{STORY_CAT}」，其他文章不能用這個分類")
+        meta.setdefault("answer", "")
         meta.setdefault("demo", ""); meta.setdefault("og_image", "")
         meta["body_html"], meta["toc"] = render_body(body, meta["slug"])
         meta["minutes"] = read_minutes(meta["answer"] + body)
