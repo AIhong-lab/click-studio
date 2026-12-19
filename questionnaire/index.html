@@ -327,9 +327,11 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
     const cur = list[step];
     const last = step === list.length - 1;
     GROUPS.forEach(g => { document.getElementById('g-' + g.id).hidden = g !== cur; });
-    // 還沒選「想做什麼」之前，段數先照最多的算；選了之後只算要填的段落
-    const total = checked('want').length ? list.length : GROUPS.length;
-    document.getElementById('stepText').textContent = `第 ${step + 1}／${total} 段：${cur.title}`;
+    // 還沒選「想做什麼」之前不知道總共幾段，先不寫總數（進度條照最多的算），
+    // 免得一開始寫 4 段、選了之後變 2 段，看起來像跳號；選了之後才寫「第幾／幾段」
+    const chosen = checked('want').length > 0;
+    const total = chosen ? list.length : GROUPS.length;
+    document.getElementById('stepText').textContent = chosen ? `第 ${step + 1}／${total} 段：${cur.title}` : `第 ${step + 1} 段：${cur.title}`;
     document.getElementById('stepBar').style.width = ((step + 1) / total * 100) + '%';
     prevBtn.hidden = step === 0;
     nextBtn.hidden = last;
