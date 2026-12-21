@@ -23,9 +23,12 @@
 <link rel="stylesheet" href="../assets/blog.css?v=8">
 <style>
 /* 書頁（12/21 設計審查）：真的封面圖、「還想要有人帶」入口 */
-.bookcard .coverimg{display:block;width:96px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(31,27,22,.12);align-self:start}
-@media(min-width:768px){.bookcard{grid-template-columns:120px minmax(0,1fr)}.bookcard .coverimg{width:120px}}
-.bookcard .tag{font-size:var(--t-xs)}
+.bookcard .coverimg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(31,27,22,.12);align-self:start}
+@media(min-width:768px){.bookcard{grid-template-columns:120px minmax(0,1fr)}}
+/* 書卡：手機一欄、寬螢幕兩欄（三欄太擠，書名會斷得很碎） */
+.posts.booklist{grid-template-columns:1fr}
+@media(min-width:1024px){.posts.booklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bookcard .tag{font-size:var(--t-xs);white-space:nowrap}
 .posts .bookcard{margin-top:0}
 .names{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:768px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -65,7 +68,7 @@
 <main>
 <header class="head"><div class="in">
   <h1>書</h1>
-  <p>想自己做，就照著做。每一本都是我自己做過一遍才寫的。</p>
+  <p>想自己做，就照著做。每一本我都先做過一遍。</p>
 </div></header>
 
 <div class="in">
@@ -74,7 +77,7 @@
     <!-- 12/21 設計審查：只放 Portaly（https://portaly.cc/h2healthy）上在賣的書，書名照 Portaly 寫；不寫價格。
          Portaly 沒有單本商品頁網址，按鈕一律連 Portaly 首頁。封面圖在 books/img/（寬 360）。
          一本書＝一個系列：系列有正式上線的文章時，_tools/build_blog.py 會在 blog:series 標記之間自動列出來。 -->
-    <ul class="posts">
+    <ul class="posts booklist">
       <li><div class="bookcard book">
         <img class="coverimg" src="img/kanjiuhuizuo-1.jpg" alt="" width="360" height="511" loading="lazy">
         <div>
