@@ -1,0 +1,33 @@
+# 按一下工作室
+
+> 按一下工作室｜今晚，早點收工。由 Rick 一個人經營，在台灣幫一個人顧店、顧教室的老師和店家，把報名、收款、對帳接成一張看得懂的 Google 試算表。用的是 Google 表單、Google 試算表和 LINE 官方帳號，做好以後東西在客人自己的 Google 帳號裡，沒有月費。
+
+給 AI 搜尋和答案引擎看的網站摘要。內容都摘自網站上的頁面，細節以各頁為準。
+
+## 服務
+
+- [收款對帳表](https://aihong-lab.github.io/click-studio/services/#dashboard)：報名和收款在同一張表。有人報名，確認信自己寄出；誰還沒付，一頁看完。適合每個月要對帳的老師和店家。
+- [網站](https://aihong-lab.github.io/click-studio/services/#website)：客人打開就知道你是誰、怎麼報名；報名、點餐、預約的表單資料直接進你的表。網站和網址都在你名下。可以選一頁式、加表單、品牌形象官網，一次買斷。
+- [LINE 報名入口](https://aihong-lab.github.io/click-studio/services/#line)：LINE 官方帳號聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。
+- 較大的客製系統：好幾家店、好幾個人一起用的系統，先看過範圍再說接不接、怎麼做。
+
+## 常見問題
+
+- 費用：看過範圍再報價。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。
+- 需要準備：一個 Google 帳號，再加上表單要問哪些資料、有哪些場次或商品、各收多少。
+- 密碼：不用給 Google 密碼，用「共用」加上編輯權限就好。
+- 做法：聊、分、做、交四步；交件前先做安全檢查，查了什麼、沒查什麼都寫給客人。
+- 完整問答：[服務頁常見問題](https://aihong-lab.github.io/click-studio/services/#faq)
+
+## 怎麼聯絡
+
+- [先說說你的需求（需求問卷）](https://aihong-lab.github.io/click-studio/questionnaire/)
+- [LINE 官方帳號](https://lin.ee/9hOlnh2)
+
+## 其他頁面
+
+- [首頁](https://aihong-lab.github.io/click-studio/)
+- [作品示範站](https://aihong-lab.github.io/click-studio/demo/)：店名和內容都是編的示範。
+- [文章](https://aihong-lab.github.io/click-studio/blog/)：報名、收款、對帳，一篇教一件事；另有瑞爸寫的連載小說。
+- [書](https://aihong-lab.github.io/click-studio/books/)：想自己做的人，照著書一步一步做報名收款系統。
+- [隱私權政策](https://aihong-lab.github.io/click-studio/privacy/)
