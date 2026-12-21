@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.8 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 

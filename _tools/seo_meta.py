@@ -6,12 +6,12 @@ _tools/build_blog.py 跑完會自動接著跑這支。
 
 做兩件事，重跑幾次結果都一樣：
 1. 每頁 <head> 補齊 og:site_name、og:locale、og:image 寬高、twitter:card（已經有的不動）。
-2. 首頁、服務頁、書頁、隱私權政策頁、文章列表，在 <!-- site:ld --> 和 <!-- /site:ld --> 之間
+2. 首頁、服務頁、書頁、關於頁、示範站總覽、隱私權政策頁、文章列表，在 <!-- site:ld --> 和 <!-- /site:ld --> 之間
    寫結構化資料（schema.org JSON-LD）。標記不在就放在 </head> 前面。
    內容都從網頁上讀：服務頁「常見問題」的題目和答案、書頁的書名和介紹，改網頁就會跟著改，
    不用另外維護。這裡只寫網站上已經寫出來的事，不加新的說法。
 
-示範站（demo/店名/）、問卷、會員專區、404 都設了不給搜尋收錄，不放結構化資料。
+各示範站（demo/店名/）、問卷、會員專區、404 都設了不給搜尋收錄，不放結構化資料。
 """
 import json, pathlib, re, sys
 from html import unescape
@@ -26,6 +26,9 @@ SLOGAN = site_chrome.TAGLINE                      # 今晚，早點收工。
 OG_IMAGE = f"{SITE}og.png?v=3"
 ORG_ID = f"{SITE}#org"
 SITE_ID = f"{SITE}#website"
+# 12/21 健檢第 1 點：服務地區（首頁、服務頁、關於頁也寫在畫面上）
+AREA = [{"@type": "City", "name": n, "containedInPlace": {"@type": "AdministrativeArea", "name": "新北市"}}
+        for n in ("板橋區", "樹林區", "新莊區", "土城區")]
 
 
 def text(fragment):
@@ -63,7 +66,7 @@ def home_graph(html):
          "image": OG_IMAGE.split("?")[0], "slogan": SLOGAN, "description": unescape(desc),
          "founder": {"@type": "Person", "name": "Rick"},
          "knowsAbout": ["Google 表單", "Google 試算表", "LINE 官方帳號", "報名系統", "收款對帳"],
-         "sameAs": [site_chrome.LINE_URL],
+         "sameAs": [site_chrome.LINE_URL], "areaServed": AREA,
          "contactPoint": {"@type": "ContactPoint", "contactType": "customer service",
                           "url": f"{SITE}questionnaire/", "availableLanguage": "zh-Hant"}},
         {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": NAME, "inLanguage": "zh-Hant-TW",
@@ -81,7 +84,7 @@ def services_graph(html):
         cells = {text(k): text(v) for k, v in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(0), re.S)}
         svc = {"@type": "Service", "name": name, "serviceType": name,
                "description": cells.get("做好以後", ""), "url": f"{SITE}services/#{anchor}",
-               "provider": org_ref(), "areaServed": {"@type": "Country", "name": "台灣"}}
+               "provider": org_ref(), "areaServed": AREA}
         if cells.get("誰最需要"):
             svc["audience"] = {"@type": "Audience", "audienceType": cells["誰最需要"]}
         graph.append(svc)
@@ -124,7 +127,15 @@ def simple_graph(label):
     return lambda html: [crumbs((NAME, SITE), (label, None))]
 
 
+def about_graph(html):
+    return [{"@type": "AboutPage", "url": f"{SITE}about/", "name": "關於按一下工作室",
+             "inLanguage": "zh-Hant-TW", "about": org_ref(), "isPartOf": {"@id": SITE_ID}},
+            crumbs((NAME, SITE), ("關於", None))]
+
+
 LD_PAGES = {
+    "about/index.html": about_graph,
+    "demo/index.html": simple_graph("作品示範"),
     "index.html": home_graph,
     "services/index.html": services_graph,
     "books/index.html": books_graph,

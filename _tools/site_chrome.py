@@ -22,6 +22,7 @@ MENU = [
     ("demo", "作品", "demo/"),   # 12/18 文字改寫：作品示範→作品
     ("blog", "文章", "blog/"),
     ("books", "書", "books/"),
+    ("about", "關於", "about/"),   # 12/21 健檢第 7 點：關於頁
 ]
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
@@ -36,6 +37,7 @@ PAGES = [
     ("demo/index.html", "demo", "full"),
     ("blog/index.html", "blog", "full"),
     ("books/index.html", "books", "full"),
+    ("about/index.html", "about", "full"),   # 12/21 關於頁
     ("questionnaire/index.html", "questionnaire", "focus"),
     ("privacy/index.html", "privacy", "full"),   # 12/18 隱私權政策頁
     ("member/index.html", "member", "full"),     # 12/18 會員專區（GAS 版會員系統第 1 階段）

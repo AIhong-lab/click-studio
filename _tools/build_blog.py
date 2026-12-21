@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "8"
+CSS_V = "9"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -385,10 +385,6 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="按一下工作室">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=optional" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="{prefix}assets/site.css?v=4">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}</head>'''
@@ -604,7 +600,7 @@ def list_page(posts, series):
     if not sections:
         sections.append('  <p class="empty">文章還在寫。</p>')
     filters_html = ('<ul class="filters" aria-label="照分類篩選">\n    ' + "\n".join("    " + b for b in btns).strip() + '\n  </ul>') if len(shown) >= 6 else ""
-    return f'''{head("文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
+    return f'''{head("報名、收款、對帳教學文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 {CHROME_TOP}
