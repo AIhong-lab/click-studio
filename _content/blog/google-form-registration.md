@@ -6,7 +6,7 @@ order: 1
 category: 報名
 summary: 開一份 Google 表單，報名的人填完，名單自己排進試算表。
 answer: 開一份 Google 表單，把家長要填的題目設好、重要的設成必填，再把回覆連到一份試算表。之後每一筆報名都會自己變成試算表裡的一列，你不用再一筆一筆抄。
-status: draft
+status: writing
 date: 2026-12-18
 updated: 2026-12-18
 demo: demo/art-class/

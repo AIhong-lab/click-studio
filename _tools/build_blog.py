@@ -574,6 +574,7 @@ def list_page(posts, series):
     any_pub = any(p["status"] == "published" for p in posts)
     desc = "報名、收款、對帳，一篇教一件事。步驟都是 Rick 自己做過的。"
     counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
+    # 12/21 設計審查：文章少於 6 篇時不放分類按鈕（按鈕比文章多沒有意義）
     btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
     # 12/18 文字改寫：還沒有文章的分類先不出現，有文章才放按鈕
     btns += [f'<li><button type="button" data-f="{k}" aria-pressed="false">{l}<small>{counts[k]}</small></button></li>'
@@ -598,6 +599,7 @@ def list_page(posts, series):
   </section>''')
     if not sections:
         sections.append('  <p class="empty">文章還在寫。</p>')
+    filters_html = ('<ul class="filters" aria-label="照分類篩選">\n    ' + "\n".join("    " + b for b in btns).strip() + '\n  </ul>') if len(shown) >= 6 else ""
     return f'''{head("文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -610,9 +612,7 @@ def list_page(posts, series):
 </div></header>
 
 <div class="in blk">
-  <ul class="filters" aria-label="照分類篩選">
-    {chr(10).join("    " + b for b in btns).strip()}
-  </ul>
+  {filters_html}
   <p class="sr" role="status" id="status"></p>
 {chr(10).join(sections)}
   <div class="empty" id="empty" hidden><p>這類還在寫。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
@@ -684,12 +684,12 @@ def update_books(posts, series):
     def fill(m):
         sk, ind = m.group(2), m.group(1)
         ps = [p for p in posts if p["series"] == sk]
-        items = [f'<li><a href="../blog/{p["slug"]}/">{escape(p["title"])}</a>'
-                 + ("（草稿）" if p["status"] == "draft" else "") + "</li>" for p in ps]
-        if sk in series and not series[sk].get("portaly"):
-            items.append("<li>其他還在寫</li>")
+        # 12/21 設計審查：書頁只列已正式上線的文章；一篇都沒有時整段（標題和清單）不出現
+        items = [f'<li><a href="../blog/{p["slug"]}/">{escape(p["title"])}</a></li>' for p in ps if p["status"] == "published"]
+        block = ([f'<p class="series">這個系列的文章：</p>', '<ul class="serieslist">']
+                 + [f"  {i}" for i in items] + ['</ul>']) if items else []
         return (f"{ind}<!-- blog:series {sk} -->\n"
-                + "".join(f"{ind}{i}\n" for i in items) + f"{ind}<!-- /blog:series -->")
+                + "".join(f"{ind}{i}\n" for i in block) + f"{ind}<!-- /blog:series -->")
     new = re.sub(r"([ \t]*)<!-- blog:series ([a-z0-9-]+) -->.*?[ \t]*<!-- /blog:series -->", fill, html, flags=re.S)
     if new != html:
         f.write_text(new, encoding="utf-8")
@@ -712,7 +712,7 @@ def update_home(posts):
     new = re.sub(r"<!-- blog:latest -->.*?<!-- /blog:latest -->",
                  lambda m: f"<!-- blog:latest -->{inner}<!-- /blog:latest -->", html, count=1, flags=re.S)
     if "<!-- blog:latest -->" not in html:
-        raise BuildError("index.html 少了 <!-- blog:latest --> 標記")
+        return False   # 12/21 首頁拿掉「想自己做」區塊（設計審查）：沒有標記就不放最新文章
     if new != html:
         f.write_text(new, encoding="utf-8")
     return new != html
