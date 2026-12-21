@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="想做網站、管帳和名單，或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
+<meta name="description" content="選你是哪一種，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:title" content="先說說你的需求｜按一下工作室">
-<meta property="og:description" content="想做網站、管帳和名單，或 LINE 報名入口，私訊之前先填這一頁。大約 5 分鐘，多數題目用選的。">
+<meta property="og:description" content="選你是哪一種，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,84 +20,101 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=4">
 <style>
-/* 製作前問卷頁。顏色、字級、按鈕都沿用首頁那一組，只多了表單要用的樣式。 */
 :root{
   color-scheme:light;
   --bg:#f7f4ee;--bg2:#efe9df;--card:#fdfbf7;--raised:#efe9df;
-  --ink:#1f1b16;--sub:#5e554a;--muted:#6b6257;
-  --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.18);
+  --ink:#1f1b16;--sub:#5e554a;--muted:#655c51;
+  --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.20);
   --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
-  --d0:#12110f;--d1:#161513;--d3:#262421;
-  --on:#efe9de;--on2:#c9c2b6;--on3:#a39c90;--on-line:rgba(239,233,222,.14);
   --neg:#9c2f22;--neg-soft:#f4e2dc;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
-  --t-xs:16px;--t-s:16px;--t-m:18px;--t-l:20px;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --t-s:16px;--t-m:17px;--t-l:20px;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.75 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+/* 12/21 改成流程圖版：選業態 → 報名、收款、對帳勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
-.in{max-width:720px;margin:0 auto}
-/* 導覽列：和首頁同一條 */
-/* 開頭說明 */
-.top{background:var(--bg2);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(40px,7vw,72px) max(5vw,20px) clamp(40px,6vw,64px)}
-.top h1{font-size:clamp(28px,6vw,40px);line-height:1.3;letter-spacing:-.02em;margin-bottom:var(--s2)}
-.top .sub{font-size:var(--t-m);line-height:1.75;color:var(--ink);max-width:32em}
-.top .fine{margin-top:var(--s2);padding-left:var(--s2);border-left:2px solid var(--line2);font-size:var(--t-s);line-height:1.75;color:var(--sub);max-width:34em}
-.top .fine+.fine{margin-top:var(--s1)}
+.nw{white-space:nowrap}
+.in{max-width:960px;margin:0 auto}
+
 /* 預覽模式提示：ENDPOINT 還沒填時才出現 */
-.preview{background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;padding:12px max(5vw,20px);text-align:center}
+.preview{background:var(--acc-soft);color:var(--acc);font-size:var(--t-s);line-height:24px;font-weight:500;padding:12px max(5vw,20px);text-align:center}
+
+
+/* 開頭 */
+.top{background:var(--bg2);border-bottom:1px solid var(--line);padding:clamp(40px,7vw,72px) max(5vw,20px) clamp(32px,5vw,56px)}
+.top h1{font-size:clamp(28px,6vw,40px);line-height:1.3;margin-bottom:var(--s2)}
+.top .sub{font-size:var(--t-m);line-height:1.75;max-width:34em}
+.steps3{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s1);grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+.steps3 li{padding-top:var(--s1);border-top:2px solid var(--line2);font-size:var(--t-s);line-height:24px;color:var(--sub)}
+.steps3 li b{display:block;color:var(--ink);font-size:var(--t-s)}
+.steps3 li:first-child{border-color:var(--acc)}
+
 /* 表單 */
 main{padding:var(--s5) max(5vw,20px) var(--s8)}
-.group{margin-bottom:var(--s6)}
-.group>h2{font-size:clamp(24px,5vw,30px);line-height:1.35;margin-bottom:var(--s1)}
-.group>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3)}
-.group>h2+.q{margin-top:var(--s3)}
-.q{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2)}
-.q legend,.q .ql{display:block;float:left;width:100%;padding:0;margin:0 0 12px;font-size:var(--t-m);line-height:1.6;font-weight:500}
-.q legend+*,.q .ql+*{clear:both}
-.req{display:inline-block;margin-left:8px;padding:0 8px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-size:var(--t-xs);line-height:24px;font-weight:500;vertical-align:1px;white-space:nowrap}
-.help{clear:both;font-size:var(--t-xs);line-height:22px;color:var(--muted);margin:-4px 0 12px}
-.opts{clear:both;display:grid;gap:var(--s1)}
-.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);font-size:var(--t-s);line-height:1.5;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
-.opt:hover{border-color:var(--acc)}
-.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
-.opt:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
-.opt small{display:block;font-size:var(--t-xs);line-height:24px;color:var(--muted)}
-input[type=text],textarea,select{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:var(--t-s);line-height:1.6}
+.blk{margin-bottom:var(--s6)}
+.blk>h2{font-size:clamp(24px,5vw,30px);line-height:1.35;margin-bottom:var(--s1)}
+.blk>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3);max-width:36em}
+.no{display:block;font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin-bottom:4px}
+
+/* 業態 */
+.kinds{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media(min-width:720px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pick{position:relative;display:block;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:var(--s3) 20px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.pick:hover{border-color:var(--acc)}
+.pick:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.pick input{position:absolute;top:20px;right:20px;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.pick b{display:block;font-size:var(--t-l);line-height:1.5;padding-right:32px}
+.pick span{display:block;margin-top:4px;font-size:var(--t-s);line-height:1.7;color:var(--sub)}
+
+/* 流程圖 */
+.flow{display:grid;gap:var(--s2);grid-template-columns:1fr;counter-reset:st}
+@media(min-width:880px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px}
+.stage h3{font-size:var(--t-l);line-height:1.5;margin-bottom:4px}
+.stage h3::before{counter-increment:st;content:counter(st) "　";color:var(--acc)}
+.stage>p{font-size:var(--t-s);line-height:1.7;color:var(--sub);margin-bottom:var(--s2)}
+/* 段和段之間的箭頭：手機向下，電腦向右 */
+.stage:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-16px;width:16px;height:16px;margin-left:-8px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(min-width:880px){.stage:not(:last-child)::after{left:auto;right:-24px;top:50%;bottom:auto;margin:-8px 0 0;transform:rotate(-90deg)}}
+.box{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);cursor:pointer;transition:border-color .15s,background-color .15s}
+.box+.box{margin-top:var(--s1)}
+.box:hover{border-color:var(--acc)}
+.box:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
+.box input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
+.box b{display:block;font-size:var(--t-s);line-height:24px}
+.box small{display:block;font-size:var(--t-s);line-height:24px;color:var(--muted)}
+.count{margin-top:var(--s2);font-size:var(--t-s);line-height:24px;color:var(--sub)}
+
+/* 3 題 */
+.q{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2);max-width:720px}
+.q label{display:block;font-size:var(--t-m);line-height:1.6;font-weight:500;margin-bottom:12px}
+.help{font-size:var(--t-s);line-height:24px;color:var(--muted);margin:-4px 0 12px}
+input[type=text],textarea{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.6}
 textarea{min-height:112px;resize:vertical}
-select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e554a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}
-input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 ::placeholder{color:var(--muted);opacity:.75}
-.other{margin-top:var(--s1)}
-.pair{clear:both;display:grid;gap:var(--s1)}
-@media(min-width:560px){.pair{grid-template-columns:180px 1fr}}
-.err{clear:both;margin-top:var(--s1);font-size:var(--t-xs);line-height:22px;color:var(--neg);font-weight:500}
-.q.bad{border-color:var(--neg)}
+.err{margin-top:var(--s1);font-size:var(--t-s);line-height:24px;color:var(--neg);font-weight:500}
+.q.bad,.blk.bad .pick{border-color:var(--neg)}
+
+/* 送出 */
+.send{max-width:720px}
+.cost{padding-left:var(--s2);border-left:2px solid var(--line2);font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border-radius:8px;border:1px solid transparent;font:inherit;font-weight:500;font-size:16px;line-height:24px;cursor:pointer;background:var(--acc);color:#fffdf9}
+.btn:hover{background:var(--acc-hover)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* 隱藏欄位：真人看不到也不會填，機器人才會填 */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-/* 按鈕：和首頁同一種 */
-.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 var(--s3);border-radius:8px;font:inherit;font-weight:500;font-size:var(--t-s);line-height:24px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
-.btn:active{transform:scale(.98)}
-.btn.go{background:var(--acc);color:#fffdf9}
-.btn.go:hover{background:var(--acc-hover)}
-.btn.go[disabled]{opacity:.6;cursor:progress}
+.btn[disabled]{opacity:.6;cursor:progress}
 .btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.lite:hover{background:var(--raised)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.progress{scroll-margin-top:96px;margin-bottom:var(--s4)}
-.progress p{font-size:var(--t-s);line-height:24px;font-weight:500;color:var(--ink);margin-bottom:var(--s1)}
-.progress .bar{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden}
-.progress .bar span{display:block;height:100%;width:0;border-radius:999px;background:var(--acc);transition:width .3s var(--ease)}
-.group>h2:focus{outline:none}
-.group>h2:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.stepnav{margin-top:var(--s3)}
-.sendnote{font-size:var(--t-xs);line-height:22px;color:var(--muted);margin-top:var(--s2)}
+.sendnote{font-size:var(--t-s);line-height:24px;color:var(--muted);margin-top:var(--s2)}
+.sendnote a{color:var(--acc)}
 .fail{margin-top:var(--s3);padding:var(--s2) 20px;border:1px solid var(--neg);border-radius:12px;background:var(--neg-soft);color:var(--neg);font-size:var(--t-s);line-height:1.75}
 .fail .row{margin-top:var(--s2)}
 /* 送出後 */
@@ -109,11 +126,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 .done .more a{color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
 .recap{margin-top:var(--s5);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px}
 .recap h3{font-size:var(--t-s);line-height:1.6;margin-bottom:var(--s1)}
-.recap dl{margin:0;font-size:var(--t-xs);line-height:22px}
+.recap dl{margin:0;font-size:var(--t-s);line-height:24px}
 .recap dt{color:var(--muted);margin-top:12px}
 .recap dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:600px){.btn{width:100%}.stepnav{flex-direction:column-reverse}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media(max-width:600px){.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -128,24 +144,85 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
 
 <p class="preview" id="preview" hidden>預覽模式：還沒接上試算表，按送出不會存下任何資料。</p>
 
-<header class="top"><div class="in">
+<section class="top"><div class="in">
   <h1>先說說你的需求</h1>
-  <p class="sub">5 分鐘，大多用點的。填完我就知道怎麼幫你，不用一問一答好幾天。</p>
-  <p class="fine">沒標必填的可以跳過，不確定就選「不確定」。不會問你任何密碼。</p>
-</div></header>
+  <p class="sub">在流程上勾你想交出去的那幾格，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
+  <ol class="steps3">
+    <li><b>選你是誰</b>3 選 1</li>
+    <li><b>勾流程</b>報名、收款、對帳</li>
+    <li><b>留資料</b>3 題</li>
+  </ol>
+</div></section>
 
 <main><div class="in">
   <noscript><p>這一頁需要開啟 JavaScript 才能填寫。也可以直接<a href="https://lin.ee/9hOlnh2">加 LINE 好友私訊我</a>。</p></noscript>
-  <form id="form" novalidate>
-    <!-- 一次填一段：上面是進度，下面是上一步／下一步，最後一段才出現送出 -->
-    <div class="progress" id="progress"><p id="stepText" aria-live="polite"></p><div class="bar" aria-hidden="true"><span id="stepBar"></span></div></div>
-    <div id="groups"></div>
-    <div class="hp" aria-hidden="true"><label>這一格請留空<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="row stepnav">
-      <button class="btn lite" type="button" id="prev" hidden>上一步</button>
-      <button class="btn go" type="button" id="next">下一步</button>
-      <button class="btn go" type="submit" id="send" hidden>送出</button>
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label>這一格請留空<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <section class="blk" id="b1">
+    <span class="no">第 1 步</span>
+    <h2>你是哪一種？</h2>
+    <p class="lead">選最接近的一個，我會照你的情況準備做法。</p>
+    <div class="kinds">
+      <label class="pick"><input type="radio" name="kind" id="k1" value="才藝教室"><b>才藝教室</b><span>美術、舞蹈、音樂、手作課、補習班，家長報名、每期收費。</span></label>
+      <label class="pick"><input type="radio" name="kind" id="k2" value="小店"><b>小店</b><span>餐飲、烘焙、美業、選物，客人預約、點餐、訂貨。</span></label>
+      <label class="pick"><input type="radio" name="kind" id="k3" value="開課的老師"><b>開課的老師</b><span>一個人開課、辦講座和工作坊，學員報名、匯款。</span></label>
     </div>
+    <p class="err" id="e1" hidden>請先選一個。</p>
+  </section>
+
+  <section class="blk" id="b2">
+    <span class="no">第 2 步</span>
+    <h2>哪幾格想交給我？</h2>
+    <p class="lead">一筆生意會走過報名、收款、對帳三段。勾你想交出去的，不確定可以先不勾。</p>
+    <div class="flow">
+      <div class="stage">
+        <h3>報名</h3>
+        <p>客人來問、來報名。</p>
+        <label class="box"><input type="checkbox" name="svc" id="s1" value="LINE@ 自動回覆"><span><b>LINE@ 自動回覆</b><small>「怎麼報名？」「錢匯哪？」LINE 自己回答。</small></span></label>
+        <label class="box"><input type="checkbox" name="svc" id="s2" value="線上報名表"><span><b>線上報名表</b><small>填完，名單自己進試算表。</small></span></label>
+      </div>
+      <div class="stage">
+        <h3>收款</h3>
+        <p>錢進來、確認誰付了。</p>
+        <label class="box"><input type="checkbox" name="svc" id="s3" value="收款提醒"><span><b>收款提醒</b><small>還沒付的人，到期前自動提醒。</small></span></label>
+        <label class="box"><input type="checkbox" name="svc" id="s4" value="LINE 回報匯款"><span><b>LINE 回報匯款</b><small>客人在 LINE 點「回報匯款」，資料進表。</small></span></label>
+      </div>
+      <div class="stage">
+        <h3>對帳</h3>
+        <p>月底不用三個地方翻。</p>
+        <label class="box"><input type="checkbox" name="svc" id="s5" value="收款對帳表"><span><b>收款對帳表</b><small>已收、未收自己加總，誰還沒付一頁看完。</small></span></label>
+        <label class="box"><input type="checkbox" name="svc" id="s6" value="總覽後台"><span><b>總覽後台</b><small>總表一眼看懂，點進去看單案。</small></span></label>
+      </div>
+    </div>
+    <p class="count" id="cnt" aria-live="polite">還沒勾，不確定也可以直接到第 3 步。</p>
+  </section>
+
+  <section class="blk" id="b3">
+    <span class="no">第 3 步</span>
+    <h2>留 3 個資料</h2>
+    <p class="lead">我看過你勾的流程，再用你留的方式聯絡你。</p>
+    <div class="q" id="q1">
+      <label for="name">怎麼稱呼你？</label>
+      <input type="text" id="name" name="name" maxlength="100" autocomplete="name" placeholder="例如：王老師">
+      <p class="err" id="e2" hidden>請留一個稱呼。</p>
+    </div>
+    <div class="q" id="q2">
+      <label for="contact">怎麼聯絡你？</label>
+      <p class="help">LINE ID、手機或 Email，留一個就好。</p>
+      <input type="text" id="contact" name="contact" maxlength="300" autocomplete="off" placeholder="例如：LINE ID">
+      <p class="err" id="e3" hidden>請留一個聯絡方式。</p>
+    </div>
+    <div class="q" id="q3">
+      <label for="pain">現在最煩的是哪一步？（可以不填）</label>
+      <p class="help">一句話就好，例如：月底對帳要翻網銀、LINE 和筆記本。</p>
+      <textarea id="pain" name="pain" maxlength="1000"></textarea>
+    </div>
+  </section>
+
+  <div class="send">
+    <p class="cost">建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
+    <button class="btn" type="submit" id="send">送出需求</button>
     <p class="sendnote">你填的東西只用來回你，不會拿去做別的。怎麼保存、怎麼刪除，寫在<a href="../privacy/">隱私權政策</a>。</p>
     <div class="fail" id="fail" hidden role="alert">
       <p>沒送出去，答案還在。再按一次送出；還是不行，就複製答案傳 LINE 給我。</p>
@@ -154,20 +231,22 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
         <a class="btn lite" data-link="dm" href="#">加 LINE 好友</a>
       </div>
     </div>
-  </form>
-  <section class="done" id="done" hidden tabindex="-1">
-    <h2>收到了，謝謝你</h2>
-    <p>我看完會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
-    <div class="row">
-      <a class="btn go" data-link="dm" href="#">加 LINE 好友</a>
-      <a class="btn lite" href="../">回首頁</a>
-    </div>
-    <p class="more">等我回覆的時候，可以先<a href="../demo/">看示範站</a>，或<a href="../blog/">看文章</a>。</p>
-    <div class="recap" id="recap" hidden>
-      <h3>預覽模式：接上試算表後，會寫進去的就是這些</h3>
-      <dl id="recapList"></dl>
-    </div>
-  </section>
+  </div>
+
+</form>
+<section class="done" id="done" hidden tabindex="-1">
+  <h2>收到了，謝謝你</h2>
+  <p>我看完你勾的流程，會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
+  <div class="row">
+    <a class="btn" data-link="dm" href="#">加 LINE 好友</a>
+    <a class="btn lite" href="../">回首頁</a>
+  </div>
+  <p class="more">等我回覆的時候，可以先<a href="../demo/">看示範站</a>，或<a href="../blog/">看文章</a>。</p>
+  <div class="recap" id="recap" hidden>
+    <h3>預覽模式：接上試算表後，會寫進去的就是這些</h3>
+    <dl id="recapList"></dl>
+  </div>
+</section>
 </div></main>
 
 <!-- site:foot -->
@@ -196,299 +275,110 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
   // 貼上 Apps Script「網頁應用程式」的網址（結尾是 /exec）。
   // 留空 = 預覽模式：表單照常檢查，送出後只顯示內容，不會存到任何地方。
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
-
   const DM_URL = 'https://lin.ee/9hOlnh2';
-  const DRAFT_KEY = 'cs-questionnaire-v1';
-
-  // ===== 題目 =====
-  // k：欄位代號（要和 Code.gs 的 FIELDS 一致）　t：題型　req：必填
-  // other：選「其他」時多一格可以打字　show：哪種需求才出現這一組
-  const SYS = '收款對帳表';
-  const WEB = '網站';
-  const BOTH = '收款對帳表和網站都要';
-  const LINE_OA = 'LINE 報名入口';
+  // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
+  //   biz＝你是哪一種、want＝勾了哪幾格（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
-  const GROUPS = [
-    { id: 'base', title: '先認識一下', qs: [
-      { k: 'name', t: 'text', req: true, q: '怎麼稱呼你？', ph: '例：陳小姐、阿明' },
-      { k: 'contact', t: 'contact', req: true, q: '怎麼聯絡你比較方便？',
-        opts: ['LINE', 'Threads', 'Email', '電話'], ph: 'LINE ID、Threads 帳號、Email 或電話' },
-      { k: 'biz', t: 'text', req: true, q: '你的店在做什麼？', ph: '例：兒童美術、麵店、美甲' },
-      { k: 'pain', t: 'area', req: true, q: '現在最讓你頭痛的是哪件事？', ph: '例：打烊對帳要花很久' },
-      { k: 'want', t: 'radio', req: true, q: '想先做哪一個？', opts: [
-        [SYS, '報名、收款、對帳、庫存，整理成一打開就看得懂的表'],
-        [WEB, '讓客人找得到你、看得懂你在做什麼'],
-        [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在收款對帳表上'],
-        [BOTH, ''],
-        [TALK, ''] ] }
-    ] },
-    { id: 'sys', title: '收款對帳表', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
-      { k: 'sys_scope', t: 'check', req: true, other: true, q: '想讓哪些事自己跑？',
-        opts: ['報名或訂單', '收款和對帳', '進貨和賣出', '庫存', '每天收多少、花多少', '客戶紀錄', '其他'] },
-      { k: 'sys_buy', t: 'radio', q: '你的貨從哪裡來？',
-        opts: ['跟廠商進貨', '跟客人收購（例如二手、回收）', '兩種都有', '沒有進貨', '不確定'] },
-      { k: 'sys_stores', t: 'radio', req: true, q: '總共有幾家店或據點？', opts: ['1 家', '2 到 3 家', '4 到 10 家', '10 家以上'] },
-      { k: 'sys_staff', t: 'radio', req: true, q: '每家店幾個人會用？', opts: ['只有我', '2 到 3 人', '4 到 10 人', '10 人以上'] },
-      { k: 'sys_volume', t: 'radio', req: true, q: '一家店一天大概賣幾筆？', opts: ['20 筆以內', '20 到 100 筆', '100 到 300 筆', '300 筆以上', '不確定'] },
-      { k: 'sys_items', t: 'radio', q: '大概賣幾種東西？', opts: ['50 種以內', '50 到 500 種', '500 種以上', '不確定'] },
-      { k: 'sys_now', t: 'check', req: true, other: true, q: '現在用什麼記帳？',
-        opts: ['紙本或手寫', 'Excel 或 Google 試算表', '收銀機或 POS', '現成的進銷存或會計軟體', 'LINE 或手機記事本', '其他'] },
-      { k: 'sys_invoice', t: 'radio', req: true, q: '結帳時要同時開發票嗎？', opts: ['要，開電子發票', '要，手開或收銀機發票', '不用開發票', '不確定'] },
-      { k: 'sys_accounts', t: 'radio', req: true, q: '每個店員都有自己的帳號嗎？', opts: ['可以，一人一個帳號', '希望大家共用一個帳號', '不確定'] },
-      { k: 'sys_checkout', t: 'radio', q: '你說的「結帳」是哪一種？', opts: ['每一筆交易收錢', '每天打烊的關帳', '兩種都要', '不確定'] },
-      { k: 'sys_edit', t: 'radio', q: '結完帳，還能改嗎？', opts: ['完全不能改', '可以改，但要留下誰改、改了什麼', '可以直接改', '不確定'] },
-      { k: 'sys_stock', t: 'radio', q: '要記庫存嗎？多久清點一次？', opts: ['要，每天盤點', '要，每週盤點', '要，每月盤點', '要，多久盤點還沒定', '不用管庫存'] },
-      { k: 'sys_mismatch', t: 'area', q: '帳對不起來過嗎？那次怎麼發現的？', ph: '沒有的話可以空著' },
-      { k: 'sys_report', t: 'area', q: '誰要看數字？每天最想看哪幾個？', ph: '例：老闆每天看各店營業額、現金和庫存異動' }
-    ] },
-    { id: 'web', title: '網站', lead: '這幾題會決定網站要放什麼、做到哪裡。', show: w => w === WEB || w === BOTH, qs: [
-      { k: 'web_goal', t: 'radio', req: true, other: true, q: '客人打開網站，你最希望他做什麼？',
-        opts: ['私訊或加 LINE 詢問', '填表報名或預約', '直接下單購買', '打電話或到店', '先認識你就好（形象介紹）', '其他'] },
-      { k: 'web_audience', t: 'area', q: '客人是誰？通常從哪裡找到你？', ph: '例：附近的家長，多半從 Google 地圖或朋友介紹' },
-      { k: 'web_content', t: 'check', req: true, q: '手上有哪些東西可以放？（照片、介紹、價目表…）',
-        opts: ['文字介紹', '照片', 'logo', '服務項目或價目', '都還沒有，需要協助'] },
-      { k: 'web_brand', t: 'area', q: '有固定的顏色，或喜歡的網站嗎？', ph: '可以貼網址，沒有就空著' },
-      { k: 'web_features', t: 'check', req: true, q: '需要哪些功能？',
-        opts: ['只要介紹頁', '報名或預約表單', '線上訂購', '地圖和營業時間', '作品或照片集', '常見問題', '還不確定'] },
-      { k: 'web_contact', t: 'check', other: true, q: '客人要怎麼聯絡你？', help: '網站上的按鈕會連到這裡。',
-        opts: ['LINE', '電話', 'Instagram 或 Facebook', 'Threads', 'Email', '其他'] },
-      { k: 'web_existing', t: 'text', q: '目前有網站、粉專或 IG 嗎？', ph: '可以貼連結，沒有就空著' },
-      { k: 'web_owner', t: 'radio', q: '之後誰來改網站上的字？', opts: ['我自己改', '想請你幫忙改', '還不確定'] },
-      { k: 'web_update', t: 'radio', q: '大概多久會改一次內容？', opts: ['幾乎不改', '每個月一兩次', '每週都會', '不確定'] }
-    ] },
-    { id: 'end', title: '時間和其他', qs: [
-      { k: 'when', t: 'radio', req: true, other: true, q: '希望什麼時候能用？',
-        opts: ['越快越好', '一個月內', '一到三個月內', '不急，先了解', '其他'], otherPh: '例：配合開幕日期' },
-      { k: 'budget', t: 'text', q: '預算大概抓多少？', help: '建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。', ph: '還沒想好可以空著' },
-      { k: 'note', t: 'area', q: '還有什麼想先跟我說的？', ph: '' }
-    ] }
-  ];
-  const ALL = GROUPS.flatMap(g => g.qs);
+  const LABEL = { biz: '你是哪一種', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
 
-  // ===== 畫出表單 =====
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const form = document.getElementById('form');
-  const reqTag = q => q.req ? '<span class="req">必填</span>' : '';
-  function fieldHtml(q) {
-    const id = 'q-' + q.k;
-    const help = q.help ? `<p class="help">${esc(q.help)}</p>` : '';
-    if (q.t === 'text')
-      return `<div class="q" data-k="${q.k}"><label class="ql" for="${id}">${esc(q.q)}${reqTag(q)}</label>${help}<input type="text" id="${id}" name="${q.k}" maxlength="300" placeholder="${esc(q.ph || '')}" autocomplete="off"></div>`;
-    if (q.t === 'area')
-      return `<div class="q" data-k="${q.k}"><label class="ql" for="${id}">${esc(q.q)}${reqTag(q)}</label>${help}<textarea id="${id}" name="${q.k}" maxlength="1000" placeholder="${esc(q.ph || '')}"></textarea></div>`;
-    if (q.t === 'contact')
-      return `<fieldset class="q" data-k="${q.k}"><legend>${esc(q.q)}${reqTag(q)}</legend><div class="pair">` +
-        `<select name="${q.k}_via" aria-label="聯絡管道"><option value="">選一種</option>${q.opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>` +
-        `<input type="text" name="${q.k}" maxlength="300" placeholder="${esc(q.ph)}" aria-label="${esc(q.ph)}" autocomplete="off"></div></fieldset>`;
-    const type = q.t === 'check' ? 'checkbox' : 'radio';
-    const opts = q.opts.map(o => {
-      const [v, note] = Array.isArray(o) ? o : [o, ''];
-      return `<label class="opt"><input type="${type}" name="${q.k}" value="${esc(v)}"><span>${esc(v)}${note ? `<small>${esc(note)}</small>` : ''}</span></label>`;
-    }).join('');
-    const other = q.other ? `<input class="other" type="text" name="${q.k}_other" maxlength="300" placeholder="${esc(q.otherPh || '請簡單說明')}" aria-label="其他，請簡單說明" hidden>` : '';
-    return `<fieldset class="q" data-k="${q.k}"><legend>${esc(q.q)}${reqTag(q)}</legend>${help}<div class="opts">${opts}</div>${other}</fieldset>`;
-  }
-  document.getElementById('groups').innerHTML = GROUPS.map(g =>
-    `<section class="group" id="g-${g.id}" hidden><h2 tabindex="-1">${esc(g.title)}</h2>${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}${g.qs.map(fieldHtml).join('')}</section>`
-  ).join('');
+  const f = document.getElementById('f');
+  const $ = (id) => document.getElementById(id);
+  const boxes = [...document.querySelectorAll('input[name=svc]')];
+  const sendBtn = $('send');
+  const fail = $('fail');
+  if (!ENDPOINT) $('preview').hidden = false;
+  document.querySelectorAll('[data-link="dm"]').forEach((a) => { a.href = DM_URL; a.target = '_blank'; a.rel = 'noopener'; });
 
-  document.querySelectorAll('[data-link="dm"]').forEach(a => { a.href = DM_URL; a.target = '_blank'; a.rel = 'noopener'; });
-  if (!ENDPOINT) document.getElementById('preview').hidden = false;
+  const showCount = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    $('cnt').textContent = n ? '已勾 ' + n + ' 格。' : '還沒勾，不確定也可以直接到第 3 步。';
+  };
+  boxes.forEach((b) => b.addEventListener('change', showCount));
+  showCount();
 
-  // ===== 讀答案 =====
-  const checked = k => [...form.querySelectorAll(`[name="${k}"]:checked`)].map(i => i.value);
-  const text = k => (form.elements[k] && typeof form.elements[k].value === 'string' ? form.elements[k].value : '').trim();
-  const visible = g => !g.show || g.show(checked('want')[0] || '');
-  function answer(q) {
-    if (q.t === 'text' || q.t === 'area' || q.t === 'contact') return text(q.k);
-    return checked(q.k).map(v => (q.other && v === '其他' && text(q.k + '_other')) ? '其他：' + text(q.k + '_other') : v).join('、');
-  }
-  function collect() {
-    const data = { id: submitId, website: text('website') };
-    GROUPS.forEach(g => g.qs.forEach(q => {
-      data[q.k] = visible(g) ? answer(q) : '';
-      if (q.t === 'contact') data[q.k + '_via'] = text(q.k + '_via');
-    }));
-    return data;
-  }
   // 同一份問卷重送時用同一個編號，試算表那邊就不會多出重複的一列
-  const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-  let submitId = newId();
+  const submitId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   // 打開問卷的時間：送出時附上「填了多久」，後台用來分辨一打開就送出的機器
   const openedAt = Date.now();
 
-  // ===== 一次一段：選了想做什麼，才多出對應的段落；選「其他」才出現那一格 =====
-  let step = 0;
-  const steps = () => GROUPS.filter(visible);
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next');
-  function render(moved) {
-    const list = steps();
-    if (step > list.length - 1) step = list.length - 1;
-    const cur = list[step];
-    const last = step === list.length - 1;
-    GROUPS.forEach(g => { document.getElementById('g-' + g.id).hidden = g !== cur; });
-    // 還沒選「想做什麼」之前不知道總共幾段，先不寫總數（進度條照最多的算），
-    // 免得一開始寫 4 段、選了之後變 2 段，看起來像跳號；選了之後才寫「第幾／幾段」
-    const chosen = checked('want').length > 0;
-    const total = chosen ? list.length : GROUPS.length;
-    document.getElementById('stepText').textContent = chosen ? `第 ${step + 1}／${total} 段：${cur.title}` : `第 ${step + 1} 段：${cur.title}`;
-    document.getElementById('stepBar').style.width = ((step + 1) / total * 100) + '%';
-    prevBtn.hidden = step === 0;
-    nextBtn.hidden = last;
-    sendBtn.hidden = !last;
-    if (moved) {
-      fail.hidden = true;
-      document.getElementById('progress').scrollIntoView({ block: 'start' });
-      document.querySelector(`#g-${cur.id} h2`).focus({ preventScroll: true });
-    }
+  function collect() {
+    const kind = document.querySelector('input[name=kind]:checked');
+    const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+    return {
+      id: submitId,
+      website: $('website').value,
+      biz: kind ? kind.value : '',
+      want: picked.length ? picked.join('、') : TALK,
+      name: $('name').value.trim(),
+      contact: $('contact').value.trim(),
+      pain: $('pain').value.trim()
+    };
   }
-  function sync() {
-    ALL.filter(q => q.other).forEach(q => { form.elements[q.k + '_other'].hidden = !checked(q.k).includes('其他'); });
-    render(false);
+  function check(d) {
+    $('e1').hidden = !!d.biz; $('b1').classList.toggle('bad', !d.biz);
+    $('e2').hidden = !!d.name; $('q1').classList.toggle('bad', !d.name);
+    $('e3').hidden = !!d.contact; $('q2').classList.toggle('bad', !d.contact);
+    return !d.biz ? $('b1') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
   }
-  function goTo(q) {
-    // 有題目沒填：跳到那一段，捲到那一題，錯誤寫在題目正下方
-    const i = steps().findIndex(g => g.qs.includes(q));
-    if (i >= 0 && i !== step) { step = i; render(false); }
-    const box = form.querySelector(`.q[data-k="${q.k}"]`);
-    box.scrollIntoView({ block: 'center' });
-    const el = box.querySelector('input,textarea,select');
-    if (el) el.focus({ preventScroll: true });
-  }
-  function validateStep() {
-    let first = null;
-    steps()[step].qs.forEach(q => { const msg = problem(q); setError(q, msg); if (msg && !first) first = q; });
-    return first;
-  }
-  function next() {
-    const bad = validateStep();
-    if (bad) { goTo(bad); return; }
-    step++;
-    render(true);
-  }
+  const asText = (d) => Object.keys(LABEL).filter((k) => d[k]).map((k) => LABEL[k] + '\n' + d[k]).join('\n\n');
 
-  // ===== 草稿：填到一半切去別的 App 再回來，答案還在（只存在這支手機的瀏覽器裡）=====
-  function saveDraft() {
-    try {
-      const d = {};
-      [...form.elements].forEach(el => {
-        if (!el.name || el.name === 'website') return;
-        if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (d[el.name] = d[el.name] || []).push(el.value); }
-        else if (el.value) d[el.name] = el.value;
-      });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
-    } catch (e) { /* 存不了就算了，不影響填寫 */ }
-  }
-  function loadDraft() {
-    try {
-      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
-      [...form.elements].forEach(el => {
-        if (!el.name || !(el.name in d)) return;
-        if (el.type === 'checkbox' || el.type === 'radio') el.checked = Array.isArray(d[el.name]) && d[el.name].includes(el.value);
-        else if (typeof d[el.name] === 'string') el.value = d[el.name];
-      });
-    } catch (e) { /* 草稿壞掉就當作沒有 */ }
-  }
-  const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} };
-
-  // ===== 檢查必填 =====
-  function setError(q, msg) {
-    const box = form.querySelector(`.q[data-k="${q.k}"]`);
-    let err = box.querySelector('.err');
-    box.classList.toggle('bad', !!msg);
-    if (!msg) { if (err) err.remove(); return; }
-    if (!err) { err = document.createElement('p'); err.className = 'err'; box.appendChild(err); }
-    err.textContent = msg;
-  }
-  function problem(q) {
-    if (!q.req) return '';
-    if (q.t === 'contact') {
-      if (!text(q.k + '_via')) return '請選一種聯絡管道';
-      if (!text(q.k)) return '請留下帳號或號碼';
-      return '';
-    }
-    if (!answer(q)) return q.t === 'check' || q.t === 'radio' ? '這題要選一個' : '這題要填';
-    if (q.other && checked(q.k).includes('其他') && !text(q.k + '_other')) return '選了「其他」，請簡單說明';
-    return '';
-  }
-  function validate() {
-    let first = null;
-    GROUPS.forEach(g => g.qs.forEach(q => {
-      const msg = visible(g) ? problem(q) : '';
-      setError(q, msg);
-      if (msg && !first) first = q;
-    }));
-    return first;
-  }
-
-  // ===== 送出 =====
-  const LABEL = { id: '編號', contact_via: '聯絡管道' };
-  ALL.forEach(q => { LABEL[q.k] = q.q; });
-  const asText = data => Object.keys(data).filter(k => k !== 'website' && k !== 'id' && data[k]).map(k => `${LABEL[k] || k}\n${data[k]}`).join('\n\n');
-  const sendBtn = document.getElementById('send');
-  const fail = document.getElementById('fail');
-  function showDone(data) {
-    form.hidden = true;
-    const done = document.getElementById('done');
+  function showDone(d) {
+    f.hidden = true;
+    const done = $('done');
     done.hidden = false;
     if (!ENDPOINT) {
-      document.getElementById('recap').hidden = false;
-      document.getElementById('recapList').innerHTML = Object.keys(data).filter(k => k !== 'website' && data[k])
-        .map(k => `<dt>${esc(LABEL[k] || k)}</dt><dd>${esc(data[k])}</dd>`).join('');
+      $('recap').hidden = false;
+      const dl = $('recapList');
+      dl.replaceChildren();
+      Object.keys(LABEL).filter((k) => d[k]).forEach((k) => {
+        const dt = document.createElement('dt'); dt.textContent = LABEL[k];
+        const dd = document.createElement('dd'); dd.textContent = d[k];
+        dl.append(dt, dd);
+      });
     }
     done.focus();
     done.scrollIntoView({ block: 'start' });
   }
-  form.addEventListener('submit', async ev => {
+
+  f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    if (sendBtn.disabled) return;                       // 送出中再按一次不會重送
-    if (step < steps().length - 1) { next(); return; }  // 中間的段落按 Enter 等於下一步
-    const bad = validate();
-    if (bad) { goTo(bad); return; }
-    const data = collect();
+    if (sendBtn.disabled) return;                 // 送出中再按一次不會重送
+    const d = collect();
+    const bad = check(d);
+    if (bad) { bad.scrollIntoView({ block: 'start' }); return; }
     fail.hidden = true;
-    if (!ENDPOINT) { showDone(data); return; }
+    if (!ENDPOINT) { showDone(d); return; }
     sendBtn.disabled = true;
     sendBtn.textContent = '送出中…';
     try {
       // 用 text/plain 送 JSON：這樣瀏覽器不會先發一次預檢請求，Apps Script 才收得到
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ t: Date.now() - openedAt }, data)) });
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ t: Date.now() - openedAt }, d)) });
       const out = await res.json();
       if (!out || !out.ok) throw new Error((out && out.error) || 'server');
-      clearDraft();
-      showDone(data);
+      showDone(d);
     } catch (e) {
       fail.hidden = false;
       fail.scrollIntoView({ block: 'center' });
     } finally {
       sendBtn.disabled = false;
-      sendBtn.textContent = '送出';
+      sendBtn.textContent = '送出需求';
     }
   });
-  document.getElementById('copy').addEventListener('click', async ev => {
+
+  $('copy').addEventListener('click', async (ev) => {
     const btn = ev.currentTarget;
     const body = asText(collect());
     try { await navigator.clipboard.writeText(body); btn.textContent = '已複製'; }
     catch (e) {
       // 瀏覽器不給複製時，把答案放進一格文字框讓人手動全選
-      let ta = document.getElementById('copyBox');
+      let ta = $('copyBox');
       if (!ta) { ta = document.createElement('textarea'); ta.id = 'copyBox'; ta.readOnly = true; ta.style.marginTop = '16px'; fail.appendChild(ta); }
       ta.value = body; ta.focus(); ta.select();
       btn.textContent = '請長按全選後複製';
     }
   });
-
-  nextBtn.addEventListener('click', next);
-  prevBtn.addEventListener('click', () => { if (step > 0) { step--; render(true); } });
-  form.addEventListener('input', () => { sync(); saveDraft(); });
-  form.addEventListener('change', ev => {
-    sync(); saveDraft();
-    const box = ev.target.closest('.q');
-    if (box && box.classList.contains('bad')) { const q = ALL.find(x => x.k === box.dataset.k); if (q) setError(q, problem(q)); }
-  });
-  loadDraft();
-  sync();
+  // 改了第 1 步或必填欄位，紅框就收起來
+  f.addEventListener('change', () => { if (document.querySelector('.bad')) check(collect()); });
 }
 </script>
 </body>
