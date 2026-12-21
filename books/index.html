@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 網誌區還在草稿期，這頁先不讓搜尋收錄。正式上線那天拿掉這行、加進 sitemap.xml。 -->
-<meta name="robots" content="noindex">
 <title>書｜按一下工作室</title>
-<meta name="description" content="瑞爸寫的書，都在這裡。">
+<meta name="description" content="報名收款系統、AI 私人助理、睡前整理，照著做的書都在這裡。">
 <link rel="canonical" href="https://aihong-lab.github.io/click-studio/books/">
 <link rel="icon" type="image/png" href="../favicon.png?v=2">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
 <meta property="og:title" content="書｜按一下工作室">
-<meta property="og:description" content="瑞爸寫的書，都在這裡。">
+<meta property="og:description" content="報名收款系統、AI 私人助理、睡前整理，照著做的書都在這裡。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,6 +21,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=4">
 <link rel="stylesheet" href="../assets/blog.css?v=8">
+<style>
+/* 書頁（12/21 設計審查）：真的封面圖、「還想要有人帶」入口 */
+.bookcard .coverimg{display:block;width:96px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(31,27,22,.12);align-self:start}
+@media(min-width:768px){.bookcard{grid-template-columns:120px minmax(0,1fr)}.bookcard .coverimg{width:120px}}
+.bookcard .tag{font-size:var(--t-xs)}
+.posts .bookcard{margin-top:0}
+.names{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:768px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.names a{display:flex;align-items:center;gap:8px;min-height:64px;padding:12px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:var(--t-m);font-weight:700;line-height:1.4;text-decoration:none}
+.names a::after{content:"→";margin-left:auto;color:var(--acc);font-weight:500;flex:none}
+.names a:hover{border-color:var(--acc)}
+.names .tag{font-size:var(--t-xs);align-self:center}
+</style>
 </head>
 <body>
 <!-- site:nav -->
@@ -54,51 +65,71 @@
 <main>
 <header class="head"><div class="in">
   <h1>書</h1>
-  <p>瑞爸寫的書，都在這裡。</p>
+  <p>想自己做，就照著做。每一本都是我自己做過一遍才寫的。</p>
 </div></header>
 
 <div class="in">
   <section class="blk" aria-labelledby="list-h">
-    <h2 id="list-h">現在就能看</h2>
-    <!-- 12/18 Rick 說「先放 Portaly 有賣的」：只放 https://portaly.cc/h2healthy 上目前有的書，書名照 Portaly 上寫的。
-         Portaly 沒有這本的單獨商品頁網址，按鈕先連 Portaly 首頁。之後新書上架再加一張卡片。
-         一本書＝一個系列：每張書卡下面列它那一系列已上線的文章（連到 ../blog/英文短名/），還沒有就寫準備中。 -->
+    <h2 id="list-h">現在就能買</h2>
+    <!-- 12/21 設計審查：只放 Portaly（https://portaly.cc/h2healthy）上在賣的書，書名照 Portaly 寫；不寫價格。
+         Portaly 沒有單本商品頁網址，按鈕一律連 Portaly 首頁。封面圖在 books/img/（寬 360）。
+         一本書＝一個系列：系列有正式上線的文章時，_tools/build_blog.py 會在 blog:series 標記之間自動列出來。 -->
     <ul class="posts">
       <li><div class="bookcard book">
-        <div class="cover" aria-hidden="true">孩子睡了，瑣事交給 AI</div>
+        <img class="coverimg" src="img/kanjiuhuizuo-1.jpg" alt="" width="360" height="511" loading="lazy">
         <div>
-          <span class="tag">電子書</span>
-          <h3 style="margin-top:8px">《孩子睡了，瑣事交給 AI》</h3>
-          <p>寫給家長的 AI 筆記。孩子睡了以後，那些表單、通知、行程，交給 AI 幫你弄。</p>
-          <div class="row"><a class="btn go" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 看這本書</a></div>
-          <p class="series">這本的文章還在寫</p>
+          <span class="tag">《看就會做》第一本</span>
+          <h3 style="margin-top:8px">報名收款自己做：Google 表單加試算表，一步一步跟著按</h3>
+          <p>月底對帳，總是少一筆？照著按，做出一套會自己算錢的報名收款系統。</p>
+          <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
+            <!-- blog:series kanjiuhuizuo -->
+            <!-- /blog:series -->
+        </div>
+      </div></li>
+      <li><div class="bookcard book">
+        <img class="coverimg" src="img/kanjiuhuizuo-2.jpg" alt="" width="360" height="511" loading="lazy">
+        <div>
+          <span class="tag">《看就會做》第二本</span>
+          <h3 style="margin-top:8px">AI 帶著做：用 Claude 建好你的報名收款系統</h3>
+          <p>公式看不懂也做得出來。交代 Claude，建好一套會自己算錢的報名收款系統。兩本一起買有合購。</p>
+          <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
+        </div>
+      </div></li>
+      <li><div class="bookcard book">
+        <img class="coverimg" src="img/yingyun.jpg" alt="" width="360" height="509" loading="lazy">
+        <div>
+          <span class="tag">簡易版</span>
+          <h3 style="margin-top:8px">把每天的營運工作交出去</h3>
+          <p>從一件工作開始，做出第一版 AI 私人助理。附可以直接填的範本。</p>
+          <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
+        </div>
+      </div></li>
+      <li><div class="bookcard book">
+        <img class="coverimg" src="img/shuiqian.jpg" alt="" width="360" height="511" loading="lazy">
+        <div>
+          <span class="tag">寫給家長</span>
+          <h3 style="margin-top:8px">睡前十分鐘，把明天排好</h3>
+          <p>孩子睡了，用 Gemini 看懂通知、列好待辦、放進行事曆。附可以直接複製的指令。</p>
+          <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
         </div>
       </div></li>
     </ul>
   </section>
 
-  <section class="blk" aria-labelledby="soon-h">
-    <h2 id="soon-h">還在寫的書</h2>
-    <!-- 12/18 Rick 選 B：還沒上 Portaly 的書也放這裡，標「準備中」、不放購買按鈕，下面列它那一系列的文章。
-         上架 Portaly 那天，把卡片搬到上面那一段，加「到 Portaly 看這本書」按鈕。 -->
-    <ul class="posts">
-      <li><div class="bookcard book">
-        <div class="cover" aria-hidden="true">看就會做</div>
-        <div>
-          <span class="tag draft">還在寫</span>
-          <h3 style="margin-top:8px">《看就會做》</h3>
-          <p>給第一次自己做報名表、收款表的老師和小店家。照著做，晚上就能收工。</p>
-          <p class="series">這個系列的文章：</p>
-          <ul class="serieslist">
-            <!-- blog:series kanjiuhuizuo -->
-            <li><a href="../blog/google-form-registration/">才藝課報名表怎麼做？用 Google 表單一步一步建</a>（草稿）</li>
-            <li>其他還在寫</li>
-            <!-- /blog:series -->
-          </ul>
-        </div>
-      </div></li>
+  <section class="blk" aria-labelledby="more-h">
+    <h2 id="more-h">還想要有人帶</h2>
+    <!-- 12/21 設計審查：原本首頁「想自己做，就照著做」那段搬到這裡 -->
+    <ul class="names">
+      <li><a href="../blog/">文章：一篇教一件事</a></li>
+      <li><a href="https://mairoom.tw/academy/courses" target="_blank" rel="noopener">邁入學院<span class="tag acc">合作夥伴</span></a></li>
     </ul>
   </section>
+
+  <div class="cta">
+    <h2 class="h3like">沒空自己做？</h2>
+    <p>報名、收款、對帳，我幫你做好，你打開就會用。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p>
+    <div class="row"><a class="btn go" href="../questionnaire/">先說說你的需求</a></div>
+  </div>
 </div>
 </main>
 
@@ -118,7 +149,7 @@
           <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE 好友</a></li>
         </ul></div>
   </div>
-  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p></div>
 </div></footer>
 <!-- /site:foot -->
 </body>

@@ -39,7 +39,10 @@ PAGES = [
     ("questionnaire/index.html", "questionnaire", "focus"),
     ("privacy/index.html", "privacy", "full"),   # 12/18 隱私權政策頁
     ("member/index.html", "member", "full"),     # 12/18 會員專區（GAS 版會員系統第 1 階段）
+    ("404.html", "404", "full"),                 # 12/21 找不到網頁：網址可能在任何一層，連結用完整路徑（ABS_PREFIX）
 ]
+# 這些頁的連結不能用相對路徑（GitHub Pages 會在任何一層網址顯示 404.html）
+ABS_PREFIX = {"404.html": "/click-studio/"}
 # 每篇文章 blog/英文短名/index.html 由 _tools/build_blog.py 產生，這裡自動找，不用一篇一篇加。
 # ─────────────────────────────────────────────
 
@@ -96,14 +99,14 @@ def foot_html(prefix, section):
           <li><a href="{LINE_URL}"{ext}>加 LINE 好友</a></li>
         </ul></div>
   </div>
-  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p><p><a href="{escape(prefix + "privacy/")}">隱私權政策</a></p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>{COST_NOTE}</p><p><a href="{escape(prefix + "privacy/")}">隱私權政策</a></p></div>
 </div></footer>
 <!-- /site:foot -->'''
 
 def apply(rel, section, layout):
     """把導覽和頁尾寫進一頁；缺標記就回傳 False。"""
     f = ROOT / rel
-    prefix = "../" * rel.count("/")
+    prefix = ABS_PREFIX.get(rel, "../" * rel.count("/"))
     s = f.read_text(encoding="utf-8")
     ok = True
     for tag, new in (("nav", nav_html(prefix, section, layout)), ("foot", foot_html(prefix, section))):

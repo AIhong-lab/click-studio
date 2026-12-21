@@ -186,7 +186,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
           <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE 好友</a></li>
         </ul></div>
   </div>
-  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p><p><a class="sf-admin" href="https://app.pagescms.org/" target="_blank" rel="nofollow noopener">後台登入</a></p></div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p></div>
 </div></footer>
 <!-- /site:foot -->
 
@@ -202,9 +202,9 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
   // ===== 題目 =====
   // k：欄位代號（要和 Code.gs 的 FIELDS 一致）　t：題型　req：必填
   // other：選「其他」時多一格可以打字　show：哪種需求才出現這一組
-  const SYS = '幫你管帳和名單';
+  const SYS = '收款對帳表';
   const WEB = '網站';
-  const BOTH = '兩個都想做';
+  const BOTH = '收款對帳表和網站都要';
   const LINE_OA = 'LINE 報名入口';
   const TALK = '還不確定，想先聊聊';
   const GROUPS = [
@@ -213,15 +213,15 @@ input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--acc);
       { k: 'contact', t: 'contact', req: true, q: '怎麼聯絡你比較方便？',
         opts: ['LINE', 'Threads', 'Email', '電話'], ph: 'LINE ID、Threads 帳號、Email 或電話' },
       { k: 'biz', t: 'text', req: true, q: '你的店在做什麼？', ph: '例：兒童美術、麵店、美甲' },
-      { k: 'pain', t: 'area', req: true, q: '現在最讓你頭痛的是哪件事？', ph: '例：每天打烊對帳要花很久；想要一個讓客人可以預約的網頁' },
+      { k: 'pain', t: 'area', req: true, q: '現在最讓你頭痛的是哪件事？', ph: '例：打烊對帳要花很久' },
       { k: 'want', t: 'radio', req: true, q: '想先做哪一個？', opts: [
         [SYS, '報名、收款、對帳、庫存，整理成一打開就看得懂的表'],
         [WEB, '讓客人找得到你、看得懂你在做什麼'],
+        [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在收款對帳表上'],
         [BOTH, ''],
-        [LINE_OA, '客人在聊天室選單報名、回報匯款，資料進你的表。可以單獨做，也可以加在管帳和名單上'],
         [TALK, ''] ] }
     ] },
-    { id: 'sys', title: '幫你管帳和名單', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
+    { id: 'sys', title: '收款對帳表', lead: '這幾題會決定系統怎麼做、範圍多大。', show: w => w === SYS || w === BOTH, qs: [
       { k: 'sys_scope', t: 'check', req: true, other: true, q: '想讓哪些事自己跑？',
         opts: ['報名或訂單', '收款和對帳', '進貨和賣出', '庫存', '每天收多少、花多少', '客戶紀錄', '其他'] },
       { k: 'sys_buy', t: 'radio', q: '你的貨從哪裡來？',
