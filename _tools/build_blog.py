@@ -9,7 +9,7 @@
   blog/index.html             文章列表（分類篩選、照系列分段）
   sitemap.xml                 全站正式頁：沒有 noindex 的頁，草稿和示範站不列
   books/index.html            書頁上每本書的系列文章清單（<!-- blog:series 英文短名 --> 之間）
-跑完會接著跑 site_chrome，把導覽和頁尾寫進去。
+跑完會接著跑 site_chrome，把導覽和頁尾寫進去；再跑 seo_meta，補結構化資料和分享欄位。
 
 文章格式看 _content/blog/README.md。截圖放 blog/英文短名/img/，寬高會自己讀。
 網頁後台（.pages.yml）存檔後，GitHub Actions 會自動跑這支程式；status: writing 的文章不產生網頁。
@@ -23,6 +23,7 @@ from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import site_chrome  # noqa: E402
+import seo_meta  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_content" / "blog"
@@ -382,9 +383,12 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="按一下工作室">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="{prefix}assets/site.css?v=4">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}</head>'''
@@ -420,7 +424,7 @@ def article_page(p, series, siblings, same_cat):
     post = {
         "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "inLanguage": "zh-Hant-TW",
         "author": {"@type": "Person", "name": "瑞爸" if story else "Rick", "url": SITE},
-        "publisher": {"@type": "Organization", "name": "按一下工作室",
+        "publisher": {"@type": "Organization", "@id": f"{SITE}#org", "name": "按一下工作室", "url": SITE,
                       "logo": {"@type": "ImageObject", "url": f"{SITE}logo.png"}},
         "image": og.split("?")[0], "mainEntityOfPage": url,
     }
@@ -485,7 +489,7 @@ def article_page(p, series, siblings, same_cat):
         top_box = (f'<div class="answer"><b>瑞爸連載小說</b><p>虛構故事，每週一回。'
                    f'{inline(p["answer"]) if p["answer"] else ""}</p></div>')
         author_html = f'''<section class="author" aria-label="作者">
-    <img src="{prefix}logo.png?v=2" alt="" width="64" height="64">
+    <img src="{prefix}logo-128.png?v=1" alt="" width="64" height="64">
     <div>
       <p class="aname">瑞爸｜按一下工作室</p>
       <p>《{escape(s["title"])}》是瑞爸寫的連載小說，故事和人物都是虛構的，每週一回。</p>
@@ -505,7 +509,7 @@ def article_page(p, series, siblings, same_cat):
     else:
         top_box = f'<div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>'
         author_html = f'''<section class="author" aria-label="作者">
-    <img src="{prefix}logo.png?v=2" alt="" width="64" height="64">
+    <img src="{prefix}logo-128.png?v=1" alt="" width="64" height="64">
     <div>
       <p class="aname">Rick｜按一下工作室</p>
       <p>我幫小店把報名、收款、對帳，做成自己打開就會用的工具。文章裡的每一步，我都先自己做過一次。</p>
@@ -543,7 +547,7 @@ def article_page(p, series, siblings, same_cat):
   <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">《{escape(s["title"])}》{"連載" if story else "系列"}</a></p>
   <p class="tags">{tags}</p>
   <h1>{escape(p["title"])}</h1>
-  <p class="meta"><img class="ava" src="{prefix}logo.png?v=2" alt="" width="28" height="28">{"瑞爸" if story else "Rick"}｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
+  <p class="meta"><img class="ava" src="{prefix}logo-128.png?v=1" alt="" width="28" height="28">{"瑞爸" if story else "Rick"}｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
 
   {top_box}
 {toc_m}
@@ -782,6 +786,7 @@ def main():
         written.append("books/index.html")
     if update_home(posts):
         written.append("index.html")
+    seo_meta.main()   # 12/21 首頁、服務頁、書頁、文章列表的結構化資料和分享欄位
     urls = build_sitemap(posts)
     print("文章：" + "、".join(f"{p['slug']}（{'草稿' if p['status'] == 'draft' else '上線'}）" for p in posts)
           + "".join(f"、{h}（寫作中，不上網）" for h in hidden))

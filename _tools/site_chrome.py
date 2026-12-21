@@ -62,7 +62,7 @@ def href(prefix, path, section):
 
 def nav_html(prefix, section, layout):
     home = prefix or "./"
-    logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo.png?v=2" alt="" width="44" height="44">'
+    logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo-128.png?v=1" alt="" width="44" height="44">'
             f'<span class="sb-name"><b>按一下工作室</b><small>{escape(TAGLINE)}</small></span></a>')
     if layout == "focus":
         right = f'<a class="sb-back" href="{home}">回首頁</a>'

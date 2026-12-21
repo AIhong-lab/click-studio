@@ -47,7 +47,7 @@ jobs:
       - name: 存回 main
         id: save
         run: |
-          git add -A blog books sitemap.xml index.html
+          git add -A blog books sitemap.xml index.html services privacy
           if git diff --cached --quiet; then
             echo "網頁沒有變動。" >> "$GITHUB_STEP_SUMMARY"
             echo "changed=false" >> "$GITHUB_OUTPUT"
