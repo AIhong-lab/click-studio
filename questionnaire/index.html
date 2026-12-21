@@ -306,7 +306,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
     $('e1').hidden = !!d.biz; $('q0').classList.toggle('bad', !d.biz);
     $('e2').hidden = !!d.name; $('q1').classList.toggle('bad', !d.name);
     $('e3').hidden = !!d.contact; $('q2').classList.toggle('bad', !d.contact);
-    return !d.biz ? $('q0') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
+    return !d.biz ? $('b1') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
   }
   const asText = (d) => Object.keys(LABEL).filter((k) => d[k]).map((k) => LABEL[k] + '\n' + d[k]).join('\n\n');
 
