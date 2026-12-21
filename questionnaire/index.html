@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="寫一句你在做什麼，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta name="description" content="寫一句你在做什麼，在從來問到續報的 8 步流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:title" content="先說說你的需求｜按一下工作室">
-<meta property="og:description" content="寫一句你在做什麼，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta property="og:description" content="寫一句你在做什麼，在從來問到續報的 8 步流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-/* 12/21 改成流程圖版：寫在做什麼 → 報名、收款、對帳勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
+/* 12/21 改成流程圖版：寫在做什麼 → 8 步流程勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
 body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
@@ -61,23 +61,17 @@ main{padding:var(--s5) max(5vw,20px) var(--s8)}
 .blk>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3);max-width:36em}
 .no{display:block;font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin-bottom:4px}
 
-/* 流程圖 */
-.flow{display:grid;gap:var(--s2);grid-template-columns:1fr;counter-reset:st}
-@media(min-width:880px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}}
-.stage{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px}
-.stage h3{font-size:var(--t-l);line-height:1.5;margin-bottom:4px}
-.stage h3::before{counter-increment:st;content:counter(st) "　";color:var(--acc)}
-.stage>p{font-size:var(--t-s);line-height:1.7;color:var(--sub);margin-bottom:var(--s2)}
-/* 段和段之間的箭頭：手機向下，電腦向右 */
-.stage:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-16px;width:16px;height:16px;margin-left:-8px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
-@media(min-width:880px){.stage:not(:last-child)::after{left:auto;right:-24px;top:50%;bottom:auto;margin:-8px 0 0;transform:rotate(-90deg)}}
-.box{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);cursor:pointer;transition:border-color .15s,background-color .15s}
-.box+.box{margin-top:var(--s1)}
-.box:hover{border-color:var(--acc)}
-.box:has(input:checked){background:var(--acc-soft);border-color:var(--acc)}
-.box input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
-.box b{display:block;font-size:var(--t-s);line-height:24px}
-.box small{display:block;font-size:var(--t-s);line-height:24px;color:var(--muted)}
+/* 流程 8 步：手機一欄直排，平板兩欄，電腦四欄 */
+.steps8{display:grid;gap:var(--s2);grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.steps8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{position:relative;display:block;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:20px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.step:hover{border-color:var(--acc)}
+.step:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.step input{position:absolute;top:22px;right:20px;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.step b{display:block;font-size:var(--t-m);line-height:1.6;padding-right:32px}
+.step b::before{counter-increment:st;content:counter(st) "　";color:var(--acc)}
+.step small{display:block;margin-top:4px;font-size:var(--t-s);line-height:1.7;color:var(--sub)}
 .count{margin-top:var(--s2);font-size:var(--t-s);line-height:24px;color:var(--sub)}
 
 /* 3 題 */
@@ -136,10 +130,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
 <section class="top"><div class="in">
   <h1>先說說你的需求</h1>
-  <p class="sub">在流程上勾你想交出去的那幾格，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
+  <p class="sub">在流程上勾你想交出去的那幾步，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
   <ol class="steps3">
     <li><b>寫你在做什麼</b>一句話</li>
-    <li><b>勾流程</b>報名、收款、對帳</li>
+    <li><b>勾流程</b>從來問到續報，8 步</li>
     <li><b>留資料</b>3 題</li>
   </ol>
 </div></section>
@@ -162,27 +156,17 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
   <section class="blk" id="b2">
     <span class="no">第 2 步</span>
-    <h2>哪幾格想交給我？</h2>
-    <p class="lead">一筆生意會走過報名、收款、對帳三段。勾你想交出去的，不確定可以先不勾。</p>
-    <div class="flow">
-      <div class="stage">
-        <h3>報名</h3>
-        <p>客人來問、來報名。</p>
-        <label class="box"><input type="checkbox" name="svc" id="s1" value="LINE@ 自動回覆"><span><b>LINE@ 自動回覆</b><small>「怎麼報名？」「錢匯哪？」LINE 自己回答。</small></span></label>
-        <label class="box"><input type="checkbox" name="svc" id="s2" value="線上報名表"><span><b>線上報名表</b><small>填完，名單自己進試算表。</small></span></label>
-      </div>
-      <div class="stage">
-        <h3>收款</h3>
-        <p>錢進來、確認誰付了。</p>
-        <label class="box"><input type="checkbox" name="svc" id="s3" value="收款提醒"><span><b>收款提醒</b><small>還沒付的人，到期前自動提醒。</small></span></label>
-        <label class="box"><input type="checkbox" name="svc" id="s4" value="LINE 回報匯款"><span><b>LINE 回報匯款</b><small>客人在 LINE 點「回報匯款」，資料進表。</small></span></label>
-      </div>
-      <div class="stage">
-        <h3>對帳</h3>
-        <p>月底不用三個地方翻。</p>
-        <label class="box"><input type="checkbox" name="svc" id="s5" value="收款對帳表"><span><b>收款對帳表</b><small>已收、未收自己加總，誰還沒付一頁看完。</small></span></label>
-        <label class="box"><input type="checkbox" name="svc" id="s6" value="總覽後台"><span><b>總覽後台</b><small>總表一眼看懂，點進去看單案。</small></span></label>
-      </div>
+    <h2>哪幾步想交給我？</h2>
+    <p class="lead">一位客人從來問到續報，會走過這 8 步。勾你想交出去的，不確定可以先不勾。</p>
+    <div class="steps8">
+      <label class="step"><input type="checkbox" name="svc" id="s1" value="客人來問"><b>客人來問</b><small>LINE 自動回常見問題，難一點的 AI 幫忙回，下班後也有人回。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s2" value="客人報名"><b>客人報名</b><small>線上填表，自動進名單、自動編號，額滿自動關。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s3" value="通知客人"><b>通知客人</b><small>報名成功自動確認，開課前一天自動提醒。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s4" value="收學費"><b>收學費</b><small>自動算該繳多少，快到期提醒，家長在 LINE 回報匯款。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s5" value="上課點名"><b>上課點名</b><small>出缺席自動記，堂數快用完自動提醒。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s6" value="月底對帳"><b>月底對帳</b><small>誰付了、誰沒付一頁看完，月底自動加總。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s7" value="看全部的狀況"><b>看全部的狀況</b><small>一張總表看全部，點進去看每一筆。</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s8" value="招呼續報"><b>招呼續報</b><small>課快結束自動問要不要續報，有新課自動通知舊學員。</small></label>
     </div>
     <p class="count" id="cnt" aria-live="polite">還沒勾，不確定也可以直接到第 3 步。</p>
   </section>
@@ -266,7 +250,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
   const DM_URL = 'https://lin.ee/9hOlnh2';
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
-  //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾格（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
+  //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾步（照卡片標題）（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
   const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
 
@@ -280,7 +264,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
   const showCount = () => {
     const n = boxes.filter((b) => b.checked).length;
-    $('cnt').textContent = n ? '已勾 ' + n + ' 格。' : '還沒勾，不確定也可以直接到第 3 步。';
+    $('cnt').textContent = n ? '已勾 ' + n + ' 步。' : '還沒勾，不確定也可以直接到第 3 步。';
   };
   boxes.forEach((b) => b.addEventListener('change', showCount));
   showCount();
