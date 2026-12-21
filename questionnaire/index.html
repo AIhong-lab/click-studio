@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="選你是哪一種，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta name="description" content="寫一句你在做什麼，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:title" content="先說說你的需求｜按一下工作室">
-<meta property="og:description" content="選你是哪一種，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta property="og:description" content="寫一句你在做什麼，在報名、收款、對帳的流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-/* 12/21 改成流程圖版：選業態 → 報名、收款、對帳勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
+/* 12/21 改成流程圖版：寫在做什麼 → 報名、收款、對帳勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
 body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
@@ -60,16 +60,6 @@ main{padding:var(--s5) max(5vw,20px) var(--s8)}
 .blk>h2{font-size:clamp(24px,5vw,30px);line-height:1.35;margin-bottom:var(--s1)}
 .blk>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3);max-width:36em}
 .no{display:block;font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin-bottom:4px}
-
-/* 業態 */
-.kinds{display:grid;gap:var(--s2);grid-template-columns:1fr}
-@media(min-width:720px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pick{position:relative;display:block;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:var(--s3) 20px;cursor:pointer;transition:border-color .15s,background-color .15s}
-.pick:hover{border-color:var(--acc)}
-.pick:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
-.pick input{position:absolute;top:20px;right:20px;width:20px;height:20px;margin:0;accent-color:var(--acc)}
-.pick b{display:block;font-size:var(--t-l);line-height:1.5;padding-right:32px}
-.pick span{display:block;margin-top:4px;font-size:var(--t-s);line-height:1.7;color:var(--sub)}
 
 /* 流程圖 */
 .flow{display:grid;gap:var(--s2);grid-template-columns:1fr;counter-reset:st}
@@ -99,7 +89,7 @@ textarea{min-height:112px;resize:vertical}
 input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 ::placeholder{color:var(--muted);opacity:.75}
 .err{margin-top:var(--s1);font-size:var(--t-s);line-height:24px;color:var(--neg);font-weight:500}
-.q.bad,.blk.bad .pick{border-color:var(--neg)}
+.q.bad{border-color:var(--neg)}
 
 /* 送出 */
 .send{max-width:720px}
@@ -148,7 +138,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   <h1>先說說你的需求</h1>
   <p class="sub">在流程上勾你想交出去的那幾格，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
   <ol class="steps3">
-    <li><b>選你是誰</b>3 選 1</li>
+    <li><b>寫你在做什麼</b>一句話</li>
     <li><b>勾流程</b>報名、收款、對帳</li>
     <li><b>留資料</b>3 題</li>
   </ol>
@@ -161,14 +151,13 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
   <section class="blk" id="b1">
     <span class="no">第 1 步</span>
-    <h2>你是哪一種？</h2>
-    <p class="lead">選最接近的一個，我會照你的情況準備做法。</p>
-    <div class="kinds">
-      <label class="pick"><input type="radio" name="kind" id="k1" value="才藝教室"><b>才藝教室</b><span>美術、舞蹈、音樂、手作課、補習班，家長報名、每期收費。</span></label>
-      <label class="pick"><input type="radio" name="kind" id="k2" value="小店"><b>小店</b><span>餐飲、烘焙、美業、選物，客人預約、點餐、訂貨。</span></label>
-      <label class="pick"><input type="radio" name="kind" id="k3" value="開課的老師"><b>開課的老師</b><span>一個人開課、辦講座和工作坊，學員報名、匯款。</span></label>
+    <h2>你在做什麼？</h2>
+    <p class="lead">寫一句就好，我會照你的情況準備做法。</p>
+    <div class="q" id="q0">
+      <label for="biz">你的店或課，做的是什麼？</label>
+      <input type="text" id="biz" name="biz" maxlength="200" autocomplete="off" placeholder="例如：板橋的兒童美術教室">
+      <p class="err" id="e1" hidden>寫一句你在做什麼就好。</p>
     </div>
-    <p class="err" id="e1" hidden>請先選一個。</p>
   </section>
 
   <section class="blk" id="b2">
@@ -277,9 +266,9 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
   const DM_URL = 'https://lin.ee/9hOlnh2';
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
-  //   biz＝你是哪一種、want＝勾了哪幾格（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
+  //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾格（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
-  const LABEL = { biz: '你是哪一種', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
+  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
 
   const f = document.getElementById('f');
   const $ = (id) => document.getElementById(id);
@@ -302,12 +291,11 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   const openedAt = Date.now();
 
   function collect() {
-    const kind = document.querySelector('input[name=kind]:checked');
     const picked = boxes.filter((b) => b.checked).map((b) => b.value);
     return {
       id: submitId,
       website: $('website').value,
-      biz: kind ? kind.value : '',
+      biz: $('biz').value.trim(),
       want: picked.length ? picked.join('、') : TALK,
       name: $('name').value.trim(),
       contact: $('contact').value.trim(),
@@ -315,10 +303,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
     };
   }
   function check(d) {
-    $('e1').hidden = !!d.biz; $('b1').classList.toggle('bad', !d.biz);
+    $('e1').hidden = !!d.biz; $('q0').classList.toggle('bad', !d.biz);
     $('e2').hidden = !!d.name; $('q1').classList.toggle('bad', !d.name);
     $('e3').hidden = !!d.contact; $('q2').classList.toggle('bad', !d.contact);
-    return !d.biz ? $('b1') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
+    return !d.biz ? $('q0') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
   }
   const asText = (d) => Object.keys(LABEL).filter((k) => d[k]).map((k) => LABEL[k] + '\n' + d[k]).join('\n\n');
 
