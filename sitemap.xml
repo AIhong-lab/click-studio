@@ -2,8 +2,10 @@
 <!-- 由 _tools/build_blog.py 產生：列出所有沒有 noindex 的正式頁。草稿、示範站不列。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aihong-lab.github.io/click-studio/</loc></url>
+  <url><loc>https://aihong-lab.github.io/click-studio/about/</loc></url>
   <url><loc>https://aihong-lab.github.io/click-studio/blog/</loc></url>
   <url><loc>https://aihong-lab.github.io/click-studio/books/</loc></url>
+  <url><loc>https://aihong-lab.github.io/click-studio/demo/</loc></url>
   <url><loc>https://aihong-lab.github.io/click-studio/privacy/</loc></url>
   <url><loc>https://aihong-lab.github.io/click-studio/services/</loc></url>
   <url><loc>https://aihong-lab.github.io/click-studio/blog/shuiqian-01/</loc><lastmod>2026-12-19</lastmod></url>
