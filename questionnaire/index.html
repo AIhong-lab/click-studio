@@ -133,7 +133,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   <p class="sub">在流程上勾你想交出去的那幾件事，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
   <ol class="steps3">
     <li><b>寫你在做什麼</b>一句話</li>
-    <li><b>勾流程</b>從來問到續報，8 件事</li>
+    <li><b>勾流程</b>從來問到續報，<span class="nw">8 件事</span></li>
     <li><b>留資料</b>3 題</li>
   </ol>
 </div></section>
@@ -187,7 +187,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
       <p class="err" id="e3" hidden>請留一個聯絡方式。</p>
     </div>
     <div class="q" id="q3">
-      <label for="pain">現在最煩的是哪一步？（可以不填）</label>
+      <label for="pain">現在最煩的是哪一件事？（可以不填）</label>
       <p class="help">一句話就好，例如：月底對帳要翻網銀、LINE 和筆記本。</p>
       <textarea id="pain" name="pain" maxlength="1000"></textarea>
     </div>
@@ -252,7 +252,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
   //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾步（照卡片標題）（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
-  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
+  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一件事' };
 
   const f = document.getElementById('f');
   const $ = (id) => document.getElementById(id);
