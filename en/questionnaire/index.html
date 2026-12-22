@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell me what you need | Click Studio</title>
+<meta name="description" content="Write one line about what you do, tick the steps you'd like to hand over on an 8-step flow from first enquiry to re-enrolment, then leave 3 details. It's mostly ticking boxes.">
+<meta property="og:title" content="Tell me what you need | Click Studio">
+<meta property="og:description" content="Write one line about what you do, tick the steps you'd like to hand over on an 8-step flow from first enquiry to re-enrolment, then leave 3 details. It's mostly ticking boxes.">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og-en.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/en/questionnaire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Click Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=6">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f4ee;--bg2:#efe9df;--card:#fdfbf7;--raised:#efe9df;
+  --ink:#1f1b16;--sub:#5e554a;--muted:#655c51;
+  --line:rgba(31,27,22,.10);--line2:rgba(31,27,22,.20);
+  --acc:#0c6f72;--acc-hover:#0a5d60;--acc-soft:#dff0ef;
+  --neg:#9c2f22;--neg-soft:#f4e2dc;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;
+  --t-s:16px;--t-m:17px;--t-l:20px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+/* 12/21 改成流程圖版：寫在做什麼 → 8 步流程勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.nw{white-space:nowrap}
+.in{max-width:960px;margin:0 auto}
+
+/* 預覽模式提示：ENDPOINT 還沒填時才出現 */
+.preview{background:var(--acc-soft);color:var(--acc);font-size:var(--t-s);line-height:24px;font-weight:500;padding:12px max(5vw,20px);text-align:center}
+
+
+/* 開頭 */
+.top{background:var(--bg2);border-bottom:1px solid var(--line);padding:clamp(40px,7vw,72px) max(5vw,20px) clamp(32px,5vw,56px)}
+.top h1{font-size:clamp(28px,6vw,40px);line-height:1.3;margin-bottom:var(--s2)}
+.top .sub{font-size:var(--t-m);line-height:1.75;max-width:34em}
+.steps3{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s1);grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+.steps3 li{padding-top:var(--s1);border-top:2px solid var(--line2);font-size:var(--t-s);line-height:24px;color:var(--sub)}
+.steps3 li b{display:block;color:var(--ink);font-size:var(--t-s)}
+.steps3 li:first-child{border-color:var(--acc)}
+
+/* 表單 */
+main{padding:var(--s5) max(5vw,20px) var(--s8)}
+.blk{margin-bottom:var(--s6)}
+.blk>h2{font-size:clamp(24px,5vw,30px);line-height:1.35;margin-bottom:var(--s1)}
+.blk>.lead{font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3);max-width:36em}
+.no{display:block;font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin-bottom:4px}
+
+/* 流程 8 步：手機一欄直排，平板兩欄，電腦四欄 */
+.steps8{display:grid;gap:var(--s2);grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.steps8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{position:relative;display:block;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:20px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.step:hover{border-color:var(--acc)}
+.step:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.step input{position:absolute;top:22px;right:20px;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.step b{display:block;font-size:var(--t-m);line-height:1.6;padding-right:32px}
+.step b::before{counter-increment:st;content:counter(st) "　";color:var(--acc)}
+.step small{display:block;margin-top:4px;text-wrap:pretty;font-size:var(--t-s);line-height:1.7;color:var(--sub)}
+.count{margin-top:var(--s2);font-size:var(--t-s);line-height:24px;color:var(--sub)}
+
+/* 3 題 */
+.q{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2);max-width:720px}
+.q label{display:block;font-size:var(--t-m);line-height:1.6;font-weight:500;margin-bottom:12px}
+.help{font-size:var(--t-s);line-height:24px;color:var(--muted);margin:-4px 0 12px}
+input[type=text],textarea{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.6}
+textarea{min-height:112px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+::placeholder{color:var(--muted);opacity:.75}
+.err{margin-top:var(--s1);font-size:var(--t-s);line-height:24px;color:var(--neg);font-weight:500}
+.q.bad{border-color:var(--neg)}
+
+/* 送出 */
+.send{max-width:720px}
+.cost{padding-left:var(--s2);border-left:2px solid var(--line2);font-size:var(--t-s);line-height:1.75;color:var(--sub);margin-bottom:var(--s3)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border-radius:8px;border:1px solid transparent;font:inherit;font-weight:500;font-size:16px;line-height:24px;cursor:pointer;background:var(--acc);color:#fffdf9}
+.btn:hover{background:var(--acc-hover)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 隱藏欄位：真人看不到也不會填，機器人才會填 */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.lite{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.lite:hover{background:var(--raised)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sendnote{font-size:var(--t-s);line-height:24px;color:var(--muted);margin-top:var(--s2)}
+.sendnote a{color:var(--acc)}
+.fail{margin-top:var(--s3);padding:var(--s2) 20px;border:1px solid var(--neg);border-radius:12px;background:var(--neg-soft);color:var(--neg);font-size:var(--t-s);line-height:1.75}
+.fail .row{margin-top:var(--s2)}
+/* 送出後 */
+.done{padding:var(--s4) 0}
+.done h2{font-size:clamp(28px,6vw,40px);line-height:1.25;margin-bottom:var(--s2)}
+.done p{font-size:var(--t-m);line-height:1.75;color:var(--sub);max-width:30em}
+.done .row{margin-top:var(--s4)}
+.done .more{margin-top:var(--s3)}
+.done .more a{color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.recap{margin-top:var(--s5);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px}
+.recap h3{font-size:var(--t-s);line-height:1.6;margin-bottom:var(--s1)}
+.recap dl{margin:0;font-size:var(--t-s);line-height:24px}
+.recap dt{color:var(--muted);margin-top:12px}
+.recap dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.btn{width:100%}}
+/* 英文版：拉丁字用系統字，斷行照英文 */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-break:auto}
+.step b::before{content:counter(st) ". "}
+</style>
+</head>
+<body>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="Main menu">
+  <a class="sb-logo" href="../../en/"><img src="../../logo-128.png?v=1" alt="" width="44" height="44"><span class="sb-name"><b>Click Studio</b><small>Wrap up early tonight.</small></span></a>
+  <div class="sb-right">
+    <a class="sb-back" href="../../en/">Home</a>
+    <a class="sb-lang sb-lang-on" href="../../questionnaire/" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+  </div>
+</nav></header>
+<!-- /site:nav -->
+
+<!-- 英文版需求問卷：對應中文 questionnaire/index.html，送到同一個後台、同一張試算表，欄位不變。
+     8 張卡送出去的值照舊是中文卡片標題（value），這樣試算表「想做什麼」欄中英文問卷寫法一樣；
+     「在做什麼」那格前面加 [EN]，Rick 一眼分得出是英文問卷來的。後台 Code.gs 不用改。 -->
+<p class="preview" id="preview" hidden>Preview mode: this form isn't connected to the spreadsheet yet. Pressing Send won't save anything.</p>
+
+<section class="top"><div class="in">
+  <h1>Tell me what you need</h1>
+  <p class="sub">Tick the steps you'd like to hand over, leave three details, and I'll read it and get back to you.</p>
+  <ol class="steps3">
+    <li><b>Say what you do</b>One line</li>
+    <li><b>Tick the flow</b>8 steps, from first enquiry to re-enrolment</li>
+    <li><b>Leave your details</b>3 questions</li>
+  </ol>
+</div></section>
+
+<main><div class="in">
+  <noscript><p>This page needs JavaScript to work. You can also <a href="https://lin.ee/9hOlnh2">add me on LINE and message me</a>.</p></noscript>
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <section class="blk" id="b1">
+    <span class="no">Step 1</span>
+    <h2>What do you do?</h2>
+    <p class="lead">One line is enough. I'll prepare with your situation in mind.</p>
+    <div class="q" id="q0">
+      <label for="biz">What does your shop or class do?</label>
+      <input type="text" id="biz" name="biz" maxlength="190" autocomplete="off" placeholder="e.g. a kids' art studio in Banqiao">
+      <p class="err" id="e1" hidden>Just write one line about what you do.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="b2">
+    <span class="no">Step 2</span>
+    <h2>Which steps would you like to hand over?</h2>
+    <p class="lead">From first enquiry to re-enrolment, a customer goes through these 8 steps. Tick the ones you'd like off your plate. If you're not sure, leave them blank for now.</p>
+    <div class="steps8">
+      <label class="step"><input type="checkbox" name="svc" id="s1" value="客人來問" data-en="Customers ask"><b>Customers ask</b><small>Write the answers to common questions once. When a customer types one of the phrases you've set, LINE replies automatically, even after hours.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s2" value="客人報名" data-en="Customers sign up"><b>Customers sign up</b><small>They fill in an online form and the list goes into your spreadsheet. Once a class is full, new sign-ups go on a waiting list.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s3" value="通知客人" data-en="Notify customers"><b>Notify customers</b><small>Sign-up confirmations and pre-class reminders are written in advance, with the name and time slot filled in. Copy and send on LINE.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s4" value="收學費" data-en="Collect fees"><b>Collect fees</b><small>The sheet works out who hasn't paid and how much is missing. Reminder messages are ready to copy and send, and parents can report a transfer in LINE.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s5" value="上課點名" data-en="Take attendance"><b>Take attendance</b><small>One tap on your phone records present, late or on leave. At month-end, the number of classes each teacher taught is totalled automatically.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s6" value="月底對帳" data-en="Month-end reconciliation"><b>Month-end reconciliation</b><small>Who paid and who didn't, all on one page, totalled automatically at month-end.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s7" value="看全部的狀況" data-en="See the whole picture"><b>See the whole picture</b><small>One master sheet for sign-ups, payments and attendance. To check any entry, click it open.</small></label>
+      <label class="step"><input type="checkbox" name="svc" id="s8" value="招呼續報" data-en="Invite re-enrolment"><b>Invite re-enrolment</b><small>Students near the end of a course are flagged in the sheet, and the message asking about re-enrolment is already written.</small></label>
+    </div>
+    <p class="count" id="cnt" aria-live="polite">Nothing ticked yet. If you're not sure, go straight to step 3.</p>
+  </section>
+
+  <section class="blk" id="b3">
+    <span class="no">Step 3</span>
+    <h2>Leave three details</h2>
+    <p class="lead">I'll read what you ticked, then contact you the way you've chosen.</p>
+    <div class="q" id="q1">
+      <label for="name">What should I call you?</label>
+      <input type="text" id="name" name="name" maxlength="100" autocomplete="name" placeholder="e.g. Ms. Wang">
+      <p class="err" id="e2" hidden>Please leave a name.</p>
+    </div>
+    <div class="q" id="q2">
+      <label for="contact">How can I reach you?</label>
+      <p class="help">LINE ID, mobile number or email. One is enough.</p>
+      <input type="text" id="contact" name="contact" maxlength="300" autocomplete="off" placeholder="e.g. your LINE ID">
+      <p class="err" id="e3" hidden>Please leave one way to reach you.</p>
+    </div>
+    <div class="q" id="q3">
+      <label for="pain">Which step bothers you most right now? (optional)</label>
+      <p class="help">One line is fine. For example: at month-end I dig through online banking, LINE and a notebook to reconcile.</p>
+      <textarea id="pain" name="pain" maxlength="1000"></textarea>
+    </div>
+  </section>
+
+  <div class="send">
+    <p class="cost">Setup fees do not include AI software subscriptions, Google cloud storage or other usage fees.</p>
+    <button class="btn" type="submit" id="send">Send</button>
+    <p class="sendnote">What you enter is only used to reply to you, and for nothing else. How it's stored and deleted is explained in the <a href="../privacy/">Privacy Policy</a>.</p>
+    <div class="fail" id="fail" hidden role="alert">
+      <p>It didn't go through, but your answers are still here. Press Send again. If it still fails, copy your answers and send them to me on LINE.</p>
+      <div class="row">
+        <button class="btn lite" type="button" id="copy">Copy answers</button>
+        <a class="btn lite" data-link="dm" href="#">Add me on LINE</a>
+      </div>
+    </div>
+  </div>
+
+</form>
+<section class="done" id="done" hidden tabindex="-1">
+  <h2>Got it, thank you</h2>
+  <p>I'll read what you ticked and reply the way you asked. If it's urgent, message me on LINE.</p>
+  <div class="row">
+    <a class="btn" data-link="dm" href="#">Add me on LINE</a>
+    <a class="btn lite" href="../">Back to home</a>
+  </div>
+  <p class="more">While you wait for my reply, have a look at the <a href="../demo/">demo sites</a>.</p>
+  <div class="recap" id="recap" hidden>
+    <h3>Preview mode: once connected, this is what would be written to the spreadsheet</h3>
+    <dl id="recapList"></dl>
+  </div>
+</section>
+</div></main>
+
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols sf-c4">
+    <div class="sf-about"><h2>Click Studio</h2><p>Wrap up early tonight. Sign-ups, payments and reconciliation, pulled into one sheet for you.</p></div>
+    <div><h2>Browse</h2><ul>
+          <li><a href="../../en/">Home</a></li>
+          <li><a href="../../en/services/">Services</a></li>
+          <li><a href="../../en/demo/">Work</a></li>
+          <li><a href="../../en/about/">About</a></li>
+        </ul></div>
+    <div><h2>Contact</h2><ul>
+          <li><a href="../../en/questionnaire/">Tell me what you need</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">Add me on LINE</a></li>
+        </ul></div>
+    <div><h2>In Chinese</h2><ul>
+          <li><a href="../../blog/" hreflang="zh-Hant">Articles</a></li>
+          <li><a href="../../books/" hreflang="zh-Hant">Books</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">Click Studio <span lang="zh-Hant">按一下工作室</span>｜Rick</p><p>Setup fees do not include AI software subscriptions, Google cloud storage or other usage fees.</p><p class="sf-links"><a href="../../en/privacy/">Privacy Policy</a><a href="../../questionnaire/" lang="zh-Hant" hreflang="zh-Hant">中文</a></p></div>
+</div></footer>
+<!-- /site:foot -->
+
+<script>
+{
+  // 跟中文問卷同一個 Apps Script「網頁應用程式」網址（結尾是 /exec）。
+  // 留空 = 預覽模式：表單照常檢查，送出後只顯示內容，不會存到任何地方。
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
+  const DM_URL = 'https://lin.ee/9hOlnh2';
+  // 送出的欄位跟中文問卷一樣（後台 Code.gs 不用改）：
+  //   biz＝在做什麼（前面加 [EN]）、want＝勾了哪幾步（中文卡片標題，跟中文問卷寫法一樣）、name、contact、pain。
+  const TALK = '還不確定，想先聊聊';
+  const TALK_EN = 'Not sure yet, I\'d like to talk first';
+  const EN_MARK = '[EN] ';
+  const LABEL = { biz: 'What I do', want: 'Steps to hand over', name: 'Name', contact: 'Contact', pain: 'Most annoying step' };
+
+  const f = document.getElementById('f');
+  const $ = (id) => document.getElementById(id);
+  const boxes = [...document.querySelectorAll('input[name=svc]')];
+  const sendBtn = $('send');
+  const fail = $('fail');
+  if (!ENDPOINT) $('preview').hidden = false;
+  document.querySelectorAll('[data-link="dm"]').forEach((a) => { a.href = DM_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+  const showCount = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    $('cnt').textContent = n ? n + (n === 1 ? ' step ticked.' : ' steps ticked.') : 'Nothing ticked yet. If you\'re not sure, go straight to step 3.';
+  };
+  boxes.forEach((b) => b.addEventListener('change', showCount));
+  showCount();
+
+  // 同一份問卷重送時用同一個編號，試算表那邊就不會多出重複的一列
+  const submitId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  // 打開問卷的時間：送出時附上「填了多久」，後台用來分辨一打開就送出的機器
+  const openedAt = Date.now();
+
+  // 送給後台的內容
+  function collect() {
+    const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+    const biz = $('biz').value.trim();
+    return {
+      id: submitId,
+      website: $('website').value,
+      biz: biz ? EN_MARK + biz : '',
+      want: picked.length ? picked.join('、') : TALK,
+      name: $('name').value.trim(),
+      contact: $('contact').value.trim(),
+      pain: $('pain').value.trim()
+    };
+  }
+  // 給填的人看的內容（預覽、複製答案）：勾的步驟用英文，「在做什麼」不帶 [EN]
+  function shown(d) {
+    const picked = boxes.filter((b) => b.checked).map((b) => b.dataset.en);
+    return Object.assign({}, d, {
+      biz: d.biz.slice(d.biz.startsWith(EN_MARK) ? EN_MARK.length : 0),
+      want: picked.length ? picked.join(', ') : TALK_EN
+    });
+  }
+  function check(d) {
+    $('e1').hidden = !!d.biz; $('q0').classList.toggle('bad', !d.biz);
+    $('e2').hidden = !!d.name; $('q1').classList.toggle('bad', !d.name);
+    $('e3').hidden = !!d.contact; $('q2').classList.toggle('bad', !d.contact);
+    return !d.biz ? $('b1') : !d.name ? $('q1') : !d.contact ? $('q2') : null;
+  }
+  const asText = (d) => Object.keys(LABEL).filter((k) => d[k]).map((k) => LABEL[k] + '\n' + d[k]).join('\n\n');
+
+  function showDone(d) {
+    f.hidden = true;
+    const done = $('done');
+    done.hidden = false;
+    if (!ENDPOINT) {
+      $('recap').hidden = false;
+      const dl = $('recapList');
+      dl.replaceChildren();
+      const s = shown(d);
+      Object.keys(LABEL).filter((k) => s[k]).forEach((k) => {
+        const dt = document.createElement('dt'); dt.textContent = LABEL[k];
+        const dd = document.createElement('dd'); dd.textContent = s[k];
+        dl.append(dt, dd);
+      });
+    }
+    done.focus();
+    done.scrollIntoView({ block: 'start' });
+  }
+
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (sendBtn.disabled) return;                 // 送出中再按一次不會重送
+    const d = collect();
+    const bad = check(d);
+    if (bad) { bad.scrollIntoView({ block: 'start' }); return; }
+    fail.hidden = true;
+    if (!ENDPOINT) { showDone(d); return; }
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Sending…';
+    try {
+      // 用 text/plain 送 JSON：這樣瀏覽器不會先發一次預檢請求，Apps Script 才收得到
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ t: Date.now() - openedAt }, d)) });
+      const out = await res.json();
+      if (!out || !out.ok) throw new Error((out && out.error) || 'server');
+      showDone(d);
+    } catch (e) {
+      fail.hidden = false;
+      fail.scrollIntoView({ block: 'center' });
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send';
+    }
+  });
+
+  $('copy').addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget;
+    const body = asText(shown(collect()));
+    try { await navigator.clipboard.writeText(body); btn.textContent = 'Copied'; }
+    catch (e) {
+      // 瀏覽器不給複製時，把答案放進一格文字框讓人手動全選
+      let ta = $('copyBox');
+      if (!ta) { ta = document.createElement('textarea'); ta.id = 'copyBox'; ta.readOnly = true; ta.style.marginTop = '16px'; fail.appendChild(ta); }
+      ta.value = body; ta.focus(); ta.select();
+      btn.textContent = 'Select all and copy';
+    }
+  });
+  // 改了第 1 步或必填欄位，紅框就收起來
+  f.addEventListener('change', () => { if (document.querySelectorAll('.bad').length) check(collect()); });
+}
+</script>
+</body>
+</html>

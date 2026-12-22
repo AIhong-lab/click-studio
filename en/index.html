@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Click Studio | Wrap up early tonight. Sign-up and payment sheets for studios and small shops in New Taipei</title>
+<meta name="description" content="For class studios, tutoring centers and small shops in Banqiao, Shulin, Xinzhuang and Tucheng, New Taipei: sign-ups, payments and reconciliation connected into one Google Sheet. No monthly fee.">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://aihong-lab.github.io/click-studio/en/">
+<!-- site:alt -->
+<link rel="alternate" hreflang="zh-Hant" href="https://aihong-lab.github.io/click-studio/">
+<link rel="alternate" hreflang="en" href="https://aihong-lab.github.io/click-studio/en/">
+<link rel="alternate" hreflang="x-default" href="https://aihong-lab.github.io/click-studio/">
+<!-- /site:alt -->
+<meta property="og:title" content="Click Studio | Wrap up early tonight.">
+<meta property="og:description" content="For class studios, tutoring centers and small shops in Banqiao, Shulin, Xinzhuang and Tucheng, New Taipei: sign-ups, payments and reconciliation connected into one Google Sheet. No monthly fee.">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og-en.png?v=1">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Click Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<link rel="stylesheet" href="../assets/page.css?v=5">
+<style>
+/* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:1024px){.hero .in{grid-template-columns:1.05fr .95fr}}
+.hero h1{margin-bottom:var(--s3);font-size:clamp(36px,9vw,64px);line-height:1.15;letter-spacing:-.02em}
+.hero h1 span{white-space:nowrap}
+.hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-m);line-height:1.7}
+.hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500;max-width:28em}
+.hero .row{margin-top:var(--s4);align-items:center}
+/* 示意試算表：靜態，已收和未收各自加總 */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.08);overflow:hidden;font-size:var(--t-s)}
+.sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--bg2);padding:var(--s1) var(--s2);line-height:24px;color:var(--sub)}
+.sheet .bar i{font-style:normal;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
+.grid>div{padding:var(--s1) var(--s2);line-height:28px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .h{color:var(--muted);font-weight:500}
+.grid>div:nth-child(3n+2){text-align:right}
+.st{display:inline-block;border-radius:8px;padding:0 12px;font-weight:500;line-height:28px}
+.st.no{background:var(--neg-soft);color:var(--neg)}
+.st.ok{background:var(--acc-soft);color:var(--acc)}
+.tot{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
+.tot div{padding:var(--s2)}
+.tot small{display:block;color:var(--sub);font-size:var(--t-s);line-height:24px}
+.tot b{display:inline-block;min-width:5ch;font-size:28px;line-height:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.tot .g b{color:var(--acc)}.tot .r b{color:var(--neg)}
+.cap{color:var(--muted);font-size:var(--t-s);line-height:24px;margin-top:var(--s2)}
+@media(max-width:600px){.grid>div{padding:var(--s1) 12px}}
+/* 痛點 */
+.pain .card .big{font-size:32px;font-weight:700;line-height:1.25;margin-bottom:var(--s1);font-variant-numeric:tabular-nums}
+/* 案例：示範站截圖卡 */
+.case{padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
+.case:hover{border-color:var(--acc)}
+.case img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
+.case .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
+.case .body p{margin-bottom:var(--s1)}
+/* 痛點卡底下的「建議從哪裡開始」、服務卡的「適合」、示範卡的「原本／現在」 */
+.ba{margin:0 0 var(--s1);display:grid;gap:var(--s1)}
+.ba div{display:grid;grid-template-columns:auto 1fr;gap:var(--s1);align-items:baseline}
+.ba dt{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ba dd{margin:0;font-size:var(--t-s);line-height:1.75;color:var(--sub)}
+/* 交給我：三張服務卡，整張可點 */
+.svcl{text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
+.svcl:hover{border-color:var(--acc)}
+</style>
+</head>
+<body>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="Main menu">
+  <a class="sb-logo" href="../en/"><img src="../logo-128.png?v=1" alt="" width="44" height="44"><span class="sb-name"><b>Click Studio</b><small>Wrap up early tonight.</small></span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="../en/" aria-current="page">Home</a></li>
+      <li><a href="../en/services/">Services</a></li>
+      <li><a href="../en/demo/">Work</a></li>
+      <li><a href="../en/about/">About</a></li>
+    </ul>
+    <a class="sb-lang" href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <a class="sb-cta" href="../en/questionnaire/"><span class="sb-cta-l">Tell me what you need</span><span class="sb-cta-s">Get in touch</span></a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">Menu</span></summary>
+      <div class="sb-panel"><ul>
+        <li><a href="../en/" aria-current="page">Home</a></li>
+        <li><a href="../en/services/">Services</a></li>
+        <li><a href="../en/demo/">Work</a></li>
+        <li><a href="../en/about/">About</a></li>
+        <li class="sb-plang"><a href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+      </ul></div>
+    </details>
+  </div>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
+
+<!-- 英文版首頁：對應中文 index.html。中文改了字，這裡要跟著改（python3 _tools/en_sync.py 會提醒）。 -->
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <h1><span>Wrap up early</span> <span>tonight.</span></h1>
+    <p class="sub">Sign-ups, payments and reconciliation, in one sheet you can actually read.</p>
+    <p class="who">For class studios, tutoring centers and small shops in <span class="nw">Banqiao, Shulin,</span> <span class="nw">Xinzhuang and Tucheng,</span> New Taipei. I set it up, and you can use it the moment you open it.</p>
+    <div class="row">
+      <a class="btn go" href="questionnaire/">Leave it to me</a>
+      <a class="textlink" href="../books/" hreflang="zh-Hant">Rather build it yourself? The how-to books (in Chinese)</a>
+    </div>
+  </div>
+  <div>
+    <div class="sheet" role="img" aria-label="Mock-up: a sign-up and payment sheet that totals received and outstanding amounts automatically">
+      <div class="bar"><span>This week's orders | Payments</span><i>23:11</i></div>
+      <div class="grid">
+        <div class="h">Name</div><div class="h">Due</div><div class="h">Status</div>
+        <div>Ms. Chen</div><div>800</div><div><span class="st ok">Paid</span></div>
+        <div>Mr. Lin</div><div>800</div><div><span class="st no">Unpaid</span></div>
+        <div>Ms. Huang</div><div>1,200</div><div><span class="st ok">Paid</span></div>
+        <div>Ms. Chang</div><div>800</div><div><span class="st ok">Paid</span></div>
+        <div>Mr. Wu</div><div>1,200</div><div><span class="st no">Unpaid</span></div>
+        <div>Ms. Lee</div><div>800</div><div><span class="st ok">Paid</span></div>
+      </div>
+      <div class="tot"><div class="g"><small>Received</small><b>3,600</b></div><div class="r"><small>Outstanding</small><b>2,000</b></div></div>
+    </div>
+    <p class="cap">Mock-up. The names and amounts are made up.</p>
+  </div>
+</div></section>
+
+<section class="band me" id="me"><div class="in">
+  <div class="head">
+    <h2>My first example is my own studio</h2>
+    <p class="lead">Click Studio is a one-person business too. I take requests and answer messages every day with this same setup.</p>
+  </div>
+  <div class="cards c3">
+    <div class="card"><h3>The needs form</h3><p>The form you fill in on this site goes straight into my spreadsheet. I don't copy anything out message by message.</p><a class="textlink more" href="questionnaire/">Try it</a></div>
+    <div class="card"><h3>LINE Official Account</h3><p>The row of buttons under the chat was installed in one go with a script. Add me as a friend and tap around. The menu is in Chinese.</p><a class="textlink more" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">Add me on LINE</a></div>
+    <div class="card"><h3>The do-it-yourself route</h3><p>I built all of this myself, one step at a time, then wrote the steps down as books and articles. They are in Chinese.</p><a class="textlink more" href="../books/" hreflang="zh-Hant">See the books (in Chinese)</a></div>
+  </div>
+</div></section>
+
+<section class="band alt pain"><div class="in">
+  <div class="head">
+    <h2>Sound familiar?</h2>
+    <p class="lead">Sign-ups are in a form, the money is in the bank, the reminders are in LINE. It's all there. None of it connects.</p>
+  </div>
+  <div class="cards c3">
+    <div class="card"><div class="big">11:07 PM</div><p>The kids are asleep and you're still scrolling through LINE, checking off transfers one by one.</p></div>
+    <div class="card"><div class="big">Again</div><p>“How do I sign up?” “Where do I send the money?” You've typed the same answer five times today.</p></div>
+    <div class="card"><div class="big">Month-end</div><p>Online banking, LINE, your notebook. Three places checked, and the books are still NT$500 off.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="cases"><div class="in">
+  <div class="head">
+    <h2>Here's what it looks like</h2>
+    <p class="lead">These are demo sites, in Chinese. “Before” is how many small shops handle it today.</p>
+  </div>
+  <div class="cards c3">
+    <a class="card case" href="../demo/art-class/" hreflang="zh-Hant"><img src="../demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">Classes</span><h3>Kids' art studio</h3><dl class="ba"><div><dt>Before</dt><dd>Parents message to ask which days have class. You answer one by one, then copy it into a notebook.</dd></div><div><dt>Now</dt><dd>The timetable and the trial-class sign-up form sit on one page. Parents check and fill it in themselves.</dd></div></dl><span class="textlink more">Open the demo</span></div></a>
+    <a class="card case" href="../demo/food/" hreflang="zh-Hant"><img src="../demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">Food</span><h3>Noodle shop takeaway</h3><dl class="ba"><div><dt>Before</dt><dd>Takeaway orders come in by phone and message, written down by hand while you cook.</dd></div><div><dt>Now</dt><dd>Customers pick their portions and a pickup time, and the order lands in your spreadsheet.</dd></div></dl><span class="textlink more">Open the demo</span></div></a>
+    <a class="card case" href="../demo/dashboard/" hreflang="zh-Hant"><img src="../demo/dashboard/img/thumb.jpg?v=2" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">Dashboard</span><h3>Multi-store dashboard</h3><dl class="ba"><div><dt>Before</dt><dd>Every night you wait for each store to report its sales, then add them up one by one.</dd></div><div><dt>Now</dt><dd>Today's sales, cash and stock for every store, on one screen.</dd></div></dl><span class="textlink more">Open the demo</span></div></a>
+  </div>
+  <div class="row"><a class="btn line" href="demo/">See all 13 demos</a></div>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <div class="head">
+    <h2>No time to build it? Hand it to me</h2>
+    <p class="lead">Three things I set up for you.</p>
+  </div>
+  <div class="cards c3">
+    <a class="card svcl" href="services/#dashboard"><h3>Payment tracking sheet</h3><p>When someone signs up, the confirmation email sends itself. Who hasn't paid yet? You see it at a glance.</p><span class="textlink more">How it works</span></a>
+    <a class="card svcl" href="services/#website"><h3>Website</h3><p>Customers see right away how to sign up, order or book, and what they enter goes straight into your sheet.</p><span class="textlink more">How it works</span></a>
+    <a class="card svcl" href="services/#line"><h3>LINE sign-up menu<span class="tag acc">Add-on</span></h3><p>Customers tap “Sign up” or “Report a transfer” in LINE. No more asking one message at a time.</p><span class="textlink more">How it works</span></a>
+  </div>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2>Want to wrap up early tonight?</h2>
+  <p>Tell me how you take sign-ups and track payments today. No need to tidy anything up first. Just say what comes to mind.</p>
+  <div class="row">
+    <a class="btn go" href="questionnaire/">Tell me what you need</a>
+  </div>
+</div></section>
+</main>
+
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols sf-c4">
+    <div class="sf-about"><h2>Click Studio</h2><p>Wrap up early tonight. Sign-ups, payments and reconciliation, pulled into one sheet for you.</p></div>
+    <div><h2>Browse</h2><ul>
+          <li><a href="../en/">Home</a></li>
+          <li><a href="../en/services/">Services</a></li>
+          <li><a href="../en/demo/">Work</a></li>
+          <li><a href="../en/about/">About</a></li>
+        </ul></div>
+    <div><h2>Contact</h2><ul>
+          <li><a href="../en/questionnaire/">Tell me what you need</a></li>
+          <li><a href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">Add me on LINE</a></li>
+        </ul></div>
+    <div><h2>In Chinese</h2><ul>
+          <li><a href="../blog/" hreflang="zh-Hant">Articles</a></li>
+          <li><a href="../books/" hreflang="zh-Hant">Books</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">Click Studio <span lang="zh-Hant">按一下工作室</span>｜Rick</p><p>Setup fees do not include AI software subscriptions, Google cloud storage or other usage fees.</p><p class="sf-links"><a href="../en/privacy/">Privacy Policy</a><a href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a></p></div>
+</div></footer>
+<!-- /site:foot -->
+
+</body>
+</html>

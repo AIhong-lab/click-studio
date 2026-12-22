@@ -385,7 +385,7 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="按一下工作室">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{prefix}assets/site.css?v=5">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=6">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}</head>'''
 

@@ -20,6 +20,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 img{max-width:100%;height:auto}
 
+/* 英文版（12/22）：拉丁字用系統字，斷行照英文；中文字（店名、「中文」）退回原本那組字型 */
+html:lang(en) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-break:auto}
+html:lang(en) h1{letter-spacing:-.02em}
+
 /* 區塊 */
 .band{padding:clamp(56px,8vw,96px) max(5vw,20px)}
 .band.alt{background:var(--bg2)}

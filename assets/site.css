@@ -72,6 +72,24 @@ html{scroll-padding-top:96px}
   .sb-right{gap:12px}
 }
 
+/* ── 語言切換（12/22 英文版）──
+   寬度 600 以上：導覽列右邊、主要按鈕左邊的框線小按鈕。手機：放不下，改放在選單最後一列和頁尾。
+   問卷頁導覽列只有 logo 和回首頁，放得下，任何寬度都看得到（sb-lang-on）。 */
+.sb-lang{display:none;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 12px;border-radius:8px;border:1px solid var(--sc-line);color:var(--sc-on2);text-decoration:none;font-size:16px;line-height:20px;font-weight:500;white-space:nowrap;transition:color .15s var(--sc-ease),background-color .15s var(--sc-ease)}
+.sb-lang:hover{color:var(--sc-on);background:var(--sc-raised)}
+.sb-lang.sb-lang-on{display:inline-flex}
+.sb-panel .sb-plang a{color:var(--sc-on2)}
+@media(min-width:600px){
+  .sb-lang{display:inline-flex}
+  .sb-panel .sb-plang{display:none}
+}
+/* 英文版主要按鈕：寬螢幕用完整那句，其他寬度用短的，才不會擠到換行 */
+.sb-cta-l{display:none}
+@media(min-width:1100px){.sb-cta-l{display:inline}.sb-cta-s{display:none}}
+.sb-panel a[aria-current]:lang(en)::after{content:"You are here"}
+/* 英文頁的導覽和頁尾用系統拉丁字 */
+.sitebar:lang(en),.sitefoot:lang(en){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+
 /* ── 頁尾 ── */
 .sitefoot{background:var(--sc-bg0);color:var(--sc-on3);border-top:1px solid var(--sc-line);font-size:16px;line-height:26px;font-family:inherit}
 .sitefoot *{box-sizing:border-box}
@@ -88,3 +106,7 @@ html{scroll-padding-top:96px}
 .sitefoot .sf-about{grid-column:1/-1}
 .sitefoot .sf-about p{margin:0;max-width:22em}
 @media(min-width:720px){.sitefoot .sf-about{grid-column:auto}}
+/* 頁尾最下面那排：隱私權政策和語言切換並排 */
+.sitefoot .sf-links{display:flex;flex-wrap:wrap;gap:0 24px}
+/* 英文頁尾多一欄「In Chinese」：寬螢幕四欄 */
+@media(min-width:900px){.sitefoot .sf-cols.sf-c4{grid-template-columns:1.4fr 1fr 1fr 1fr}}

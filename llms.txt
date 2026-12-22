@@ -39,3 +39,12 @@
 - [文章](https://aihong-lab.github.io/click-studio/blog/)：報名、收款、對帳，一篇教一件事；另有瑞爸寫的連載小說。
 - [書](https://aihong-lab.github.io/click-studio/books/)：想自己做的人，照著書一步一步做報名收款系統。
 - [隱私權政策](https://aihong-lab.github.io/click-studio/privacy/)
+
+## English version
+
+- [Home](https://aihong-lab.github.io/click-studio/en/)
+- [Services and common questions](https://aihong-lab.github.io/click-studio/en/services/)
+- [Work (demo sites, the demos are in Chinese)](https://aihong-lab.github.io/click-studio/en/demo/)
+- [About](https://aihong-lab.github.io/click-studio/en/about/)
+- [Privacy Policy](https://aihong-lab.github.io/click-studio/en/privacy/)
+- 文章、書和各示範站只有中文。
