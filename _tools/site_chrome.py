@@ -20,12 +20,11 @@ MENU = [
     ("home", "首頁", ""),   # 12/18 頁首改成一般網站的樣子：選單有首頁
     ("services", "服務", "services/"),   # 12/18 第 2 步：服務頁上線
     ("demo", "示範站", "demo/"),   # 12/22 全站對名字：這一頁放的都是虛構示範，選單、標題、內文都叫示範站
+    ("blog", "文章", "blog/"),   # 12/22 Rick「放回上面選單」「加進去」：「文章」回到上面選單（頁尾也有）
     ("books", "書", "books/"),
     ("about", "關於", "about/"),   # 12/21 健檢第 7 點：關於頁
 ]
-# 12/22：教學文還沒上線，「文章」先不放上面選單，只留在頁尾「逛逛」。教學文有 3 篇再搬回 MENU（放在示範站和書中間）。
-FOOT_ONLY = [("blog", "文章", "blog/")]
-FOOT_MENU = MENU[:3] + FOOT_ONLY + MENU[3:]
+FOOT_MENU = MENU   # 頁尾「逛逛」和上面選單同一組，「文章」兩邊都有
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
