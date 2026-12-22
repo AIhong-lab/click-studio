@@ -42,10 +42,12 @@
   // 另外取出第一段數字，給要算錢的地方用（例如老闆手機版）。沒有數字就當作沒填。
   function fee(v) {
     var label = clean(v, MAX_FEE);
-    var m = label.replace(/[,，]/g, '').match(/[0-9]{1,6}/);
+    // 全形數字（１２００）也認得
+    var half = label.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    var m = half.replace(/[,，]/g, '').match(/[0-9]{1,6}/);
     var n = m ? Number(m[0]) : 0;
     if (!n) return { n: 0, label: '' };
-    if (/^[0-9,，]+$/.test(label)) label = 'NT$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (/^[0-9,，]+$/.test(half)) label = 'NT$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return { n: n, label: label };
   }
 

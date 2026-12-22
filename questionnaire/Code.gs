@@ -566,7 +566,9 @@ function demoText_(v, max) {
 
 /** 從「1,200 元」「一堂 800」這類字裡取出金額；取不到回 0 */
 function parseFee_(v) {
-  const m = String(v == null ? '' : v).replace(/[,，]/g, '').match(/\d{1,6}/);
+  // 全形數字（１２００）先換成半形再找
+  const half = String(v == null ? '' : v).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+  const m = half.replace(/[,，]/g, '').match(/\d{1,6}/);
   const n = m ? Number(m[0]) : 0;
   return n > 0 ? n : 0;
 }
