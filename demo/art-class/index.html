@@ -201,7 +201,7 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   <ul>
     <li><a href="#courses">課程</a></li>
     <li><a href="#how">上課方式</a></li>
-    <li><a href="#times">時段</a></li>
+    <li data-s-hide><a href="#times">時段</a></li>
     <li><a href="#faq">常見問題</a></li>
   </ul>
   <a class="btn go" href="#signup">預約體驗課</a>
@@ -213,33 +213,33 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
     <p class="sub">板橋的兒童美術教室，4 到 12 歲小班制，可以先上一堂體驗課再決定。</p>
     <div class="row">
       <a class="btn go" href="#signup">預約一堂體驗課</a>
-      <a class="btn lite" href="#times">看上課時段</a>
+      <a class="btn lite" href="#times" data-s-hide>看上課時段</a>
     </div>
   </div>
   <figure class="photo shot"><img src="img/hero.jpg" alt="木桌上的水彩盒、蠟筆，和孩子正在畫的水彩" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band courses" id="courses"><div class="in">
-  <h2>三種課，照年紀分班</h2>
-  <p class="lead">同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
+  <h2 data-s-head>三種課，照年紀分班</h2>
+  <p class="lead" data-s-hide>同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
   <div class="cards">
-    <article class="card course">
-      <span class="age">4–6 歲</span>
-      <h3>小手塗鴉班</h3>
-      <p>用蠟筆、手指膏、拼貼，先讓孩子敢下筆。</p>
-      <ul><li>每堂 60 分鐘</li><li>家長可以在門口等，不用陪坐</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>4–6 歲</span>
+      <h3 data-s-title>小手塗鴉班</h3>
+      <p data-s-desc>用蠟筆、手指膏、拼貼，先讓孩子敢下筆。</p>
+      <ul data-s-extra><li>每堂 60 分鐘</li><li>家長可以在門口等，不用陪坐</li></ul>
     </article>
-    <article class="card course">
-      <span class="age">7–9 歲</span>
-      <h3>兒童繪畫班</h3>
-      <p>水彩、粉彩輪著上，練觀察和配色，一個主題畫兩堂。</p>
-      <ul><li>每堂 90 分鐘</li><li>學期末有一次小小作品展</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>7–9 歲</span>
+      <h3 data-s-title>兒童繪畫班</h3>
+      <p data-s-desc>水彩、粉彩輪著上，練觀察和配色，一個主題畫兩堂。</p>
+      <ul data-s-extra><li>每堂 90 分鐘</li><li>學期末有一次小小作品展</li></ul>
     </article>
-    <article class="card course">
-      <span class="age">10–12 歲</span>
-      <h3>素描入門班</h3>
-      <p>鉛筆素描、明暗、透視，給想把東西畫得更像的孩子。</p>
-      <ul><li>每堂 120 分鐘</li><li>適合準備美術班的孩子先打底</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>10–12 歲</span>
+      <h3 data-s-title>素描入門班</h3>
+      <p data-s-desc>鉛筆素描、明暗、透視，給想把東西畫得更像的孩子。</p>
+      <ul data-s-extra><li>每堂 120 分鐘</li><li>適合準備美術班的孩子先打底</li></ul>
     </article>
   </div>
 </div></section>
@@ -265,7 +265,7 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   </div>
 </div></section>
 
-<section class="band times" id="times"><div class="in">
+<section class="band times" id="times" data-s-hide><div class="in">
   <h2>上課時段</h2>
   <p class="lead">每個時段都可以先預約一堂體驗課。</p>
   <div class="tablewrap">
@@ -311,12 +311,12 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
             <option>4 歲</option><option>5 歲</option><option>6 歲</option><option>7 歲</option><option>8 歲</option><option>9 歲</option><option>10 歲</option><option>11 歲</option><option>12 歲</option>
           </select></div>
         <div><label for="course">想試哪一班</label>
-          <select id="course" name="想上的班" required>
+          <select id="course" name="想上的班" required data-s-select>
             <option value="">請選擇</option>
             <option>小手塗鴉班（4–6 歲）</option>
             <option>兒童繪畫班（7–9 歲）</option>
             <option>素描入門班（10–12 歲）</option>
-            <option>不確定，請老師建議</option>
+            <option data-s-keep>不確定，請老師建議</option>
           </select></div>
       </div>
       <div>
@@ -374,16 +374,16 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
       <a class="btn lite" href="#" aria-disabled="true" onclick="return false">加 LINE 問老師（示範）</a>
     </div>
   </div>
-  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80&amp;z=13&amp;output=embed" title="新北市板橋區的地圖（示範）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
+  <figure class="photo map mapframe"><iframe src="https://www.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80&amp;z=13&amp;output=embed" title="新北市板橋區的地圖（示範）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>示範用地圖，只標到行政區</figcaption></figure>
 </div></section>
 
 <footer><div class="in">
   <span>示範版網站：「小畫桌兒童美術教室」為虛構店名，頁面內容皆為範例。</span>
-  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a>　<a href="app/">老闆手機版</a></span>
+  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a>　<a href="app/" data-keep>老闆手機版</a></span>
 </div></footer>
 
 <div class="mbar">
-  <a class="btn lite" href="#times">看時段</a>
+  <a class="btn lite" href="#times" data-s-hide>看時段</a>
   <a class="btn go" href="#signup">預約體驗課</a>
 </div>
 
@@ -475,5 +475,6 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   });
 }
 </script>
+<script src="../shopname.js" data-names="小畫桌兒童美術教室|小畫桌兒童美術|小畫桌"></script>
 </body>
 </html>

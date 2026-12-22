@@ -21,10 +21,27 @@
 
   function clean(raw) {
     const list = raw && Array.isArray(raw.students) ? raw.students.slice(0, 200) : [];
-    return list.map((s) => ({
+    const rows = list.map((s) => ({
       id: txt(s.id, 20), child: txt(s.child, 20), cls: txt(s.cls, 20),
       daysAgo: Math.min(num(s.daysAgo), 365), fee: num(s.fee), paid: num(s.paid),
     })).filter((s) => s.id);
+    return useShopItems(rows);
+  }
+
+  // 網址帶了場次（shopname.js 整理過，放在 window.DEMO_SHOP）就把示範名單的班別換成那幾個場次。
+  // 同一個原班別對到同一個場次；有帶費用的，學費跟著換，已付的金額照原本的比例算，畫面上才看得到付清、付一半、沒付三種。
+  function useShopItems(rows) {
+    const demo = window.DEMO_SHOP;
+    const items = demo && Array.isArray(demo.items) ? demo.items.slice(0, 3) : [];
+    if (!items.length) return rows;
+    const seen = [];
+    return rows.map((s) => {
+      if (!seen.includes(s.cls)) seen.push(s.cls);
+      const it = items[seen.indexOf(s.cls) % items.length];
+      const fee = num(it.fee) || s.fee;
+      const paid = s.fee > 0 ? Math.round(fee * (s.paid / s.fee)) : 0;
+      return { ...s, cls: txt(it.name, 20), fee, paid };
+    });
   }
 
   function effective(s, marks) { return marks.includes(s.id) ? { ...s, paid: s.fee, marked: true } : s; }

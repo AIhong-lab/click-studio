@@ -76,7 +76,7 @@ main{padding:var(--s5) max(5vw,20px) var(--s8)}
 
 /* 3 題 */
 .q{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--s3) 20px;margin:0 0 var(--s2);max-width:720px}
-.q label{display:block;font-size:var(--t-m);line-height:1.6;font-weight:500;margin-bottom:12px}
+.q label,.q .lbl{display:block;font-size:var(--t-m);line-height:1.6;font-weight:500;margin-bottom:12px}
 .help{font-size:var(--t-s);line-height:24px;color:var(--muted);margin:-4px 0 12px}
 input[type=text],textarea{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.6}
 textarea{min-height:112px;resize:vertical}
@@ -84,6 +84,22 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 ::placeholder{color:var(--muted);opacity:.75}
 .err{margin-top:var(--s1);font-size:var(--t-s);line-height:24px;color:var(--neg);font-weight:500}
 .q.bad{border-color:var(--neg)}
+
+/* 選填：店名、課程、費用（收合著，點開才出現） */
+.more{border:1px solid var(--line2);border-radius:12px;background:var(--card);max-width:720px}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:56px;padding:12px 20px;font-size:var(--t-m);line-height:1.6;font-weight:500}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.more[open]>summary::after{transform:rotate(-135deg)}
+.more[open]>summary{border-bottom:1px solid var(--line)}
+.more .in2{padding:var(--s3) 20px}
+.more .q{border:0;border-radius:0;background:transparent;padding:0;margin:0 0 var(--s3)}
+.items{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s1)}
+.item input{min-width:0}
+.okname{display:flex;align-items:flex-start;gap:12px;font-size:var(--t-s);line-height:24px;cursor:pointer;min-height:48px;padding:12px 0}
+.okname input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--acc)}
+.fake{font-size:var(--t-s);line-height:24px;color:var(--muted);margin-bottom:var(--s3)}
 
 /* 送出 */
 .send{max-width:720px}
@@ -171,6 +187,32 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
     <p class="count" id="cnt" aria-live="polite">還沒勾，不確定也可以直接到第 3 步。</p>
   </section>
 
+  <section class="blk" id="bx">
+    <span class="no">這一區選填</span>
+    <h2>先看示範版長怎樣？</h2>
+    <p class="lead">填店名和最多 3 項，我排一版示範傳給你。裡面是假資料，還不能真的報名收款。<span class="nw">不填也能到第 3 步。</span></p>
+    <details class="more" id="more">
+      <summary>填店名和項目</summary>
+      <div class="in2">
+        <p class="fake">人名、電話、報名和金額都是假資料。不要填客人的真資料。</p>
+        <div class="q">
+          <label for="shop">店名或教室名</label>
+          <input type="text" id="shop" name="shop" maxlength="20" autocomplete="off" placeholder="例如：小畫桌兒童美術">
+        </div>
+        <div class="q">
+          <span class="lbl" id="itemsLbl">課程或商品，最多 3 項</span>
+          <p class="help">填 1 項也可以。費用照平常的講法寫，例如：每月 1,200 元、一堂 600 元。</p>
+          <div class="items" role="group" aria-labelledby="itemsLbl">
+            <div class="item"><input type="text" id="i1" name="i1" maxlength="16" autocomplete="off" placeholder="名稱" aria-label="第 1 項名稱"><input type="text" id="f1" name="f1" maxlength="12" autocomplete="off" placeholder="費用" aria-label="第 1 項費用"></div>
+            <div class="item"><input type="text" id="i2" name="i2" maxlength="16" autocomplete="off" placeholder="名稱" aria-label="第 2 項名稱"><input type="text" id="f2" name="f2" maxlength="12" autocomplete="off" placeholder="費用" aria-label="第 2 項費用"></div>
+            <div class="item"><input type="text" id="i3" name="i3" maxlength="16" autocomplete="off" placeholder="名稱" aria-label="第 3 項名稱"><input type="text" id="f3" name="f3" maxlength="12" autocomplete="off" placeholder="費用" aria-label="第 3 項費用"></div>
+          </div>
+        </div>
+        <label class="okname"><input type="checkbox" id="okname" name="okname">我同意用上面填的店名、項目和費用排示範版</label>
+      </div>
+    </details>
+  </section>
+
   <section class="blk" id="b3">
     <span class="no">第 3 步</span>
     <h2>留 3 個資料</h2>
@@ -252,7 +294,9 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
   //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾步（照卡片標題）（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
-  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
+  //   12/22 加選填：shop＝店名或教室名、i1～i3＝項目名稱、f1～f3＝費用（照客人平常的講法，文字）、okname＝同意用這些排示範版。
+  //   舊版後台不認得這幾個欄位，會直接略過，不會出錯；後台換成 v3 之後才會寫進試算表。
+  const LABEL = { biz: '在做什麼', want: '想交給我的', shop: '店名或教室名', i1: '第 1 項', f1: '第 1 項費用', i2: '第 2 項', f2: '第 2 項費用', i3: '第 3 項', f3: '第 3 項費用', okname: '同意排示範版', name: '稱呼', contact: '聯絡方式', pain: '最煩的一步' };
 
   const f = document.getElementById('f');
   const $ = (id) => document.getElementById(id);
@@ -281,6 +325,12 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
       website: $('website').value,
       biz: $('biz').value.trim(),
       want: picked.length ? picked.join('、') : TALK,
+      shop: $('shop').value.trim(),
+      i1: $('i1').value.trim(), f1: $('f1').value.trim(),
+      i2: $('i2').value.trim(), f2: $('f2').value.trim(),
+      i3: $('i3').value.trim(), f3: $('f3').value.trim(),
+      // 有填店名或任何一項，勾了同意才算數
+      okname: $('okname').checked && ['shop', 'i1', 'i2', 'i3'].some((k) => $(k).value.trim()) ? '同意' : '',
       name: $('name').value.trim(),
       contact: $('contact').value.trim(),
       pain: $('pain').value.trim()
