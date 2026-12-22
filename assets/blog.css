@@ -82,8 +82,20 @@ button.btn{font:inherit;font-size:var(--t-s);font-weight:500;cursor:pointer}
 article p{margin-top:12px}
 article ul,article ol:not(.steps){padding-left:24px;margin:12px 0 0}
 .pic{margin:12px 0 0}
-.pic img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pic img{display:block;width:auto;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .pic figcaption{font-size:var(--t-xs);color:var(--sub);margin-top:8px}
+/* 12/22 教學文：公式區塊和表格自己橫向捲動，整頁不會左右滑 */
+article a{overflow-wrap:anywhere}
+.code{margin-top:12px}
+.code pre{margin:0;overflow-x:auto;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.6;white-space:pre;color:var(--ink)}
+.code pre:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.code .copy{margin-top:8px;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--acc);font:inherit;font-size:var(--t-s);font-weight:500;cursor:pointer}
+.code .copy:hover{border-color:var(--acc)}
+.tablewrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
+.tablewrap table{border-collapse:collapse;width:100%;font-size:var(--t-s);line-height:1.6}
+.tablewrap th,.tablewrap td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);white-space:nowrap}
+.tablewrap thead th{background:var(--bg2);font-weight:700}
+.tablewrap tbody tr:last-child td{border-bottom:0}
 .textlink{display:inline-flex;align-items:center;min-height:48px;font-weight:500;font-size:var(--t-s)}
 .related{margin-top:var(--s5)}
 .related h2{font-size:var(--t-l);margin-bottom:12px}
