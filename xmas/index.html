@@ -81,7 +81,8 @@ p{margin:0}
 .pop .gift:nth-child(2){animation-delay:.12s}
 .pop .gift:nth-child(3){animation-delay:.24s}
 @keyframes fall{from{transform:translateY(-90px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-.gift.lift{z-index:5;animation:none}
+.gift{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.gift.lift{z-index:5;animation:none;transition:none}
 .slip{display:none;width:min(100%,440px);margin:0 auto;background:var(--ink);color:#1d2b25;border-radius:var(--r);padding:20px}
 .slip.show{display:block;animation:unfold .4s ease-out}
 .slip b{display:block;color:#16382c;font-size:16px}
@@ -142,6 +143,10 @@ legend{font-size:16px;color:var(--soft);padding:0;margin-bottom:8px}
 footer{text-align:center;color:var(--soft);font-size:16px;padding:0 20px 32px}
 footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold)}
 .safe{font-size:16px;color:var(--soft)}
+.tip{text-align:center;color:var(--soft);font-size:16px;margin-top:12px;min-height:24px}
+.skip{display:none}
+.pop .skip{display:block;min-height:48px}
+.skip button{min-height:48px;border:0;background:none;font-family:inherit;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
   .idle .crk,.s1 .crk,.s2 .crk{animation:none}
@@ -154,7 +159,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
 <body>
 <main>
 <section class="hero idle" id="hero">
-  <button class="snd" id="snd" type="button" aria-pressed="false">開聲音</button>
+  <button class="snd" id="snd" type="button" aria-pressed="false">開聲音，拉開會啪一聲</button>
   <div>
     <svg class="crown" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 36 L8 8 L22 22 L36 4 L50 22 L64 8 L68 36Z" fill="#f2c14e" stroke="#c9a43c" stroke-width="2" stroke-linejoin="round"/></svg>
     <h1 id="title">有一顆聖誕拉炮給你</h1>
@@ -171,13 +176,14 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     </div>
     <div class="gifts" id="gifts" role="group" aria-label="拉炮裡掉出來的東西">
       <button class="gift" id="gCrown" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L9 14 L18 24 L24 10 L30 24 L39 14 L42 38Z" fill="#f2c14e" stroke="#c9a43c" stroke-width="2" stroke-linejoin="round"/></svg><span>紙皇冠</span></button>
-      <button class="gift" id="gFun" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#f4efe4"/><path d="M17 16h14M17 23h14M17 30h9" stroke="#1d4d3c" stroke-width="3" stroke-linecap="round"/></svg><span id="funName">謎語</span></button>
+      <button class="gift" id="gFun" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#f4efe4"/><path d="M17 16h14M17 23h14M17 30h9" stroke="#1d4d3c" stroke-width="3" stroke-linecap="round"/></svg><span id="funName">猜謎語</span></button>
       <button class="gift" id="gNote" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="10" fill="#f4efe4"/><rect x="21" y="12" width="6" height="24" fill="#c8402f"/></svg><span>給你的信</span></button>
     </div>
+    <p class="skip"><button id="skip" type="button" hidden>直接看祝福</button></p>
     <div class="slip" id="slip" aria-live="polite"><b id="slipHead"></b><p id="slipText"></p><button class="ans" id="ansBtn" type="button" hidden>看答案</button></div>
   </div>
   <div>
-    <p class="hint" id="hint">抓住拉炮往外拉，或連點三下</p>
+    <p class="hint" id="hint">按住拉炮，往兩邊拉</p>
     <div class="tug" aria-hidden="true"><b></b><b></b><b></b></div>
   </div>
 </section>
@@ -192,13 +198,14 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     <button class="btn p" id="backBtn" type="button">我也做一張送人</button>
     <button class="btn s" id="shakeBtn" type="button">再灑一次紙花</button>
   </div>
-  <p class="more" id="moreWrap" hidden><button id="newBtn" type="button">做一張送給別人</button></p>
-  <p class="sr" id="shakeTip" aria-live="polite"></p>
+  <p class="more" id="moreWrap" hidden><button id="newBtn" type="button">做一張送給其他人</button></p>
+  <p class="more"><button id="askShake" type="button" hidden>也想用搖的（iPhone 會先問一次）</button></p>
+  <p class="tip" id="shakeTip" aria-live="polite"></p>
 </section>
 
 <section class="make" id="make">
   <h2>做一張送人</h2>
-  <p class="lead">填好三格，拿到連結，傳到 LINE。</p>
+  <p class="lead">填好這三格，就能把卡片傳到 LINE。</p>
   <form id="form" novalidate>
     <label for="fTo">送給誰
       <input id="fTo" name="to" maxlength="12" autocomplete="off" placeholder="例如：阿嬤">
@@ -211,7 +218,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       <span class="meta"><span>最多 80 字</span><span class="count" id="count">0 / 80</span></span>
     </label>
     <details class="opt">
-      <summary>換拉炮顏色、換裡面藏的東西（不選也可以）</summary>
+      <summary>想換顏色或小驚喜，再點這裡</summary>
       <fieldset>
         <legend>拉炮顏色</legend>
         <div class="picks">
@@ -221,7 +228,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
         </div>
       </fieldset>
       <fieldset>
-        <legend>除了紙皇冠和信，裡面還藏</legend>
+        <legend>第三樣藏什麼？</legend>
         <div class="picks">
           <label><input type="radio" name="fun" value="q" checked><span>猜謎語</span></label>
           <label><input type="radio" name="fun" value="t"><span>小任務</span></label>
@@ -229,9 +236,9 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
         </div>
       </fieldset>
     </details>
-    <p class="safe">你填的字只放在卡片連結裡，不會傳給我們。拿到連結的人都看得到，電話、地址先別寫。</p>
+    <p class="safe">你填的字會放在連結裡，拿到連結的人都看得到。電話、地址先別寫。</p>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn p" type="submit">做好了，拿連結</button>
+    <button class="btn p" type="submit">做好卡片，拿連結</button>
   </form>
   <div class="out" id="out">
     <p>卡片做好了，傳給對方吧。</p>
@@ -241,7 +248,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       <button class="btn s" id="copyBtn" type="button">複製連結</button>
     </div>
     <p class="copied" id="copied" aria-live="polite"></p>
-    <a class="view" id="viewLink" href="#">先打開看看效果</a>
+    <a class="view" id="viewLink" href="#" target="_blank" rel="noopener">先看一眼</a>
   </div>
 </section>
 </main>
@@ -254,18 +261,18 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   const DEF = {to:"", from:"按一下工作室", msg:"今年謝謝你。\n願你明年吃得好、睡得飽、笑得多。", color:"g", fun:"q"};
   const COLORS = {g:"", r:"red", n:"green"};
   const FUN = {
-    q: {name:"謎語", head:"猜猜看", items:[
-      ["一年只亮一次燈，身上掛滿小禮物。猜一樣東西。", "聖誕樹"],
+    q: {name:"猜謎語", head:"猜猜看", items:[
+      ["身上掛滿小燈和小星星，禮物放在腳邊。猜一樣東西。", "聖誕樹"],
       ["紅衣服、白鬍子，晚上才出門送東西。猜一個人。", "聖誕老公公"],
-      ["拉一下會「啪」一聲，肚子裡還藏東西。猜一樣東西。", "你手上這顆拉炮"],
+      ["拉一下會「啪」一聲，肚子裡還藏東西。猜一樣東西。", "聖誕拉炮（就是你手上這顆）"],
       ["下雪也不怕冷，太陽一出來就不見了。猜一樣東西。", "雪人"],
       ["晚上掛在床邊扁扁的，早上醒來鼓鼓的。猜一樣東西。", "聖誕襪"],
-      ["頭上長樹枝，不會開花，會拉車。猜一種動物。", "麋鹿"]]},
-    t: {name:"小任務", head:"今天的小任務", items:[
+      ["頭上長樹枝，幫聖誕老公公拉車。猜一種動物。", "馴鹿"]]},
+    t: {name:"小任務", head:"小任務，想做再做", items:[
       ["跟家裡一個人說：今年辛苦了。"],
-      ["戴上紙皇冠，拍一張照片傳給送你拉炮的人。"],
-      ["今天睡前，說出一件今年開心的事。"],
-      ["給自己倒一杯熱的，慢慢喝完。"],
+      ["把這張卡傳給家人，祝他聖誕快樂。"],
+      ["今天睡前，想一件今年開心的事。"],
+      ["倒一杯熱茶，坐下來慢慢喝。"],
       ["傳一個貼圖給好久沒聯絡的朋友。"],
       ["今天早一點關燈睡覺。"]]},
     f: {name:"好運籤", head:"你的好運籤", items:[
@@ -274,7 +281,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       ["明年想吃的店，去的時候都有位子。"],
       ["明年會收到一個剛剛好的好消息。"],
       ["明年煩惱少一點，笑的時候多一點。"],
-      ["明年手機沒電之前，事情都剛好做完。"]]}
+      ["明年手機都有電，重要電話都接得到。"]]}
   };
   const $ = id => document.getElementById(id);
 
@@ -324,7 +331,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };   // 有支援的手機才會震
 
-  let data = DEF, mine = false, taps = 0, popped = false, sx = 0, dx = 0, down = false, moved = false, stage = 0, opened = {};
+  let hintT = 0, data = DEF, mine = false, taps = 0, popped = false, sx = 0, dx = 0, down = false, moved = false, stage = 0, opened = {};
 
   // 聲音：預設關，按「開聲音」才有。聲音是程式當場做的，不另外載檔案。
   let soundOn = false, ac = null;
@@ -350,7 +357,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   $("snd").addEventListener("click", () => {
     soundOn = !soundOn;
     $("snd").setAttribute("aria-pressed", String(soundOn));
-    $("snd").textContent = soundOn ? "關聲音" : "開聲音";
+    $("snd").textContent = soundOn ? "關聲音" : "開聲音，拉開會啪一聲";
     tone("ding");
   });
 
@@ -388,15 +395,16 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     pull(0);
     $("bits").textContent = "";
     ["gCrown", "gFun", "gNote"].forEach(id => { $(id).classList.remove("done"); $(id).style.transform = ""; });
-    $("slip").classList.remove("show");
+    $("slip").classList.remove("show"); $("skip").hidden = true;
     $("funName").textContent = FUN[data.fun].name;
-    say("抓住拉炮往外拉，或連點三下");
+    say("按住拉炮，往兩邊拉");
+    clearTimeout(hintT); hintT = setTimeout(() => { if (!popped && !taps) say("點三下也可以，不用點很快"); }, 4000);
     $("title").textContent = data.to ? "給" + data.to + "的聖誕拉炮" : "有一顆聖誕拉炮給你";
     $("sub").textContent = "拉開它，裡面有寫給你的話";
     $("cardTitle").textContent = data.to ? "聖誕快樂，" + data.to : "聖誕快樂";
     $("cardMsg").textContent = data.msg || DEF.msg;
     $("cardFrom").textContent = data.from;
-    $("backBtn").textContent = mine && data.from ? "回拉一顆給" + data.from : "我也做一張送人";
+    $("backBtn").textContent = mine && data.from ? "也做一顆送給" + data.from : "我也做一張送人";
     $("moreWrap").hidden = !(mine && data.from);
     document.title = data.to ? "給" + data.to + "的聖誕拉炮" : "聖誕拉炮賀卡";
   };
@@ -408,8 +416,9 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     pull(0);
     hero.classList.add("pop");
     spray(44, 160); buzz([30, 40, 60]); tone("pop");
-    $("sub").textContent = "掉出三樣東西，一個一個點開";
-    say("信在最右邊，想先看信也可以");
+    $("sub").textContent = "點一點這三樣東西，信在最右邊";
+    say("");
+    setTimeout(() => { if (popped && !opened.gNote) $("skip").hidden = false; }, 4000);
     setTimeout(() => $("gifts").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "center"}), still() ? 0 : 700);
   };
 
@@ -419,7 +428,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     if (taps >= 3) return pop();
     setStage(taps);
     pull(8 + taps * 10);
-    say(taps === 1 ? "再拉一下" : "最後一下");
+    say(taps === 1 ? "再點兩下" : "最後一下，要開囉");
     setTimeout(() => { if (!popped) pull(taps * 6); }, 180);
   };
 
@@ -443,7 +452,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     down = false;
     hero.classList.remove("drag");
     if (popped) return;
-    if (moved) { pull(taps * 6); setStage(taps); say("再拉遠一點就開了"); } else tug();
+    if (moved) { pull(taps * 6); setStage(taps); say("差一點，再拉一次就開了"); } else tug();
   };
   crk.addEventListener("pointerup", end);
   crk.addEventListener("pointercancel", () => { down = false; hero.classList.remove("drag"); if (!popped) { pull(taps * 6); setStage(taps); } });
@@ -466,12 +475,14 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       const f = FUN[data.fun], it = f.items[seed() % f.items.length];
       showSlip(f.head, it[0], it[1]);
     } else {
-      card.classList.add("show");
-      say(opened.gCrown && opened.gFun ? "三樣都打開了" : "旁邊還有沒打開的，也可以點");
+      card.classList.add("show"); $("skip").hidden = true;
+      const left = (opened.gCrown ? 0 : 1) + (opened.gFun ? 0 : 1);
+      say(left ? "還有 " + left + " 樣沒打開，點旁邊的看看" : "三樣都打開了，聖誕快樂！");
       setTimeout(() => card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"}), 50);
     }
-    if (opened.gCrown && opened.gFun && opened.gNote) say("三樣都打開了");
+    if (id !== "gNote" && opened.gNote) { const left = (opened.gCrown ? 0 : 1) + (opened.gFun ? 0 : 1); say(left ? "還有 " + left + " 樣沒打開，點旁邊的看看" : "三樣都打開了，聖誕快樂！"); }
   };
+  $("skip").addEventListener("click", () => openGift("gNote"));
   $("ansBtn").addEventListener("click", () => {
     $("slipText").textContent = "答案：" + $("ansBtn").dataset.a;
     $("ansBtn").hidden = true; tone("ding"); spray(10, 50);
@@ -491,8 +502,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       if (!gmoved && Math.abs(mx) > 10) { gmoved = true; el.classList.add("lift"); try { el.setPointerCapture(e.pointerId); } catch (err) {} }
       if (gmoved) el.style.transform = "translateX(" + Math.max(-100, Math.min(100, ox + mx)) + "px) rotate(" + Math.max(-12, Math.min(12, (ox + mx) / 8)) + "deg)";
     });
-    el.addEventListener("pointerup", () => { if (gdown && !gmoved) openGift(id); gdown = false; el.classList.remove("lift"); });
-    el.addEventListener("pointercancel", () => { gdown = false; el.classList.remove("lift"); });
+    el.addEventListener("pointerup", () => { if (gdown && !gmoved) openGift(id); gdown = false; el.classList.remove("lift"); el.style.transform = ""; });   // 放手就回原位，不會跑掉
+    el.addEventListener("pointercancel", () => { gdown = false; el.classList.remove("lift"); el.style.transform = ""; });
     el.addEventListener("click", e => { if (e.detail === 0) openGift(id); });   // 鍵盤和報讀軟體
   });
 
@@ -502,10 +513,11 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     if (!r) { r = document.createElement("div"); r.className = "rain"; r.setAttribute("aria-hidden", "true"); document.body.appendChild(r); }
     spray(60, 200, r); buzz([20, 30, 20]); tone("pop");
   };
-  let lastShake = 0, listening = false;
+  let lastShake = 0, listening = false, sawMotion = false;
   const onMotion = e => {
     const a = e.accelerationIncludingGravity;
-    if (!a || !card.classList.contains("show")) return;
+    if (!a || a.x == null || !card.classList.contains("show")) return;
+    if (!sawMotion) { sawMotion = true; if (!$("shakeTip").textContent) $("shakeTip").textContent = "搖搖手機也會灑紙花。"; }
     const f = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
     const now = Date.now();
     if (f > 38 && now - lastShake > 1200) { lastShake = now; rain(); }
@@ -513,11 +525,15 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   const listen = () => { if (!listening) { listening = true; addEventListener("devicemotion", onMotion); } };
   const needAsk = () => window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function";
   if (window.DeviceMotionEvent && !needAsk()) listen();
-  $("shakeBtn").addEventListener("click", async () => {
-    rain();
-    if (needAsk() && !listening) {
-      try { if (await DeviceMotionEvent.requestPermission() === "granted") { listen(); $("shakeTip").textContent = "之後搖一搖手機，也會灑紙花。"; } } catch (e) {}
-    }
+  $("shakeBtn").addEventListener("click", rain);
+  // 想用搖的：iPhone 要先問一次，只在按這個連結時問，不會突然跳出來
+  if (needAsk()) $("askShake").hidden = false;
+  $("askShake").addEventListener("click", async () => {
+    try {
+      if (await DeviceMotionEvent.requestPermission() === "granted") { listen(); $("shakeTip").textContent = "好了，搖搖手機也會灑紙花。"; }
+      else $("shakeTip").textContent = "沒關係，按上面的按鈕也能灑紙花。";
+    } catch (e) { $("shakeTip").textContent = "沒關係，按上面的按鈕也能灑紙花。"; }
+    $("askShake").hidden = true;
   });
 
   const count = () => { $("count").textContent = Array.from($("fMsg").value).length + " / 80"; };
@@ -551,7 +567,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     $("link").value = url;
     const text = "給" + d.to + "的聖誕驚喜，點開來看看";   // 連結已經放在 url，不在 text 再放一次
     $("lineBtn").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
-    $("viewLink").href = "#" + enc(d);
+    $("viewLink").href = url;   // 開新分頁看，原本這頁的連結和按鈕還在
     $("copied").textContent = "";
     $("out").classList.add("show");
     $("out").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "nearest"});
@@ -563,7 +579,6 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     catch (e) { $("link").focus(); $("link").select(); $("copied").textContent = "請長按上面的連結，選「拷貝」。"; }
   });
 
-  $("viewLink").addEventListener("click", () => setTimeout(() => window.scrollTo({top: 0}), 0));
   addEventListener("hashchange", () => { render(); window.scrollTo({top: 0}); });
   render();
 }
