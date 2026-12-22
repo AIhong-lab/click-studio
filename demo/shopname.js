@@ -84,6 +84,15 @@
     hits.forEach(function (n) {
       // 「○○為虛構店名」那一句：換上真的店名後就不對了，整句改掉
       n.nodeValue = n.nodeValue.indexOf('虛構') > -1 ? '這是示範版。' : swap(n.nodeValue);
+      // 上方選單的店名不折行：店名比原本長的時候，手機上會撞到右邊的按鈕，所以放不下的字收成「…」
+      var p = n.parentNode;
+      if (p && p.classList && p.classList.contains('logo')) {
+        var box = document.createElement('span');
+        box.style.minWidth = '0'; box.style.overflow = 'hidden'; box.style.textOverflow = 'ellipsis';
+        p.replaceChild(box, n); box.appendChild(n);
+        p.style.minWidth = '0'; p.style.flex = '0 1 auto';
+        for (var k = 0; k < p.children.length; k++) if (p.children[k] !== box) p.children[k].style.flex = 'none';
+      }
     });
     document.title = swap(document.title);
 

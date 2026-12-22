@@ -717,6 +717,8 @@ function createDemoFiles_(cfg, plan) {
   form.setDescription('這是示範表。姓名和手機填假的就好，不要填真的。送出後不會真的報名。');
   // 不收填表人的電子郵件（預設就不收，這裡再關一次；這個方法在某些帳號不能用就跳過）
   try { form.setCollectEmail(false); } catch (err) { Logger.log('setCollectEmail 跳過：' + err.message); }
+  // 填表的人送出後看不到別人的回覆摘要（預設就是關的，這裡再關一次）
+  try { form.setPublishingSummary(false); } catch (err) { Logger.log('setPublishingSummary 跳過：' + err.message); }
   form.addTextItem().setTitle('你的姓名').setRequired(true);
   form.addTextItem().setTitle('上課的人').setRequired(true);
   form.addTextItem().setTitle('聯絡手機').setRequired(true);
