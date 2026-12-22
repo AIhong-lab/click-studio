@@ -479,7 +479,11 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     $("slipHead").textContent = head; $("slipText").textContent = text;
     $("ansBtn").hidden = !ans; $("ansBtn").dataset.a = ans || "";
     const s = $("slip"); s.classList.remove("show"); void s.offsetWidth; s.classList.add("show");
+    hideSlipLater();
   };
+  // 還在接禮物的時候，紙條 6 秒後自己收起來，才不會擋住掉下來的禮物；點上面的格子可以再看一次
+  let slipT = 0;
+  const hideSlipLater = () => { clearTimeout(slipT); slipT = setTimeout(() => { if (gameOn) $("slip").classList.remove("show"); }, 6000); };
   const seed = () => { let n = 0; for (const ch of data.to + data.from + data.msg) n = (n * 31 + ch.codePointAt(0)) % 9973; return n; };
   const fun = () => { const f = FUN[data.fun]; return [f.head].concat(f.items[seed() % f.items.length]); };
   const SPOT = ["紙皇冠", "", "給你的信"];
@@ -597,6 +601,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   $("ansBtn").addEventListener("click", () => {
     $("slipText").textContent = "答案：" + $("ansBtn").dataset.a;
     $("ansBtn").hidden = true; tone("ding"); spray(10, 50);
+    hideSlipLater();
   });
 
   // 看完信：再灑一次紙花。手機搖一搖也行；iPhone 要先問，只在按這顆按鈕時問。
