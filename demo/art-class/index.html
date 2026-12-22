@@ -223,23 +223,23 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   <h2>三種課，照年紀分班</h2>
   <p class="lead">同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
   <div class="cards">
-    <article class="card course">
-      <span class="age">4–6 歲</span>
-      <h3>小手塗鴉班</h3>
-      <p>用蠟筆、手指膏、拼貼，先讓孩子敢下筆。</p>
-      <ul><li>每堂 60 分鐘</li><li>家長可以在門口等，不用陪坐</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>4–6 歲</span>
+      <h3 data-s-title>小手塗鴉班</h3>
+      <p data-s-desc>用蠟筆、手指膏、拼貼，先讓孩子敢下筆。</p>
+      <ul data-s-extra><li>每堂 60 分鐘</li><li>家長可以在門口等，不用陪坐</li></ul>
     </article>
-    <article class="card course">
-      <span class="age">7–9 歲</span>
-      <h3>兒童繪畫班</h3>
-      <p>水彩、粉彩輪著上，練觀察和配色，一個主題畫兩堂。</p>
-      <ul><li>每堂 90 分鐘</li><li>學期末有一次小小作品展</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>7–9 歲</span>
+      <h3 data-s-title>兒童繪畫班</h3>
+      <p data-s-desc>水彩、粉彩輪著上，練觀察和配色，一個主題畫兩堂。</p>
+      <ul data-s-extra><li>每堂 90 分鐘</li><li>學期末有一次小小作品展</li></ul>
     </article>
-    <article class="card course">
-      <span class="age">10–12 歲</span>
-      <h3>素描入門班</h3>
-      <p>鉛筆素描、明暗、透視，給想把東西畫得更像的孩子。</p>
-      <ul><li>每堂 120 分鐘</li><li>適合準備美術班的孩子先打底</li></ul>
+    <article class="card course" data-s-item>
+      <span class="age" data-s-tag>10–12 歲</span>
+      <h3 data-s-title>素描入門班</h3>
+      <p data-s-desc>鉛筆素描、明暗、透視，給想把東西畫得更像的孩子。</p>
+      <ul data-s-extra><li>每堂 120 分鐘</li><li>適合準備美術班的孩子先打底</li></ul>
     </article>
   </div>
 </div></section>
@@ -272,11 +272,11 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   <table class="table">
     <thead><tr><th>時間</th><th>班別</th><th>名額</th></tr></thead>
     <tbody>
-      <tr><td><b>週三</b><span>16:30–17:30</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週五</b><span>16:30–18:00</span></td><td>兒童繪畫班</td><td><span class="seat few">剩少數</span></td></tr>
-      <tr><td><b>週六</b><span>10:00–11:00</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週六</b><span>14:00–15:30</span></td><td>兒童繪畫班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週日</b><span>10:00–12:00</span></td><td>素描入門班</td><td><span class="seat few">剩少數</span></td></tr>
+      <tr><td><b>週三</b><span>16:30–17:30</span></td><td data-s-cell>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週五</b><span>16:30–18:00</span></td><td data-s-cell>兒童繪畫班</td><td><span class="seat few">剩少數</span></td></tr>
+      <tr><td><b>週六</b><span>10:00–11:00</span></td><td data-s-cell>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週六</b><span>14:00–15:30</span></td><td data-s-cell>兒童繪畫班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週日</b><span>10:00–12:00</span></td><td data-s-cell>素描入門班</td><td><span class="seat few">剩少數</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -311,12 +311,12 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
             <option>4 歲</option><option>5 歲</option><option>6 歲</option><option>7 歲</option><option>8 歲</option><option>9 歲</option><option>10 歲</option><option>11 歲</option><option>12 歲</option>
           </select></div>
         <div><label for="course">想試哪一班</label>
-          <select id="course" name="想上的班" required>
+          <select id="course" name="想上的班" required data-s-select>
             <option value="">請選擇</option>
             <option>小手塗鴉班（4–6 歲）</option>
             <option>兒童繪畫班（7–9 歲）</option>
             <option>素描入門班（10–12 歲）</option>
-            <option>不確定，請老師建議</option>
+            <option data-s-keep>不確定，請老師建議</option>
           </select></div>
       </div>
       <div>
@@ -379,7 +379,7 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
 
 <footer><div class="in">
   <span>示範版網站：「小畫桌兒童美術教室」為虛構店名，頁面內容皆為範例。</span>
-  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a>　<a href="app/">老闆手機版</a></span>
+  <span>網站製作：<a href="../../">按一下工作室</a>　<a href="../">看其他示範</a>　<a href="app/" data-keep>老闆手機版</a></span>
 </div></footer>
 
 <div class="mbar">
@@ -475,5 +475,6 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   });
 }
 </script>
+<script src="../shopname.js" data-names="小畫桌兒童美術教室|小畫桌兒童美術|小畫桌"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // 小畫桌 報名收款（示範）的離線快取
 // 只管這個資料夾（scope ./），不碰官網其他頁面。
 // 畫面檔先用快取、背景更新；data.json 先上網拿，拿不到才用上次存的。
-const CACHE = 'xhz-app-v1';
+const CACHE = 'xhz-app-v2';
 const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './data.json',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
