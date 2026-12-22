@@ -581,8 +581,8 @@ def list_page(posts, series):
         intro = "一篇教一件事。步驟都是 Rick 自己做過的。" + ("另有瑞爸寫的連載小說。" if has_story else "")
     else:
         page_title = "文章｜按一下工作室"
-        desc = "報名、收款、對帳的教學文章還在寫。目前先放瑞爸寫的連載小說。"
-        intro = desc if has_story else "報名、收款、對帳的教學文章還在寫。"
+        intro = "報名、收款、對帳的教學文章之後會放在這裡。" + ("目前先看瑞爸寫的連載小說。" if has_story else "")
+        desc = intro
     counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
     # 12/21 設計審查：文章少於 6 篇時不放分類按鈕（按鈕比文章多沒有意義）
     btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
