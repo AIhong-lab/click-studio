@@ -96,9 +96,53 @@ h3 .tag{margin:0 0 0 8px;vertical-align:2px;font-size:var(--t-s)}
 .end p{font-size:var(--t-m);line-height:1.75;max-width:30em;color:var(--sub);margin-top:var(--s2)}
 .disclaimer{font-size:var(--t-s)!important;line-height:24px!important;color:var(--muted)!important}
 
+/* 12/23 減字加圖：首頁、服務頁、關於頁、檢查頁共用的圖塊。只有新增，前面的規則沒動 */
+/* 兩顆按鈕固定成對：有想法填問卷（實心），還沒想好加 LINE（框線） */
+.pair{display:flex;flex-wrap:wrap;gap:12px var(--s2);margin-top:var(--s4)}
+.pic{display:block;width:100%;border-radius:12px;background:var(--bg2);object-fit:cover}
+.cap{color:var(--muted);font-size:var(--t-s);line-height:24px;margin-top:var(--s1)}
+/* 示意：收款名單 */
+.sheet{background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden;font-size:var(--t-s)}
+.sheet .bar{background:var(--bg2);padding:var(--s1) var(--s2);line-height:24px;font-weight:500;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
+.grid>div{padding:var(--s1) var(--s2);line-height:28px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid .h{color:var(--muted);font-weight:500}
+.grid>div:nth-child(3n+2){text-align:right}
+.st{display:inline-block;border-radius:8px;padding:0 12px;font-weight:500;line-height:28px}
+.st.no{background:var(--neg-soft);color:var(--neg)}
+.st.ok{background:var(--acc-soft);color:var(--acc)}
+.tot{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
+.tot div{padding:var(--s1) var(--s2)}
+.tot small{display:block;color:var(--sub);font-size:var(--t-s);line-height:24px}
+.tot b{font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.tot .g b{color:var(--acc)}.tot .r b{color:var(--neg)}
+/* 示意：LINE 聊天室下面的按鈕 */
+.chat{background:var(--acc-soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding-top:var(--s3);font-size:var(--t-s);line-height:24px}
+.chat .msg{align-self:flex-start;margin:0 var(--s2);padding:var(--s1) var(--s2);border-radius:12px;background:var(--card);color:var(--ink)}
+.chat .msg.you{align-self:flex-end;background:var(--acc);color:#fff}
+.chat .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;background:var(--card);border-top:1px solid var(--line)}
+.chat .keys span{padding:var(--s3) 4px;text-align:center;font-weight:700;color:var(--acc);white-space:nowrap}
+.chat .keys span+span{border-left:1px solid var(--line)}
+/* 網站畫面、手機畫面 */
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.frame img{display:block;width:100%;height:auto}
+.vis{display:grid;align-items:stretch}
+.vis>*{min-height:100%}
+/* 圖和字左右兩欄，手機上下排 */
+.duo{display:grid;gap:var(--s4);align-items:center}
+@media(min-width:900px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8)}.duo.flip>:first-child{order:2}}
+.duo .qa{margin-top:var(--s2)}
+/* 打勾清單 */
+.yes{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px}
+.yes li{position:relative;padding-left:var(--s4);font-size:var(--t-m);line-height:1.6;color:var(--ink)}
+.yes li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:14px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.yes a{color:var(--acc);font-weight:500}
+@media(max-width:600px){.pair{gap:var(--s1)}.pair .btn{flex:1 1 auto;width:auto;padding:0 12px}}
+
 /* 手機 */
 @media(max-width:600px){
   .btn{width:100%}
+  .pair .btn{width:auto}
   .card{padding:var(--s3) 20px}
 }
 @media(prefers-reduced-motion:reduce){

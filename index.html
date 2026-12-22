@@ -19,51 +19,58 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css?v=5">
-<link rel="stylesheet" href="assets/page.css?v=4">
+<link rel="stylesheet" href="assets/page.css?v=5">
 <style>
-/* 首頁專用：首屏和示意試算表、痛點、案例卡、分流。共用的版面在 assets/page.css。 */
-.hero{padding-top:clamp(40px,6vw,80px)}
-.hero .in{display:grid;gap:var(--s6);align-items:center}
-@media(min-width:1024px){.hero .in{grid-template-columns:1.05fr .95fr}}
-.hero h1{margin-bottom:var(--s3);font-size:clamp(36px,9vw,64px);line-height:1.15;letter-spacing:-.02em}
+/* 首頁專用：第一屏、痛點、四格情況。圖塊和兩顆按鈕在 assets/page.css。 */
+.hero{padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .in{display:grid;gap:var(--s3);align-items:center}
+@media(min-width:1024px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
+.hero h1{margin-bottom:var(--s2);font-size:clamp(36px,9vw,60px);line-height:1.15;letter-spacing:-.02em}
 .hero h1 span{white-space:nowrap}
-.hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-m);line-height:1.7}
-.hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500;max-width:28em}
-.hero .row{margin-top:var(--s4);align-items:center}
-/* 示意試算表：靜態，已收和未收各自加總 */
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.08);overflow:hidden;font-size:var(--t-s)}
-.sheet .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--bg2);padding:var(--s1) var(--s2);line-height:24px;color:var(--sub)}
-.sheet .bar i{font-style:normal;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
-.grid>div{padding:var(--s1) var(--s2);line-height:28px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid .h{color:var(--muted);font-weight:500}
-.grid>div:nth-child(3n+2){text-align:right}
-.st{display:inline-block;border-radius:8px;padding:0 12px;font-weight:500;line-height:28px}
-.st.no{background:var(--neg-soft);color:var(--neg)}
-.st.ok{background:var(--acc-soft);color:var(--acc)}
-.tot{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2)}
-.tot div{padding:var(--s2)}
-.tot small{display:block;color:var(--sub);font-size:var(--t-s);line-height:24px}
-.tot b{display:inline-block;min-width:5ch;font-size:28px;line-height:40px;font-weight:700;font-variant-numeric:tabular-nums}
-.tot .g b{color:var(--acc)}.tot .r b{color:var(--neg)}
-.cap{color:var(--muted);font-size:var(--t-s);line-height:24px;margin-top:var(--s2)}
-@media(max-width:600px){.grid>div{padding:var(--s1) 12px}}
-/* 痛點 */
-.pain .card .big{font-size:32px;font-weight:700;line-height:1.25;margin-bottom:var(--s1);font-variant-numeric:tabular-nums}
-/* 案例：示範站截圖卡 */
-.case{padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
-.case:hover{border-color:var(--acc)}
-.case img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg2);border-bottom:1px solid var(--line)}
-.case .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
-.case .body p{margin-bottom:var(--s1)}
-/* 痛點卡底下的「建議從哪裡開始」、服務卡的「適合」、示範卡的「原本／現在」 */
-.ba{margin:0 0 var(--s1);display:grid;gap:var(--s1)}
-.ba div{display:grid;grid-template-columns:auto 1fr;gap:var(--s1);align-items:baseline}
-.ba dt{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--ink);white-space:nowrap}
-.ba dd{margin:0;font-size:var(--t-s);line-height:1.75;color:var(--sub)}
-/* 交給我：三張服務卡，整張可點 */
-.svcl{text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
-.svcl:hover{border-color:var(--acc)}
+.hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500}
+.hero .who{margin-top:var(--s1);color:var(--sub);line-height:1.7}
+.hero .pair{margin-top:var(--s2)}
+@media(min-width:1024px){.hero .pair{margin-top:var(--s4)}}
+.scene{position:relative}
+.scene .pic{aspect-ratio:3/2;object-position:right center}
+/* 第一屏的名單：疊在照片左邊的空牆上 */
+.mini{position:absolute;left:12px;bottom:12px;width:min(180px,54%);background:var(--card);border-radius:12px;box-shadow:0 8px 24px rgba(31,27,22,.24);overflow:hidden;font-size:var(--t-s);line-height:28px}
+.mini b,.mini p{display:block;padding:4px 12px;margin:0;line-height:24px}
+.mini b{background:var(--bg2);font-weight:700}
+.mini i{float:right;font-style:normal;font-weight:400;color:var(--sub)}
+.mini div{display:flex;justify-content:space-between;align-items:center;gap:var(--s1);padding:4px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mini p{padding:8px 12px;font-weight:700;color:var(--neg);white-space:nowrap}
+@media(min-width:600px){.mini{left:24px;bottom:24px;width:240px}.mini div{padding:8px 16px}.mini b{padding:8px 16px}.mini p{padding:12px 16px;font-size:20px}}
+/* 深夜那一段 */
+.late h2{font-size:clamp(28px,6vw,40px);line-height:1.35;text-wrap:initial}
+/* 四格情況：客人的一句話＋做好以後的手機畫面 */
+.asks{display:grid;gap:var(--s4) var(--s2);grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none}
+@media(min-width:900px){.asks{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}}
+.ask{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.ask q{quotes:none;position:relative;display:flex;align-items:center;min-height:64px;margin-bottom:var(--s2);padding:var(--s1) 12px;border-radius:12px;background:var(--acc-soft);color:var(--ink);font-weight:700;line-height:24px}
+.ask q::after{content:"";position:absolute;left:24px;bottom:-8px;border:solid transparent;border-width:8px 8px 0;border-top-color:var(--acc-soft)}
+.ask img{display:block;width:100%;height:auto;border:4px solid var(--ink);border-radius:12px;background:var(--bg2)}
+.ask p,.svc3 .u{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ask p{margin-top:12px;font-weight:500;line-height:1.6}
+.ask:hover p,.svc3 .card:hover .u{color:var(--acc-hover)}
+.idea{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line2)}
+.idea .pair{margin-top:var(--s3)}
+/* 三樣服務 */
+.svc3 .card{padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s var(--ease)}
+.svc3 .card:hover{border-color:var(--acc)}
+.svc3 .vis{height:292px;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
+.svc3 .vis>*{border:0;border-radius:0}
+.svc3 .frame img{height:292px;object-fit:cover;object-position:left top}
+.svc3 .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
+.svc3 h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1)}
+@media(min-width:600px) and (max-width:1023px){.svc3 .cards>:last-child{grid-column:1/-1}}
+.phone{display:block;width:min(300px,76%);height:auto;margin:0 auto;border:4px solid var(--ink);border-radius:12px;background:var(--bg2)}
+.end .in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
+.end .in>img{border-radius:50%;flex:none}
+.end .in>div{flex:1 1 280px}
+#cases .cap{margin-top:var(--s3)}
+#cases .cap .textlink{margin-left:var(--s1)}
+@media(max-width:767px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <!-- site:ld -->
 <script type="application/ld+json">
@@ -188,85 +195,118 @@
   <div>
     <h1><span>今晚，</span><span>早點收工。</span></h1>
     <p class="sub">報名、收款、對帳，<span class="nw">接成一張你看得懂的表。</span></p>
-    <p class="who"><span class="nw">新北板橋、樹林、新莊、土城</span>的<span class="nw">才藝教室、補習班和小店，</span><span class="nw">我幫你做好，</span><span class="nw">你打開就會用。</span></p>
-    <div class="row">
+    <p class="who"><span class="nw">板橋、樹林、新莊、土城的教室和小店，</span><span class="nw">這張表我幫你做好。</span></p>
+    <div class="pair">
       <a class="btn go" href="questionnaire/">先說說你的需求</a>
-      <a class="textlink" href="books/">想自己做？看書照著做</a>
+      <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
     </div>
   </div>
+  <div class="scene">
+    <img class="pic" src="assets/home/evening.jpg?v=1" alt="傍晚的小教室，桌椅都收好了，老師揹著包包正在關燈" width="1200" height="787" fetchpriority="high">
+    <div class="mini" role="img" aria-label="示意：收款名單，陳小姐已付、林先生未付、黃小姐已付，還沒收 800 元">
+      <b>收款名單<i>示意</i></b>
+      <div><span>陳小姐</span><span class="st ok">已付</span></div>
+      <div><span>林先生</span><span class="st no">未付</span></div>
+      <div><span>黃小姐</span><span class="st ok">已付</span></div>
+      <p>還沒收 800</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt late"><div class="in duo">
+  <img class="pic" src="assets/home/night.jpg?v=1" alt="深夜的餐桌，檯燈下有計算機、筆記本、手機和孩子的蠟筆" width="1200" height="787" loading="lazy">
   <div>
-    <div class="sheet" role="img" aria-label="示意：報名收款試算表，已收和未收自動加總">
-      <div class="bar"><span>本週訂單｜收款名單</span><i>23:11</i></div>
-      <div class="grid">
-        <div class="h">姓名</div><div class="h">應收</div><div class="h">付款</div>
-        <div>陳小姐</div><div>800</div><div><span class="st ok">已付</span></div>
-        <div>林先生</div><div>800</div><div><span class="st no">未付</span></div>
-        <div>黃小姐</div><div>1,200</div><div><span class="st ok">已付</span></div>
-        <div>張小姐</div><div>800</div><div><span class="st ok">已付</span></div>
-        <div>吳先生</div><div>1,200</div><div><span class="st no">未付</span></div>
-        <div>李小姐</div><div>800</div><div><span class="st ok">已付</span></div>
-      </div>
-      <div class="tot"><div class="g"><small>已收</small><b>3,600</b></div><div class="r"><small>未收</small><b>2,000</b></div></div>
-    </div>
-    <p class="cap">示意圖，名字和金額是編的。</p>
-  </div>
-</div></section>
-
-<section class="band me" id="me"><div class="in">
-  <div class="head">
-    <h2>第一個例子，就是我自己</h2>
-    <p class="lead">按一下工作室也是一個人在顧。我每天收需求、回訊息，用的就是同一套做法。</p>
-  </div>
-  <!-- 照片位置：Rick 給工作照後放這裡（寬 640、高 480，記得寫寬高），沒給之前不放圖 -->
-  <div class="cards c3">
-    <div class="card"><h3>需求問卷</h3><p>你在這個網站填的需求問卷，送出後直接進我的試算表，我不用一則一則抄。</p><a class="textlink more" href="questionnaire/">先說說你的需求</a></div>
-    <div class="card"><h3>LINE 官方帳號</h3><p>聊天室下面那排按鈕，是我用程式一次裝好的。你加好友就能點點看。</p><a class="textlink more" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加好友，點點看</a></div>
-    <div class="card"><h3>照著做的那條路</h3><p>這些我是一步一步自己做出來的。做法寫成了書和文章，你也可以照著做。</p><a class="textlink more" href="books/">看怎麼自己做</a></div>
-  </div>
-</div></section>
-
-<section class="band alt pain"><div class="in">
-  <div class="head">
-    <h2>你也是這樣嗎？</h2>
-    <p class="lead">報名在表單，錢在帳戶，提醒在 LINE。東西都在，就是拼不起來。</p>
-  </div>
-  <div class="cards c3">
-    <div class="card"><div class="big">23:07</div><p>孩子睡了，你還在滑 LINE，一筆一筆對誰匯款了。</p></div>
-    <div class="card"><div class="big">又一次</div><p>「怎麼報名？」「錢匯哪？」同一句話，今天打第五次。</p></div>
-    <div class="card"><div class="big">月底</div><p>網銀、LINE、筆記本，三個地方翻完，帳還是差 500。</p></div>
+    <h2><span class="nw">23:07，孩子睡了。</span><br><span class="nw">你還在對帳。</span></h2>
+    <p class="lead">網銀、LINE、筆記本，<span class="nw">還在一個一個翻。</span></p>
   </div>
 </div></section>
 
 <section class="band" id="cases"><div class="in">
   <div class="head">
-    <h2>做出來長這樣</h2>
-    <p class="lead">下面是示範站。「原本」是小店常見的做法。</p>
+    <h2><span class="nw">今天，</span><span class="nw">你又被問了哪一句？</span></h2>
+    <p class="lead">點進去，看做好的樣子。</p>
   </div>
-  <div class="cards c3">
-    <a class="card case" href="demo/art-class/"><img src="demo/art-class/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">課程教室</span><h3>兒童美術教室</h3><dl class="ba"><div><dt>原本</dt><dd>家長私訊問哪天有課，一則一則回，再抄進本子。</dd></div><div><dt>現在</dt><dd>時段表和體驗課報名表放同一頁，家長自己看、自己填。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/food/"><img src="demo/food/img/thumb.jpg" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">餐飲</span><h3>麵店外帶點餐</h3><dl class="ba"><div><dt>原本</dt><dd>外帶單靠電話和訊息，邊煮邊手寫。</dd></div><div><dt>現在</dt><dd>客人選好份數和取餐時間，單子直接進試算表。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
-    <a class="card case" href="demo/dashboard/"><img src="demo/dashboard/img/thumb.jpg?v=2" alt="" width="640" height="360" loading="lazy"><div class="body"><span class="tag">儀表板</span><h3>多門市儀表板</h3><dl class="ba"><div><dt>原本</dt><dd>每晚等各店回報營業額，再一家一家加起來。</dd></div><div><dt>現在</dt><dd>各店今天的營業額、現金和庫存，一個畫面看完。</dd></div></dl><span class="textlink more">打開示範</span></div></a>
-  </div>
-  <div class="row"><a class="btn line" href="demo/">看全部 13 個示範站</a></div>
+  <ul class="asks">
+    <li><a class="ask" href="demo/art-class/app/"><q><span><span class="nw">我匯款了，</span><span class="nw">有收到嗎？</span></span></q><img src="assets/home/phone-app-owe.jpg?v=1" alt="示範站畫面：手機上的收款名單，列出還沒付清的人和差多少" width="485" height="720" loading="lazy"><p><span class="nw">誰還沒付，</span><span class="nw">打開就知道。</span></p></a></li>
+    <li><a class="ask" href="demo/art-class/#times"><q><span>哪一天<span class="nw">還有位子？</span></span></q><img src="assets/home/phone-times.jpg?v=1" alt="示範站畫面：美術教室的上課時段，寫著還有位子或剩少數" width="485" height="720" loading="lazy"><p><span class="nw">時段放上網，</span><span class="nw">家長自己看。</span></p></a></li>
+    <li><a class="ask" href="demo/food/"><q><span><span class="nw">外帶一碗，</span><span class="nw">幾點能拿？</span></span></q><img src="assets/home/phone-food.jpg?v=1" alt="示範站畫面：麵店的線上點餐頁，有一碗牛肉麵" width="485" height="720" loading="lazy"><p><span class="nw">客人先選好，</span><span class="nw">單子進你的表。</span></p></a></li>
+    <li><a class="ask" href="demo/dance/"><q><span>體驗課<span class="nw">要怎麼約？</span></span></q><img src="assets/home/phone-dance.jpg?v=1" alt="示範站畫面：舞蹈教室的網站，有預約體驗課的按鈕" width="485" height="720" loading="lazy"><p><span class="nw">客人填好，</span><span class="nw">名單自己進來。</span></p></a></li>
+  </ul>
+  <p class="cap">照片和畫面都是示範，<span class="nw">資料是編的。</span><a class="textlink" href="demo/">看全部 13 個示範站</a></p>
 </div></section>
 
-<section class="band" id="services"><div class="in">
+<section class="band alt me" id="me"><div class="in duo">
+  <img class="phone" src="assets/home/phone-ask.jpg?v=1" alt="按一下工作室的需求問卷：勾選想交出去的事，例如客人來問、客人報名、通知客人、收學費" width="485" height="686" loading="lazy">
+  <div>
+    <h2><span class="nw">這一套，</span><span class="nw">我自己每天在用</span></h2>
+    <p class="lead"><span class="nw">你填的問卷，</span><span class="nw">直接進我的試算表。</span></p>
+    <ul class="yes">
+      <li>做好的表，<span class="nw">放在你的 Google 帳號。</span></li>
+      <li>交件前先幫你檢查，<span class="nw">結果列給你。</span><a class="nw" href="checklist/">看我查什麼</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band svc3" id="services"><div class="in">
   <div class="head">
-    <h2>沒空做，就交給我</h2>
-    <p class="lead">這三樣，我幫你做好。</p>
+    <h2><span class="nw">想交出去的，</span><span class="nw">先挑一樣</span></h2>
   </div>
   <div class="cards c3">
-    <a class="card svcl" href="services/#dashboard"><h3>收款對帳表</h3><p>有人報名，確認信自己寄出；誰還沒付，一眼看完。</p><span class="textlink more">看做法</span></a>
-    <a class="card svcl" href="services/#website"><h3>網站</h3><p>客人打開就知道怎麼報名、點餐、預約，資料直接進你的表。</p><span class="textlink more">看做法</span></a>
-    <a class="card svcl" href="services/#line"><h3>LINE 報名入口<span class="tag acc">加購</span></h3><p>客人在 LINE 點「報名」「回報匯款」，不用再一則一則問。</p><span class="textlink more">看做法</span></a>
+    <a class="card" href="services/#dashboard"><div class="vis"><div class="sheet" role="img" aria-label="示意：12 月收款，每一班應收多少、還差多少，已收和未收自動加總">
+        <div class="bar"><span>12 月收款</span></div>
+        <div class="grid">
+          <div class="h">班別</div><div class="h">應收</div><div class="h">還差</div>
+          <div>兒童畫</div><div>9,600</div><div><span class="st no">800</span></div>
+          <div>水彩</div><div>7,200</div><div><span class="st ok">收齊</span></div>
+          <div>素描</div><div>6,000</div><div><span class="st no">1,200</span></div>
+        </div>
+        <div class="tot"><div class="g"><small>已收</small><b>20,800</b></div><div class="r"><small>還沒收</small><b>2,000</b></div></div>
+      </div></div><div class="body"><h3><span class="u">收款對帳表</span></h3><p>客人匯款後回報，<span class="nw">誰還沒付，一頁看完。</span></p></div></a>
+    <a class="card" href="services/#website"><div class="vis"><div class="frame"><img src="assets/home/site-music.jpg?v=1" alt="示範站：音樂教室的網站首頁" width="1000" height="487" loading="lazy"></div></div><div class="body"><h3><span class="u">網站</span></h3><p>客人打開，就知道怎麼報名。</p></div></a>
+    <a class="card" href="services/#line"><div class="vis"><div class="chat" role="img" aria-label="示意：LINE 聊天室下面多一排按鈕，有報名、回報匯款、上課時間">
+        <div class="msg you">我要報名</div>
+        <div class="msg">按下面的「報名」就可以囉。</div>
+        <div class="keys"><span>報名</span><span>回報匯款</span><span>上課時間</span></div>
+      </div></div><div class="body"><h3><span class="u">LINE 報名入口</span></h3><p>客人在 LINE 按一下，<span class="nw">名單進你的表。</span></p></div></a>
   </div>
+  <div class="idea">
+    <h3>還不知道先做哪件？</h3>
+    <p class="lead">加 LINE，<span class="nw">說你今天忙什麼就好。</span></p>
+    <div class="pair"><a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="in">
+  <div class="head">
+    <h2><span class="nw">四步，</span><span class="nw">做到你自己會用</span></h2>
+  </div>
+  <ol class="steps">
+    <li><b>聊</b><p><span class="nw">挑最煩的那件，</span>先做。</p></li>
+    <li><b>分</b><p><span class="nw">能自動的，</span>我來接。</p></li>
+    <li><b>做</b><p><span class="nw">範圍說好，</span>才開工。</p></li>
+    <li><b>交</b><p><span class="nw">你自己按過一遍，</span><span class="nw">才算交件。</span></p></li>
+  </ol>
+</div></section>
+
+<section class="band faq" id="ask-first"><div class="in">
+  <div class="head"><h2>先問清楚，再開始</h2></div>
+  <div class="qa">
+    <details><summary>費用怎麼算？</summary><p>先看你要做什麼，再報價給你。</p></details>
+    <details><summary>要付月費嗎？</summary><p>我不收月費。有用到 AI 軟體、加買 Google 空間，才另外付給他們。</p></details>
+    <details><summary>多久做好？</summary><p>每家要做的不一樣。說好範圍，再約交件日。</p></details>
+  </div>
+  <p class="costnote">建置費用不含 <span class="nw">AI 軟體訂閱、</span><span class="nw">Google 雲端空間等使用費。</span></p>
 </div></section>
 
 <section class="band end"><div class="in">
-  <h2>想今晚就早點收工？</h2>
-  <p>跟我說你現在怎麼收報名、怎麼對帳。不用先整理，想到什麼說什麼。</p>
-  <div class="row">
-    <a class="btn go" href="questionnaire/">先說說你的需求</a>
+  <img src="logo.png" alt="" width="128" height="128" loading="lazy">
+  <div>
+    <h2>今晚，先跟我聊聊。</h2>
+    <p>不用整理，想到什麼說什麼。</p>
+    <div class="pair">
+      <a class="btn go" href="questionnaire/">先說說你的需求</a>
+      <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
+    </div>
   </div>
 </div></section>
 </main>
