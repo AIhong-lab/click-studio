@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕拉炮賀卡</title>
+<meta name="description" content="拉開聖誕拉炮，看裡面寫給你的話。也可以填三格，自己做一張傳到 LINE。">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="有一份聖誕驚喜給你">
+<meta property="og:description" content="把拉炮拉開，裡面有寫給你的話。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/xmas/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/xmas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="按一下工作室">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://aihong-lab.github.io/click-studio/xmas/">
+<style>
+:root{color-scheme:dark;--bg:#0d2620;--deep:#081a15;--pine:#1d4d3c;--pine2:#2a6550;--ink:#f4efe4;--soft:#c9d4cc;--gold:#f2c14e;--line:#2f5a4b;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:40px 20px 32px;max-width:640px;margin:0 auto;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,7.2vw,44px)}
+.sub{color:var(--soft);font-size:16px;margin-top:12px}
+.stage{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:11/6;align-self:center}
+.crk{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:var(--r);user-select:none;-webkit-user-select:none}
+.crk:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.crk:active{cursor:grabbing}
+.half{position:absolute;top:0;bottom:0;width:50%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.half svg{width:100%;height:100%;display:block}
+.L{left:0}.R{right:0}.R svg{transform:scaleX(-1)}
+.drag .half{transition:none}
+.pop .half{transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s}
+.pop .L{transform:translateX(-46%) rotate(-18deg)}
+.pop .R{transform:translateX(46%) rotate(18deg)}
+.idle .crk{animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+.bang{position:absolute;left:50%;top:50%;font:700 30px/1 "Noto Serif TC",serif;color:var(--gold);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none}
+.pop .bang{animation:bang .9s ease-out forwards}
+@keyframes bang{30%{opacity:1;transform:translate(-50%,-150%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-200%) scale(1)}}
+.bits{position:absolute;left:50%;top:50%;pointer-events:none}
+.bits i{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0;animation:bit 1.4s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes bit{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.hint{color:var(--gold);font-weight:500;font-size:17px;min-height:28px}
+.pop .hint{visibility:hidden}
+.tug{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.tug b{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
+.tug b.on{background:var(--gold)}
+.pop .tug{visibility:hidden}
+.paper{transform-origin:top center}
+.card.show .paper{animation:unfold .6s ease-out}
+@keyframes unfold{from{transform:scaleY(.08);opacity:.4}to{transform:none;opacity:1}}
+.card{display:none;max-width:560px;margin:0 auto;padding:0 20px 48px}
+.card.show{display:block}
+.paper{background:var(--ink);color:#1d2b25;border-radius:var(--r);padding:32px 24px;text-align:center}
+.paper h2{font-size:clamp(28px,7vw,36px);color:#16382c}
+.msg{font-size:18px;line-height:1.8;margin-top:20px;white-space:pre-line;overflow-wrap:anywhere}
+.from{margin-top:20px;font-weight:500;color:#3d5a4e}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font-family:inherit;font-size:17px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;border:2px solid var(--gold)}
+.btn.p{background:var(--gold);color:#1a1a12}
+.btn.s{background:transparent;color:var(--gold)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.make{display:none;max-width:560px;margin:0 auto;padding:8px 20px 64px}
+.make.show{display:block}
+.make h2{font-size:28px;text-align:center}
+.make .lead{color:var(--soft);text-align:center;margin-top:8px;font-size:16px}
+form{display:grid;gap:20px;margin-top:28px}
+label{display:grid;gap:8px;font-weight:500;font-size:16px}
+input,textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:16px;font-weight:400}
+.count{font-variant-numeric:tabular-nums}
+.err{min-height:24px;font-size:16px;color:var(--ink)}
+.err:not(:empty)::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--gold);color:#1a1a12;font-weight:700;font-size:13px}
+.out{display:none;margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--deep)}
+.out.show{display:block}
+.out p{font-size:16px}
+.out input{margin-top:12px;font-size:16px;color:var(--soft)}
+.out .acts{justify-content:flex-start}
+.out a.view{display:inline-block;margin-top:16px;color:var(--gold);font-size:16px}
+.copied{font-size:16px;color:var(--soft);margin-top:12px;min-height:24px}
+footer{text-align:center;color:var(--soft);font-size:16px;padding:0 20px 32px}
+footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold)}
+.safe{font-size:16px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.idle .crk{animation:none}.bits,.bang{display:none}.half,.pop .half{transition:none}.card.show .paper{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero idle" id="hero">
+  <div>
+    <h1 id="title">有一顆聖誕拉炮給你</h1>
+    <p class="sub">拉開它，裡面有寫給你的話</p>
+  </div>
+  <div class="stage">
+    <button class="crk" id="crk" type="button" aria-label="拉開聖誕拉炮，打開祝福">
+      <span class="half L" id="hL"><svg viewBox="0 0 220 240" aria-hidden="true"><path d="M0 84 L12 96 L0 108 L12 120 L0 132 L12 144 L0 156 L58 140 L58 100Z" fill="#e8d9b0"/><rect x="56" y="104" width="16" height="32" fill="#c9a43c"/><path d="M70 80 H220 V160 H70 Q62 160 62 152 V88 Q62 80 70 80Z" fill="#f4efe4"/><rect x="96" y="80" width="12" height="80" fill="#f2c14e"/><rect x="114" y="80" width="4" height="80" fill="#f2c14e"/><g fill="#1d4d3c"><circle cx="146" cy="100" r="5"/><circle cx="178" cy="120" r="5"/><circle cx="146" cy="140" r="5"/><circle cx="206" cy="100" r="5"/><circle cx="206" cy="140" r="5"/></g><path d="M219 80 L213 92 L219 104 L213 116 L219 128 L213 140 L219 152 L213 160 H220 V80Z" fill="#e2dccd"/></svg></span>
+      <span class="half R" id="hR"><svg viewBox="0 0 220 240" aria-hidden="true"><path d="M0 84 L12 96 L0 108 L12 120 L0 132 L12 144 L0 156 L58 140 L58 100Z" fill="#e8d9b0"/><rect x="56" y="104" width="16" height="32" fill="#c9a43c"/><path d="M70 80 H220 V160 H70 Q62 160 62 152 V88 Q62 80 70 80Z" fill="#f4efe4"/><rect x="96" y="80" width="12" height="80" fill="#f2c14e"/><rect x="114" y="80" width="4" height="80" fill="#f2c14e"/><g fill="#1d4d3c"><circle cx="146" cy="100" r="5"/><circle cx="178" cy="120" r="5"/><circle cx="146" cy="140" r="5"/><circle cx="206" cy="100" r="5"/><circle cx="206" cy="140" r="5"/></g><path d="M219 80 L213 92 L219 104 L213 116 L219 128 L213 140 L219 152 L213 160 H220 V80Z" fill="#e2dccd"/></svg></span>
+      <span class="bang" aria-hidden="true">啪</span>
+      <span class="bits" id="bits" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div>
+    <p class="hint" id="hint">抓住拉炮往外拉，或連點三下</p>
+    <div class="tug" aria-hidden="true"><b></b><b></b><b></b></div>
+  </div>
+</section>
+
+<section class="card" id="card" aria-live="polite">
+  <div class="paper">
+    <h2 id="cardTitle">聖誕快樂</h2>
+    <p class="msg" id="cardMsg"></p>
+    <p class="from" id="cardFrom"></p>
+  </div>
+  <div class="acts">
+    <button class="btn p" id="openMake" type="button">我也做一張送人</button>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <h2>做一張送人</h2>
+  <p class="lead">填好三格，拿到連結，傳到 LINE。</p>
+  <form id="form" novalidate>
+    <label for="fTo">送給誰
+      <input id="fTo" name="to" maxlength="12" autocomplete="off" placeholder="例如：阿嬤">
+    </label>
+    <label for="fFrom">你的名字
+      <input id="fFrom" name="from" maxlength="12" autocomplete="off" placeholder="例如：小安">
+    </label>
+    <label for="fMsg">想說的話
+      <textarea id="fMsg" name="msg" maxlength="80"></textarea>
+      <span class="meta"><span>最多 80 字</span><span class="count" id="count">0 / 80</span></span>
+    </label>
+    <p class="safe">你填的字只放在卡片連結裡，不會傳給我們。拿到連結的人都看得到，電話、地址先別寫。</p>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn p" type="submit">做好了，拿連結</button>
+  </form>
+  <div class="out" id="out">
+    <p>卡片做好了，傳給對方吧。</p>
+    <input id="link" readonly aria-label="卡片連結">
+    <div class="acts">
+      <a class="btn p" id="lineBtn" href="#" target="_blank" rel="noopener noreferrer">傳到 LINE</a>
+      <button class="btn s" id="copyBtn" type="button">複製連結</button>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+    <a class="view" id="viewLink" href="#">先打開看看效果</a>
+  </div>
+</section>
+</main>
+<footer><p>這顆拉炮是按一下工作室做的</p><a href="https://aihong-lab.github.io/click-studio/" target="_blank" rel="noopener">看看我們還做了什麼</a></footer>
+
+<script>
+{
+  const BASE = "";
+  const LIM = {to:12, from:12, msg:80};
+  const DEF = {to:"", from:"按一下工作室", msg:"今年謝謝你。\n願你明年吃得好、睡得飽、笑得多。"};
+  const $ = id => document.getElementById(id);
+
+  const clean = (s, n, nl) => {
+    s = String(s == null ? "" : s).normalize("NFC");
+    s = nl ? s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/\n{3,}/g, "\n\n")
+           : s.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "");
+    return Array.from(s.trim()).slice(0, n).join("");
+  };
+
+  const enc = d => {
+    const b = new TextEncoder().encode([d.to, d.from, d.msg].join("\u001f"));
+    let h = "c-";
+    for (const x of b) h += x.toString(16).padStart(2, "0");
+    return h;
+  };
+
+  const dec = h => {
+    if (!/^c-(?:[0-9a-f]{2}){1,800}$/.test(h)) return null;
+    const hex = h.slice(2), b = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < b.length; i++) b[i] = parseInt(hex.substr(i * 2, 2), 16);
+    try {
+      const p = new TextDecoder("utf-8", {fatal: true}).decode(b).split("\u001f");
+      if (p.length !== 3) return null;
+      return {to: clean(p[0], LIM.to), from: clean(p[1], LIM.from), msg: clean(p[2], LIM.msg, true)};
+    } catch (e) { return null; }
+  };
+
+  const read = () => {
+    const d = dec(location.hash.slice(1));
+    if (d) return d;
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has("to") || q.has("from") || q.has("msg"))
+        return {to: clean(q.get("to"), LIM.to), from: clean(q.get("from"), LIM.from), msg: clean(q.get("msg"), LIM.msg, true)};
+    } catch (e) {}
+    return null;
+  };
+
+  const hero = $("hero"), card = $("card"), make = $("make");
+  let data = DEF;
+
+  const render = () => {
+    data = read() || DEF;
+    hero.classList.remove("pop", "drag");
+    hero.classList.add("idle");
+    card.classList.remove("show");
+    taps = 0; popped = false; dots();
+    $("hL").style.transform = ""; $("hR").style.transform = "";
+    $("bits").textContent = "";
+    $("title").textContent = data.to ? "給" + data.to + "的聖誕拉炮" : "有一顆聖誕拉炮給你";
+    $("cardTitle").textContent = data.to ? "聖誕快樂，" + data.to : "聖誕快樂";
+    $("cardMsg").textContent = data.msg || DEF.msg;
+    $("cardFrom").textContent = data.from;
+    document.title = data.to ? "給" + data.to + "的聖誕拉炮" : "聖誕拉炮賀卡";
+  };
+
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const crk = $("crk"), hL = $("hL"), hR = $("hR");
+  let taps = 0, popped = false, sx = 0, dx = 0, down = false, moved = false;
+  const dots = () => document.querySelectorAll(".tug b").forEach((d, i) => d.classList.toggle("on", i < taps));
+  const pull = px => { hL.style.transform = "translateX(" + (-px) + "px)"; hR.style.transform = "translateX(" + px + "px)"; };
+
+  const bits = () => {
+    if (still()) return;
+    const c = ["#f2c14e", "#f4efe4", "#e8d9b0", "#2a6550"];
+    let h = "";
+    for (let i = 0; i < 44; i++) {
+      const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 160;
+      h += '<i style="background:' + c[i % 4] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r - 40) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;animation-delay:' + (Math.random() * 0.12).toFixed(2) + 's"></i>';
+    }
+    $("bits").innerHTML = h;
+  };
+
+  const pop = () => {
+    if (popped) return;
+    popped = true; taps = 3; dots();
+    hero.classList.remove("idle", "drag");
+    hL.style.transform = ""; hR.style.transform = "";
+    hero.classList.add("pop");
+    bits();
+    setTimeout(() => {
+      card.classList.add("show");
+      card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"});
+    }, still() ? 0 : 1100);
+  };
+
+  const tug = () => {
+    taps++; dots();
+    if (taps >= 3) return pop();
+    hero.classList.remove("idle");
+    pull(18);
+    setTimeout(() => { if (!popped) pull(0); }, 160);
+  };
+
+  crk.addEventListener("pointerdown", e => {
+    if (popped) return;
+    down = true; moved = false; sx = e.clientX; dx = 0;
+    try { crk.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  crk.addEventListener("pointermove", e => {
+    if (!down || popped) return;
+    dx = Math.abs(e.clientX - sx);
+    if (dx > 8 && !moved) { moved = true; hero.classList.remove("idle"); hero.classList.add("drag"); }
+    if (moved) {
+      pull(Math.min(dx / 2, 70));
+      if (dx > 120) { down = false; pop(); }
+    }
+  });
+  const end = () => {
+    if (!down) return;
+    down = false;
+    hero.classList.remove("drag");
+    if (popped) return;
+    if (moved) pull(0); else tug();
+  };
+  crk.addEventListener("pointerup", end);
+  crk.addEventListener("pointercancel", () => { down = false; hero.classList.remove("drag"); if (!popped) pull(0); });
+  crk.addEventListener("click", e => { if (e.detail === 0) pop(); });
+
+  $("openMake").addEventListener("click", () => {
+    make.classList.add("show");
+    if (!$("fMsg").value) $("fMsg").value = DEF.msg;
+    count();
+    make.scrollIntoView({behavior: "smooth", block: "start"});
+    setTimeout(() => $("fTo").focus({preventScroll: true}), 400);
+  });
+
+  const count = () => { $("count").textContent = Array.from($("fMsg").value).length + " / 80"; };
+  $("fMsg").addEventListener("input", count);
+
+  const linkFor = d => (BASE || location.href.split(/[?#]/)[0]) + "#" + enc(d);
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = {to: clean($("fTo").value, LIM.to), from: clean($("fFrom").value, LIM.from), msg: clean($("fMsg").value, LIM.msg, true)};
+    if (!d.to) { $("err").textContent = "請填寫要送給誰"; $("fTo").focus(); return; }
+    if (!d.from) { $("err").textContent = "請填寫你的名字"; $("fFrom").focus(); return; }
+    if (!d.msg) d.msg = DEF.msg;
+    $("err").textContent = "";
+    const url = linkFor(d);
+    $("link").value = url;
+    const text = "給" + d.to + "的聖誕驚喜，點開來看看";   // 連結已經放在 url，不在 text 再放一次
+    $("lineBtn").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+    $("viewLink").href = "#" + enc(d);
+    $("copied").textContent = "";
+    $("out").classList.add("show");
+    $("out").scrollIntoView({behavior: "smooth", block: "nearest"});
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const v = $("link").value;
+    try { await navigator.clipboard.writeText(v); $("copied").textContent = "已複製，可以貼到任何聊天室。"; }
+    catch (e) { $("link").focus(); $("link").select(); $("copied").textContent = "請長按上面的連結，選「拷貝」。"; }
+  });
+
+  $("viewLink").addEventListener("click", () => setTimeout(() => window.scrollTo({top: 0}), 0));
+  addEventListener("hashchange", () => { render(); window.scrollTo({top: 0}); });
+  render();
+}
+</script>
+</body>
+</html>
