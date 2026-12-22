@@ -39,6 +39,7 @@ PAGES = [
     ("blog/index.html", "blog", "full"),
     ("books/index.html", "books", "full"),
     ("about/index.html", "about", "full"),   # 12/21 關於頁
+    ("checklist/index.html", "checklist", "full"),   # 12/23 交件前檢查頁：不放選單，從服務頁、關於頁的四步連過來
     ("questionnaire/index.html", "questionnaire", "focus"),
     ("privacy/index.html", "privacy", "full"),   # 12/18 隱私權政策頁
     ("member/index.html", "member", "full"),     # 12/18 會員專區（GAS 版會員系統第 1 階段）
