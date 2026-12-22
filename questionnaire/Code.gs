@@ -1,5 +1,5 @@
 // v3 — 按一下工作室「製作前問卷」：把官網問卷頁送來的答案寫進這份試算表
-// v3 加三件事：①收問卷新的選填題（店名、項目、費用、想先看哪一種）②新問卷進來通知「小D收件匣」
+// v3 加三件事：①收問卷新的選填題（店名、最多 3 個項目和費用、同意排示範版）②新問卷進來通知「小D收件匣」
 //             ③試算表選單「按一下工作室 → 幫這一列做示範」：複製對帳表範本、建報名表、組示範站連結，寫回那一列。
 // v2 加防灌單：看起來像灌單的不丟掉，改寫進「待確認」分頁，真的客人不會因為被灌單而送不出去。
 // 用法：綁在一份 Google 試算表上（擴充功能 → Apps Script），部署成「網頁應用程式」。
@@ -26,29 +26,30 @@ const SAME_CONTACT_MAX = 3;       // 同一個聯絡方式 6 小時內超過 3 �
 // 問卷新的選填題。這幾欄和下面的示範欄位都「照標題找欄位」，標題列沒有就自動加在最右邊，
 // 所以原本的欄位順序不會動，之後把舊欄位藏起來或搬位置也不會寫錯格。
 const EXTRA_FIELDS = [
-  ['shop', '店名或課名', 20],
+  ['shop', '店名或教室名', 20],
   ['i1', '項目 1', 16], ['f1', '費用 1', 12],
   ['i2', '項目 2', 16], ['f2', '費用 2', 12],
   ['i3', '項目 3', 16], ['f3', '費用 3', 12],
-  ['see', '想先看', 10],
-  ['okname', '可用店名排示範', 4]
+  ['okname', '同意排示範版', 4]
 ];
-const SEE_CHOICES = ['收款對帳表', '報名表', '網站'];
 // 「幫這一列做示範」會用到、會寫回的欄位
 const DEMO_COLS = {
   slug: '示範版型',        // 可以先手動填（例如 dance）；空白就照「在做什麼」猜
   sheet: '示範對帳表',
   form: '示範報名表',
   site: '示範站連結',
-  msg: '給客人的訊息',
+  msg1: '給客人的訊息 1',  // 三則分開傳，手機上比較像真人傳的
+  msg2: '給客人的訊息 2',
+  msg3: '給客人的訊息 3',
   time: '示範做好時間',
   note: '示範備註'
 };
 const MAX_DEMOS_PER_DAY = 5;          // 一天最多做幾份示範（每份會多一個試算表和一張表單）
 const MAX_URGENT_PUSH_PER_DAY = 5;    // 一天最多幾則「急」的通知；超過的併進隔天早上那一則，不多花 LINE 訊息額度
-const DEFAULT_FEE = 1000;             // 客人沒填費用或填的不是數字時，示範先放這個數字，並在「示範備註」寫明
+const DEFAULT_FEE = 1000;             // 客人沒填費用或費用裡沒有數字時，對帳表先放這個數字，並在「示範備註」寫明
 const DEMO_SITE_BASE = 'https://aihong-lab.github.io/click-studio/demo/';
 const DEMO_SLUGS = ['art-class', 'dance', 'music', 'food', 'beauty', 'bakery', 'flower', 'bnb', 'shop', 'bento'];
+const CLASS_SLUGS = ['art-class', 'dance', 'music'];   // 這幾個是教室，訊息裡說「課程」；其他說「商品」
 const COST_LINE = '建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。';
 // 指令碼屬性的名稱（值用選單「設定示範要用的檔案」貼網址進去，不用自己打編號）
 const PROP_TEMPLATE = 'DEMO_TEMPLATE_ID';   // 報名收款對帳表（範本）
@@ -159,7 +160,7 @@ function savePost_(e, lock, onLocked, onSaved) {
       const r = writeRow_(sheet, [new Date()].concat(values).concat(['待看']));
       writeExtras_(sheet, r, extras);
       // 編號是 test- 開頭的是編輯器裡跑的測試，不通知
-      if (id.indexOf('test-') !== 0) onSaved({ row: r, gid: sheet.getSheetId(), biz: clean_(p.biz), want: clean_(p.want), hasShop: !!extras['店名或課名'] });
+      if (id.indexOf('test-') !== 0) onSaved({ row: r, gid: sheet.getSheetId(), biz: clean_(p.biz), want: clean_(p.want), hasShop: !!extras['店名或教室名'] });
       return reply_({ ok: true });
     }
     reasons.push('今天「問卷回覆」已收滿 ' + MAX_PER_DAY + ' 份');
@@ -355,16 +356,15 @@ function testAntiSpam() {
 
 /**
  * 整理問卷新的選填題，回傳「欄位標題 → 值」。
- * 每一格都過 clean_（擋公式開頭、限制長度），再依各題的字數上限截短；「想先看」只收三個選項裡的字。
+ * 每一格都過 clean_（擋公式開頭、限制長度），再依各題的字數上限截短；「同意排示範版」只收「同意」兩個字。
  * @param {Object} p 問卷頁送來的內容
- * @return {Object} 例如 { '店名或課名': '小畫桌', '項目 1': '週六上午班', ... }
+ * @return {Object} 例如 { '店名或教室名': '小畫桌', '項目 1': '週六上午班', ... }
  */
 function cleanExtras_(p) {
   const out = {};
   EXTRA_FIELDS.forEach(function (f) {
     let v = clean_(p[f[0]]).slice(0, f[2]);
-    if (f[0] === 'see' && SEE_CHOICES.indexOf(v) < 0) v = '';
-    if (f[0] === 'okname') v = v === '可以' ? '可以' : '';
+    if (f[0] === 'okname') v = v === '同意' ? '同意' : '';
     out[f[1]] = v;
   });
   return out;
@@ -412,7 +412,7 @@ function writeExtras_(sheet, r, extras) {
   for (let c = from; c <= to; c++) row.push('');
   labels.forEach(function (l) { row[cols[l] - from] = extras[l]; });
   const range = sheet.getRange(r, from, 1, row.length);
-  range.setNumberFormat('@');   // 費用先當文字存，客人打「一堂 800」也收得下來
+  range.setNumberFormat('@');   // 費用當文字存，客人打「每月 1,200 元」「一堂 600 元」都收得下來
   range.setValues([row]);
 }
 
@@ -592,38 +592,44 @@ function guessSlug_(text) {
 
 /**
  * 把一列問卷答案變成「示範要怎麼做」的計畫。只算字，不碰任何檔案，所以可以單獨測。
- * @param {Object} a 這一列的答案：{ name, biz, want, pain, shop, i1, f1, i2, f2, i3, f3, see, okname, slug }
- * @return {Object} { shop, useName, items:[{name, fee}], slug, siteUrl, firstStep, see, notes:[] }
+ * 客人沒勾「同意排示範版」，他填的店名、項目、費用一個都不用，示範用「你的店」和範例場次。
+ * @param {Object} a 這一列的答案：{ name, biz, want, pain, shop, i1, f1, i2, f2, i3, f3, okname, slug }
+ * @return {Object} { shop, useName, typedItems, items:[{name, fee, feeText}], slug, kind, siteUrl, notes:[] }
  */
 function buildDemoPlan_(a) {
   const notes = [];
-  const typedShop = demoText_(a.shop, 20);
-  const useName = a.okname === '可以' && !!typedShop;
-  if (String(a.shop || '').trim() && !typedShop) notes.push('店名那格的字不能用（像網址或只有符號），示範用「你的店」');
-  else if (typedShop && !useName) notes.push('客人沒勾「可以用店名」，示範用「你的店」');
-  else if (!typedShop) notes.push('客人沒填店名，示範用「你的店」');
+  const agreed = a.okname === '同意';
+  const filled = ['shop', 'i1', 'i2', 'i3'].some(function (k) { return String(a[k] || '').trim(); });
+  if (filled && !agreed) notes.push('客人沒勾同意，他填的店名和項目都沒用，示範用「你的店」和範例場次');
+
+  const typedShop = agreed ? demoText_(a.shop, 20) : '';
+  const useName = !!typedShop;
+  if (agreed && String(a.shop || '').trim() && !typedShop) notes.push('店名那格的字不能用（像網址或只有符號），示範用「你的店」');
+  else if (agreed && !typedShop) notes.push('客人沒填店名，示範用「你的店」');
   const shop = useName ? typedShop : '你的店';
 
   let items = [];
-  [1, 2, 3].forEach(function (i) {
+  if (agreed) [1, 2, 3].forEach(function (i) {
     const name = demoText_(a['i' + i], 16);
     if (!name) return;
     if (items.some(function (it) { return it.name === name; })) return;   // 同名的只留一個，場次下拉才不會重複
     let fee = parseFee_(a['f' + i]);
-    if (!fee) { fee = DEFAULT_FEE; notes.push('「' + name + '」沒有可用的費用，先放 ' + DEFAULT_FEE); }
-    items.push({ name: name, fee: fee });
+    const feeText = fee ? demoText_(a['f' + i], 12) : '';   // 示範站上照客人的講法顯示，例如「每月 1,200 元」
+    if (!fee) { fee = DEFAULT_FEE; notes.push('「' + name + '」的費用沒有數字，對帳表先放 ' + DEFAULT_FEE + '，示範站不顯示費用'); }
+    items.push({ name: name, fee: fee, feeText: feeText });
   });
   const typedItems = items.length > 0;
   if (!typedItems) {
-    items = [{ name: '週六上午班', fee: 1200 }, { name: '週六下午班', fee: 1200 }, { name: '週日上午班', fee: 1500 }];
-    notes.push('客人沒填項目，先用範本的三個範例場次');
+    items = [{ name: '週六上午班', fee: 1200, feeText: '' }, { name: '週六下午班', fee: 1200, feeText: '' }, { name: '週日上午班', fee: 1500, feeText: '' }];
+    if (agreed) notes.push('客人沒填項目，對帳表和報名表先用三個範例場次');
   }
 
   const typedSlug = String(a.slug || '').trim();
   let slug = DEMO_SLUGS.indexOf(typedSlug) > -1 ? typedSlug : '';
   if (typedSlug && !slug) notes.push('「示範版型」填的不在清單裡，改用自動判斷');
   if (!slug) slug = guessSlug_(String(a.biz || '') + ' ' + typedShop);
-  if (typedItems && slug !== 'art-class') notes.push('這個版型只會換店名；要連項目一起換，把「示範版型」改成 art-class 再做一次');
+  if (typedItems && slug !== 'art-class') notes.push('這個版型的示範站只會換店名；要連項目一起換，把「示範版型」改成 art-class 再做一次');
+  const kind = CLASS_SLUGS.indexOf(slug) > -1 ? '課程' : '商品';
 
   // 示範站連結：有店名或有項目才帶字；都沒有就給原本的示範站
   let siteUrl = DEMO_SITE_BASE + slug + '/';
@@ -631,16 +637,13 @@ function buildDemoPlan_(a) {
     const q = ['shop=' + encodeURIComponent(shop)];
     if (typedItems) items.forEach(function (it, i) {
       q.push('s' + (i + 1) + '=' + encodeURIComponent(it.name));
-      q.push('f' + (i + 1) + '=' + it.fee);
+      if (it.feeText) q.push('f' + (i + 1) + '=' + encodeURIComponent(it.feeText));
     });
     siteUrl += '?' + q.join('&');
   }
 
-  const want = String(a.want || '').replace(/^'/, '');
-  const firstStep = want && want.indexOf('還不確定') !== 0 ? demoText_(want.split('、')[0], 12) : '';
-  const see = SEE_CHOICES.indexOf(String(a.see || '')) > -1 ? String(a.see) : '';
-  if (see === '收款對帳表') notes.push('客人想先看收款對帳表：對帳表沒有分享出去，請截「待追蹤清單」的圖傳給他');
-  return { shop: shop, useName: useName, items: items, slug: slug, siteUrl: siteUrl, firstStep: firstStep, see: see, notes: notes };
+  notes.push('對帳表沒有分享出去：傳第 2 則訊息時，附一張「待追蹤清單」的截圖');
+  return { shop: shop, useName: useName, typedItems: typedItems, items: items, slug: slug, kind: kind, siteUrl: siteUrl, notes: notes };
 }
 
 /**
@@ -656,12 +659,12 @@ function fillDemoSheet_(ss, plan) {
   const now = new Date();
   const ago = function (hours) { return new Date(now.getTime() - hours * 3600000); };
 
-  // 使用說明：標題換成店名，範例資料那一句換成示範版的說明
+  // 使用說明：標題換成店名，範例資料那一句換成示範版的說明（沒用客人店名時，這一句照樣放，店名那格是「你的店」）
   const help = ss.getSheetByName('使用說明');
   help.getRange(1, 1, 3, 1).setValues([
     [plan.shop + '｜報名收款對帳表（示範版）'],
     [help.getRange(2, 1).getValue()],
-    ['【示範版】這份是照你填的店名和項目排的示範。「報名名單」「收款紀錄」裡的人名、電話和金額全部是假資料。']
+    ['店名和項目照你填的。人名、電話、金額都是假資料。']
   ]);
 
   // 設定：場次和費用
@@ -711,11 +714,13 @@ function createDemoFiles_(cfg, plan) {
   // ⚠️ 表單服務的寫法請對照官方文件確認：https://developers.google.com/apps-script/reference/forms/form-app
   //    create(title, isPublished)：第二個參數 true = 建好就開放填寫。
   const form = FormApp.create(plan.shop + '｜報名表（示範版）', true);
-  form.setDescription('這是示範版的報名表，可以自己填一筆試試。填的內容只會進示範用的試算表，不會真的報名。');
-  form.addTextItem().setTitle('聯絡人姓名').setRequired(true);
-  form.addTextItem().setTitle('參加者姓名').setRequired(true);
-  form.addTextItem().setTitle('手機').setRequired(true);
-  form.addListItem().setTitle('場次').setChoiceValues(plan.items.map(function (it) { return it.name; })).setRequired(true);
+  form.setDescription('這是示範表。姓名和手機填假的就好，不要填真的。送出後不會真的報名。');
+  // 不收填表人的電子郵件（預設就不收，這裡再關一次；這個方法在某些帳號不能用就跳過）
+  try { form.setCollectEmail(false); } catch (err) { Logger.log('setCollectEmail 跳過：' + err.message); }
+  form.addTextItem().setTitle('你的姓名').setRequired(true);
+  form.addTextItem().setTitle('上課的人').setRequired(true);
+  form.addTextItem().setTitle('聯絡手機').setRequired(true);
+  form.addListItem().setTitle('想上的場次').setChoiceValues(plan.items.map(function (it) { return it.name; })).setRequired(true);
   form.addParagraphTextItem().setTitle('備註');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, copy.getId());
   DriveApp.getFileById(form.getId()).moveTo(folder);
@@ -724,33 +729,32 @@ function createDemoFiles_(cfg, plan) {
 }
 
 /**
- * 組一段可以直接貼給客人的話。只用整理過的字和這次做出來的連結。
+ * 組三則可以直接貼給客人的訊息（分三次傳）。只用整理過的字和這次做出來的連結。
+ * 第 1 則：招呼和兩個連結。第 2 則：對帳表截圖的說明（截圖要自己附）。第 3 則：建置費用那一句。
  * 對帳表沒有分享出去，所以訊息裡不放對帳表的連結。
  * @param {string} name 客人的稱呼
  * @param {Object} plan buildDemoPlan_ 的結果
  * @param {Object} made { sheetUrl, formUrl }
+ * @return {string[]} 三則訊息
  */
 function customerMessage_(name, plan, made) {
   const who = demoText_(name, 12);
-  const site = '網站的樣子\n' + plan.siteUrl;
-  const form = '報名表，可以自己填一筆試試\n' + made.formUrl;
-  const order = plan.see === '報名表' ? [form, site] : [site, form];
-  const lines = [
+  let based = '我先排了一個示範版，你先看看。';
+  if (plan.useName && plan.typedItems) based = '我照你填的店名和' + plan.kind + '排了示範版，你先看看。';
+  else if (plan.useName) based = '我照你填的店名排了示範版，你先看看。';
+  else if (plan.typedItems) based = '我照你填的' + plan.kind + '排了示範版，你先看看。';
+  const first = [
     (who ? who + '你好，' : '你好，') + '我是按一下工作室的 Rick。',
-    '照你填的內容，我先排了一個示範版給你看' + (plan.useName ? '，店名已經換成你的。' : '。'),
+    based,
     '',
-    order[0],
+    '網站示範：',
+    plan.siteUrl,
     '',
-    order[1],
-    ''
-  ];
-  if (plan.see === '收款對帳表') lines.push('收款對帳表的樣子，我另外截圖傳給你。');
-  lines.push('示範版裡的報名和金額都是假資料。');
-  if (plan.firstStep) lines.push('你勾的「' + plan.firstStep + '」，我會先從這一步跟你聊。');
-  lines.push('哪裡跟你的店不一樣，直接回我，我再調。');
-  lines.push('');
-  lines.push(COST_LINE);
-  return lines.join('\n');
+    '報名表也能填一筆看看，姓名和手機填假的就好：',
+    made.formUrl
+  ].join('\n');
+  const second = '對帳表我截圖傳在下面。裡面的人名、電話和金額都是假資料。\n你先看，哪裡跟你的店不一樣，直接回我那一點就好。';
+  return [first, second, COST_LINE];
 }
 
 /**
@@ -798,7 +802,7 @@ function makeDemoForRow() {
 
     const plan = buildDemoPlan_(a);
     const made = createDemoFiles_(cfg, plan);
-    const msg = customerMessage_(a.name, plan, made);
+    const msgs = customerMessage_(a.name, plan, made);
 
     // 寫回這一列：只寫示範那幾欄。中間如果夾著別的欄位，用剛剛讀到的原值填回去，不會蓋掉。
     const out = {};
@@ -806,7 +810,9 @@ function makeDemoForRow() {
     out[DEMO_COLS.sheet] = made.sheetUrl;
     out[DEMO_COLS.form] = made.formUrl;
     out[DEMO_COLS.site] = plan.siteUrl;
-    out[DEMO_COLS.msg] = msg;
+    out[DEMO_COLS.msg1] = msgs[0];
+    out[DEMO_COLS.msg2] = msgs[1];
+    out[DEMO_COLS.msg3] = msgs[2];
     out[DEMO_COLS.time] = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
     out[DEMO_COLS.note] = plan.notes.join('；');
     const idx = Object.keys(out).map(function (l) { return cols[l]; });
@@ -816,7 +822,7 @@ function makeDemoForRow() {
     Object.keys(out).forEach(function (l) { back[cols[l] - from] = out[l]; });
     sheet.getRange(r, from, 1, back.length).setValues([back]);
 
-    ui.alert('做好了', '第 ' + r + ' 列的示範連結和「給客人的訊息」已經寫回去。\n傳給客人之前，先打開示範站連結和報名表各看一眼。' + (plan.notes.length ? '\n\n要留意：\n・' + plan.notes.join('\n・') : ''), ui.ButtonSet.OK);
+    ui.alert('做好了', '第 ' + r + ' 列的示範連結和三則「給客人的訊息」已經寫回去。\n傳給客人之前，先打開示範站連結和報名表各看一眼。' + (plan.notes.length ? '\n\n要留意：\n・' + plan.notes.join('\n・') : ''), ui.ButtonSet.OK);
   } catch (err) {
     Logger.log('makeDemoForRow 錯誤：' + err.message);
     ui.alert('沒做成：' + err.message);
@@ -857,17 +863,19 @@ function showAllColumns() {
 
 /**
  * 測試（不建檔）：在編輯器選這個函式按「執行」，到「執行紀錄」看計畫和給客人的訊息長怎樣。
- * 第一組是有填店名和項目的教室；第二組故意放公式、網址和奇怪符號，應該都被擋掉，示範用「你的店」。
+ * 第 1 組：有填店名和項目、有勾同意的教室。第 2 組：故意放公式、網址和奇怪符號，應該都被擋掉。
+ * 第 3 組：有填但沒勾同意，應該一個字都不用。
  */
 function testDemoPlan() {
   const cases = [
-    { name: '王老師', biz: '板橋的兒童美術教室', want: '客人報名、收學費、月底對帳', shop: '晴天畫室', i1: '週三兒童班', f1: '1,200 元', i2: '週六親子班', f2: '一堂 800', i3: '', f3: '', see: '報名表', okname: '可以', slug: '' },
-    { name: '=HYPERLINK("x")', biz: '賣東西', want: '還不確定，想先聊聊', shop: 'https://example.com/a', i1: '<b>特價</b>', f1: '=1+1', i2: '', f2: '', i3: '', f3: '', see: '亂填', okname: '可以', slug: 'nothing' }
+    { name: '王老師', biz: '板橋的兒童美術教室', want: '客人報名、收學費、月底對帳', shop: '晴天畫室', i1: '週三兒童班', f1: '每月 1,200 元', i2: '週六親子班', f2: '一堂 800 元', i3: '', f3: '', okname: '同意', slug: '' },
+    { name: '=HYPERLINK("x")', biz: '賣東西', want: '還不確定，想先聊聊', shop: 'https://example.com/a', i1: '<b>特價</b>', f1: '=1+1', i2: '', f2: '', i3: '', f3: '', okname: '同意', slug: 'nothing' },
+    { name: '陳小姐', biz: '舞蹈教室', want: '收學費', shop: '小星星舞蹈', i1: '兒童芭蕾', f1: '2000', okname: '', slug: '' }
   ];
   cases.forEach(function (a, i) {
     const plan = buildDemoPlan_(a);
     Logger.log('第 ' + (i + 1) + ' 組計畫：' + JSON.stringify(plan, null, 2));
-    Logger.log('第 ' + (i + 1) + ' 組訊息：\n' + customerMessage_(a.name, plan, { sheetUrl: '（對帳表連結）', formUrl: '（報名表連結）' }));
+    Logger.log('第 ' + (i + 1) + ' 組訊息：\n' + customerMessage_(a.name, plan, { sheetUrl: '（對帳表連結）', formUrl: '（報名表連結）' }).join('\n－－－－\n'));
   });
 }
 
@@ -881,10 +889,10 @@ function testMakeDemo() {
   try {
     const cfg = demoConfig_();
     if (overDailyLimit_('demoCount', MAX_DEMOS_PER_DAY)) { ui.alert('今天已經做了 ' + MAX_DEMOS_PER_DAY + ' 份示範，明天再試。'); return; }
-    const a = { name: '測試｜王老師', biz: '板橋的兒童美術教室', want: '客人報名、收學費', shop: '測試晴天畫室', i1: '週三兒童班', f1: '1200', i2: '週六親子班', f2: '800', i3: '', f3: '', see: '收款對帳表', okname: '可以', slug: '' };
+    const a = { name: '測試｜王老師', biz: '板橋的兒童美術教室', want: '客人報名、收學費', shop: '測試晴天畫室', i1: '週三兒童班', f1: '每月 1,200 元', i2: '週六親子班', f2: '一堂 800 元', i3: '', f3: '', okname: '同意', slug: '' };
     const plan = buildDemoPlan_(a);
     const made = createDemoFiles_(cfg, plan);
-    ui.alert('試做好了', '對帳表：' + made.sheetUrl + '\n報名表：' + made.formUrl + '\n示範站：' + plan.siteUrl + '\n\n給客人的訊息：\n' + customerMessage_(a.name, plan, made), ui.ButtonSet.OK);
+    ui.alert('試做好了', '對帳表：' + made.sheetUrl + '\n報名表：' + made.formUrl + '\n示範站：' + plan.siteUrl + '\n\n給客人的訊息（三則）：\n' + customerMessage_(a.name, plan, made).join('\n－－－－\n'), ui.ButtonSet.OK);
   } catch (err) {
     ui.alert('沒做成：' + err.message);
   }

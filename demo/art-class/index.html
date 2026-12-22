@@ -201,7 +201,7 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   <ul>
     <li><a href="#courses">課程</a></li>
     <li><a href="#how">上課方式</a></li>
-    <li><a href="#times">時段</a></li>
+    <li data-s-hide><a href="#times">時段</a></li>
     <li><a href="#faq">常見問題</a></li>
   </ul>
   <a class="btn go" href="#signup">預約體驗課</a>
@@ -213,15 +213,15 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
     <p class="sub">板橋的兒童美術教室，4 到 12 歲小班制，可以先上一堂體驗課再決定。</p>
     <div class="row">
       <a class="btn go" href="#signup">預約一堂體驗課</a>
-      <a class="btn lite" href="#times">看上課時段</a>
+      <a class="btn lite" href="#times" data-s-hide>看上課時段</a>
     </div>
   </div>
   <figure class="photo shot"><img src="img/hero.jpg" alt="木桌上的水彩盒、蠟筆，和孩子正在畫的水彩" width="1600" height="900" fetchpriority="high"><figcaption>示範用照片</figcaption></figure>
 </div></header>
 
 <section class="band courses" id="courses"><div class="in">
-  <h2>三種課，照年紀分班</h2>
-  <p class="lead">同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
+  <h2 data-s-head>三種課，照年紀分班</h2>
+  <p class="lead" data-s-hide>同一個年紀的孩子坐在一起，手的力氣和專心的時間差不多，老師比較好帶，孩子也比較不會比來比去。</p>
   <div class="cards">
     <article class="card course" data-s-item>
       <span class="age" data-s-tag>4–6 歲</span>
@@ -265,18 +265,18 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
   </div>
 </div></section>
 
-<section class="band times" id="times"><div class="in">
+<section class="band times" id="times" data-s-hide><div class="in">
   <h2>上課時段</h2>
   <p class="lead">每個時段都可以先預約一堂體驗課。</p>
   <div class="tablewrap">
   <table class="table">
     <thead><tr><th>時間</th><th>班別</th><th>名額</th></tr></thead>
     <tbody>
-      <tr><td><b>週三</b><span>16:30–17:30</span></td><td data-s-cell>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週五</b><span>16:30–18:00</span></td><td data-s-cell>兒童繪畫班</td><td><span class="seat few">剩少數</span></td></tr>
-      <tr><td><b>週六</b><span>10:00–11:00</span></td><td data-s-cell>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週六</b><span>14:00–15:30</span></td><td data-s-cell>兒童繪畫班</td><td><span class="seat">還有位子</span></td></tr>
-      <tr><td><b>週日</b><span>10:00–12:00</span></td><td data-s-cell>素描入門班</td><td><span class="seat few">剩少數</span></td></tr>
+      <tr><td><b>週三</b><span>16:30–17:30</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週五</b><span>16:30–18:00</span></td><td>兒童繪畫班</td><td><span class="seat few">剩少數</span></td></tr>
+      <tr><td><b>週六</b><span>10:00–11:00</span></td><td>小手塗鴉班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週六</b><span>14:00–15:30</span></td><td>兒童繪畫班</td><td><span class="seat">還有位子</span></td></tr>
+      <tr><td><b>週日</b><span>10:00–12:00</span></td><td>素描入門班</td><td><span class="seat few">剩少數</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -383,7 +383,7 @@ footer a{display:inline-block;padding-block:12px;color:#efe7da;text-underline-of
 </div></footer>
 
 <div class="mbar">
-  <a class="btn lite" href="#times">看時段</a>
+  <a class="btn lite" href="#times" data-s-hide>看時段</a>
   <a class="btn go" href="#signup">預約體驗課</a>
 </div>
 

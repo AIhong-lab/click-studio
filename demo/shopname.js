@@ -1,5 +1,6 @@
 // 示範站「換成你的店名」
-// 網址帶 ?shop=店名 就把頁面上的虛構店名換成那個店名；也可以再帶 s1～s3（場次或品項）和 f1～f3（費用，純數字）。
+// 網址帶 ?shop=店名 就把頁面上的虛構店名換成那個店名；也可以再帶 s1～s3（課程或商品）和 f1～f3（費用，例如「每月 1,200 元」或 1200）。
+// 項目只有頁面上標了 data-s-item／data-s-select／data-s-hide／data-s-head 的示範站會換（目前是美術教室）。
 // 沒帶 shop，或帶進來的字不合規定，這支程式什麼都不做，頁面照舊。
 // 網址帶進來的字只會放進文字（nodeValue、textContent），不會被當成標籤或程式執行。
 // 用法：在示範頁的 body 結尾前加一個 script 標籤，src 指到這個檔案，
@@ -11,8 +12,8 @@
 
   var MAX_SHOP = 20;     // 店名最多幾個字
   var MAX_ITEM = 16;     // 場次或品項名稱最多幾個字
-  var MAX_ITEMS = 3;     // 最多帶幾個場次
-  var NOTE = '店名照你填的排上去，其餘內容都是範例。';
+  var MAX_FEE = 12;      // 費用那格最多幾個字
+  var MAX_ITEMS = 3;     // 最多帶幾個項目
 
   // 先讀 ?shop=，沒有再讀 #shop=（放在 # 後面的字不會送到伺服器）
   var fromHash = false;   // 店名是從 # 後面讀到的，帶去下一頁時也放在 # 後面
@@ -37,10 +38,15 @@
     return Array.from(s).slice(0, max).join('');
   }
 
+  // 費用：畫面上照客人的講法顯示（例如「每月 1,200 元」）；只打數字的補上 NT$ 和千分位。
+  // 另外取出第一段數字，給要算錢的地方用（例如老闆手機版）。沒有數字就當作沒填。
   function fee(v) {
-    var d = String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 6);
-    var n = Number(d);
-    return d && n > 0 ? n : 0;
+    var label = clean(v, MAX_FEE);
+    var m = label.replace(/[,，]/g, '').match(/[0-9]{1,6}/);
+    var n = m ? Number(m[0]) : 0;
+    if (!n) return { n: 0, label: '' };
+    if (/^[0-9,，]+$/.test(label)) label = 'NT$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return { n: n, label: label };
   }
 
   var shop = clean(param('shop'), MAX_SHOP);
@@ -52,7 +58,7 @@
   var items = [];
   for (var i = 1; i <= MAX_ITEMS; i++) {
     var name = clean(param('s' + i), MAX_ITEM);
-    if (name) items.push({ name: name, fee: fee(param('f' + i)) });
+    if (name) { var f0 = fee(param('f' + i)); items.push({ name: name, fee: f0.n, label: f0.label, raw: f0.n ? clean(param('f' + i), MAX_FEE) : '' }); }
   }
   // 給同一頁後面的程式用（例如老闆手機版的名單）
   window.DEMO_SHOP = { shop: shop, items: items };
@@ -64,10 +70,8 @@
   function hasName(text) {
     return names.some(function (n) { return text.indexOf(n) > -1; });
   }
-  function money(n) {
-    return 'NT$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  }
-
+  // 收起一塊：有些示範站的樣式會蓋掉 hidden，所以連 display 一起設
+  function hide(el) { el.hidden = true; el.style.display = 'none'; }
   function run() {
     // 1. 換店名：只動文字節點
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -79,11 +83,14 @@
     }
     hits.forEach(function (n) {
       // 「○○為虛構店名」那一句：換上真的店名後就不對了，整句改掉
-      n.nodeValue = n.nodeValue.indexOf('虛構') > -1 ? '示範版：' + NOTE : swap(n.nodeValue);
+      n.nodeValue = n.nodeValue.indexOf('虛構') > -1 ? '這是示範版。' : swap(n.nodeValue);
     });
     document.title = swap(document.title);
 
-    // 2. 最上面的示範站橫條：保留「示範站」標籤和回去的連結，中間那句改掉
+    // 2. 最上面的示範站橫條：保留「示範站」標籤和回去的連結，中間那句改掉。
+    //    這一頁有把項目換上去才說「店名和項目」，只換店名就只說店名。
+    var showsItems = items.length > 0 && !!document.querySelector('[data-s-item]');
+    var NOTE = showsItems ? '店名和項目照你填的，其他內容是範例。' : '店名照你填的，其他內容是範例。';
     var bar = document.querySelector('.demo-bar');
     if (bar) {
       Array.prototype.slice.call(bar.childNodes).forEach(function (c) {
@@ -96,15 +103,15 @@
       var groups = document.querySelectorAll('[data-s-item]');
       Array.prototype.forEach.call(groups, function (g, idx) {
         var it = items[idx];
-        if (!it) { g.hidden = true; return; }
+        if (!it) { hide(g); return; }
         var t = g.querySelector('[data-s-title]');
         var d = g.querySelector('[data-s-desc]');
         var f = g.querySelector('[data-s-tag]');
         var x = g.querySelector('[data-s-extra]');
         if (t) t.textContent = it.name;
-        if (d) d.textContent = '示範版：這裡放這一項的介紹，正式網站換成你的內容。';
-        if (f) { if (it.fee) f.textContent = money(it.fee); else f.hidden = true; }
-        if (x) x.hidden = true;
+        if (d) d.textContent = '介紹之後再補，先看版面就好。';
+        if (f) { if (it.label) f.textContent = it.label; else hide(f); }
+        if (x) hide(x);
       });
       Array.prototype.forEach.call(document.querySelectorAll('select[data-s-select]'), function (sel) {
         var first = sel.options[0], last = sel.options[sel.options.length - 1];
@@ -117,9 +124,10 @@
         });
         if (keepLast) sel.appendChild(keepLast);
       });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-s-cell]'), function (c, idx) {
-        c.textContent = items[idx % items.length].name;
-      });
+      // 跟原本虛構店的課表綁在一起的區塊（例如上課時段表）：換了項目就對不上，整塊收起來
+      Array.prototype.forEach.call(document.querySelectorAll('[data-s-hide]'), hide);
+      // 寫著「三種課」這類的小標：換成不提數量的說法
+      Array.prototype.forEach.call(document.querySelectorAll('[data-s-head]'), function (el) { el.textContent = '課程和費用'; });
     }
 
     // 4. 有標 data-keep 的連結（例如「老闆手機版」）：把整理過的店名和場次一起帶過去
@@ -127,7 +135,7 @@
     q.set('shop', shop);
     items.forEach(function (it, idx) {
       q.set('s' + (idx + 1), it.name);
-      if (it.fee) q.set('f' + (idx + 1), String(it.fee));
+      if (it.raw) q.set('f' + (idx + 1), it.raw);
     });
     Array.prototype.forEach.call(document.querySelectorAll('a[data-keep]'), function (a) {
       var href = a.getAttribute('href') || '';
