@@ -27,9 +27,7 @@ def fingerprint(rel):
     body = m.group(0) if m else html
     body = re.sub(r"<style.*?</style>", "", body, flags=re.S)
     text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", body))).strip()
-    head = " ".join(re.findall(r'<title>(.*?)</title>|<meta name="description" content="([^"]*)"', html)[i][j]
-                    for i in range(2) for j in range(2)
-                    if i < len(re.findall(r'<title>(.*?)</title>|<meta name="description" content="([^"]*)"', html)))
+    head = " ".join(re.findall(r'<title>(.*?)</title>', html) + re.findall(r'<meta name="description" content="([^"]*)"', html))
     return hashlib.sha256((head + "\n" + text).encode("utf-8")).hexdigest()[:16]
 
 

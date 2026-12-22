@@ -18,8 +18,8 @@ ink = (31, 27, 22); sub = (94, 85, 74); acc = (12, 111, 114)
 d.text((x, 150), 'Click Studio', font=f_name, fill=acc)
 d.text((x, 214), 'Wrap up', font=f_big, fill=ink)
 d.text((x, 314), 'early tonight.', font=f_big, fill=ink)
-d.text((x, 440), 'Sign-ups, payments and reconciliation,', font=f_sub, fill=sub)
-d.text((x, 482), 'in one sheet you can read.', font=f_sub, fill=sub)
-for t, f in (('early tonight.', f_big), ('Sign-ups, payments and reconciliation,', f_sub)):
+d.text((x, 440), "Who signed up, who paid, and who hasn't.", font=f_sub, fill=sub)
+d.text((x, 482), 'All in one sheet.', font=f_sub, fill=sub)
+for t, f in (('early tonight.', f_big), ("Who signed up, who paid, and who hasn't.", f_sub)):
     assert x + d.textlength(t, font=f) <= W - 40, (t, d.textlength(t, font=f))
 im.save(sys.argv[2], optimize=True)

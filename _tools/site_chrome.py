@@ -55,13 +55,13 @@ EN = {
     "name": "Click Studio",
     "tagline": "Wrap up early tonight.",
     # 右上主要按鈕：寬螢幕用完整那句，窄一點用短的（英文比中文長，放不下）
-    "cta": "Tell me what you need", "cta_short": "Get in touch",
+    "cta": "Tell me what you need", "cta_short": "Start here",
     # 英文導覽只放有英文版的頁；文章和書是中文，放在頁尾「Browse」那欄最後，標明 in Chinese
     "menu": [("home", "Home", ""), ("services", "Services", "services/"),
-             ("demo", "Work", "demo/"), ("about", "About", "about/")],
+             ("demo", "Demos", "demo/"), ("about", "About", "about/")],
     "zh_only": [("Articles (in Chinese)", "blog/"), ("Books (in Chinese)", "books/")],
-    "foot_about": "Wrap up early tonight. Sign-ups, payments and reconciliation, pulled into one sheet for you.",
-    "cost_note": "Setup fees do not include AI software subscriptions, Google cloud storage or other usage fees.",
+    "foot_about": "Wrap up early tonight. Who signed up, who paid, and who hasn't, pulled into one sheet for you.",
+    "cost_note": "Setup fees do not include AI software subscriptions, Google cloud storage, or other usage fees.",
 }
 # 中文頁 → 英文頁。左邊沒列到的中文頁沒有英文版，語言按鈕連到英文首頁。
 PAIRS = {

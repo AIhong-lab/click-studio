@@ -44,7 +44,7 @@
 
 - [Home](https://aihong-lab.github.io/click-studio/en/)
 - [Services and common questions](https://aihong-lab.github.io/click-studio/en/services/)
-- [Work (demo sites, the demos are in Chinese)](https://aihong-lab.github.io/click-studio/en/demo/)
+- [Demos (the demo sites are in Chinese)](https://aihong-lab.github.io/click-studio/en/demo/)
 - [About](https://aihong-lab.github.io/click-studio/en/about/)
 - [Privacy Policy](https://aihong-lab.github.io/click-studio/en/privacy/)
 - 文章、書和各示範站只有中文。
