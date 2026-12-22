@@ -90,7 +90,7 @@ def services_graph(html):
         graph.append(svc)
     # 常見問題：直接讀網頁上的 <details>
     faq = re.search(r'id="faq".*?</section>', html, re.S)
-    qas = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", faq.group(0) if faq else "", re.S)
+    qas = re.findall(r"<details(?![^>]*morefaq)[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", faq.group(0) if faq else "", re.S)
     if qas:
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": text(q),

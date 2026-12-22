@@ -19,30 +19,24 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css?v=5">
-<link rel="stylesheet" href="../assets/page.css?v=4">
+<link rel="stylesheet" href="../assets/page.css?v=5">
 <style>
-/* 交件前檢查頁：只寫真的有在跑的檢查，也寫清楚沒查什麼。內部清單是資安 14 項＋網頁 28 項，這裡只挑店家在意的。 */
+/* 交件前檢查頁：只寫真的有在跑的檢查，也寫清楚沒查什麼。內部清單是資安 14 項＋網頁 28 項，這裡只挑店家在意的。
+   12/23 減字：每一件先看到問題，點開才看「漏掉時」和「我會查」。 */
 .top .in{display:grid;gap:var(--s5)}
 .rec{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:var(--s3)}
 .rec h2{font-size:20px;line-height:1.5}
-.rec .disclaimer{margin-top:4px}
-.rec ul{list-style:none;margin:var(--s2) 0 0;padding:0}
-.rec li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--s2);padding:12px 0;border-top:1px solid var(--line);font-size:var(--t-s);line-height:1.75}
-.rec b{font-weight:700}
-.rec i{font-style:normal;font-weight:500;color:var(--sub);white-space:nowrap}
+.rec ul{list-style:none;margin:var(--s1) 0 0;padding:0}
+.rec li{display:flex;justify-content:space-between;gap:var(--s2);padding:12px 0;border-top:1px solid var(--line);font-size:var(--t-m);line-height:1.6;font-weight:500}
+.rec i{font-style:normal;color:var(--sub);white-space:nowrap}
 .rec i.ok{color:var(--acc)}
-.rec li span{grid-column:1/-1;color:var(--sub)}
-.chk{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4) var(--s6)}
-.chk li{padding-top:var(--s2);border-top:2px solid var(--line2)}
-.chk dl{margin:var(--s1) 0 0;display:grid;gap:4px}
-.chk dl div{display:grid;grid-template-columns:4em minmax(0,1fr)}
-.chk dt,.chk dd{margin:0;font-size:var(--t-s);line-height:1.75}
-.chk dt{font-weight:700}
-.chk dd{color:var(--sub)}
-.chk dd,.facts dd,.rec li span{text-wrap:pretty}
-.facts{max-width:800px}
+.duo{align-items:start}
+.qa p b{display:inline-block;min-width:4.5em;color:var(--ink)}
+.shotwrap{display:flex;justify-content:center}
+.shotwrap img{display:block;width:min(280px,80%);height:auto;border:4px solid var(--ink);border-radius:20px}
+.qa .sum{font-size:var(--t-m);font-weight:700}
 .steps.three{gap:var(--s4)}
-@media(min-width:768px){.chk{grid-template-columns:repeat(2,minmax(0,1fr))}.rec{padding:var(--s4)}}
+@media(min-width:768px){.rec{padding:var(--s4)}}
 @media(min-width:1024px){
   .top .in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:var(--s8);align-items:center}
   .steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -106,119 +100,94 @@
 <main>
 <section class="band top"><div class="in">
   <div>
-    <p class="kick">交件前檢查</p>
     <h1><span class="nw">交件前，</span><span class="nw">我會檢查什麼</span></h1>
-    <p class="lead">客人的電話，外人看不看得到？手機上，按鈕好不好按？交到你手上之前，我先查過。</p>
-    <p class="lead">我的清單有 42 項：資安 14 項，網頁 28 項。這一頁挑出開店的人最在意的 11 件。</p>
-    <p class="lead">我自己的官網和需求問卷，也照同一張清單查。</p>
+    <p class="lead">客人的電話，外人看不看得到？<span class="nw">手機上，按鈕好不好按？</span><span class="nw">交到你手上之前，我先查過。</span></p>
+    <p class="lead">清單有 42 項，這裡挑出你最在意的 11 件。</p>
   </div>
   <div class="rec">
     <h2>交件時，你會拿到一張紀錄</h2>
-    <p class="disclaimer">格式示意，每家的內容不一樣。</p>
     <ul>
-      <li><b>名單外人打不打得開</b><i class="ok">查過</i><span>只有你和你指定的人打得開。</span></li>
-      <li><b>線上付款</b><i>沒有這功能</i><span>這次沒做收款，不用查。</span></li>
-      <li><b>你自己的手機</b><i>沒查</i><span>交件那天，請你按一遍。</span></li>
-      <li><b>要留意的風險</b><i>寫給你</i><span>之後名單多分享給一個人，他就看得到全部客人。</span></li>
+      <li>名單外人打不打得開<i class="ok">查過</i></li>
+      <li>線上付款<i>沒有這功能</i></li>
+      <li>你自己的手機<i>沒查</i></li>
+      <li>要留意的風險<i>寫給你</i></li>
     </ul>
+    <p class="cap">格式示意，每家的內容不一樣。</p>
   </div>
 </div></section>
 
-<section class="band alt"><div class="in">
-  <div class="head">
-    <p class="kick">每個網頁都查</p>
+<section class="band alt"><div class="in duo">
+  <div class="shotwrap"><img src="../assets/home/phone-times.jpg?v=1" alt="示範站畫面：手機上的上課時段表" width="485" height="720" loading="lazy"></div>
+  <div>
     <h2><span class="nw">客人用手機打開，</span><span class="nw">順不順？</span></h2>
+    <p class="lead">每個網頁都查這 5 件。</p>
+    <div class="qa">
+    <details><summary>要不要左右滑？</summary><p><b>漏掉時</b>畫面被切掉一半，客人滑兩下就關掉。<br><b>我會查</b>用手機的寬度，一頁一頁看過。</p></details>
+    <details><summary>按鈕好不好按？</summary><p><b>漏掉時</b>想報名的人，一直按到旁邊那顆。<br><b>我會查</b>按鈕夠高，字不會擠成兩行。</p></details>
+    <details><summary>字看不看得清楚？</summary><p><b>漏掉時</b>家裡長輩看不清楚，乾脆打電話問你。<br><b>我會查</b>字的大小和深淺，每一段都對過。</p></details>
+    <details><summary>填表時，畫面會不會突然放大？</summary><p><b>漏掉時</b>iPhone 點進格子，畫面一跳，下一題找不到。<br><b>我會查</b>格子裡的字調到夠大，點進去不會突然放大。</p></details>
+    <details><summary>貼到 LINE，有沒有圖和標題？</summary><p><b>漏掉時</b>只剩一串網址，客人不敢點。<br><b>我會查</b>每一頁的圖和標題，有沒有設好。</p></details>
+    </div>
   </div>
-  <ul class="chk">
-    <li><h3>要不要左右滑？</h3><dl>
-      <div><dt>漏掉時</dt><dd>畫面被切掉一半，客人滑兩下就關掉。</dd></div>
-      <div><dt>我會查</dt><dd>用手機的寬度，一頁一頁看過。</dd></div></dl></li>
-    <li><h3>按鈕好不好按？</h3><dl>
-      <div><dt>漏掉時</dt><dd>想報名的人，一直按到旁邊那顆。</dd></div>
-      <div><dt>我會查</dt><dd>按鈕夠高，字不會擠成兩行。</dd></div></dl></li>
-    <li><h3>字看不看得清楚？</h3><dl>
-      <div><dt>漏掉時</dt><dd>家裡長輩看不清楚，乾脆打電話問你。</dd></div>
-      <div><dt>我會查</dt><dd>字的大小和深淺，每一段都對過。</dd></div></dl></li>
-    <li><h3>填表時，畫面會不會突然放大？</h3><dl>
-      <div><dt>漏掉時</dt><dd>iPhone 點進格子，畫面一跳，下一題找不到。</dd></div>
-      <div><dt>我會查</dt><dd>格子裡的字調到夠大，點進去不會突然放大。</dd></div></dl></li>
-    <li><h3>貼到 LINE，有沒有圖和標題？</h3><dl>
-      <div><dt>漏掉時</dt><dd>只剩一串網址，客人不敢點。</dd></div>
-      <div><dt>我會查</dt><dd>每一頁的圖和標題，有沒有設好。</dd></div></dl></li>
-  </ul>
 </div></section>
 
-<section class="band"><div class="in">
-  <div class="head">
-    <p class="kick">有表單、有名單，再多查 6 件</p>
+<section class="band"><div class="in duo flip">
+  <div class="shotwrap"><img src="../assets/home/phone-app-owe.jpg?v=1" alt="示範站畫面：手機上的收款名單，名字都遮起來" width="485" height="720" loading="lazy"></div>
+  <div>
     <h2><span class="nw">客人的資料，</span><span class="nw">誰看得到？</span></h2>
+    <p class="lead">有表單、有名單，再多查這 6 件。</p>
+    <div class="qa">
+    <details><summary>名單外人打不打得開？</summary><p><b>漏掉時</b>拿到連結的人，都看得到客人的姓名和電話。<br><b>我會查</b>打得開的人，只留你和你指定的人。</p></details>
+    <details><summary>家長看自己的報名，會不會看到別人的？</summary><p><b>漏掉時</b>網址裡的編號換一個，就看到另一位家長的資料。<br><b>我會查</b>換了編號，也看不到別人的。</p></details>
+    <details><summary>LINE 的通行碼，有沒有留在網頁上？</summary><p><b>漏掉時</b>別人可能拿你的官方帳號亂發訊息。<br><b>我會查</b>通行碼只放在後台，網頁上看不到。</p></details>
+    <details><summary>有人亂填假報名，怎麼辦？</summary><p><b>漏掉時</b>假的混進來，真的客人不好找。<br><b>我會查</b>重複或明顯亂填的，先放到「待確認」，你看過再決定。</p></details>
+    <details><summary>有人亂填符號，表會不會算錯？</summary><p><b>漏掉時</b>那一格被當成公式，整張表跟著亂。<br><b>我會查</b>客人填的內容，都只當成文字存。</p></details>
+    <details><summary>誰還沒付，看不看得出來？</summary><p><b>漏掉時</b>只用紅色標，印成黑白就分不出來。<br><b>我會查</b>顏色旁邊一定有字，例如「未付」。</p></details>
+    </div>
   </div>
-  <ul class="chk">
-    <li><h3>名單外人打不打得開？</h3><dl>
-      <div><dt>漏掉時</dt><dd>拿到連結的人，都看得到客人的姓名和電話。</dd></div>
-      <div><dt>我會查</dt><dd>打得開的人，只留你和你指定的人。</dd></div></dl></li>
-    <li><h3>家長看自己的報名，會不會看到別人的？</h3><dl>
-      <div><dt>漏掉時</dt><dd>網址裡的編號換一個，就看到另一位家長的資料。</dd></div>
-      <div><dt>我會查</dt><dd>換了編號，也看不到別人的。</dd></div></dl></li>
-    <li><h3>LINE 的通行碼，有沒有留在網頁上？</h3><dl>
-      <div><dt>漏掉時</dt><dd>別人可能拿你的官方帳號亂發訊息。</dd></div>
-      <div><dt>我會查</dt><dd>通行碼只放在後台，網頁上看不到。</dd></div></dl></li>
-    <li><h3>有人亂填假報名，怎麼辦？</h3><dl>
-      <div><dt>漏掉時</dt><dd>假的混進來，真的客人不好找。</dd></div>
-      <div><dt>我會查</dt><dd>重複或明顯亂填的，先放到「待確認」，你看過再決定。</dd></div></dl></li>
-    <li><h3>有人亂填符號，表會不會算錯？</h3><dl>
-      <div><dt>漏掉時</dt><dd>那一格被當成公式，整張表跟著亂。</dd></div>
-      <div><dt>我會查</dt><dd>客人填的內容，都只當成文字存。</dd></div></dl></li>
-    <li><h3>誰還沒付，看不看得出來？</h3><dl>
-      <div><dt>漏掉時</dt><dd>只用紅色標，印成黑白就分不出來。</dd></div>
-      <div><dt>我會查</dt><dd>顏色旁邊一定有字，例如「未付」。</dd></div></dl></li>
-  </ul>
 </div></section>
 
-<section class="band alt"><div class="in">
-  <div class="head">
+<section class="band alt"><div class="in duo">
+  <div>
     <h2>有做這些功能，才查這些</h2>
-    <p class="lead">你的案子沒做到的，紀錄上會寫「沒有這功能」。</p>
+    <p class="lead">沒做的，紀錄上寫「沒有這功能」。</p>
+    <div class="qa">
+    <details><summary>線上付款</summary><p>金額、數量、優惠碼、付款通知，後台有沒有再核對一次。</p></details>
+    <details><summary>會員登入</summary><p>一直猜密碼，會不會被擋下來。剛註冊的人，看不看得到管理的頁面。</p></details>
+    <details><summary>上傳檔案</summary><p>說好只收照片，別的檔案進不進得來。</p></details>
+    <details><summary>接了 AI</summary><p>有人想騙 AI 改答案、套出資料，AI 會不會上當。</p></details>
+    </div>
   </div>
-  <dl class="facts">
-    <div><dt>線上付款</dt><dd>金額、數量、優惠碼、付款通知，後台有沒有再核對一次。</dd></div>
-    <div><dt>會員登入</dt><dd>一直猜密碼，會不會被擋下來。剛註冊的人，看不看得到管理的頁面。</dd></div>
-    <div><dt>上傳檔案</dt><dd>說好只收照片，別的檔案進不進得來。</dd></div>
-    <div><dt>接了 AI</dt><dd>有人想騙 AI 改答案、套出資料，AI 會不會上當。</dd></div>
-  </dl>
+  <div>
+    <h2>這張清單管不到的事</h2>
+    <p class="lead">沒有哪個網站能說絕對安全。我先講清楚。</p>
+    <div class="qa">
+    <details><summary>交件以後的改動</summary><p>我查的是交件那天的樣子。之後換設定、加功能，要再查一次。</p></details>
+    <details><summary>專業的資安檢測</summary><p>我照清單看程式和設定，沒有找外面的團隊來模擬攻擊。需要的話，要另外找專門的公司。</p></details>
+    <details><summary>每一款手機</summary><p>手機款式太多，我不會每一款都試。交件那天，請你用自己的手機按一遍。</p></details>
+    <details><summary>Google 和 LINE 本身</summary><p>他們的系統出狀況，我查不到，也修不了。</p></details>
+    <details><summary>你的帳號密碼</summary><p>密碼被別人拿走，名單就跟著被看到。記得把 Google 的兩步驟驗證打開。</p></details>
+    </div>
+  </div>
 </div></section>
 
 <section class="band"><div class="in">
   <div class="head">
-    <h2>這張清單管不到的事</h2>
-    <p class="lead">沒有哪個網站能說絕對安全。查到哪裡、哪裡沒查，我先跟你說清楚。</p>
-  </div>
-  <dl class="facts">
-    <div><dt>交件以後的改動</dt><dd>我查的是交件那天的樣子。之後換設定、加功能，要再查一次。</dd></div>
-    <div><dt>專業的資安檢測</dt><dd>我照清單看程式和設定，沒有找外面的團隊來模擬攻擊。需要的話，要另外找專門的公司。</dd></div>
-    <div><dt>每一款手機</dt><dd>手機款式太多，我不會每一款都試。交件那天，請你用自己的手機按一遍。</dd></div>
-    <div><dt>Google 和 LINE 本身</dt><dd>他們的系統出狀況，我查不到，也修不了。</dd></div>
-    <div><dt>你的帳號密碼</dt><dd>密碼被別人拿走，名單就跟著被看到。記得把 Google 的兩步驟驗證打開。</dd></div>
-  </dl>
-</div></section>
-
-<section class="band alt"><div class="in">
-  <div class="head">
-    <p class="kick">還沒找我，也能用</p>
     <h2><span class="nw">這三件，</span><span class="nw">你現在就能自己查</span></h2>
   </div>
   <ol class="steps three">
-    <li><b>查名單</b><p>開一個無痕視窗，貼上你報名名單的網址。你看得到內容，外人也看得到。</p></li>
-    <li><b>查手機</b><p>用手機打開你的網站，手指左右滑一下。整個畫面跟著歪掉，就該調了。</p></li>
-    <li><b>查 LINE</b><p>把網址貼到 LINE，傳給自己。沒跳出圖和標題，就該補了。</p></li>
+    <li><b>查名單</b><p>開無痕視窗，貼上名單的網址。你看得到，外人也看得到。</p></li>
+    <li><b>查手機</b><p>打開網站，手指左右滑。整個畫面跟著歪，就該調了。</p></li>
+    <li><b>查 LINE</b><p>把網址傳給自己。沒跳出圖和標題，就該補了。</p></li>
   </ol>
 </div></section>
 
 <section class="band end"><div class="in">
   <h2>查到怪怪的，說給我聽</h2>
-  <div class="row">
-    <a class="btn go" href="../questionnaire/">先說說你的需求</a>
-  </div>
+  <div class="pair">
+      <a class="btn go" href="../questionnaire/">先說說你的需求</a>
+      <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
+    </div>
 </div></section>
 </main>
 
