@@ -194,7 +194,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
       <div class="slip" id="slip" aria-live="polite"><b id="slipHead"></b><p id="slipText"></p><button class="ans" id="ansBtn" type="button" hidden>看答案</button></div>
     </div>
     <p class="cwrap"><button class="btn s" id="catchBtn" type="button">打開一個禮物</button></p>
-    <p class="skip"><button id="skip" type="button" hidden>直接看祝福</button></p>
+    <p class="skip"><button id="skip" type="button" hidden>不想玩，直接打開三個</button></p>
   </div>
   <div>
     <p class="hint" id="hint">按住拉炮，往兩邊拉</p>
@@ -242,7 +242,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
         </div>
       </fieldset>
       <fieldset>
-        <legend>接到的第二個禮物，裝什麼？</legend>
+        <legend>第二個禮物裡，放哪一種小驚喜？</legend>
         <div class="picks">
           <label><input type="radio" name="fun" value="q" checked><span>猜謎語</span></label>
           <label><input type="radio" name="fun" value="t"><span>小任務</span></label>
@@ -406,7 +406,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     hero.className = "hero idle" + (COLORS[data.color] ? " " + COLORS[data.color] : "");
     card.classList.remove("show");
     taps = 0; popped = false; stage = 0; dots();
-    stopGame(false); got = [false, false, false]; $("catchBtn").classList.remove("show");
+    stopGame(false); got = [false, false, false]; calm = false; paused = false; $("catchBtn").classList.remove("show");
     [0, 1, 2].forEach(i => { const sp = $("sp" + i); sp.disabled = true; sp.classList.remove("done"); sp.removeAttribute("aria-label"); });
     pull(0);
     $("bits").textContent = "";
@@ -433,7 +433,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     spray(44, 160); buzz([30, 40, 60]); tone("pop");
     $("sub").textContent = "";
     startGame();
-    setTimeout(() => { if (popped && !got[2]) $("skip").hidden = false; }, 8000);
+    setTimeout(() => { if (popped && !got[2]) $("skip").hidden = false; }, 4000);
     setTimeout(() => $("spots").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"}), still() ? 0 : 700);
   };
 
@@ -483,17 +483,19 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
   // 還在接禮物的時候，紙條 6 秒後自己收起來，才不會擋住掉下來的禮物；點上面的格子可以再看一次
   let slipT = 0;
-  const hideSlipLater = () => { clearTimeout(slipT); slipT = setTimeout(() => { if (gameOn) $("slip").classList.remove("show"); }, 6000); };
+  // 紙條打開時禮物先停住，看完（5 秒，或點一下禮物區）再繼續掉
+  const resume = () => { clearTimeout(slipT); if (!paused) return; paused = false; $("slip").classList.remove("show"); lastT = 0; };
+  const hideSlipLater = () => { clearTimeout(slipT); if (!gameOn) return; paused = true; slipT = setTimeout(resume, 5000); };
   const seed = () => { let n = 0; for (const ch of data.to + data.from + data.msg) n = (n * 31 + ch.codePointAt(0)) % 9973; return n; };
   const fun = () => { const f = FUN[data.fun]; return [f.head].concat(f.items[seed() % f.items.length]); };
   const SPOT = ["紙皇冠", "", "給你的信"];
   const play = $("play"), pwrap = $("pwrap");
   const BOX = ["#c8402f", "#2a6550", "#f2c14e", "#f4efe4"], RIB = ["#f2c14e", "#f2c14e", "#c8402f", "#c8402f"];
   const giftSvg = k => '<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="34" rx="4" fill="' + BOX[k] + '"/><rect x="4" y="16" width="56" height="12" rx="3" fill="' + BOX[k] + '" stroke="rgba(0,0,0,.15)"/><rect x="28" y="16" width="8" height="42" fill="' + RIB[k] + '"/><path d="M32 16 C22 4 12 10 20 16Z M32 16 C42 4 52 10 44 16Z" fill="' + RIB[k] + '"/></svg>';
-  let items = [], raf = 0, lastT = 0, nextSpawn = 0, gameOn = false, got = [false, false, false], kind = 0, lastX = 0.5;
+  let items = [], raf = 0, lastT = 0, nextSpawn = 0, gameOn = false, calm = false, paused = false, got = [false, false, false], kind = 0, lastX = 0.5;
 
   const left = () => got.filter(x => !x).length;
-  const btnLabel = () => { $("catchBtn").textContent = "打開一個禮物（還有 " + left() + " 個）"; };
+  const btnLabel = () => { $("catchBtn").textContent = "打開禮物（還剩 " + left() + " 個）"; };
   const fill = () => {
     const i = got.indexOf(false);
     if (i < 0) return;
@@ -501,8 +503,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     const sp = $("sp" + i); sp.disabled = false; sp.classList.add("done");
     sp.setAttribute("aria-label", (i === 1 ? FUN[data.fun].name : SPOT[i]) + "，點一下再看一次");
     tone("ding"); buzz([20, 30, 20]);
-    if (i === 0) { hero.classList.add("crowned"); showSlip("紙皇冠", "戴上了，今天你最大。"); say(still() ? "再打開兩個" : "再接兩個"); }
-    else if (i === 1) { const f = fun(); showSlip(f[0], f[1], f[2]); say(still() ? "再打開一個，信就出來了" : "再接一個，信就打開了"); }
+    if (i === 0) { hero.classList.add("crowned"); showSlip("紙皇冠", "戴上了，今天你最大。"); say(calm ? "再按兩次" : "再點兩個"); }
+    else if (i === 1) { const f = fun(); showSlip(f[0], f[1], f[2]); say(calm ? "最後一次，信就打開了" : "再點一個，信就打開了"); }
     else openLetter();
     btnLabel();
     if (!left()) stopGame(true);
@@ -534,6 +536,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
   const frame = t => {
     if (!gameOn) return;
+    if (paused) { lastT = t; raf = requestAnimationFrame(frame); return; }
     const dt = Math.min(0.05, ((t - lastT) || 16) / 1000); lastT = t;
     const W = play.clientWidth, H = play.clientHeight, v = (H + 100) / 4.6;   // 大約 4.6 秒從上掉到下
     nextSpawn -= dt;
@@ -562,24 +565,26 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
   const startGame = () => {
     btnLabel();
-    if (still()) { hero.classList.add("calm"); $("catchBtn").classList.add("show"); say("按下面的按鈕，打開三個禮物"); return; }
+    if (still()) { calm = true; hero.classList.add("calm"); $("catchBtn").classList.add("show"); say("按「打開禮物」，一共三個"); return; }
     gameOn = true; leaves(); spawn(); nextSpawn = 0.45; lastT = 0;
-    say("點掉下來的禮物，接住三個");
+    say("點一下掉下來的禮物，點到三個");
     raf = requestAnimationFrame(frame);
   };
   const stopGame = done => {
-    gameOn = false; cancelAnimationFrame(raf);
+    gameOn = false; paused = false; clearTimeout(slipT); cancelAnimationFrame(raf);
     items = []; play.querySelectorAll(".pres,.leaf").forEach(e => e.remove());
     if (done) hero.classList.add("over");
   };
   play.addEventListener("pointerdown", e => {
     if (!gameOn) return;
+    if (paused) { resume(); return; }
     const r = play.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let best = null, bd = 100;   // 點到禮物 100px 以內都算接住
     for (const it of items) { const d = Math.hypot(it.px - x, it.y - y); if (d < bd) { bd = d; best = it; } }
     if (best) grab(best);
   });
   const catchOne = () => {   // 按鈕、鍵盤、搖手機：接住最低的那個，畫面上沒有也算
+    if (paused) resume();
     let low = null;
     for (const it of items) if (it.y > 0 && (!low || it.y > low.y)) low = it;
     grab(low);
@@ -591,7 +596,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     else if (i === 1) { const f = fun(); showSlip(f[0], f[1], f[2]); }
     else card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"});
   }));
-  // 不想玩：8 秒後出現「直接看祝福」，三樣一次打開
+  // 不想玩：4 秒後出現「不想玩，直接打開三個」，三樣一次打開
   $("skip").addEventListener("click", () => {
     stopGame(true);
     while (left() > 1) fill();
