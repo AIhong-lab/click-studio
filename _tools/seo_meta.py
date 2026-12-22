@@ -135,7 +135,7 @@ def about_graph(html):
 
 LD_PAGES = {
     "about/index.html": about_graph,
-    "demo/index.html": simple_graph("作品示範"),
+    "demo/index.html": simple_graph("示範站"),
     "index.html": home_graph,
     "services/index.html": services_graph,
     "books/index.html": books_graph,

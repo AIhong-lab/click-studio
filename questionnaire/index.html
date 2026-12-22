@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先說說你的需求｜按一下工作室</title>
-<meta name="description" content="寫一句你在做什麼，在從來問到續報的 8 步流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta name="description" content="寫一句你在做什麼，在從來問到續報的 8 件事上勾想交給我的，再留 3 個資料。大多用勾的。">
 <meta property="og:title" content="先說說你的需求｜按一下工作室">
-<meta property="og:description" content="寫一句你在做什麼，在從來問到續報的 8 步流程上勾想交給我的事，再留 3 個資料。大多用勾的。">
+<meta property="og:description" content="寫一句你在做什麼，在從來問到續報的 8 件事上勾想交給我的，再留 3 個資料。大多用勾的。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-/* 12/21 改成流程圖版：寫在做什麼 → 8 步流程勾選 → 3 題。顏色、字級、按鈕沿用官網那一組。 */
+/* 12/21 改成流程圖版：寫在做什麼 → 8 件事勾選 → 3 題。12/22「步」只留給做法四步，這頁改叫 8 件事、1／3。顏色、字級、按鈕沿用官網那一組。 */
 body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.7 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
@@ -130,10 +130,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
 <section class="top"><div class="in">
   <h1>先說說你的需求</h1>
-  <p class="sub">在流程上勾你想交出去的那幾步，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
+  <p class="sub">在流程上勾你想交出去的那幾件事，<span class="nw">再留 3 個資料，</span><span class="nw">我看過再跟你聊。</span></p>
   <ol class="steps3">
     <li><b>寫你在做什麼</b>一句話</li>
-    <li><b>勾流程</b>從來問到續報，8 步</li>
+    <li><b>勾流程</b>從來問到續報，8 件事</li>
     <li><b>留資料</b>3 題</li>
   </ol>
 </div></section>
@@ -144,7 +144,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   <div class="hp" aria-hidden="true"><label>這一格請留空<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
 
   <section class="blk" id="b1">
-    <span class="no">第 1 步</span>
+    <span class="no">1／3</span>
     <h2>你在做什麼？</h2>
     <p class="lead">寫一句就好，我會照你的情況準備做法。</p>
     <div class="q" id="q0">
@@ -155,9 +155,9 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   </section>
 
   <section class="blk" id="b2">
-    <span class="no">第 2 步</span>
-    <h2>哪幾步想交給我？</h2>
-    <p class="lead">一位客人從來問到續報，會走過這 8 步。勾你想交出去的，不確定可以先不勾。</p>
+    <span class="no">2／3</span>
+    <h2>哪幾件事想交給我？</h2>
+    <p class="lead">一位客人從來問到續報，會遇到這 8 件事。勾你想交出去的，不確定可以先不勾。不用先想是哪一樣服務，我看完再跟你說從收款對帳表、網站還是 LINE 報名入口開始。</p>
     <div class="steps8">
       <label class="step"><input type="checkbox" name="svc" id="s1" value="客人來問"><b>客人來問</b><small>常問的問題先寫好答案，客人打出設定好的那句話，LINE 就自動回，下班時間也回得到。</small></label>
       <label class="step"><input type="checkbox" name="svc" id="s2" value="客人報名"><b>客人報名</b><small>線上填表，名單自動收進試算表，額滿改排候補。</small></label>
@@ -168,13 +168,13 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
       <label class="step"><input type="checkbox" name="svc" id="s7" value="看全部的狀況"><b>看全部的狀況</b><small>一張總表看報名、繳費和點名，想查哪一筆，點開就看得到。</small></label>
       <label class="step"><input type="checkbox" name="svc" id="s8" value="招呼續報"><b>招呼續報</b><small>快結課的學員在表上標出來，問續報的訊息也先寫好。</small></label>
     </div>
-    <p class="count" id="cnt" aria-live="polite">還沒勾，不確定也可以直接到第 3 步。</p>
+    <p class="count" id="cnt" aria-live="polite">還沒勾，不確定也可以直接往下留資料。</p>
   </section>
 
   <section class="blk" id="b3">
-    <span class="no">第 3 步</span>
+    <span class="no">3／3</span>
     <h2>留 3 個資料</h2>
-    <p class="lead">我看過你勾的流程，再用你留的方式聯絡你。</p>
+    <p class="lead">我看過你勾的事，再用你留的方式聯絡你。</p>
     <div class="q" id="q1">
       <label for="name">怎麼稱呼你？</label>
       <input type="text" id="name" name="name" maxlength="100" autocomplete="name" placeholder="例如：王老師">
@@ -209,7 +209,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 </form>
 <section class="done" id="done" hidden tabindex="-1">
   <h2>收到了，謝謝你</h2>
-  <p>我看完你勾的流程，會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
+  <p>我看完你勾的事，會照你留的方式回你。急的話，直接傳 LINE 給我。</p>
   <div class="row">
     <a class="btn" data-link="dm" href="#">加 LINE 好友</a>
     <a class="btn lite" href="../">回首頁</a>
@@ -225,11 +225,11 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 <!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，我幫你接成一張表。</p></div>
+    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，接成一張你看得懂的表。</p></div>
     <div><h2>逛逛</h2><ul>
           <li><a href="../">首頁</a></li>
           <li><a href="../services/">服務</a></li>
-          <li><a href="../demo/">作品</a></li>
+          <li><a href="../demo/">示範站</a></li>
           <li><a href="../blog/">文章</a></li>
           <li><a href="../books/">書</a></li>
           <li><a href="../about/">關於</a></li>
@@ -264,7 +264,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 
   const showCount = () => {
     const n = boxes.filter((b) => b.checked).length;
-    $('cnt').textContent = n ? '已勾 ' + n + ' 步。' : '還沒勾，不確定也可以直接到第 3 步。';
+    $('cnt').textContent = n ? '已勾 ' + n + ' 件。' : '還沒勾，不確定也可以直接往下留資料。';
   };
   boxes.forEach((b) => b.addEventListener('change', showCount));
   showCount();
