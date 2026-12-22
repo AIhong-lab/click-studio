@@ -85,7 +85,7 @@
       ],
       "audience": {
         "@type": "Audience",
-        "audienceType": "每個月要對帳的老師和小店老闆。"
+        "audienceType": "收現金和轉帳，每個月要對帳的老師和小店老闆。"
       }
     },
     {
@@ -133,7 +133,7 @@
       ],
       "audience": {
         "@type": "Audience",
-        "audienceType": "資訊只放在貼文裡，客人找不到的教室和小店。"
+        "audienceType": "課表和消息都埋在貼文裡，客人老是找不到。"
       }
     },
     {
@@ -200,7 +200,7 @@
           "name": "要付月費嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "我不收月費。Google、AI 等使用費另外算。用自己買的網址，每年也要續費。"
+            "text": "我不收月費。有用到 AI 軟體、加買 Google 空間，才另外付給他們。用自己買的網址，每年也要續費。"
           }
         },
         {
@@ -208,7 +208,23 @@
           "name": "多久做好？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "每家要做的範圍不一樣。我看過你的需求、範圍說好以後，再跟你約定交件日。"
+            "text": "每家要做的不一樣。我看過你的需求，說好範圍，再約交件日。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家長匯款，怎麼對帳？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "家長匯款後回報，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "你會看到我客人的資料嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "驗收前看得到，因為我要用編輯權限修錯和教學。只為這兩件事打開，不會複製，也不會拿去用。驗收完就移除權限，或改成你同意的權限。"
           }
         },
         {
@@ -217,14 +233,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "你會看到我客人的資料嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "交件後到驗收完成前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯和教學才打開，不會另外複製或使用。驗收完成就移除權限，或改成你同意的權限。"
           }
         },
         {
@@ -241,14 +249,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "可以。家長填完報名表，資料直接進試算表，應收多少自己算好。誰還沒付，一頁看完。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "家長匯款，怎麼對帳？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "家長匯款後回報，資料進同一張表，已收和未收分開加總。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。"
           }
         },
         {
@@ -280,7 +280,7 @@
           "name": "做完以後有問題怎麼辦？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "交件時給操作說明，也教你看收款對帳表。之後要人顧，可以另外找我。"
+            "text": "交件時給操作說明，也教你看收款對帳表。之後需要維護，可以另外找我。"
           }
         },
         {
@@ -384,8 +384,8 @@
     <div>
       <h2>收款對帳表</h2>
       <dl class="facts">
-        <div><dt>做完長這樣</dt><dd>報名和收款在同一張表。客人匯款後回報，誰還沒付，一頁看完。</dd></div>
-        <div><dt>適合誰</dt><dd>每個月要對帳的老師和小店老闆。</dd></div>
+        <div><dt>做完長這樣</dt><dd>報名和收款在同一張表。客人匯款後回報，<span class="nw">誰還沒付，一頁看完。</span></dd></div>
+        <div><dt>適合誰</dt><dd>收現金和轉帳，每個月要對帳的老師和小店老闆。</dd></div>
       </dl>
       <div class="links"><a class="textlink" href="../demo/art-class/app/">看一間教室的收款名單</a></div>
     </div>
@@ -395,8 +395,8 @@
     <div>
       <h2>網站</h2>
       <dl class="facts">
-        <div><dt>做完長這樣</dt><dd>客人打開就知道你是誰、怎麼報名。網站和網址都在你名下。用自己買的網址，每年要續費。</dd></div>
-        <div><dt>適合誰</dt><dd>資訊只放在貼文裡，客人找不到的教室和小店。</dd></div>
+        <div><dt>做完長這樣</dt><dd>客人打開就知道你是誰、怎麼報名。網站和網址都在你名下。<span class="nw">用自己買的網址，每年要續費。</span></dd></div>
+        <div><dt>適合誰</dt><dd>課表和消息都埋在貼文裡，客人老是找不到。</dd></div>
         <div><dt>可以選</dt><dd>一頁式、加表單、品牌形象官網。</dd></div>
       </dl>
       <div class="links"><a class="textlink" href="../demo/">看 13 個示範站</a></div>
@@ -425,9 +425,9 @@
   </div>
   <ol class="steps">
     <li><b>聊</b><p>挑最煩的那件，先做。</p></li>
-    <li><b>分</b><p>能自動跑的，我接好。要你自己改的，先跟你說。</p></li>
+    <li><b>分</b><p>能自動的，我來接。<span class="nw">要你自己改的，先跟你說。</span></p></li>
     <li><b>做</b><p>範圍和費用說好，才開工。</p></li>
-    <li><b>交</b><p>你自己按一遍，順手才算。查了什麼、沒查什麼，都寫給你。</p></li>
+    <li><b>交</b><p>你自己按過一遍，才算交件。查了什麼、沒查什麼，都列給你。</p></li>
   </ol>
   <div class="row"><a class="textlink" href="../checklist/">看交件前我會檢查什麼</a></div>
 </div></section>
@@ -444,18 +444,18 @@
   <div class="head"><h2>常見問題</h2></div>
   <div class="qa">
     <details><summary>費用怎麼算？</summary><p>先看你要做什麼，再報價給你。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></details>
-    <details><summary>要付月費嗎？</summary><p>我不收月費。Google、AI 等使用費另外算。用自己買的網址，每年也要續費。</p></details>
-    <details><summary>多久做好？</summary><p>每家要做的範圍不一樣。我看過你的需求、範圍說好以後，再跟你約定交件日。</p></details>
-    <details><summary>要給你我的 Google 密碼嗎？</summary><p>不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。</p></details>
-    <details><summary>你會看到我客人的資料嗎？</summary><p>交件後到驗收完成前，我有編輯權限，技術上看得到表裡的資料，只會為了修錯和教學才打開，不會另外複製或使用。驗收完成就移除權限，或改成你同意的權限。</p></details>
+    <details><summary>要付月費嗎？</summary><p>我不收月費。有用到 AI 軟體、加買 Google 空間，才另外付給他們。用自己買的網址，每年也要續費。</p></details>
+    <details><summary>多久做好？</summary><p>每家要做的不一樣。我看過你的需求，說好範圍，再約交件日。</p></details>
+    <details><summary>家長匯款，怎麼對帳？</summary><p>家長匯款後回報，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。</p></details>
+    <details><summary>你會看到我客人的資料嗎？</summary><p>驗收前看得到，因為我要用編輯權限修錯和教學。只為這兩件事打開，不會複製，也不會拿去用。驗收完就移除權限，或改成你同意的權限。</p></details>
     <details class="morefaq"><summary>再看其他 10 題</summary><div class="qa">
+    <details><summary>要給你我的 Google 密碼嗎？</summary><p>不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。</p></details>
     <details><summary>需要準備什麼？</summary><p>一個 Google 帳號就可以開始。再準備表單要問哪些資料、有哪些場次或商品、各收多少。測試用去掉個資的範例資料就好。</p></details>
     <details><summary>Google 表單報名，可以自動算錢嗎？</summary><p>可以。家長填完報名表，資料直接進試算表，應收多少自己算好。誰還沒付，一頁看完。</p></details>
-    <details><summary>家長匯款，怎麼對帳？</summary><p>家長匯款後回報，資料進同一張表，已收和未收分開加總。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。</p></details>
     <details><summary>LINE 官方帳號可以收報名嗎？</summary><p>可以。聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。</p></details>
     <details><summary>怎麼開始？</summary><p>先填需求問卷：寫一句你在做什麼、在流程上勾想交給我的事，再留 3 個資料。我看過再跟你聊。範圍和費用寫在同意書上，兩邊都說好，才開工。</p></details>
     <details><summary>之後想加功能，怎麼算？</summary><p>新增功能另外報價。跟我說想加什麼就好。</p></details>
-    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看收款對帳表。之後要人顧，可以另外找我。</p></details>
+    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看收款對帳表。之後需要維護，可以另外找我。</p></details>
     <details><summary>文字能自己改嗎？</summary><p>可以。表單題目、確認信和試算表裡的文字，打字就能改。版面和功能要另外談。</p></details>
     <details><summary>可以做點名嗎？</summary><p>可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。</p></details>
     <details><summary>好幾家店一起用，也能做嗎？</summary><p>可以聊。範圍比較大，我先看過，再說接不接。</p></details>
