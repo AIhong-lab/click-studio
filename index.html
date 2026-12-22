@@ -62,7 +62,8 @@
 .svc3 .frame img{height:292px;object-fit:cover;object-position:left top}
 .svc3 .body{padding:var(--s3);display:flex;flex-direction:column;flex:1}
 .svc3 h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1)}
-.svc3 h3 .tag{margin:0}
+.svc3 h3 .tag{margin:0;align-self:center}
+@media(min-width:600px) and (max-width:1023px){.svc3 .cards>:last-child{grid-column:1/-1}}
 .me .pic{border:1px solid var(--line)}
 .end .in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
 .end .in>img{border-radius:50%;flex:none}
@@ -227,11 +228,11 @@
   </div>
   <ul class="asks">
     <li><a class="ask" href="demo/art-class/app/"><q><span><span class="nw">我匯款了，</span><span class="nw">有收到嗎？</span></span></q><img src="assets/home/phone-app-owe.jpg?v=1" alt="示範站畫面：手機上的收款名單，列出還沒付清的人和差多少" width="485" height="720" loading="lazy"><p><span class="nw">誰還沒付，</span><span class="nw">打開就知道。</span></p></a></li>
-    <li><a class="ask" href="demo/art-class/#times"><q>哪一天還有位子？</q><img src="assets/home/phone-times.jpg?v=1" alt="示範站畫面：美術教室的上課時段，寫著還有位子或剩少數" width="485" height="720" loading="lazy"><p><span class="nw">時段放上網，</span><span class="nw">家長自己看。</span></p></a></li>
+    <li><a class="ask" href="demo/art-class/#times"><q><span>哪一天<span class="nw">還有位子？</span></span></q><img src="assets/home/phone-times.jpg?v=1" alt="示範站畫面：美術教室的上課時段，寫著還有位子或剩少數" width="485" height="720" loading="lazy"><p><span class="nw">時段放上網，</span><span class="nw">家長自己看。</span></p></a></li>
     <li><a class="ask" href="demo/food/"><q><span><span class="nw">外帶一碗，</span><span class="nw">幾點能拿？</span></span></q><img src="assets/home/phone-food.jpg?v=1" alt="示範站畫面：麵店的線上點餐頁，有一碗牛肉麵" width="485" height="720" loading="lazy"><p><span class="nw">客人先點好，</span><span class="nw">你專心煮。</span></p></a></li>
-    <li><a class="ask" href="demo/dance/"><q>體驗課要怎麼約？</q><img src="assets/home/phone-dance.jpg?v=1" alt="示範站畫面：舞蹈教室的網站，有預約體驗課的按鈕" width="485" height="720" loading="lazy"><p><span class="nw">填一張表，</span><span class="nw">名單就進來。</span></p></a></li>
+    <li><a class="ask" href="demo/dance/"><q><span>體驗課<span class="nw">要怎麼約？</span></span></q><img src="assets/home/phone-dance.jpg?v=1" alt="示範站畫面：舞蹈教室的網站，有預約體驗課的按鈕" width="485" height="720" loading="lazy"><p><span class="nw">填一張表，</span><span class="nw">名單就進來。</span></p></a></li>
   </ul>
-  <p class="cap">照片是情境示意，店名、人名和數字都是編的。<a class="textlink" href="demo/">看全部 13 個示範站</a></p>
+  <p class="cap">照片是情境示意，店名、<span class="nw">人名和數字都是編的。</span><a class="textlink" href="demo/">看全部 13 個示範站</a></p>
   <div class="idea">
     <h3>還沒想到要做什麼？</h3>
     <p class="lead">加 LINE，跟我說你今天忙了什麼。</p>
