@@ -35,7 +35,7 @@
 
 - [首頁](https://aihong-lab.github.io/click-studio/)
 - [關於按一下工作室](https://aihong-lab.github.io/click-studio/about/)
-- [作品示範站](https://aihong-lab.github.io/click-studio/demo/)：店名和內容都是編的示範。
-- [文章](https://aihong-lab.github.io/click-studio/blog/)：報名、收款、對帳，一篇教一件事；另有瑞爸寫的連載小說。
+- [示範站](https://aihong-lab.github.io/click-studio/demo/)：店名和內容都是編的示範。
+- [文章](https://aihong-lab.github.io/click-studio/blog/)：報名、收款、對帳的教學文章之後會放在這裡；目前有瑞爸寫的連載小說。
 - [書](https://aihong-lab.github.io/click-studio/books/)：想自己做的人，照著書一步一步做報名收款系統。
 - [隱私權政策](https://aihong-lab.github.io/click-studio/privacy/)

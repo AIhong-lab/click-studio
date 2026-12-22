@@ -19,11 +19,13 @@ CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "quest
 MENU = [
     ("home", "首頁", ""),   # 12/18 頁首改成一般網站的樣子：選單有首頁
     ("services", "服務", "services/"),   # 12/18 第 2 步：服務頁上線
-    ("demo", "作品", "demo/"),   # 12/18 文字改寫：作品示範→作品
-    ("blog", "文章", "blog/"),
+    ("demo", "示範站", "demo/"),   # 12/22 全站對名字：這一頁放的都是虛構示範，選單、標題、內文都叫示範站
     ("books", "書", "books/"),
     ("about", "關於", "about/"),   # 12/21 健檢第 7 點：關於頁
 ]
+# 12/22：教學文還沒上線，「文章」先不放上面選單，只留在頁尾「逛逛」。教學文有 3 篇再搬回 MENU（放在示範站和書中間）。
+FOOT_ONLY = [("blog", "文章", "blog/")]
+FOOT_MENU = MENU[:3] + FOOT_ONLY + MENU[3:]
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
@@ -87,12 +89,12 @@ def nav_html(prefix, section, layout):
 
 def foot_html(prefix, section):
     look = "\n          ".join(
-        f'<li><a href="{escape(href(prefix, p, section))}">{escape(l)}</a></li>' for _, l, p in MENU)
+        f'<li><a href="{escape(href(prefix, p, section))}">{escape(l)}</a></li>' for _, l, p in FOOT_MENU)
     ext = ' target="_blank" rel="noopener"'
     return f'''<!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
   <div class="sf-cols">
-    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，我幫你接成一張表。</p></div>
+    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，接成一張你看得懂的表。</p></div>
     <div><h2>逛逛</h2><ul>
           {look}
         </ul></div>

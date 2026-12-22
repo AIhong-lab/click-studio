@@ -572,7 +572,17 @@ def article_page(p, series, siblings, same_cat):
 def list_page(posts, series):
     shown = [p for p in posts if p["status"] == "published" or SHOW_DRAFTS_IN_LIST]
     any_pub = any(p["status"] == "published" for p in posts)
-    desc = "報名、收款、對帳，一篇教一件事。步驟都是 Rick 自己做過的。"
+    # 12/22 全站對名字：教學文還沒上線時，標題和說明不先寫「一篇教一件事」，有教學文才寫。
+    has_story = any(series[p["series"]].get("kind") == "story" for p in shown)
+    has_howto = any(series[p["series"]].get("kind") != "story" for p in shown)
+    if has_howto:
+        page_title = "報名、收款、對帳教學文章｜按一下工作室"
+        desc = "報名、收款、對帳，一篇教一件事。步驟都是 Rick 自己做過的。"
+        intro = "一篇教一件事。步驟都是 Rick 自己做過的。" + ("另有瑞爸寫的連載小說。" if has_story else "")
+    else:
+        page_title = "文章｜按一下工作室"
+        intro = "報名、收款、對帳的教學文章之後會放在這裡。" + ("目前先看瑞爸寫的連載小說。" if has_story else "")
+        desc = intro
     counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
     # 12/21 設計審查：文章少於 6 篇時不放分類按鈕（按鈕比文章多沒有意義）
     btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
@@ -600,7 +610,7 @@ def list_page(posts, series):
     if not sections:
         sections.append('  <p class="empty">文章還在寫。</p>')
     filters_html = ('<ul class="filters" aria-label="照分類篩選">\n    ' + "\n".join("    " + b for b in btns).strip() + '\n  </ul>') if len(shown) >= 6 else ""
-    return f'''{head("報名、收款、對帳教學文章｜按一下工作室", desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
+    return f'''{head(page_title, desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 {CHROME_TOP}
@@ -608,7 +618,7 @@ def list_page(posts, series):
 <main>
 <header class="head"><div class="in">
   <h1>文章</h1>
-  <p>一篇教一件事。步驟都是 Rick 自己做過的。{"另有瑞爸寫的連載小說。" if any(series[p["series"]].get("kind") == "story" for p in shown) else ""}</p>
+  <p>{intro}</p>
 </div></header>
 
 <div class="in blk">
