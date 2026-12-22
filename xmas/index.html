@@ -482,10 +482,10 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     hideSlipLater();
   };
   // 還在接禮物的時候，紙條 6 秒後自己收起來，才不會擋住掉下來的禮物；點上面的格子可以再看一次
-  let slipT = 0;
+  let slipT = 0, pausedAt = 0;
   // 紙條打開時禮物先停住，看完（5 秒，或點一下禮物區）再繼續掉
   const resume = () => { clearTimeout(slipT); if (!paused) return; paused = false; $("slip").classList.remove("show"); lastT = 0; };
-  const hideSlipLater = () => { clearTimeout(slipT); if (!gameOn) return; paused = true; slipT = setTimeout(resume, 5000); };
+  const hideSlipLater = () => { clearTimeout(slipT); if (!gameOn) return; paused = true; pausedAt = Date.now(); slipT = setTimeout(resume, 5000); };
   const seed = () => { let n = 0; for (const ch of data.to + data.from + data.msg) n = (n * 31 + ch.codePointAt(0)) % 9973; return n; };
   const fun = () => { const f = FUN[data.fun]; return [f.head].concat(f.items[seed() % f.items.length]); };
   const SPOT = ["紙皇冠", "", "給你的信"];
@@ -577,7 +577,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
   play.addEventListener("pointerdown", e => {
     if (!gameOn) return;
-    if (paused) { resume(); return; }
+    if (paused) { if (Date.now() - pausedAt > 1500) resume(); return; }   // 剛接到的 1.5 秒內連點不會把紙條關掉
     const r = play.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let best = null, bd = 100;   // 點到禮物 100px 以內都算接住
     for (const it of items) { const d = Math.hypot(it.px - x, it.y - y); if (d < bd) { bd = d; best = it; } }
