@@ -56,10 +56,10 @@ EN = {
     "tagline": "Wrap up early tonight.",
     # 右上主要按鈕：寬螢幕用完整那句，窄一點用短的（英文比中文長，放不下）
     "cta": "Tell me what you need", "cta_short": "Get in touch",
-    # 英文導覽只放有英文版的頁；文章和書是中文，放在頁尾「In Chinese」
+    # 英文導覽只放有英文版的頁；文章和書是中文，放在頁尾「Browse」那欄最後，標明 in Chinese
     "menu": [("home", "Home", ""), ("services", "Services", "services/"),
              ("demo", "Work", "demo/"), ("about", "About", "about/")],
-    "zh_only": [("Articles", "blog/"), ("Books", "books/")],
+    "zh_only": [("Articles (in Chinese)", "blog/"), ("Books (in Chinese)", "books/")],
     "foot_about": "Wrap up early tonight. Sign-ups, payments and reconciliation, pulled into one sheet for you.",
     "cost_note": "Setup fees do not include AI software subscriptions, Google cloud storage or other usage fees.",
 }
@@ -168,11 +168,11 @@ def foot_html(prefix, section, rel="index.html"):
         base = prefix + EN_DIR
         look = "\n          ".join(
             f'<li><a href="{escape(href(base, p, section))}">{escape(l)}</a></li>' for _, l, p in EN["menu"])
-        zh_only = "\n          ".join(
-            f'<li><a href="{escape(prefix + p)}" hreflang="zh-Hant">{escape(l)}</a></li>' for l, p in EN["zh_only"])
+        look += "".join(
+            f'\n          <li><a href="{escape(prefix + p)}" hreflang="zh-Hant">{escape(l)}</a></li>' for l, p in EN["zh_only"])
         return f'''<!-- site:foot -->
 <footer class="sitefoot"><div class="sf-in">
-  <div class="sf-cols sf-c4">
+  <div class="sf-cols">
     <div class="sf-about"><h2>{EN["name"]}</h2><p>{escape(EN["foot_about"])}</p></div>
     <div><h2>Browse</h2><ul>
           {look}
@@ -180,9 +180,6 @@ def foot_html(prefix, section, rel="index.html"):
     <div><h2>Contact</h2><ul>
           <li><a href="{escape(base + CTA["path"])}">{escape(EN["cta"])}</a></li>
           <li><a href="{LINE_URL}"{ext}>Add me on LINE</a></li>
-        </ul></div>
-    <div><h2>In Chinese</h2><ul>
-          {zh_only}
         </ul></div>
   </div>
   <div class="sf-note"><p class="sf-brand">{EN["name"]} <span lang="zh-Hant">按一下工作室</span>｜Rick</p><p>{EN["cost_note"]}</p><p class="sf-links"><a href="{escape(base + "privacy/")}">Privacy Policy</a>{lang_link(prefix, rel)}</p></div>
