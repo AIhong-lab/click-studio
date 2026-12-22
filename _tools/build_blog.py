@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "9"
+CSS_V = "10"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -227,8 +227,9 @@ def image(alt, src, slug):
 
 
 def blocks(md):
-    """切成區塊：('h2'|'h3'|'p'|'ol'|'ul'|'img', 內容)。"""
+    """切成區塊：('h2'|'h3'|'p'|'ol'|'ul'|'img'|'code'|'table', 內容)。"""
     out, para, lst = [], [], None
+    code, table = None, None      # 12/22 教學文：``` 包起來的公式、| 開頭的表格
 
     def flush():
         nonlocal para, lst
@@ -237,6 +238,24 @@ def blocks(md):
         if lst:
             out.append(lst); lst = None
     for raw in md.splitlines():
+        if code is not None:                                   # 公式區塊裡的字照抄，不當 Markdown
+            if raw.strip().startswith("```"):
+                out.append(("code", "\n".join(code))); code = None
+            else:
+                code.append(raw.rstrip())
+            continue
+        if raw.strip().startswith("```"):
+            flush(); code = []; continue
+        if raw.strip().startswith("|"):
+            flush()
+            cells = [c.strip() for c in raw.strip().strip("|").split("|")]
+            if table is None:
+                table = []
+            if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells):   # 分隔列 |---| 不算一列
+                table.append(cells)
+            continue
+        if table is not None:
+            out.append(("table", table)); table = None
         raw = re.sub(r"(\\| {2,})$", "", raw.rstrip("\n"))   # 網頁後台的換行記號
         raw = re.sub(r"<br\s*/?>\s*$", "", raw)
         line = raw.rstrip()
@@ -275,6 +294,10 @@ def blocks(md):
         if IMG.fullmatch(line.strip()):
             flush(); out.append(("img", line.strip())); continue
         para.append(line.strip())
+    if code is not None:
+        raise BuildError("``` 公式區塊少了結尾的 ```")
+    if table is not None:
+        out.append(("table", table))
     flush()
     return out
 
@@ -329,6 +352,16 @@ def render_body(md, slug):
             html.append(image(ESC.sub(r"\1", sh.group(1)), "", slug) if sh else f"<p>{inline(val)}</p>")
         elif kind == "img":
             im = IMG.fullmatch(val); html.append(image(im.group(1), im.group(2), slug))
+        elif kind == "code":
+            # 公式自己橫向捲動，整頁不會跟著左右滑；有程式時多一顆「複製公式」
+            html.append(f'<div class="code"><pre tabindex="0"><code>{escape(val)}</code></pre>'
+                        '<button type="button" class="copy" hidden>複製公式</button></div>')
+        elif kind == "table":
+            head_row, rows = val[0], val[1:]
+            html.append('<div class="tablewrap" tabindex="0"><table>\n      <thead><tr>'
+                        + "".join(f"<th>{inline(c)}</th>" for c in head_row) + "</tr></thead>\n      <tbody>"
+                        + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows)
+                        + "</tbody>\n    </table></div>")
         else:
             items = val
             steps = kind == "ol" and all(re.match(r"\*\*.+?\*\*", it[0]) for it in items)
@@ -503,7 +536,8 @@ def article_page(p, series, siblings, same_cat):
   </section>'''
         cta_html = ""
     else:
-        top_box = f'<div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>'
+        top_box = (f'<div class="answer"><b>先說答案</b><p>{inline(p["answer"])}</p></div>'
+                   if p["answer"] else "")
         author_html = f'''<section class="author" aria-label="作者">
     <img src="{prefix}logo-128.png?v=1" alt="" width="64" height="64">
     <div>
@@ -533,6 +567,32 @@ def article_page(p, series, siblings, same_cat):
     </div>
     <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>
   </div>'''
+    nav_html = f'''
+  <nav class="prevnext" aria-label="{"同一部連載的上一回、下一回" if story else "同系列的上一篇、下一篇"}">
+    {pn(prev_p, "上一回" if story else "上一篇", "prev")}
+    {pn(next_p, "下一回" if story else "下一篇", "next")}
+  </nav>'''
+    if p.get("ending") == "own":
+        # 12/22 教學文 4 篇：內文最後已經有「站內也講過」（上一篇、下一篇、示範站）和「想做完整版？」
+        # （書、私訊、建置費用那句），這裡不再重複放上一篇下一篇、同分類、書卡、相關示範和「沒空自己做？」
+        nav_html = same_html = book_html = demo_html = cta_html = ""
+    copy_js = ("""
+<script>
+// 公式區塊的「複製公式」：程式沒跑時按鈕不出現，公式一樣可以自己選取複製
+document.querySelectorAll('.code').forEach(box => {
+  const btn = box.querySelector('.copy'), code = box.querySelector('code');
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); btn.textContent = '已複製'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(code);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = '已選取，按複製';
+    }
+    setTimeout(() => { btn.textContent = '複製公式'; }, 2500);
+  });
+});
+</script>""" if 'class="code"' in p["body_html"] else "")
     return f'''{head(p["title"] + "｜按一下工作室", p["summary"], url, prefix, "article", draft, og, ld, p["title"])}
 <body>
 {draftbar}{CHROME_TOP}
@@ -552,17 +612,13 @@ def article_page(p, series, siblings, same_cat):
   </article>
 
   {author_html}
-
-  <nav class="prevnext" aria-label="{"同一部連載的上一回、下一回" if story else "同系列的上一篇、下一篇"}">
-    {pn(prev_p, "上一回" if story else "上一篇", "prev")}
-    {pn(next_p, "下一回" if story else "下一篇", "next")}
-  </nav>
+{nav_html}
 {same_html}{book_html}{demo_html}{cta_html}
 </div>{toc_side}
 </div>
 </main>
 
-{CHROME_FOOT}
+{CHROME_FOOT}{copy_js}
 </body>
 </html>
 '''
@@ -741,7 +797,11 @@ def main():
         if meta["series"] not in series:
             raise BuildError(f"{f.name}：series 要是 _content/series.json 裡有的（{'、'.join(series)}）")
         story = series[meta["series"]].get("kind") == "story"
-        if not story and not meta.get("answer"):
+        meta.setdefault("ending", "")
+        if meta["ending"] not in ("", "own"):
+            raise BuildError(f"{f.name}：ending 只能空著或寫 own")
+        # 12/22 教學文 4 篇：結尾自己寫好（書、私訊、建置費用那句）的文章，可以不放「先說答案」
+        if not story and not meta.get("answer") and meta["ending"] != "own":
             raise BuildError(f"{f.name}：少了 answer")
         if story != (meta["category"] == STORY_CAT):
             raise BuildError(f"{f.name}：連載小說的系列分類要寫「{STORY_CAT}」，其他文章不能用這個分類")
