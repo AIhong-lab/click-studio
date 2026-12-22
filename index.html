@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/site.css?v=5">
 <link rel="stylesheet" href="assets/page.css?v=4">
 <style>
-/* 首頁專用：首屏和示意試算表、痛點、案例卡、我自己在用的。共用的版面（四步、服務卡的做到哪裡）在 assets/page.css。 */
+/* 首頁專用：首屏和示意試算表、痛點、案例卡、我自己在用的。共用的版面（四步、服務卡的小標）在 assets/page.css。 */
 .hero{padding-top:clamp(40px,6vw,80px)}
 .hero .in{display:grid;gap:var(--s6);align-items:center}
 @media(min-width:1024px){.hero .in{grid-template-columns:1.05fr .95fr}}
@@ -63,7 +63,7 @@
 .ba dd{margin:0;font-size:var(--t-s);line-height:1.75;color:var(--sub)}
 /* 我自己在用的：左邊是我 LINE 選單的圖，右邊三件事 */
 .mine{display:grid;gap:var(--s5);align-items:start}
-@media(min-width:1024px){.mine{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6)}}
+@media(min-width:1024px){.mine{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:var(--s8);align-items:center}}
 .shot{margin:0}
 .shot img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 .shot figcaption{color:var(--muted);font-size:var(--t-s);line-height:24px;margin-top:var(--s2)}
@@ -74,6 +74,8 @@
 /* 服務三樣：做到哪裡、適合誰 */
 .svc3 .card .more{padding-top:var(--s1)}
 .svc3 .facts{margin-bottom:var(--s1)}
+.svc3 h3{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s1);min-height:36px}
+.svc3 h3 .tag{margin:0;line-height:28px}
 </style>
 <!-- site:ld -->
 <script type="application/ld+json">
@@ -315,7 +317,7 @@
 
 <section class="band end"><div class="in">
   <h2>今晚先把需求說給我聽。</h2>
-  <p>跟我說你現在怎麼收報名、怎麼對帳。不用先整理，想到什麼說什麼。</p>
+  <p>跟我說你現在怎麼收報名、怎麼對帳。不用先整理，<span class="nw">想到什麼說什麼。</span></p>
   <div class="row">
     <a class="btn go" href="questionnaire/">先說說你的需求</a>
     <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE 聊聊</a>
