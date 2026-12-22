@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="../favicon.png?v=2">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://aihong-lab.github.io/click-studio/xmas/">
-<!-- 12/22 第 2 版：越拉越緊、掉出三樣小東西（紙皇冠、謎語／小任務／好運籤、捲起來的信）、再灑一次紙花（也可以搖手機）、回拉一顆、挑拉炮顏色。
+<!-- 12/22 第 2 版：越拉越緊、拉開後禮物一直掉下來，接住三個（紙皇冠、謎語／小任務／好運籤、信），信才打開、再灑一次紙花（也可以搖手機）、回拉一顆、挑拉炮顏色。
      卡片的字只放在連結 # 後面，不會送到任何地方；第 1 版做的連結照樣打得開。 -->
 <style>
 :root{color-scheme:dark;--bg:#0d2620;--deep:#081a15;--ink:#f4efe4;--soft:#c9d4cc;--gold:#f2c14e;--line:#2f5a4b;--r:12px;
@@ -68,21 +68,30 @@ p{margin:0}
 .tug b{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
 .tug b.on{background:var(--gold)}
 .pop .tug{display:none}
-/* 拉開後掉出來的三樣東西：點一下打開，也可以用手指左右拖著玩 */
-.gifts{display:none;justify-content:center;gap:12px}
-.pop .gifts{display:flex}
-.gift{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;width:96px;min-height:96px;padding:8px 4px;border:2px solid var(--line);border-radius:var(--r);background:var(--deep);font-family:inherit;color:var(--ink);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.gift svg{width:48px;height:48px;display:block}
-.gift span{font-size:16px;line-height:1.3}
-.gift:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.gift.done{border-color:var(--gold)}
-.gift.done::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.pop .gift{animation:fall .7s cubic-bezier(.3,1.4,.5,1) backwards}
-.pop .gift:nth-child(2){animation-delay:.12s}
-.pop .gift:nth-child(3){animation-delay:.24s}
-@keyframes fall{from{transform:translateY(-90px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-.gift{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.gift.lift{z-index:5;animation:none;transition:none}
+/* 拉開後：禮物一直掉下來，點到就接住，接住三個信才打開 */
+.spots{display:none;justify-content:center;gap:12px}
+.pop .spots{display:flex}
+.spot{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;width:96px;min-height:96px;padding:8px 4px;border:2px dashed var(--line);border-radius:var(--r);background:var(--deep);font-family:inherit;color:var(--soft);opacity:.5}
+.spot svg{width:48px;height:48px;display:block}
+.spot span{font-size:16px;line-height:1.3}
+.spot.done{opacity:1;border-style:solid;border-color:var(--gold);color:var(--ink);cursor:pointer;animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.spot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pwrap{display:none;position:relative}
+.pop .pwrap{display:block}
+.play{position:relative;height:clamp(260px,44svh,360px);margin:0 -20px;overflow:hidden;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.over .play,.calm .play{display:none}
+.pres{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;will-change:transform;pointer-events:none}
+.pres svg{width:100%;height:100%;display:block}
+.pres.got{transition:transform .35s ease-out,opacity .35s ease-out;opacity:0}
+.leaf{position:absolute;top:-24px;width:10px;height:14px;border-radius:2px;opacity:.75;pointer-events:none;animation:leaf linear infinite}
+@keyframes leaf{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(24px,200px) rotate(180deg)}100%{transform:translate(-12px,420px) rotate(360deg)}}
+.pbits{position:absolute;left:0;top:0;pointer-events:none}
+.cwrap{display:none;text-align:center}
+.pop .cwrap{display:block}
+.over .cwrap{display:none}
+#catchBtn:not(:focus):not(.show){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;border:0}
+.pwrap .slip{position:absolute;top:8px;left:0;right:0;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.over .slip,.calm .slip{position:static;box-shadow:none;margin-top:12px}
 .slip{display:none;width:min(100%,440px);margin:0 auto;background:var(--ink);color:#1d2b25;border-radius:var(--r);padding:20px}
 .slip.show{display:block;animation:unfold .4s ease-out}
 .slip b{display:block;color:#16382c;font-size:16px}
@@ -152,7 +161,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   .idle .crk,.s1 .crk,.s2 .crk{animation:none}
   .bits,.rain,.bang{display:none}
   .half,.pop .half{transition:none}
-  .card.show .paper,.pop .gift,.slip.show,.crowned .crown{animation:none}
+  .card.show .paper,.spot.done,.slip.show,.crowned .crown{animation:none}
+  .leaf{display:none}
 }
 </style>
 </head>
@@ -174,13 +184,17 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
         <span class="bits" id="bits" aria-hidden="true"></span>
       </button>
     </div>
-    <div class="gifts" id="gifts" role="group" aria-label="拉炮裡掉出來的東西">
-      <button class="gift" id="gCrown" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L9 14 L18 24 L24 10 L30 24 L39 14 L42 38Z" fill="#f2c14e" stroke="#c9a43c" stroke-width="2" stroke-linejoin="round"/></svg><span>紙皇冠</span></button>
-      <button class="gift" id="gFun" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#f4efe4"/><path d="M17 16h14M17 23h14M17 30h9" stroke="#1d4d3c" stroke-width="3" stroke-linecap="round"/></svg><span id="funName">猜謎語</span></button>
-      <button class="gift" id="gNote" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="10" fill="#f4efe4"/><rect x="21" y="12" width="6" height="24" fill="#c8402f"/></svg><span>給你的信</span></button>
+    <div class="spots" id="spots" role="group" aria-label="接到的禮物">
+      <button class="spot" id="sp0" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L9 14 L18 24 L24 10 L30 24 L39 14 L42 38Z" fill="#f2c14e" stroke="#c9a43c" stroke-width="2" stroke-linejoin="round"/></svg><span>紙皇冠</span></button>
+      <button class="spot" id="sp1" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#f4efe4"/><path d="M17 16h14M17 23h14M17 30h9" stroke="#1d4d3c" stroke-width="3" stroke-linecap="round"/></svg><span id="funName">猜謎語</span></button>
+      <button class="spot" id="sp2" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="10" fill="#f4efe4"/><rect x="21" y="12" width="6" height="24" fill="#c8402f"/></svg><span>給你的信</span></button>
     </div>
+    <div class="pwrap" id="pwrap">
+      <div class="play" id="play" aria-hidden="true"><span class="pbits" id="pbits"></span></div>
+      <div class="slip" id="slip" aria-live="polite"><b id="slipHead"></b><p id="slipText"></p><button class="ans" id="ansBtn" type="button" hidden>看答案</button></div>
+    </div>
+    <p class="cwrap"><button class="btn s" id="catchBtn" type="button">打開一個禮物</button></p>
     <p class="skip"><button id="skip" type="button" hidden>直接看祝福</button></p>
-    <div class="slip" id="slip" aria-live="polite"><b id="slipHead"></b><p id="slipText"></p><button class="ans" id="ansBtn" type="button" hidden>看答案</button></div>
   </div>
   <div>
     <p class="hint" id="hint">按住拉炮，往兩邊拉</p>
@@ -228,7 +242,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
         </div>
       </fieldset>
       <fieldset>
-        <legend>第三樣藏什麼？</legend>
+        <legend>接到的第二個禮物，裝什麼？</legend>
         <div class="picks">
           <label><input type="radio" name="fun" value="q" checked><span>猜謎語</span></label>
           <label><input type="radio" name="fun" value="t"><span>小任務</span></label>
@@ -331,7 +345,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };   // 有支援的手機才會震
 
-  let hintT = 0, data = DEF, mine = false, taps = 0, popped = false, sx = 0, dx = 0, down = false, moved = false, stage = 0, opened = {};
+  let hintT = 0, data = DEF, mine = false, taps = 0, popped = false, sx = 0, dx = 0, down = false, moved = false, stage = 0;
 
   // 聲音：預設關，按「開聲音」才有。聲音是程式當場做的，不另外載檔案。
   let soundOn = false, ac = null;
@@ -387,14 +401,15 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
 
   const render = () => {
-    const got = read();
-    data = got || DEF; mine = !!got;
+    const r = read();
+    data = r || DEF; mine = !!r;
     hero.className = "hero idle" + (COLORS[data.color] ? " " + COLORS[data.color] : "");
     card.classList.remove("show");
-    taps = 0; popped = false; stage = 0; opened = {}; dots();
+    taps = 0; popped = false; stage = 0; dots();
+    stopGame(false); got = [false, false, false]; $("catchBtn").classList.remove("show");
+    [0, 1, 2].forEach(i => { const sp = $("sp" + i); sp.disabled = true; sp.classList.remove("done"); sp.removeAttribute("aria-label"); });
     pull(0);
     $("bits").textContent = "";
-    ["gCrown", "gFun", "gNote"].forEach(id => { $(id).classList.remove("done"); $(id).style.transform = ""; });
     $("slip").classList.remove("show"); $("skip").hidden = true;
     $("funName").textContent = FUN[data.fun].name;
     say("按住拉炮，往兩邊拉");
@@ -416,10 +431,10 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
     pull(0);
     hero.classList.add("pop");
     spray(44, 160); buzz([30, 40, 60]); tone("pop");
-    $("sub").textContent = "點一點這三樣東西，信在最右邊";
-    say("");
-    setTimeout(() => { if (popped && !opened.gNote) $("skip").hidden = false; }, 4000);
-    setTimeout(() => $("gifts").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "center"}), still() ? 0 : 700);
+    $("sub").textContent = "";
+    startGame();
+    setTimeout(() => { if (popped && !got[2]) $("skip").hidden = false; }, 8000);
+    setTimeout(() => $("spots").scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"}), still() ? 0 : 700);
   };
 
   // 連點三下：一下比一下緊
@@ -456,55 +471,132 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   };
   crk.addEventListener("pointerup", end);
   crk.addEventListener("pointercancel", () => { down = false; hero.classList.remove("drag"); if (!popped) { pull(taps * 6); setStage(taps); } });
-  crk.addEventListener("click", e => { if (e.detail === 0) pop(); });   // 鍵盤 Enter／空白鍵：直接拉開
+  crk.addEventListener("click", e => { if (e.detail === 0 && !popped) { pop(); $("catchBtn").classList.add("show"); setTimeout(() => $("catchBtn").focus(), 50); } });   // 鍵盤 Enter／空白鍵、報讀軟體：直接拉開，接著用按鈕打開禮物
 
-  // 掉出來的三樣東西
+  // 拉開後：禮物一直掉下來，點到附近就接住。接到第 1 個是紙皇冠，第 2 個是做卡的人挑的小遊戲，第 3 個是信。
+  // 掉得慢、點的範圍很大、禮物不會掉完、沒有輸。少動畫模式和鍵盤、報讀軟體改用一顆按鈕，按三次一樣打開。
   const showSlip = (head, text, ans) => {
     $("slipHead").textContent = head; $("slipText").textContent = text;
     $("ansBtn").hidden = !ans; $("ansBtn").dataset.a = ans || "";
     const s = $("slip"); s.classList.remove("show"); void s.offsetWidth; s.classList.add("show");
   };
   const seed = () => { let n = 0; for (const ch of data.to + data.from + data.msg) n = (n * 31 + ch.codePointAt(0)) % 9973; return n; };
-  const openGift = id => {
-    $(id).classList.add("done"); opened[id] = true; tone("ding"); buzz(15);
-    if (id === "gCrown") {
-      hero.classList.add("crowned");
-      spray(14, 60);
-      showSlip("紙皇冠", "戴上了，今天你最大。");
-    } else if (id === "gFun") {
-      const f = FUN[data.fun], it = f.items[seed() % f.items.length];
-      showSlip(f.head, it[0], it[1]);
-    } else {
-      card.classList.add("show"); $("skip").hidden = true;
-      const left = (opened.gCrown ? 0 : 1) + (opened.gFun ? 0 : 1);
-      say(left ? "還有 " + left + " 樣沒打開，點旁邊的看看" : "三樣都打開了，聖誕快樂！");
-      setTimeout(() => card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"}), 50);
-    }
-    if (id !== "gNote" && opened.gNote) { const left = (opened.gCrown ? 0 : 1) + (opened.gFun ? 0 : 1); say(left ? "還有 " + left + " 樣沒打開，點旁邊的看看" : "三樣都打開了，聖誕快樂！"); }
+  const fun = () => { const f = FUN[data.fun]; return [f.head].concat(f.items[seed() % f.items.length]); };
+  const SPOT = ["紙皇冠", "", "給你的信"];
+  const play = $("play"), pwrap = $("pwrap");
+  const BOX = ["#c8402f", "#2a6550", "#f2c14e", "#f4efe4"], RIB = ["#f2c14e", "#f2c14e", "#c8402f", "#c8402f"];
+  const giftSvg = k => '<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="34" rx="4" fill="' + BOX[k] + '"/><rect x="4" y="16" width="56" height="12" rx="3" fill="' + BOX[k] + '" stroke="rgba(0,0,0,.15)"/><rect x="28" y="16" width="8" height="42" fill="' + RIB[k] + '"/><path d="M32 16 C22 4 12 10 20 16Z M32 16 C42 4 52 10 44 16Z" fill="' + RIB[k] + '"/></svg>';
+  let items = [], raf = 0, lastT = 0, nextSpawn = 0, gameOn = false, got = [false, false, false], kind = 0, lastX = 0.5;
+
+  const left = () => got.filter(x => !x).length;
+  const btnLabel = () => { $("catchBtn").textContent = "打開一個禮物（還有 " + left() + " 個）"; };
+  const fill = () => {
+    const i = got.indexOf(false);
+    if (i < 0) return;
+    got[i] = true;
+    const sp = $("sp" + i); sp.disabled = false; sp.classList.add("done");
+    sp.setAttribute("aria-label", (i === 1 ? FUN[data.fun].name : SPOT[i]) + "，點一下再看一次");
+    tone("ding"); buzz([20, 30, 20]);
+    if (i === 0) { hero.classList.add("crowned"); showSlip("紙皇冠", "戴上了，今天你最大。"); say(still() ? "再打開兩個" : "再接兩個"); }
+    else if (i === 1) { const f = fun(); showSlip(f[0], f[1], f[2]); say(still() ? "再打開一個，信就出來了" : "再接一個，信就打開了"); }
+    else openLetter();
+    btnLabel();
+    if (!left()) stopGame(true);
   };
-  $("skip").addEventListener("click", () => openGift("gNote"));
+  const openLetter = () => {
+    card.classList.add("show"); $("skip").hidden = true;
+    say("三樣都打開了，聖誕快樂！");
+    setTimeout(() => card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"}), still() ? 0 : 900);
+  };
+  const burst = (x, y) => { const b = $("pbits"); b.style.left = x + "px"; b.style.top = y + "px"; spray(18, 70, b); };
+  const grab = it => {
+    if (it) {
+      items = items.filter(o => o !== it);
+      it.el.classList.add("got");
+      it.el.style.transform = "translate(" + it.px + "px," + it.y + "px) scale(1.6)";
+      burst(it.px, it.y);
+      setTimeout(() => it.el.remove(), 400);
+    }
+    tone("pop"); fill();
+  };
+  const spawn = () => {
+    if (items.length >= 4) return;
+    let x; do { x = 0.12 + Math.random() * 0.76; } while (Math.abs(x - lastX) < 0.22);
+    lastX = x;
+    const el = document.createElement("span");
+    el.className = "pres"; el.innerHTML = giftSvg(kind++ % 4);
+    play.appendChild(el);
+    items.push({el, x, px: 0, y: -40, spin: Math.random() * 30 - 15, t: Math.random() * 6});
+  };
+  const frame = t => {
+    if (!gameOn) return;
+    const dt = Math.min(0.05, ((t - lastT) || 16) / 1000); lastT = t;
+    const W = play.clientWidth, H = play.clientHeight, v = (H + 100) / 4.6;   // 大約 4.6 秒從上掉到下
+    nextSpawn -= dt;
+    if (nextSpawn <= 0) { spawn(); nextSpawn = 0.9; }
+    if (!items.length) spawn();
+    items = items.filter(it => {
+      it.y += v * dt; it.t += dt;
+      it.px = it.x * W + Math.sin(it.t * 1.6) * 14;
+      if (it.y > H + 50) { it.el.remove(); return false; }
+      it.el.style.transform = "translate(" + it.px + "px," + it.y + "px) rotate(" + (it.spin + Math.sin(it.t * 2) * 8) + "deg)";
+      return true;
+    });
+    raf = requestAnimationFrame(frame);
+  };
+  const leaves = () => {
+    const c = ["#f4efe4", "#e8d9b0", "#f2c14e"];
+    for (let i = 0; i < 7; i++) {
+      const l = document.createElement("i");
+      l.className = "leaf";
+      l.style.left = Math.round(5 + Math.random() * 90) + "%";
+      l.style.background = c[i % 3];
+      l.style.animationDuration = (5 + Math.random() * 4).toFixed(1) + "s";
+      l.style.animationDelay = (-Math.random() * 6).toFixed(1) + "s";
+      play.appendChild(l);
+    }
+  };
+  const startGame = () => {
+    btnLabel();
+    if (still()) { hero.classList.add("calm"); $("catchBtn").classList.add("show"); say("按下面的按鈕，打開三個禮物"); return; }
+    gameOn = true; leaves(); spawn(); nextSpawn = 0.45; lastT = 0;
+    say("點掉下來的禮物，接住三個");
+    raf = requestAnimationFrame(frame);
+  };
+  const stopGame = done => {
+    gameOn = false; cancelAnimationFrame(raf);
+    items = []; play.querySelectorAll(".pres,.leaf").forEach(e => e.remove());
+    if (done) hero.classList.add("over");
+  };
+  play.addEventListener("pointerdown", e => {
+    if (!gameOn) return;
+    const r = play.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 100;   // 點到禮物 100px 以內都算接住
+    for (const it of items) { const d = Math.hypot(it.px - x, it.y - y); if (d < bd) { bd = d; best = it; } }
+    if (best) grab(best);
+  });
+  const catchOne = () => {   // 按鈕、鍵盤、搖手機：接住最低的那個，畫面上沒有也算
+    let low = null;
+    for (const it of items) if (it.y > 0 && (!low || it.y > low.y)) low = it;
+    grab(low);
+  };
+  $("catchBtn").addEventListener("click", catchOne);
+  [0, 1, 2].forEach(i => $("sp" + i).addEventListener("click", () => {
+    if (!got[i]) return;
+    if (i === 0) showSlip("紙皇冠", "戴上了，今天你最大。");
+    else if (i === 1) { const f = fun(); showSlip(f[0], f[1], f[2]); }
+    else card.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"});
+  }));
+  // 不想玩：8 秒後出現「直接看祝福」，三樣一次打開
+  $("skip").addEventListener("click", () => {
+    stopGame(true);
+    while (left() > 1) fill();
+    fill();
+    $("skip").hidden = true;
+  });
   $("ansBtn").addEventListener("click", () => {
     $("slipText").textContent = "答案：" + $("ansBtn").dataset.a;
     $("ansBtn").hidden = true; tone("ding"); spray(10, 50);
-  });
-
-  ["gCrown", "gFun", "gNote"].forEach(id => {
-    const el = $(id);
-    let gx = 0, ox = 0, gdown = false, gmoved = false;
-    el.addEventListener("pointerdown", e => {
-      gdown = true; gmoved = false; gx = e.clientX;
-      const m = /translateX\((-?[\d.]+)px\)/.exec(el.style.transform || "");
-      ox = m ? +m[1] : 0;
-    });
-    el.addEventListener("pointermove", e => {
-      if (!gdown) return;
-      const mx = e.clientX - gx;
-      if (!gmoved && Math.abs(mx) > 10) { gmoved = true; el.classList.add("lift"); try { el.setPointerCapture(e.pointerId); } catch (err) {} }
-      if (gmoved) el.style.transform = "translateX(" + Math.max(-100, Math.min(100, ox + mx)) + "px) rotate(" + Math.max(-12, Math.min(12, (ox + mx) / 8)) + "deg)";
-    });
-    el.addEventListener("pointerup", () => { if (gdown && !gmoved) openGift(id); gdown = false; el.classList.remove("lift"); el.style.transform = ""; });   // 放手就回原位，不會跑掉
-    el.addEventListener("pointercancel", () => { gdown = false; el.classList.remove("lift"); el.style.transform = ""; });
-    el.addEventListener("click", e => { if (e.detail === 0) openGift(id); });   // 鍵盤和報讀軟體
   });
 
   // 看完信：再灑一次紙花。手機搖一搖也行；iPhone 要先問，只在按這顆按鈕時問。
@@ -516,11 +608,12 @@ footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--gold
   let lastShake = 0, listening = false, sawMotion = false;
   const onMotion = e => {
     const a = e.accelerationIncludingGravity;
-    if (!a || a.x == null || !card.classList.contains("show")) return;
+    if (!a || a.x == null) return;
+    if (!gameOn && !card.classList.contains("show")) return;
     if (!sawMotion) { sawMotion = true; if (!$("shakeTip").textContent) $("shakeTip").textContent = "搖搖手機也會灑紙花。"; }
     const f = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
     const now = Date.now();
-    if (f > 38 && now - lastShake > 1200) { lastShake = now; rain(); }
+    if (f > 38 && now - lastShake > 1200) { lastShake = now; if (gameOn) catchOne(); else rain(); }
   };
   const listen = () => { if (!listening) { listening = true; addEventListener("devicemotion", onMotion); } };
   const needAsk = () => window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function";
