@@ -76,17 +76,17 @@ def home_graph(html):
 
 def services_graph(html):
     graph = []
-    # 三項服務：每張服務卡上「做好以後」「誰最需要」兩格
+    # 三項服務：每張服務卡上「做完長這樣」「適合誰」兩格
     for anchor, name in (("dashboard", "收款對帳表"), ("website", "網站"), ("line", "LINE 報名入口")):
         m = re.search(r'<article[^>]*id="%s".*?</article>' % anchor, html, re.S)
         if not m:
             raise SystemExit(f"服務頁找不到 id=\"{anchor}\" 這張卡，結構化資料沒寫")
         cells = {text(k): text(v) for k, v in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(0), re.S)}
         svc = {"@type": "Service", "name": name, "serviceType": name,
-               "description": cells.get("做好以後", ""), "url": f"{SITE}services/#{anchor}",
+               "description": cells.get("做完長這樣", ""), "url": f"{SITE}services/#{anchor}",
                "provider": org_ref(), "areaServed": AREA}
-        if cells.get("誰最需要"):
-            svc["audience"] = {"@type": "Audience", "audienceType": cells["誰最需要"]}
+        if cells.get("適合誰"):
+            svc["audience"] = {"@type": "Audience", "audienceType": cells["適合誰"]}
         graph.append(svc)
     # 常見問題：直接讀網頁上的 <details>
     faq = re.search(r'id="faq".*?</section>', html, re.S)
