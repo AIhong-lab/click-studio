@@ -31,8 +31,7 @@
 .hero .who{margin-top:var(--s1);color:var(--sub);line-height:1.7}
 .hero .pair{margin-top:var(--s2)}
 @media(min-width:1024px){.hero .pair{margin-top:var(--s4)}}
-.fill,.self{margin-top:var(--s1);color:var(--sub);font-size:var(--t-s);line-height:24px}
-.fill .textlink,.self .textlink{margin-left:4px}
+.fill{margin-top:var(--s1);color:var(--sub);font-size:var(--t-s);line-height:24px}
 .scene{position:relative}
 .scene .pic{aspect-ratio:3/2;object-position:right center}
 /* 第一屏的早報：疊在照片左邊的空牆上 */
@@ -59,11 +58,9 @@
 .lb li{display:flex;justify-content:space-between;gap:var(--s2);padding:4px 0;border-bottom:1px solid var(--line)}
 .lb .note{margin-top:12px;padding-top:var(--s1);border-top:1px solid var(--line2);color:var(--sub)}
 .lb.mask i{display:block;height:16px;margin-top:12px;border-radius:8px;background:var(--line2)}
-.links{margin-top:var(--s2)}
 .end .in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
 .end .in>img{border-radius:50%;flex:none}
 .end .in>div{flex:1 1 280px}
-.end .self{margin-top:var(--s2)}
 @media(max-width:767px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <!-- site:ld -->
@@ -189,18 +186,18 @@
   <div>
     <h1><span>今晚，</span><span>早點收工。</span></h1>
     <p class="sub"><span class="nw">早上打開 LINE，</span><span class="nw">就知道昨天收了多少、</span><span class="nw">誰還沒繳。</span></p>
-    <p class="who"><span class="nw">板橋、樹林、新莊、土城的教室和小店，</span><span class="nw">這份「老闆早報」我幫你做好。</span></p>
+    <p class="who"><span class="nw">板橋、樹林、新莊、土城的教室和小店，</span><span class="nw">這份早報我幫你做好。</span></p>
     <div class="pair">
       <a class="btn go" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE，看早報範例</a>
     </div>
-    <p class="fill"><span class="nw">已經想好要做什麼？</span><a class="textlink" href="questionnaire/">先說說你的需求</a></p>
+    <p class="fill"><span class="nw">點選單就看得到，</span><span class="nw">看完再決定要不要聊。</span></p>
   </div>
   <div class="scene">
     <img class="pic" src="assets/home/evening.jpg?v=1" alt="傍晚的小教室，桌椅都收好了，老師揹著包包正在關燈" width="1200" height="787" fetchpriority="high">
-    <div class="mini" role="img" aria-label="示意：老闆早報，昨天收到 4,800 元，還沒繳 2 位，還沒收 2,800 元">
+    <div class="mini" role="img" aria-label="示意：老闆早報，昨天收到 4,800 元，到期沒繳 2 位，還沒收 2,800 元">
       <b>老闆早報<i>示意</i></b>
       <div><span>昨天收到</span><span>4,800</span></div>
-      <div><span>還沒繳</span><span>2 位</span></div>
+      <div><span>到期沒繳</span><span>2 位</span></div>
       <p>還沒收 2,800</p>
     </div>
   </div>
@@ -210,28 +207,28 @@
   <img class="pic" src="assets/home/night.jpg?v=1" alt="深夜的餐桌，檯燈下有計算機、筆記本、手機和孩子的蠟筆" width="1200" height="787" loading="lazy">
   <div>
     <h2><span class="nw">23:07，孩子睡了。</span><br><span class="nw">你還在對帳。</span></h2>
-    <p class="lead">網銀、LINE、筆記本，<span class="nw">還在一個一個翻。</span></p>
+    <p class="lead">家長傳來：<span class="nw">「我匯款了，有收到嗎？」</span><br>你又打開網銀，<span class="nw">一筆一筆找。</span></p>
   </div>
 </div></section>
 
 <section class="band" id="report"><div class="in">
   <div class="head">
-    <h2><span class="nw">明天早上，</span><span class="nw">它先幫你翻好</span></h2>
-    <p class="lead">收了多少、誰還沒繳，<span class="nw">一則 LINE 看完。</span></p>
+    <h2><span class="nw">明早醒來，</span><span class="nw">昨天的收款已經整理好</span></h2>
+    <p class="lead">收了多少、誰到期沒繳、<span class="nw">誰說匯了你還沒確認，</span><span class="nw">一則 LINE 看完。</span></p>
   </div>
   <div class="two">
     <figure>
-      <div class="lchat" role="img" aria-label="示意：小畫桌美術教室的老闆早報。12 月 23 日，昨天收到 3 筆共 4,800 元；還沒繳 2 位，林同學兒童畫 1,600 元、王同學水彩 1,200 元；有 1 筆匯款回報還沒勾">
+      <div class="lchat" role="img" aria-label="示意：小畫桌美術教室 12 月 24 日的老闆早報。昨天收到 3 筆共 4,800 元；到期還沒繳 2 位共 2,800 元，林同學兒童畫 1,600 元、王同學水彩 1,200 元；林同學說已經匯了，老闆還沒確認">
         <div class="lt">小畫桌美術教室</div>
         <div class="lb">
-          <b>老闆早報｜12/23（二）</b>
-          <p>昨天收到 3 筆，<span class="nw">共 4,800</span></p>
-          <p class="red">還沒繳 2 位</p>
+          <b>老闆早報｜12/24（四）</b>
+          <p>昨天（12/23）收到 3 筆，<span class="nw">共 4,800</span></p>
+          <p class="red">到期還沒繳 2 位，<span class="nw">共 2,800</span></p>
           <ul><li><span>林同學・兒童畫</span><span>1,600</span></li><li><span>王同學・水彩</span><span>1,200</span></li></ul>
-          <p class="note">有 1 筆匯款回報，你還沒勾</p>
+          <p class="note">林同學說已經匯了 1,600，<span class="nw">你還沒確認，先別催。</span></p>
         </div>
       </div>
-      <figcaption>情境示意。<span class="nw">店名和數字都是編的。</span></figcaption>
+      <figcaption>情境示意，<span class="nw">店名和數字都是虛構的。</span></figcaption>
     </figure>
     <figure>
       <div class="lchat" role="img" aria-label="Rick 自己每天早上收到的早報，內容遮住">
@@ -241,7 +238,7 @@
           <i style="width:86%"></i><i style="width:64%"></i><i style="width:78%"></i><i style="width:52%"></i><i style="width:70%"></i>
         </div>
       </div>
-      <figcaption>我自己每天早上也收一份。<span class="nw">內容是我的工作，先遮住。</span></figcaption>
+      <figcaption>我自己每天早上也收一份，<span class="nw">工作內容先遮住。</span></figcaption>
     </figure>
   </div>
 </div></section>
@@ -257,13 +254,12 @@
     </div>
   </div>
   <div>
-    <h2><span class="nw">你每天，</span><span class="nw">只做一件事</span></h2>
-    <p class="lead">收到錢，在表上勾一格。<span class="nw">早報照這張表算。</span></p>
+    <h2><span class="nw">有人繳費，</span><span class="nw">你勾一格</span></h2>
+    <p class="lead">家長說匯了，<span class="nw">你看過帳戶再勾。</span><span class="nw">早報照你勾的算。</span></p>
     <ul class="yes">
-      <li>報名、收款、對帳，<span class="nw">接成一張你看得懂的表。</span></li>
-      <li>表放在你的 Google 帳號。</li>
+      <li>報名名單、繳費狀態、到期沒繳，<span class="nw">都在同一張表。</span></li>
+      <li>表留在你自己的 Google 帳號。<span class="nw">交件時一起確認誰看得到。</span></li>
     </ul>
-    <div class="links"><a class="textlink" href="services/">看這張表怎麼做</a></div>
   </div>
 </div></section>
 
@@ -272,20 +268,20 @@
     <h2><span class="nw">四步，</span><span class="nw">拿到你自己的早報</span></h2>
   </div>
   <ol class="steps">
-    <li><b>打兩個字</b><p>在 LINE 打「早報」，<span class="nw">先看範例。</span></p></li>
-    <li><b>回三題</b><p><span class="nw">教什麼、怎麼收錢、</span><span class="nw">最常漏哪件。</span></p></li>
-    <li><b>我來做</b><p><span class="nw">範圍說好，</span>才開工。</p></li>
-    <li><b>你按一遍</b><p><span class="nw">你自己按過一遍，</span><span class="nw">才算交件。</span></p></li>
+    <li><b>看範例</b><p>加 LINE，<span class="nw">點選單或打「早報」。</span></p></li>
+    <li><b>回三題</b><p><span class="nw">教什麼、怎麼收錢、</span><span class="nw">最常漏哪筆。</span></p></li>
+    <li><b>我來做</b><p><span class="nw">做哪些、多少錢，</span><span class="nw">講好才開工。</span></p></li>
+    <li><b>你勾一筆</b><p><span class="nw">你親手勾一筆、收到早報，</span><span class="nw">才算交件。</span></p></li>
   </ol>
 </div></section>
 
 <section class="band alt faq" id="ask-first"><div class="in">
   <div class="head"><h2>先問清楚，再開始</h2></div>
   <div class="qa">
-    <details><summary>費用怎麼算？</summary><p>先看你要做什麼，再報價給你。</p></details>
-    <details><summary>要付月費嗎？</summary><p>我不收月費。有用到 AI 軟體、加買 Google 空間，才另外付給他們。</p></details>
-    <details><summary>早報會不會不準？</summary><p>早報照表上記的算。哪些自己進來、哪些要你補，交件前先講清楚。客人回報了、你還沒勾的，早報最後一行提醒你。</p></details>
-    <details><summary>交件以後壞了怎麼辦？</summary><p>交件後 1 個月內，壞了我來修，不另外收錢。過了 1 個月，要修要改，一次一次報價。</p></details>
+    <details><summary>費用怎麼算？</summary><p>先聽你怎麼收錢，再把總額說清楚。你點頭，才開工。</p></details>
+    <details><summary>要付月費嗎？</summary><p>我不收月費。LINE、AI、Google 要是有使用費，你直接付給他們。</p></details>
+    <details><summary>早報會不會不準？</summary><p>早報照你勾的算，你哪天勾，就算哪天收到。家長說匯了、你還沒確認的，另外列出來，不算進已收。哪些自己進表、哪些要你勾，開工前先講清楚。</p></details>
+    <details><summary>交件以後壞了怎麼辦？</summary><p>交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。</p></details>
   </div>
   <p class="costnote">建置費用不含 <span class="nw">AI 軟體訂閱、</span><span class="nw">Google 雲端空間等使用費。</span></p>
 </div></section>
@@ -293,12 +289,11 @@
 <section class="band end"><div class="in">
   <img src="logo.png" alt="" width="128" height="128" loading="lazy">
   <div>
-    <h2>今晚，先打兩個字：早報。</h2>
-    <p>加 LINE，打「早報」，<span class="nw">先看範例再說。</span></p>
+    <h2>今晚，先看看明天早上的樣子。</h2>
+    <p>加 LINE，點選單「看老闆早報」。<span class="nw">看完再決定要不要聊。</span></p>
     <div class="pair">
       <a class="btn go" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加 LINE，看早報範例</a>
     </div>
-    <p class="self">想自己學著做？<a class="textlink" href="books/">先看書</a></p>
   </div>
 </div></section>
 </main>
