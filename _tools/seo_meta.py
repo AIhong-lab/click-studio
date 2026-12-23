@@ -76,8 +76,8 @@ def home_graph(html):
 
 def services_graph(html):
     graph = []
-    # 三項服務：每張服務卡上「做完長這樣」「適合誰」兩格
-    for anchor, name in (("dashboard", "收款對帳表"), ("website", "網站"), ("line", "LINE 報名入口")):
+    # 服務卡上「做完長這樣」「適合誰」兩格。12/24 網站製作收成服務頁一行（id="website" 還在，但不是服務卡），這裡不再列
+    for anchor, name in (("dashboard", "收款對帳表"), ("line", "LINE 報名入口")):
         m = re.search(r'<article[^>]*id="%s".*?</article>' % anchor, html, re.S)
         if not m:
             raise SystemExit(f"服務頁找不到 id=\"{anchor}\" 這張卡，結構化資料沒寫")

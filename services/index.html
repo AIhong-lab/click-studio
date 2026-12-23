@@ -21,6 +21,9 @@
 <link rel="stylesheet" href="../assets/site.css?v=5">
 <link rel="stylesheet" href="../assets/page.css?v=5">
 <style>
+/* 12/24 網站製作收成一行 */
+.oneline{margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line2);color:var(--sub);font-size:var(--t-m);line-height:1.7}
+.oneline .textlink{margin-left:8px}
 /* 服務頁：三樣服務各一段，圖和字左右排 */
 .top{padding-bottom:var(--s6)}
 .svc h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:var(--s2)}
@@ -86,54 +89,6 @@
       "audience": {
         "@type": "Audience",
         "audienceType": "收現金和轉帳，每個月要對帳的老師和小店老闆。"
-      }
-    },
-    {
-      "@type": "Service",
-      "name": "網站",
-      "serviceType": "網站",
-      "description": "客人打開就知道你是誰、怎麼報名。網站和網址都在你名下。用自己買的網址，每年要續費。",
-      "url": "https://aihong-lab.github.io/click-studio/services/#website",
-      "provider": {
-        "@id": "https://aihong-lab.github.io/click-studio/#org"
-      },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "板橋區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "樹林區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "新莊區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "土城區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        }
-      ],
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "課表和消息都埋在貼文裡，客人老是找不到。"
       }
     },
     {
@@ -280,7 +235,7 @@
           "name": "做完以後有問題怎麼辦？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "交件時給操作說明，也教你看收款對帳表。之後需要維護，可以另外找我。"
+            "text": "交件時給操作說明，也教你看收款對帳表。交件後 1 個月內，壞了我來修，不另外收錢。過了 1 個月，要修要改，一次一次報價。"
           }
         },
         {
@@ -362,7 +317,7 @@
 <main>
 <section class="band top"><div class="in">
   <h1><span class="nw">報名自己進來，</span><span class="nw">誰還沒付，一眼看到。</span></h1>
-  <p class="lead">三樣，挑一樣開始。<span class="nw">新北板橋、樹林、新莊、土城。</span></p>
+  <p class="lead">兩樣，挑一樣開始。<span class="nw">新北板橋、樹林、新莊、土城。</span></p>
   <div class="pair">
       <a class="btn go" href="../questionnaire/">先說說你的需求</a>
       <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
@@ -390,18 +345,6 @@
       <div class="links"><a class="textlink" href="../demo/art-class/app/">看一間教室的收款名單</a></div>
     </div>
   </article>
-  <article class="svc duo flip" id="website">
-    <div class="frame"><img src="../assets/home/site-music.jpg?v=1" alt="示範站：音樂教室的網站首頁" width="1000" height="487" loading="lazy"></div>
-    <div>
-      <h2>網站</h2>
-      <dl class="facts">
-        <div><dt>做完長這樣</dt><dd>客人打開就知道你是誰、怎麼報名。網站和網址都在你名下。<span class="nw">用自己買的網址，每年要續費。</span></dd></div>
-        <div><dt>適合誰</dt><dd>課表和消息都埋在貼文裡，客人老是找不到。</dd></div>
-        <div><dt>可以選</dt><dd>一頁式、加表單、品牌形象官網。</dd></div>
-      </dl>
-      <div class="links"><a class="textlink" href="../demo/">看 13 個示範站</a></div>
-    </div>
-  </article>
   <article class="svc duo" id="line">
     <div class="chat" role="img" aria-label="示意：LINE 聊天室下面多一排按鈕，有報名、回報匯款、上課時間">
         <div class="msg you">我要報名</div>
@@ -417,6 +360,7 @@
       <div class="links"><a class="textlink" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加好友，點點看我的</a></div>
     </div>
   </article>
+  <p class="oneline" id="website">網站也可以做，<span class="nw">另外報價。</span><a class="textlink" href="../demo/">看示範站</a></p>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -455,7 +399,7 @@
     <details><summary>LINE 官方帳號可以收報名嗎？</summary><p>可以。聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。</p></details>
     <details><summary>怎麼開始？</summary><p>先填需求問卷：寫一句你在做什麼、在流程上勾想交給我的事，再留 3 個資料。我看過再跟你聊。範圍和費用寫在同意書上，兩邊都說好，才開工。</p></details>
     <details><summary>之後想加功能，怎麼算？</summary><p>新增功能另外報價。跟我說想加什麼就好。</p></details>
-    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看收款對帳表。之後需要維護，可以另外找我。</p></details>
+    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看收款對帳表。交件後 1 個月內，壞了我來修，不另外收錢。過了 1 個月，要修要改，一次一次報價。</p></details>
     <details><summary>文字能自己改嗎？</summary><p>可以。表單題目、確認信和試算表裡的文字，打字就能改。版面和功能要另外談。</p></details>
     <details><summary>可以做點名嗎？</summary><p>可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。</p></details>
     <details><summary>好幾家店一起用，也能做嗎？</summary><p>可以聊。範圍比較大，我先看過，再說接不接。</p></details>
