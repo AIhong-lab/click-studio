@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>收款對帳表、網站、LINE 報名入口｜按一下工作室</title>
-<meta name="description" content="新北板橋、樹林、新莊、土城的才藝教室和小店：收款對帳表、網站、LINE 報名入口，做好以後的樣子、誰最需要和常見問題。">
+<title>老闆早報：報名、收款、對帳一包做好｜按一下工作室</title>
+<meta name="description" content="新北板橋、樹林、新莊、土城的教室和小店：報名表、收款對帳表、LINE 報名按鈕一包做好，每天早上用 LINE 傳一則老闆早報。">
 <link rel="icon" type="image/png" href="../favicon.png?v=2">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://aihong-lab.github.io/click-studio/services/">
-<meta property="og:title" content="收款對帳表、網站、LINE 報名入口｜按一下工作室">
-<meta property="og:description" content="新北板橋、樹林、新莊、土城的才藝教室和小店：收款對帳表、網站、LINE 報名入口，做好以後的樣子、誰最需要和常見問題。">
+<meta property="og:title" content="老闆早報：報名、收款、對帳一包做好｜按一下工作室">
+<meta property="og:description" content="新北板橋、樹林、新莊、土城的教室和小店：報名表、收款對帳表、LINE 報名按鈕一包做好，每天早上用 LINE 傳一則老闆早報。">
 <meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/services/">
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 .top{padding-bottom:var(--s6)}
 .svc h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:var(--s2)}
 .svc h2 .tag{align-self:center}
-.svc{scroll-margin-top:96px}
+.svc,#line{scroll-margin-top:96px}
 .svc .facts dd a{color:var(--acc);font-weight:500}
 .svc+.svc{margin-top:clamp(56px,8vw,96px)}
 .svc .links{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-top:var(--s1)}
@@ -45,9 +45,9 @@
   "@graph": [
     {
       "@type": "Service",
-      "name": "收款對帳表",
-      "serviceType": "收款對帳表",
-      "description": "報名和收款在同一張表。客人匯款後回報，誰還沒付，一頁看完。",
+      "name": "老闆早報",
+      "serviceType": "老闆早報",
+      "description": "每天早上，LINE 傳一則早報給你：昨天收了多少、誰還沒繳。想晚上收或收週報也可以。",
       "url": "https://aihong-lab.github.io/click-studio/services/#dashboard",
       "provider": {
         "@id": "https://aihong-lab.github.io/click-studio/#org"
@@ -88,55 +88,7 @@
       ],
       "audience": {
         "@type": "Audience",
-        "audienceType": "收現金和轉帳，每個月要對帳的老師和小店老闆。"
-      }
-    },
-    {
-      "@type": "Service",
-      "name": "LINE 報名入口",
-      "serviceType": "LINE 報名入口",
-      "description": "聊天室下面多一排按鈕。客人按了填表，資料進你的表。",
-      "url": "https://aihong-lab.github.io/click-studio/services/#line",
-      "provider": {
-        "@id": "https://aihong-lab.github.io/click-studio/#org"
-      },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "板橋區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "樹林區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "新莊區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        },
-        {
-          "@type": "City",
-          "name": "土城區",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "新北市"
-          }
-        }
-      ],
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "還在 LINE 一則一則收報名的教室和小店。要搭收款對帳表或網站一起做。"
+        "audienceType": "收現金和轉帳，每個月要對帳的教室和小店。"
       }
     },
     {
@@ -147,7 +99,7 @@
           "name": "費用怎麼算？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "先看你要做什麼，再報價給你。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
+            "text": "一包一個總價，先聽你怎麼收錢，再報價給你。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
           }
         },
         {
@@ -171,7 +123,7 @@
           "name": "家長匯款，怎麼對帳？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "家長匯款後回報，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。"
+            "text": "家長在 LINE 點「回報匯款」，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。"
           }
         },
         {
@@ -200,22 +152,6 @@
         },
         {
           "@type": "Question",
-          "name": "Google 表單報名，可以自動算錢嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。家長填完報名表，資料直接進試算表，應收多少自己算好。誰還沒付，一頁看完。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "LINE 官方帳號可以收報名嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。"
-          }
-        },
-        {
-          "@type": "Question",
           "name": "怎麼開始？",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -224,18 +160,10 @@
         },
         {
           "@type": "Question",
-          "name": "之後想加功能，怎麼算？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "新增功能另外報價。跟我說想加什麼就好。"
-          }
-        },
-        {
-          "@type": "Question",
           "name": "做完以後有問題怎麼辦？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "交件時給操作說明，也教你看收款對帳表。交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。"
+            "text": "交件時給操作說明，也教你看表和早報。交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。"
           }
         },
         {
@@ -317,7 +245,7 @@
 <main>
 <section class="band top"><div class="in">
   <h1><span class="nw">報名自己進來，</span><span class="nw">誰還沒付，一眼看到。</span></h1>
-  <p class="lead">兩樣，挑一樣開始。<span class="nw">新北板橋、樹林、新莊、土城。</span></p>
+  <p class="lead">一包做好，<span class="nw">每天早上收到老闆早報。</span><span class="nw">新北板橋、樹林、新莊、土城。</span></p>
   <div class="pair">
       <a class="btn go" href="../questionnaire/">先說說你的需求</a>
       <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
@@ -337,27 +265,13 @@
         <div class="tot"><div class="g"><small>已收</small><b>2,000</b></div><div class="r"><small>未收</small><b>800</b></div></div>
       </div>
     <div>
-      <h2>收款對帳表</h2>
+      <h2>老闆早報</h2>
       <dl class="facts">
-        <div><dt>做完長這樣</dt><dd>報名和收款在同一張表。客人匯款後回報，<span class="nw">誰還沒付，一頁看完。</span></dd></div>
-        <div><dt>適合誰</dt><dd>收現金和轉帳，每個月要對帳的老師和小店老闆。</dd></div>
+        <div><dt>做完長這樣</dt><dd>每天早上，LINE 傳一則早報給你：<span class="nw">昨天收了多少、誰還沒繳。</span><span class="nw">想晚上收或收週報也可以。</span></dd></div>
+        <div id="line"><dt>一包做好</dt><dd>報名表、收款對帳表、<span class="nw">LINE 上的報名和回報匯款按鈕，</span><span class="nw">接成每天這份早報。</span></dd></div>
+        <div><dt>適合誰</dt><dd>收現金和轉帳，<span class="nw">每個月要對帳的教室和小店。</span></dd></div>
       </dl>
-      <div class="links"><a class="textlink" href="../demo/art-class/app/">看一間教室的收款名單</a></div>
-    </div>
-  </article>
-  <article class="svc duo" id="line">
-    <div class="chat" role="img" aria-label="示意：LINE 聊天室下面多一排按鈕，有報名、回報匯款、上課時間">
-        <div class="msg you">我要報名</div>
-        <div class="msg">按下面的「報名」就可以囉。</div>
-        <div class="keys"><span>報名</span><span>回報匯款</span><span>上課時間</span></div>
-      </div>
-    <div>
-      <h2>LINE 報名入口<span class="tag acc">加購</span></h2>
-      <dl class="facts">
-        <div><dt>做完長這樣</dt><dd>聊天室下面多一排按鈕。客人按了填表，資料進你的表。</dd></div>
-        <div><dt>適合誰</dt><dd>還在 LINE 一則一則收報名的教室和小店。要搭收款對帳表或網站一起做。</dd></div>
-      </dl>
-      <div class="links"><a class="textlink" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加好友，點點看我的</a></div>
+      <div class="links"><a class="textlink" href="../demo/art-class/app/">看一間教室的收款名單</a><a class="textlink" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">加好友，點點看我的</a></div>
     </div>
   </article>
   <p class="oneline" id="website">想做網站？<span class="nw">另外報價。</span><a class="textlink" href="../demo/">先看示範站</a></p>
@@ -368,7 +282,7 @@
     <h2><span class="nw">四步，</span><span class="nw">做到你自己會用</span></h2>
   </div>
   <ol class="steps">
-    <li><b>聊</b><p>挑最煩的那件，先做。</p></li>
+    <li><b>聊</b><p>說說你怎麼收報名、收錢。</p></li>
     <li><b>分</b><p>能自動的，我來接。<span class="nw">要你自己改的，先跟你說。</span></p></li>
     <li><b>做</b><p>範圍和費用說好，才開工。</p></li>
     <li><b>交</b><p>你自己按過一遍，才算交件。查了什麼、沒查什麼，都列給你。</p></li>
@@ -376,30 +290,19 @@
   <div class="row"><a class="textlink" href="../checklist/">看交件前我會檢查什麼</a></div>
 </div></section>
 
-<section class="band alt"><div class="in">
-  <h2>做完，就是你的工具</h2>
-  <ul class="yes">
-    <li>資料留在你的 Google 帳號，<span class="nw">驗收完我移除權限。</span></li>
-    <li>我不收月費。</li>
-  </ul>
-</div></section>
-
 <section class="band faq" id="faq"><div class="in">
   <div class="head"><h2>常見問題</h2></div>
   <div class="qa">
-    <details><summary>費用怎麼算？</summary><p>先看你要做什麼，再報價給你。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></details>
+    <details><summary>費用怎麼算？</summary><p>一包一個總價，先聽你怎麼收錢，再報價給你。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p></details>
     <details><summary>要付月費嗎？</summary><p>我不收月費。有用到 AI 軟體、加買 Google 空間，才另外付給他們。用自己買的網址，每年也要續費。</p></details>
     <details><summary>多久做好？</summary><p>每家要做的不一樣。我看過你的需求，說好範圍，再約交件日。</p></details>
-    <details><summary>家長匯款，怎麼對帳？</summary><p>家長匯款後回報，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。有裝 LINE 報名入口的話，家長在 LINE 點「回報匯款」就能回報。</p></details>
+    <details><summary>家長匯款，怎麼對帳？</summary><p>家長在 LINE 點「回報匯款」，資料進同一張表，已收和未收分開加總。這張表不會連你的網銀，收到回報，你還是要看一下帳戶。</p></details>
     <details><summary>你會看到我客人的資料嗎？</summary><p>驗收前看得到，因為我要用編輯權限修錯和教學。只為這兩件事打開，不會複製，也不會拿去用。驗收完就移除權限，或改成你同意的權限。</p></details>
-    <details class="morefaq"><summary>再看其他 10 題</summary><div class="qa">
+    <details class="morefaq"><summary>再看其他 7 題</summary><div class="qa">
     <details><summary>要給你我的 Google 密碼嗎？</summary><p>不用。你用「共用」幫我加上編輯權限就好，我不會代你登入。</p></details>
     <details><summary>需要準備什麼？</summary><p>一個 Google 帳號就可以開始。再準備表單要問哪些資料、有哪些場次或商品、各收多少。測試用去掉個資的範例資料就好。</p></details>
-    <details><summary>Google 表單報名，可以自動算錢嗎？</summary><p>可以。家長填完報名表，資料直接進試算表，應收多少自己算好。誰還沒付，一頁看完。</p></details>
-    <details><summary>LINE 官方帳號可以收報名嗎？</summary><p>可以。聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。</p></details>
     <details><summary>怎麼開始？</summary><p>先填需求問卷：寫一句你在做什麼、在流程上勾想交給我的事，再留 3 個資料。我看過再跟你聊。範圍和費用寫在同意書上，兩邊都說好，才開工。</p></details>
-    <details><summary>之後想加功能，怎麼算？</summary><p>新增功能另外報價。跟我說想加什麼就好。</p></details>
-    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看收款對帳表。交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。</p></details>
+    <details><summary>做完以後有問題怎麼辦？</summary><p>交件時給操作說明，也教你看表和早報。交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。</p></details>
     <details><summary>文字能自己改嗎？</summary><p>可以。表單題目、確認信和試算表裡的文字，打字就能改。版面和功能要另外談。</p></details>
     <details><summary>可以做點名嗎？</summary><p>可以。先聊聊你怎麼上課、怎麼點名，再一起確認範圍。</p></details>
     <details><summary>好幾家店一起用，也能做嗎？</summary><p>可以聊。範圍比較大，我先看過，再說接不接。</p></details>
@@ -408,7 +311,7 @@
 </div></section>
 
 <section class="band end"><div class="in">
-  <h2>想好先做哪一樣了嗎？</h2>
+  <h2>想好了，就跟我說說你的店</h2>
   <div class="pair">
       <a class="btn go" href="../questionnaire/">先說說你的需求</a>
       <a class="btn line" href="https://lin.ee/9hOlnh2" target="_blank" rel="noopener">還沒想好？先加 LINE</a>
