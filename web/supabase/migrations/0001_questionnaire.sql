@@ -25,3 +25,5 @@ create index if not exists questionnaire_responses_source_idx on public.question
 -- 開 RLS、不給任何政策＝公開金鑰和登入的使用者都讀不到、寫不進；只有 service_role 可以
 alter table public.questionnaire_responses enable row level security;
 revoke all on table public.questionnaire_responses from anon, authenticated;
+-- 專案建立時關掉了「新表自動開放 API」，所以伺服器用的 service_role 要明確給權限
+grant select, insert, update on table public.questionnaire_responses to service_role;
