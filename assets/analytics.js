@@ -11,12 +11,14 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, {
+  // set 先寫：之後每一筆（含自動的捲動、外連點擊）都用不帶參數的網址
+  window.gtag('set', {
     page_location: page,
     page_referrer: document.referrer ? document.referrer.split(/[?#]/)[0] : '',
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  window.gtag('config', GA_ID, { page_location: page });
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
