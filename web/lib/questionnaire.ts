@@ -73,6 +73,9 @@ export function hashSource(ip: string, salt: string): string {
 
 // ── Supabase（直接呼叫 REST，不多裝套件） ──────────────────
 type Sb = { url: string; key: string };
+// 新版 Supabase 的 secret key（sb_secret_ 開頭）只能放 apikey 標頭；舊版 service_role（JWT）兩個標頭都放
+const authHeaders = (sb: Sb): Record<string, string> =>
+  sb.key.startsWith('eyJ') ? { apikey: sb.key, Authorization: `Bearer ${sb.key}` } : { apikey: sb.key };
 export function supabaseFromEnv(): Sb | null {
   const url = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -83,7 +86,7 @@ export function supabaseFromEnv(): Sb | null {
 async function sbCount(sb: Sb, query: string): Promise<number | null> {
   const res = await fetch(`${sb.url}/rest/v1/questionnaire_responses?select=id&${query}`, {
     method: 'HEAD',
-    headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}`, Prefer: 'count=exact' },
+    headers: { ...authHeaders(sb), Prefer: 'count=exact' },
     cache: 'no-store',
     signal: AbortSignal.timeout(5000),
   });
@@ -119,7 +122,7 @@ export async function saveToSupabase(sb: Sb, d: Cleaned, reasons: string[], sour
   const res = await fetch(`${sb.url}/rest/v1/questionnaire_responses?on_conflict=client_id`, {
     method: 'POST',
     headers: {
-      apikey: sb.key, Authorization: `Bearer ${sb.key}`, 'Content-Type': 'application/json',
+      ...authHeaders(sb), 'Content-Type': 'application/json',
       Prefer: 'return=minimal,resolution=ignore-duplicates',
     },
     body: JSON.stringify(row),
