@@ -28,6 +28,7 @@ h2{font-size:24px;line-height:1.4}
 h3,.h3like{font-size:var(--t-l);line-height:1.5}
 @media(min-width:768px){h1{font-size:40px;line-height:1.3}h2{font-size:32px;line-height:1.35}h3,.h3like{font-size:22px}}
 p{margin:0;text-wrap:pretty}
+li{text-wrap:pretty}   /* 12/24 清單最後一行不留一個字 */
 .in{max-width:1200px;margin:0 auto;padding:0 max(5vw,24px)}
 /* 文章內文一行最寬 680px */
 .narrow{max-width:calc(680px + 2 * max(5vw,24px))}
