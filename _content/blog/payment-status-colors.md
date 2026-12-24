@@ -3,7 +3,7 @@ title: "月底才發現有人沒付？收款表一筆一列，狀態自己變顏
 slug: payment-status-colors
 series: kanjiuhuizuo
 order: 3
-category: 收款
+category: 照著做
 summary: "收到錢就在「收款」分頁記一列，名單會自己算出每個人該付多少、付了多少。"
 status: published
 date: 2026-12-22

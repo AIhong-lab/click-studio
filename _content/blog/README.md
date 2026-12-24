@@ -20,11 +20,11 @@ title: 才藝課報名表怎麼做？用 Google 表單一步一步建
 slug: google-form-registration   # 網址 /blog/這個名字/。網址照檔名走，上線後不改
 series: kanjiuhuizuo             # 哪本書的系列，名字在 _content/series.json
 order: 1                         # 系列裡第幾篇，沒填排最後
-category: 報名                    # 報名／收款／對帳／儀表板／網站／LINE
+category: 照著做                  # 照著做（《看就會做》）／心得／連載小說；舊的報名／收款／對帳／儀表板／網站／LINE 還能用
 summary: 列表卡和分享預覽用的一句話，60 字內
 answer: 「先說答案」那一段
 status: draft                    # writing：寫作中，不產生網頁；draft：網頁加 noindex、標草稿、不進 sitemap；published：正式上線
-date: 2026-12-18                 # 第一次上線的日期
+date: 2026-12-18                 # 第一次上線的日期；填未來的日期就是排程，到那天台北 00:05 才出現在官網（列表、文章頁、sitemap 都是）
 updated: 2026-12-18              # 最後修改的日期，沒填就用 date
 demo: demo/art-class/            # 相關示範，可以空著
 og_image:                        # 空著就用全站 og.png；要用專屬圖就寫 img/檔名.png 或 /click-studio/blog/img/檔名.png（1200×630）

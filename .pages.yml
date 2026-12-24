@@ -71,7 +71,7 @@ content:
         type: select
         required: true
         options:
-          values: [報名, 收款, 對帳, 儀表板, 網站, LINE, 連載小說]
+          values: [照著做, 心得, 連載小說, 報名, 收款, 對帳, 儀表板, 網站, LINE]
       - name: summary
         label: 一句話介紹
         description: 列表卡片和分享預覽用，60 字內。
@@ -85,6 +85,7 @@ content:
         type: text
       - name: date
         label: 第一次上線日期
+        description: 填未來的日期就是排程：到那天台北 00:05 才自動出現在官網。
         type: date
         required: true
         options:

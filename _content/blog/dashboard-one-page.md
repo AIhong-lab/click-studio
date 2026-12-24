@@ -3,7 +3,7 @@ title: "打開一頁就知道：收到多少、還差多少、該找誰"
 slug: dashboard-one-page
 series: kanjiuhuizuo
 order: 4
-category: 儀表板
+category: 照著做
 summary: "把前兩篇的名單和收款，收成一頁「儀表板」：上面八個數字，下面兩張清單。"
 status: published
 date: 2026-12-22

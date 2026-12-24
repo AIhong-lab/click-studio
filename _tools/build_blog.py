@@ -14,7 +14,8 @@
 文章格式看 _content/blog/README.md。截圖放 blog/英文短名/img/，寬高會自己讀。
 網頁後台（.pages.yml）存檔後，GitHub Actions 會自動跑這支程式；status: writing 的文章不產生網頁。
 """
-import datetime, json, math, pathlib, re, struct, sys
+import datetime
+import os, json, math, pathlib, re, struct, sys
 try:
     import yaml  # 網頁後台存檔用正規 YAML（可能加引號、長句換行），有裝就用它讀
 except ImportError:  # 本機沒裝也能跑，只認一行一個欄位的寫法
@@ -30,8 +31,9 @@ SRC = ROOT / "_content" / "blog"
 SITE = "https://aihong-lab.github.io/click-studio/"
 
 # 分類：順序就是列表頁篩選鈕的順序；key 只用在網頁裡。
-CATEGORIES = [("signup", "報名"), ("pay", "收款"), ("ledger", "對帳"),
-              ("dash", "儀表板"), ("web", "網站"), ("line", "LINE"), ("note", "心得"), ("story", "連載小說")]
+# 12/24 起官網文章分三類：照著做（《看就會做》系列）、心得、連載小說；舊的主題分類留著，沒有文章就不出現按鈕。
+CATEGORIES = [("howto", "照著做"), ("note", "心得"), ("story", "連載小說"), ("signup", "報名"), ("pay", "收款"),
+              ("ledger", "對帳"), ("dash", "儀表板"), ("web", "網站"), ("line", "LINE")]
 CAT_KEY = {label: key for key, label in CATEGORIES}
 # 每個分類在文章結尾接哪一項服務：(服務頁上的錨點, 服務名稱)
 CAT_SERVICE = {"報名": ("dashboard", "收款對帳表"), "收款": ("dashboard", "收款對帳表"),
@@ -48,6 +50,15 @@ STORY_CAT = "連載小說"
 # 文章狀態：writing＝寫作中，只存在 _content，不產生網頁、不進列表和 sitemap（網頁後台新文章的預設）；
 # draft＝上官網但標「草稿」、加 noindex、不進 sitemap；published＝正式上線。
 STATUSES = ("writing", "draft", "published")
+# 12/24 排程上線：date 比今天（台北時間）晚的文章先不產生網頁、不進列表和 sitemap，到那天才出現。
+# .github/workflows/build-blog.yml 每天台北 00:05 自動跑一次，所以不用有人去按。
+# 本機看預覽：BLOG_SHOW_SCHEDULED=1 會把排程中的文章也產生出來（只給預覽用，不要存回 main）；
+# BLOG_TODAY=2027-01-02 可以假裝今天是哪一天。
+def today_tw():
+    if os.environ.get("BLOG_TODAY"):
+        return datetime.date.fromisoformat(os.environ["BLOG_TODAY"])
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date()
+SHOW_SCHEDULED = os.environ.get("BLOG_SHOW_SCHEDULED") == "1"
 # 網頁後台（Pages CMS）上傳的圖都放這個資料夾，文章裡寫成 /click-studio/blog/img/檔名
 MEDIA_DIR = "blog/img"
 MEDIA_URL = "/click-studio/blog/img/"
@@ -582,7 +593,8 @@ def article_page(p, series, siblings, same_cat):
         # 12/22 教學文 4 篇：內文最後已經有「站內也講過」（上一篇、下一篇、示範站）和「想做完整版？」
         # （書、私訊、建置費用那句），這裡不再重複放上一篇下一篇、同分類、書卡、相關示範和「沒空自己做？」
         same_html = book_html = demo_html = cta_html = ""
-        if not essay:   # 心得系列內文沒有自己的上一篇下一篇，留著頁面的
+        # 心得系列和 12/24 起的照著做 5 以後，內文沒有自己的「站內也講過」，留著頁面的上一篇下一篇
+        if not essay and any(t == "站內也講過" for _, t in p["toc"]):
             nav_html = ""
     copy_js = ("""
 <script>
@@ -791,13 +803,16 @@ def update_home(posts):
 def main():
     series = json.loads((ROOT / "_content" / "series.json").read_text(encoding="utf-8"))
     series.pop("_說明", None)
-    posts, hidden = [], []
+    posts, hidden, scheduled = [], [], []
+    today = today_tw()
     for f in sorted(SRC.glob("*.md")):
         if f.name.startswith("_") or f.name == "README.md":
             continue
         meta, body = parse_front(f.read_text(encoding="utf-8"), f.name)
         if meta["status"] == "writing":
             hidden.append(meta["slug"]); continue
+        if datetime.date.fromisoformat(meta["date"]) > today and not SHOW_SCHEDULED:
+            scheduled.append(meta["slug"]); hidden.append(meta["slug"]); continue
         if meta["series"] not in series:
             raise BuildError(f"{f.name}：series 要是 _content/series.json 裡有的（{'、'.join(series)}）")
         story = series[meta["series"]].get("kind") == "story"
@@ -847,7 +862,7 @@ def main():
     for sl in hidden:
         f = ROOT / "blog" / sl / "index.html"
         if f.is_file() and GEN_MARK in f.read_text(encoding="utf-8"):
-            f.unlink(); print(f"寫作中，拿掉網頁：blog/{sl}/")
+            f.unlink(); print(f"{'排程中' if sl in scheduled else '寫作中'}，拿掉網頁：blog/{sl}/")
     # 改過 slug 或拿掉的文章，舊網頁還在：只提醒，不自動刪（舊網址要不要留，請 Rick 決定）
     for f in sorted((ROOT / "blog").glob("*/index.html")):
         if not f.parent.name.startswith("_") and f.parent.name not in slugs + hidden:
@@ -859,7 +874,7 @@ def main():
     seo_meta.main()   # 12/21 首頁、服務頁、書頁、文章列表的結構化資料和分享欄位
     urls = build_sitemap(posts)
     print("文章：" + "、".join(f"{p['slug']}（{'草稿' if p['status'] == 'draft' else '上線'}）" for p in posts)
-          + "".join(f"、{h}（寫作中，不上網）" for h in hidden))
+          + "".join(f"、{h}（{'排程中，到日期才上網' if h in scheduled else '寫作中，不上網'}）" for h in hidden))
     print("產生：" + "、".join(written))
     print("sitemap：" + "、".join(urls))
 

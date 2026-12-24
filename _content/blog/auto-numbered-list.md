@@ -3,7 +3,7 @@ title: "名字會重複，編號不會：Google 試算表自動編號名單"
 slug: auto-numbered-list
 series: kanjiuhuizuo
 order: 2
-category: 報名
+category: 照著做
 summary: "每多一個人報名，名單就自己多一列，每一列前面有一個編號：S001、S002。"
 status: published
 date: 2026-12-22

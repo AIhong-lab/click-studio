@@ -3,7 +3,7 @@ title: "才藝課報名表怎麼做？用 Google 表單一步一步建"
 slug: google-form-registration
 series: kanjiuhuizuo
 order: 1
-category: 報名
+category: 照著做
 summary: "半夜還在 LINE 一個一個抄報名？讓家長自己填，名單自己進表。"
 status: published
 date: 2026-12-18

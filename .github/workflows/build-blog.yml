@@ -1,4 +1,4 @@
-# 文章有新增或修改（網頁後台存檔、或直接改 _content/），就重新產生文章頁、文章列表、書頁的文章清單、首頁最新文章和 sitemap，
+# 文章有新增或修改（網頁後台存檔、或直接改 _content/），還有每天台北 00:05，就重新產生文章頁、文章列表、書頁的文章清單、首頁最新文章和 sitemap，
 # 再把產生的網頁存回 main。寫作中的文章不產生網頁。
 name: 產生文章頁
 
@@ -12,6 +12,9 @@ on:
       - "_tools/**"
       - ".github/workflows/build-blog.yml"
   workflow_dispatch:
+  # 12/24 排程上線：每天台北 00:05（UTC 16:05）跑一次，日期到了的文章自動出現
+  schedule:
+    - cron: "5 16 * * *"
 
 # 只給需要的權限：存回產生的網頁、請 GitHub Pages 重新發布
 permissions:
