@@ -247,7 +247,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
 {
   // 貼上 Apps Script「網頁應用程式」的網址（結尾是 /exec）。
   // 留空 = 預覽模式：表單照常檢查，送出後只顯示內容，不會存到任何地方。
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
+  // 12/24 Next.js 版：在 GitHub Pages（github.io）照舊直接送 Apps Script；在 Vercel 送自己網站的 /api/questionnaire，
+  // 由伺服器存進 Supabase，再轉給同一份試算表。
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbxt8IOqmOEC-D_nO00dZB9ydJd9MU-JpQYGkLpf6KKnuVSWa68OpSeLhpdqEkVFmwvGHg/exec';
+  const ENDPOINT = /\.github\.io$/.test(location.hostname) ? GAS_URL : '/api/questionnaire/';
   const DM_URL = 'https://lin.ee/9hOlnh2';
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
   //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾步（照卡片標題）（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。

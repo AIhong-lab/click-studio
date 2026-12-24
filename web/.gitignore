@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+# build 前由 scripts/sync-static.mjs 從儲存庫根目錄複製進來，不進 git
+public/
+next-env.d.ts
+*.tsbuildinfo
+# 金鑰只放 Vercel 的環境變數，本機測試用 .env.local，都不進 git
+.env
+.env.*
+!.env.example
+.vercel
+lib/generated/

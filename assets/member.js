@@ -11,7 +11,8 @@
   var RETURN_KEY = 'cm_return';
   var GOOGLE_SDK = 'https://accounts.google.com/gsi/client';
   var LIFF_SDK = 'https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js';
-  var RETURN_RE = /^\/click-studio\/[a-z0-9\-\/]*$/;   // 登入後只回到官網自己的頁面
+  // 登入後只回到官網自己的頁面（GitHub Pages 版在 /click-studio/ 底下，Vercel 版在網域根目錄）
+  var RETURN_RE = /\.github\.io$/.test(location.hostname) ? /^\/click-studio\/[a-z0-9\-\/]*$/ : /^\/(?!\/)[a-z0-9\-\/]*$/;   // 不收 // 開頭（會跳到別的網站）
 
   var MESSAGES = {
     login_required: '登入已經過期，請再登入一次。',
