@@ -19,7 +19,7 @@
 1. ★ Supabase：開專案（建議 Rick 自己的帳號、區域選 Northeast Asia (Tokyo)）。
 2. Supabase → SQL Editor：貼上 `supabase/migrations/0001_questionnaire.sql` 全文 → Run。
 3. ★ Vercel：用 GitHub 登入 → Add New Project → 選 `AIhong-lab/click-studio`。
-   - Root Directory：`web`
+   - Root Directory：`web`（匯入畫面只列 main 上的資料夾，選不到 web；專案建好後到 Settings → Build and Deployment → Root Directory 打 `web` 存檔，再 Redeploy）
    - Framework：Next.js（會自動選）
    - 「Include files outside the root directory」要開著（build 要讀根目錄的網頁）
 4. ★ Vercel → Settings → Environment Variables：照 `.env.example` 填四個值（service_role 金鑰直接從 Supabase 複製貼到 Vercel，不要貼在對話裡）。

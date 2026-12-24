@@ -2,7 +2,9 @@
 // 網址規則和現在的 GitHub Pages 一樣：每一頁結尾都有斜線（/services/），資料夾裡的 index.html 就是那一頁。
 // 不同的地方：網站放在網域根目錄，不再有 /click-studio/ 這一層；舊的 /click-studio/... 會自動轉到新網址。
 
-const isProd = process.env.VERCEL_ENV === 'production';
+// 只有正式網址切換好、Rick 說可以，才在 Vercel 設 SITE_INDEXABLE=1 讓搜尋引擎收錄。
+// 不看 VERCEL_ENV：這個 Vercel 專案的正式分支現在是預覽用的 claude/nextjs-vercel。
+const indexable = process.env.SITE_INDEXABLE === '1';
 
 /** 全站安全標頭（GitHub Pages 加不了，Vercel 可以） */
 const securityHeaders = [
@@ -50,8 +52,8 @@ const nextConfig = {
       },
       { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
     ];
-    // 預覽網址不給搜尋引擎收錄，免得跟正式網站搶排名
-    if (!isProd) list.push({ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
+    // 還沒切換前不給搜尋引擎收錄，免得跟現在的 GitHub Pages 官網搶排名
+    if (!indexable) list.push({ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
     return list;
   },
 };
