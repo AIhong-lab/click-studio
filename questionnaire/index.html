@@ -187,8 +187,8 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
       <p class="err" id="e3" hidden>請留一個聯絡方式。</p>
     </div>
     <div class="q" id="q3">
-      <label for="pain">每個月一定要做、做錯就少收錢的，是哪一件？（可以不填）</label>
-      <p class="help">我會先做這一件。例如：月底對帳，漏一筆就少收一期學費。</p>
+      <label for="pain">現在最煩的是哪一件事？（可以不填）</label>
+      <p class="help">一句話就好，例如：月底對帳要翻網銀、LINE 和筆記本。</p>
       <textarea id="pain" name="pain" maxlength="1000"></textarea>
     </div>
   </section>
@@ -252,7 +252,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);outline-offse
   // 12/21 流程圖版：後台 Code.gs 不用改。送出的欄位對應「問卷回覆」分頁原本的欄位：
   //   biz＝在做什麼（第 1 步自己寫）、want＝勾了哪幾步（照卡片標題）（沒勾寫「還不確定，想先聊聊」）、name、contact、pain。
   const TALK = '還不確定，想先聊聊';
-  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '做錯就少收錢的一件' };
+  const LABEL = { biz: '在做什麼', want: '想交給我的', name: '稱呼', contact: '聯絡方式', pain: '最煩的一件事' };
 
   const f = document.getElementById('f');
   const $ = (id) => document.getElementById(id);
