@@ -420,7 +420,8 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{prefix}assets/site.css?v=5">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
-{extra}</head>'''
+{extra}<script src="{prefix}assets/analytics.js?v=1" defer></script>
+</head>'''
 
 
 def ld_json(obj):
