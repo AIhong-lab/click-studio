@@ -691,11 +691,7 @@ def list_page(posts, series):
 {chr(10).join(sections)}
   <div class="empty" id="empty" hidden><p>這類還在寫。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
 
-  <div class="cta">
-    <h2 class="h3like">沒空自己做？</h2>
-    <p>報名、收款、對帳，我幫你做好，你打開就會用。{COST_NOTE}</p>
-    <div class="row"><a class="btn go" href="../questionnaire/">先說說你的需求</a></div>
-  </div>
+  <!-- 12/24 Rick「拿掉」：網誌列表頁不放「沒空自己做？」，網誌只給內容（頁首按鈕和頁尾 LINE 是全站共用的，留著） -->
 </div>
 </main>
 
