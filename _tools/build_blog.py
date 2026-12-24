@@ -31,7 +31,7 @@ SITE = "https://aihong-lab.github.io/click-studio/"
 
 # 分類：順序就是列表頁篩選鈕的順序；key 只用在網頁裡。
 CATEGORIES = [("signup", "報名"), ("pay", "收款"), ("ledger", "對帳"),
-              ("dash", "儀表板"), ("web", "網站"), ("line", "LINE"), ("story", "連載小說")]
+              ("dash", "儀表板"), ("web", "網站"), ("line", "LINE"), ("note", "心得"), ("story", "連載小說")]
 CAT_KEY = {label: key for key, label in CATEGORIES}
 # 每個分類在文章結尾接哪一項服務：(服務頁上的錨點, 服務名稱)
 CAT_SERVICE = {"報名": ("dashboard", "收款對帳表"), "收款": ("dashboard", "收款對帳表"),
@@ -438,6 +438,11 @@ def fmt_date(d):
     return f"{int(y)} 年 {int(m)} 月 {int(dd)} 日"
 
 
+def series_name(s):
+    """書的系列加書名號；心得系列（kind: essay）不是書，加引號。"""
+    return f"「{escape(s['title'])}」" if s.get("kind") == "essay" else f"《{escape(s['title'])}》"
+
+
 # ── 文章頁 ───────────────────────────────────────
 def article_page(p, series, siblings, same_cat):
     slug, prefix = p["slug"], "../../"
@@ -450,6 +455,7 @@ def article_page(p, series, siblings, same_cat):
               else f"{SITE}blog/{slug}/{p['og_image']}")
     s = series[p["series"]]
     story = s.get("kind") == "story"   # 12/19 連載小說：瑞爸署名、不放「先說答案」和服務的結尾
+    essay = s.get("kind") == "essay"   # 12/24 心得系列：不是一本書，系列名不加書名號，上一篇下一篇照放
     post = {
         "@type": "BlogPosting", "headline": p["title"], "description": p["summary"], "inLanguage": "zh-Hant-TW",
         "author": {"@type": "Person", "name": "瑞爸" if story else "Rick", "url": SITE},
@@ -474,7 +480,7 @@ def article_page(p, series, siblings, same_cat):
 
     def pn(q, label, cls):
         if not q:   # 第一篇沒有上一篇就不放；最後一篇的下一篇寫還在寫（連載寫下週更新）
-            return "" if cls == "prev" else f'<div class="pn {cls} none"><span>{label}</span><p>{"下週更新" if story else "還在寫"}</p></div>'
+            return "" if cls == "prev" or essay else f'<div class="pn {cls} none"><span>{label}</span><p>{"下週更新" if story else "還在寫"}</p></div>'
         return (f'<a class="pn {cls}" href="../{q["slug"]}/"><span>{label}</span>'
                 f'<p>{escape(q["title"])}{"（草稿）" if q["status"] == "draft" else ""}</p></a>')
 
@@ -575,7 +581,9 @@ def article_page(p, series, siblings, same_cat):
     if p.get("ending") == "own":
         # 12/22 教學文 4 篇：內文最後已經有「站內也講過」（上一篇、下一篇、示範站）和「想做完整版？」
         # （書、私訊、建置費用那句），這裡不再重複放上一篇下一篇、同分類、書卡、相關示範和「沒空自己做？」
-        nav_html = same_html = book_html = demo_html = cta_html = ""
+        same_html = book_html = demo_html = cta_html = ""
+        if not essay:   # 心得系列內文沒有自己的上一篇下一篇，留著頁面的
+            nav_html = ""
     copy_js = ("""
 <script>
 // 公式區塊的「複製公式」：程式沒跑時按鈕不出現，公式一樣可以自己選取複製
@@ -600,7 +608,7 @@ document.querySelectorAll('.code').forEach(box => {
 <main class="in artwrap" id="top">
 <div class="art{" hastoc" if toc_side else ""}">
 <div class="blk artmain">
-  <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">《{escape(s["title"])}》{"連載" if story else "系列"}</a></p>
+  <p class="crumb"><a href="../">文章</a> › <a href="../#{p["series"]}">{series_name(s)}{"連載" if story else "系列"}</a></p>
   <p class="tags">{tags}</p>
   <h1>{escape(p["title"])}</h1>
   <p class="meta"><img class="ava" src="{prefix}logo-128.png?v=1" alt="" width="28" height="28">{"瑞爸" if story else "Rick"}｜按一下工作室<span class="dot">·</span>約 {p["minutes"]} 分鐘讀完<span class="dot">·</span>更新於 <time datetime="{p["updated"]}">{fmt_date(p["updated"])}</time></p>
@@ -657,8 +665,8 @@ def list_page(posts, series):
             + f'<h3>{escape(p["title"])}</h3><p>{escape(p["summary"])}</p>'
             f'<span class="mins">約 {p["minutes"]} 分鐘讀完</span></a></li>' for p in ps)
         sections.append(f'''  <section class="series" id="{sk}" aria-labelledby="{sk}-h">
-    <h2 id="{sk}-h">《{escape(s["title"])}》{"連載小說" if s.get("kind") == "story" else "系列"}</h2>
-    <p class="lead">{escape(s["for"])}{"" if s["portaly"] else f"之後會整理成書《{escape(s['title'])}》。"}</p>
+    <h2 id="{sk}-h">{series_name(s)}{"連載小說" if s.get("kind") == "story" else "系列"}</h2>
+    <p class="lead">{escape(s["for"])}{"" if s["portaly"] or s.get("kind") == "essay" else f"之後會整理成書《{escape(s['title'])}》。"}</p>
     <ul class="posts">
       {cards}
     </ul>
