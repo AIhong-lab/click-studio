@@ -25,6 +25,13 @@
 4. ★ Vercel → Settings → Environment Variables：照 `.env.example` 填四個值（service_role 金鑰直接從 Supabase 複製貼到 Vercel，不要貼在對話裡）。
 5. 推到 `claude/nextjs-vercel` 分支，Vercel 會給一個預覽網址。
 
+## 目前的 Vercel／Supabase 設定（12/25）
+
+- Vercel 專案 click-studio（Rick 的 aihong-lab's projects，Hobby）：根目錄 `web`、「Include files outside the root directory」開著、「沒改 root 就跳過部署」關掉（頁面在根目錄外）。正式分支暫時是 `claude/nextjs-vercel`，所以收錄看 `SITE_INDEXABLE`，不看 VERCEL_ENV。
+- 環境變數（Production 和 Preview）：QUESTIONNAIRE_GAS_URL、SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY（新版 secret key）、SOURCE_HASH_SALT。
+- Supabase 專案 click-studio-web（免費組織 click-studio）：建立時關掉「新表自動開放 API」、開「新表自動 RLS」；`0001_questionnaire.sql` 已跑過。
+- 從 Vercel 介面重新部署要 Rick 的驗證碼；推一個 commit 到分支就會自動部署，不用驗證碼。
+
 ## 本機測試
 
 ```
