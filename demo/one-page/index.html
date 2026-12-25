@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex">
+<title>【示範版】小樹才藝教室｜一頁看完｜按一下工作室示範站</title>
+<meta name="description" content="按一下工作室做的才藝教室「一頁看完」示範：今天先處理誰、這個月收到幾成、哪班快滿、誰還沒續報。店名、名字和數字都是假資料。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="【示範版】小樹才藝教室｜報名、訂單、追蹤，一頁看完">
+<meta property="og:description" content="才藝教室老闆早上打開一頁：今天先處理誰、這個月收到幾成、哪班快滿、誰還沒續報。內容都是假資料。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/demo/one-page/img/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffcf3">
+<link rel="icon" type="image/png" href="../../favicon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 示範版：一頁看完（12/25 一條龍首頁的示範頁）
+   「小樹才藝教室」是虛構的，名字、班別、金額、日期都是假資料，寫在這一頁最下面的程式裡。
+   配色：晨光黃配青綠，鎖淺色。字 14px 以上；按鈕 44px 以上；手機不左右滑；間距 4 的倍數。 */
+:root{color-scheme:only light;
+--bg:#fffcf3;--bg2:#faf2e1;--field:#ffe4a8;--ink:#2b2418;--sub:#6b5d47;
+--card:#ffffff;--line:#efdcb0;--acc:#0c6f72;--acc2:#095a5c;
+--soft:#d8eeee;--chat:#fff8e6;--bub:#ffffff;
+--bar:#9fcfcf;--phone:#3a3f3e;--on:#ffffff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
+html,body{background:#fffcf3;color:#2b2418}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;line-break:strict}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.nw{display:inline-block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo-bar{background:var(--bg2);color:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-align:center;padding:8px 20px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.key{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--acc);color:var(--on);font-size:16px}
+.links{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--sub);padding:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer;font-family:inherit;transition:background-color .15s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.note{font-size:14px;color:var(--sub)}
+.tag{display:inline-block;font-size:14px;padding:0 8px;border-radius:6px;background:var(--soft);color:var(--acc);font-weight:700;white-space:nowrap}
+.prog{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:8px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hd{padding:32px 0 16px}
+.hd h1{font-size:clamp(30px,5vw,44px);font-weight:900}
+.hd .when{color:var(--sub);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.c h2{font-size:18px;color:var(--sub);font-weight:700;margin-bottom:12px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}
+.todo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border-radius:12px;background:var(--bg);padding:16px}
+.box h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.box h3 b{font-size:28px;color:var(--acc)}
+.item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.who b{font-size:18px}.who small{display:block;color:var(--sub);font-size:14px}
+.amt{font-size:20px;font-weight:900;white-space:nowrap}
+.done{color:var(--sub);font-size:15px;padding:12px 0}
+.msg{display:none;margin-top:8px;background:var(--soft);border-radius:12px;padding:12px;font-size:15px}
+.msg.on{display:block}
+.big{font-size:clamp(36px,6vw,52px);font-weight:900;line-height:1.1}
+.kv{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--sub);font-size:15px}
+.prog{height:16px;margin-top:12px}
+.cls{display:grid;gap:12px}
+.cl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:16px}
+.track{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:8px}
+.track i.full{background:var(--acc)}
+.cl span:last-child{white-space:nowrap;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:160px;border-bottom:1px solid var(--line);padding-top:24px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bars i{display:block;width:100%;max-width:48px;background:var(--bar);border-radius:4px 4px 0 0}
+.bars .now i{background:var(--acc)}
+.bars em{font-style:normal;font-size:14px;font-weight:700;position:absolute;white-space:nowrap}
+.mon{display:flex;gap:8px}.mon span{flex:1;text-align:center;font-size:14px;color:var(--sub);padding-top:4px}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.src div{border-top:4px solid var(--acc);padding-top:8px}
+.src h3{font-size:17px}
+.src p{font-size:15px;color:var(--sub)}
+.endc{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+@media(max-width:860px){.s7,.s5,.s6{grid-column:span 12}}
+@media(max-width:560px){.todo,.src{grid-template-columns:minmax(0,1fr)}.cl{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto;font-size:15px}.c{padding:16px}}
+
+.demo-bar b{font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:2px 8px;margin-right:8px}
+.demo-bar a{color:var(--acc);text-underline-offset:3px;white-space:nowrap;margin-left:8px}
+</style>
+<script src="../../assets/analytics.js?v=1" defer></script>
+</head>
+<body>
+<div class="demo-bar"><b>示範版</b>「小樹才藝教室」是虛構的，名字和數字都是假資料。<a href="https://aihong-lab.github.io/click-studio/">回按一下工作室</a></div>
+<nav><div class="wrap">
+<a class="logo" href="../../"><img src="../../logo-128.png?v=1" alt="" width="32" height="32" style="border-radius:50%">按一下工作室</a>
+<a class="btn sm ghost" href="../">看其他示範</a>
+</div></nav>
+<main class="wrap">
+<div class="hd">
+<h1><span class="nw">小樹才藝教室</span>　<span class="nw">一頁看完</span></h1>
+<p class="when">示範資料｜12 月 26 日（六）早上 8:00 更新</p>
+</div>
+<div class="grid">
+
+<section class="c s12">
+<h2>今天先處理</h2>
+<div class="todo">
+<div class="box">
+<h3>待你確認 <b id="nConfirm">1 筆</b></h3>
+<div id="confirmList">
+<div class="item"><span class="who"><b>林同學</b><small>週三兒童美術｜家長回報已匯款</small></span><span class="amt">1,600</span>
+<button class="btn sm" id="tick" type="button">試按：勾已收</button></div>
+<p class="note">實際使用時，是在你的訂單表勾一格。</p>
+</div>
+</div>
+<div class="box">
+<h3>到期還沒繳 <b>2 位</b></h3>
+<div class="item"><span class="who"><b>王同學</b><small>素描入門｜已到期 3 天</small></span><span class="amt">1,200</span>
+<button class="btn sm ghost" type="button" data-n="王同學" data-c="素描入門" data-d="12 月 23 日" data-a="1,200">複製王同學的提醒</button></div>
+<div class="item"><span class="who"><b>陳同學</b><small>週六兒童美術｜昨天到期</small></span><span class="amt">2,400</span>
+<button class="btn sm ghost" type="button" data-n="陳同學" data-c="週六兒童美術" data-d="12 月 25 日" data-a="2,400">複製陳同學的提醒</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section class="c s5">
+<h2>這個月已收（12 月）</h2>
+<div class="big" id="got">86,400</div>
+<div class="prog" role="img" id="progLabel" aria-label="要收 96,000，已收 86,400"><i id="bar" style="width:90%"></i></div>
+<div class="kv"><span>要收 96,000</span><span class="tag" id="pct">收到 9 成</span></div>
+<div class="kv"><span>還沒收</span><b id="left" style="color:var(--ink)">9,600</b></div>
+<div class="kv"><span>　其中到期還沒繳</span><span>3,600</span></div>
+<div class="kv"><span>　其中待你確認</span><span id="pend">1,600</span></div>
+<div class="kv"><span>　其中還沒到期</span><span>4,400</span></div>
+</section>
+
+<section class="c s7">
+<h2>各班人數和空位</h2>
+<div class="cls" id="cls"></div>
+</section>
+
+<section class="c s6">
+<h2>下期續報（1 月期）</h2>
+<div class="big">19 位<span style="font-size:22px;color:var(--sub)"> 已續</span></div>
+<div class="prog" role="img" aria-label="32 位裡已續報 19 位"><i style="width:59%"></i></div>
+<div class="kv"><span>還有 13 位還沒回</span><span>1 月 3 日開課</span></div>
+</section>
+
+<section class="c s6">
+<h2>每月收款（近 6 個月，元）</h2>
+<p class="note" style="margin:-8px 0 8px">從開始用的那個月累積起。</p>
+<div class="bars" id="bars"></div>
+<div class="mon" id="mon"></div>
+</section>
+
+<section class="c s12">
+<h2>這一頁的數字從哪裡來</h2>
+<div class="src">
+<div><h3>報名</h3><p>家長點 LINE 裡的報名按鈕填表，資料進同一張表。各班人數從這裡算。</p></div>
+<div><h3>訂單</h3><p>報名確認後，這一期的金額和到期日自己列好。要收多少從這裡算。</p></div>
+<div><h3>追蹤</h3><p>你對到帳勾已收，已收和還沒繳的人跟著更新。各班空位照你設的名額算。</p></div>
+</div>
+</section>
+
+<section class="c s12 endc">
+<p style="font-size:19px;font-weight:700">想要你自己教室的這一頁？</p>
+<a class="btn" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<span>製作：按一下工作室</span>
+<span class="note">示範版：「小樹才藝教室」為虛構，名字、班別、金額和日期都是假資料。建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</span>
+</div></footer>
+<script>
+{
+const fmt=n=>n.toLocaleString("en-US");
+const classes=[["週三兒童美術",8,10],["週六兒童美術",10,10],["黏土手作",6,8],["素描入門",8,12]];
+document.getElementById("cls").innerHTML=classes.map(([n,a,b])=>{const full=a>=b;return `<div class="cl"><span>${n}</span><span class="track" role="img" aria-label="${n} ${a} / ${b} 位"><i class="${full?"full":""}" style="width:${a/b*100}%"></i></span><span>${a} / ${b}${full?"　額滿":"　還有 "+(b-a)+" 位"}</span></div>`}).join("");
+const months=[["7月",81600],["8月",84000],["9月",80400],["10月",86400],["11月",92400],["12月",86400]];
+const max=100000;
+const drawBars=()=>{document.getElementById("bars").innerHTML=months.map(([m,v],i)=>{const now=i===months.length-1;return `<div class="${now?"now":""}" aria-label="${m} ${fmt(v)} 元${now?"（到今天）":""}"><em style="bottom:calc(${v/max*100}% + 4px)">${now?fmt(v):""}</em><i style="height:${v/max*100}%"></i></div>`}).join("");document.getElementById("mon").innerHTML=months.map(([m],i)=>`<span>${m}${i===months.length-1?"（到今天）":""}</span>`).join("")};
+drawBars();
+let got=86400;const due=96000;
+const sync=()=>{document.getElementById("got").textContent=fmt(got);const p=Math.round(got/due*100);document.getElementById("bar").style.width=p+"%";document.getElementById("pct").textContent="收到 "+Math.floor(got/due*10)+" 成";document.getElementById("left").textContent=fmt(due-got);document.getElementById("progLabel").setAttribute("aria-label",`要收 ${fmt(due)}，已收 ${fmt(got)}`);months[months.length-1][1]=got;drawBars()};
+document.getElementById("tick").addEventListener("click",()=>{got+=1600;sync();document.getElementById("nConfirm").textContent="0 筆";document.getElementById("pend").textContent="0";document.getElementById("confirmList").innerHTML='<p class="done">林同學 1,600 已勾已收。這個月已收、還沒收和長條圖都跟著更新了。</p>'});
+const msg=document.getElementById("msg");
+document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",async()=>{const t=`${b.dataset.n}家長您好，${b.dataset.c}這一期 ${b.dataset.a} 元，${b.dataset.d}到期，目前還沒收到。匯款後回報帳號後五碼就可以，謝謝！`;msg.textContent=t;msg.classList.add("on");try{await navigator.clipboard.writeText(t);msg.textContent=t+"（已複製，貼到 LINE 就能送）"}catch(e){msg.textContent=t+"（這裡沒辦法自動複製，可以長按選取）"}}));
+}
+</script>
+</body>
+</html>
