@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
 
   const reasons = await suspectReasons(sb, p.data, source);
   const [savedDb, savedSheet] = await Promise.all([
-    sb ? saveToSupabase(sb, p.data, reasons, source).catch(() => false) : Promise.resolve(false),
+    sb ? saveToSupabase(sb, p.data, reasons, source).catch((e) => { console.error('[questionnaire] Supabase 連不上', String(e).slice(0, 200)); return false; }) : Promise.resolve(false),
     forwardToSheet(p.raw),
   ]);
   // 兩邊有一邊存到就算收到；兩邊都沒存到，問卷頁會請客人複製答案私訊

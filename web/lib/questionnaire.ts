@@ -76,10 +76,16 @@ type Sb = { url: string; key: string };
 // 新版 Supabase 的 secret key（sb_secret_ 開頭）只能放 apikey 標頭；舊版 service_role（JWT）兩個標頭都放
 const authHeaders = (sb: Sb): Record<string, string> =>
   sb.key.startsWith('eyJ') ? { apikey: sb.key, Authorization: `Bearer ${sb.key}` } : { apikey: sb.key };
+/** 金鑰種類（只看開頭，不印出金鑰本身） */
+export const keyKind = (k: string): string =>
+  k.startsWith('sb_secret_') ? 'secret' : k.startsWith('sb_publishable_') ? 'publishable' : k.startsWith('eyJ') ? 'jwt' : 'unknown';
 export function supabaseFromEnv(): Sb | null {
   const url = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) || !key) return null;
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) || !key) {
+    console.error(`[questionnaire] Supabase 沒設定好 url=${url ? 'ok?' : 'missing'} key=${key ? keyKind(key) : 'missing'}`);
+    return null;
+  }
   return { url, key };
 }
 
@@ -129,6 +135,11 @@ export async function saveToSupabase(sb: Sb, d: Cleaned, reasons: string[], sour
     cache: 'no-store',
     signal: AbortSignal.timeout(8000),
   });
+  if (!res.ok) {
+    // 只記狀態碼和 Supabase 的錯誤說明（不含金鑰、不含客人填的內容），在 Vercel 的 Logs 看得到
+    const msg = (await res.text().catch(() => '')).slice(0, 300);
+    console.error(`[questionnaire] Supabase 存檔失敗 ${res.status} key=${keyKind(sb.key)} ${msg}`);
+  }
   return res.ok;
 }
 
