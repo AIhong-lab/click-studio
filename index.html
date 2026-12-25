@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>按一下工作室｜今晚，早點收工。老闆早報：每天早上 LINE 告訴你誰還沒繳</title>
-<meta name="description" content="板橋、樹林、新莊、土城的教室和小店，報名、收款、對帳接成一張表，每天早上用 LINE 傳一則老闆早報：昨天收了多少、誰還沒繳。">
+<meta name="color-scheme" content="only light">
+<title>按一下工作室｜今晚，早點收工。報名、訂單、追蹤，一頁看完</title>
+<meta name="description" content="板橋、樹林、新莊、土城的才藝教室和小店：報名、訂單、追蹤接成一條。每天早上 LINE 告訴你昨天收多少、誰還沒繳，點開一頁看完。">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://aihong-lab.github.io/click-studio/">
 <meta property="og:title" content="按一下工作室｜今晚，早點收工。">
-<meta property="og:description" content="板橋、樹林、新莊、土城的教室和小店，報名、收款、對帳接成一張表，每天早上用 LINE 傳一則老闆早報：昨天收了多少、誰還沒繳。">
-<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
+<meta property="og:description" content="板橋、樹林、新莊、土城的才藝教室和小店：報名、訂單、追蹤接成一條。每天早上 LINE 告訴你昨天收多少、誰還沒繳，點開一頁看完。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/assets/home/og-one-page.jpg?v=1">
 <meta property="og:url" content="https://aihong-lab.github.io/click-studio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="按一下工作室">
@@ -21,47 +22,65 @@
 <link rel="stylesheet" href="assets/site.css?v=5">
 <link rel="stylesheet" href="assets/page.css?v=5">
 <style>
-/* 首頁專用（12/24 老闆早報預覽）：第一屏、早報兩張圖、四步。圖塊和按鈕在 assets/page.css。 */
-.hero{padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
-.hero .in{display:grid;gap:var(--s3);align-items:center}
-@media(min-width:1024px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
-.hero h1{margin-bottom:var(--s2);font-size:clamp(36px,9vw,60px);line-height:1.15;letter-spacing:-.02em}
-.hero h1 span{white-space:nowrap}
-.hero .sub{font-size:var(--t-l);line-height:1.6;font-weight:500}
-.hero .who{margin-top:var(--s1);color:var(--sub);line-height:1.7}
-.hero .pair{margin-top:var(--s2)}
-@media(min-width:1024px){.hero .pair{margin-top:var(--s4)}}
-.fill{margin-top:var(--s1);color:var(--sub);font-size:var(--t-s);line-height:24px}
-.scene{position:relative}
-.scene .pic{aspect-ratio:3/2;object-position:right center}
-/* 第一屏的早報：疊在照片左邊的空牆上 */
-.mini{position:absolute;left:12px;bottom:12px;width:min(180px,54%);background:var(--card);border-radius:12px;box-shadow:0 8px 24px rgba(31,27,22,.24);overflow:hidden;font-size:var(--t-s);line-height:28px;font-variant-numeric:tabular-nums}
-.mini b,.mini p{display:block;padding:4px 12px;margin:0;line-height:24px}
-.mini b{background:var(--acc);color:#fff;font-weight:700}
-.mini i{float:right;font-style:normal;font-weight:400;opacity:.85}
-.mini div{display:flex;justify-content:space-between;align-items:center;gap:var(--s1);padding:4px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-.mini p{padding:8px 12px;font-weight:700;color:var(--neg);white-space:nowrap}
-@media(min-width:600px){.mini{left:24px;bottom:24px;width:240px}.mini div{padding:8px 16px}.mini b{padding:8px 16px}.mini p{padding:12px 16px;font-size:20px}}
-.late h2{font-size:clamp(28px,6vw,40px);line-height:1.35;text-wrap:initial}
-/* 早報的 LINE 畫面：一張示範小店、一張 Rick 自己的（遮住） */
-.two{display:grid;gap:var(--s4);grid-template-columns:1fr}
-@media(min-width:768px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
-.two figure{margin:0;display:flex;flex-direction:column}
-.two figcaption{margin-top:12px;color:var(--muted);font-size:var(--t-s);line-height:24px}
-.lchat{flex:1;background:var(--acc-soft);border:1px solid var(--line);border-radius:12px;padding:var(--s2);font-size:var(--t-s);line-height:24px}
-.lt{font-weight:700;color:var(--acc);margin-bottom:12px}
-.lb{max-width:340px;background:var(--card);border-radius:12px;padding:var(--s2);box-shadow:0 1px 2px rgba(31,27,22,.08);font-variant-numeric:tabular-nums}
-.lb b{display:block;margin-bottom:var(--s1)}
-.lb p{margin-top:4px}
-.lb .red{color:var(--neg);font-weight:700;margin-top:12px}
-.lb ul{list-style:none;margin:4px 0 0;padding:0}
-.lb li{display:flex;justify-content:space-between;gap:var(--s2);padding:4px 0;border-bottom:1px solid var(--line)}
-.lb .note{margin-top:12px;padding-top:var(--s1);border-top:1px solid var(--line2);color:var(--sub)}
-.lb.mask i{display:block;height:16px;margin-top:12px;border-radius:8px;background:var(--line2)}
+/* 首頁專用（12/25 一條龍版）：晨光黃配青綠，鎖淺色（手機深色模式不會變黑）。
+   報名→訂單→追蹤→一頁看完。照片是小G生成的示意圖，頁面上都有標註。按鈕、卡片、四步、常見問題沿用 assets/page.css。 */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
+:root{--bg:#fffcf3;--bg2:#faf2e1;--card:#ffffff;--raised:#faf2e1;--ink:#2b2418;--sub:#6b5d47;--muted:#6b5d47;
+  --line:#efdcb0;--line2:#e3cb95;--acc-soft:#d8eeee;--chat:#fff8e6}
+html,body{background:#fffcf3;color:#2b2418}
+.hero{padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(48px,7vw,88px)}
+.hero .in{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:960px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
+.hero h1{font-size:clamp(40px,9vw,60px);line-height:1.12;letter-spacing:-.02em;font-weight:900}
+.hero .sub{margin-top:var(--s3);font-size:var(--t-l);line-height:1.6;color:var(--ink);max-width:26em}
+.hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-s);line-height:24px}
+.stage{position:relative;padding-bottom:var(--s1)}
+.stage .photo{display:block;width:78%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--bg2)}
+.float{position:absolute;right:0;bottom:-4%;width:clamp(264px,46%,300px);filter:drop-shadow(0 12px 24px rgba(60,40,10,.18))}
+.cap{color:var(--sub);font-size:var(--t-s);line-height:24px;margin-top:12px}
+@media(min-width:561px){.stage .cap{max-width:calc(100% - 312px)}}
+/* 手機上的 LINE 畫面（示意） */
+.phone{background:#3a3f3e;border-radius:32px;padding:6px}
+.screen{background:var(--chat);border-radius:26px;overflow:hidden;font-size:14px;line-height:1.5}
+.ltop{display:flex;justify-content:space-between;padding:12px 16px 8px;border-bottom:1px solid var(--line);font-weight:700}
+.ltop span{font-weight:400;color:var(--sub)}
+.lbody{padding:12px}
+.bub{background:#fff;border-radius:16px;padding:12px 14px;font-variant-numeric:tabular-nums}
+.bub small{display:block;color:var(--sub);font-size:14px}
+.bub .hl{font-size:17px;font-weight:900;line-height:1.4;margin:4px 0 8px}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0}
+.r b{font-size:15px;white-space:nowrap}
+.r>span{white-space:nowrap}
+.r i{font-style:normal;color:var(--sub)}
+.chip{display:inline-block;font-size:14px;line-height:20px;padding:0 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc);font-weight:700;white-space:nowrap}
+.hr{border-top:1px solid var(--line);margin:8px 0}
+.lnk{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);text-align:center;color:var(--acc);font-weight:700}
+/* 四段：沿用 .steps，多一行「你要做的」 */
+.steps .you{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--acc);font-weight:700;font-size:var(--t-s)}
+.together .photo,.together img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--bg2)}
+.together figure{margin:0}
+.together p{margin-top:var(--s2);color:var(--sub);font-size:18px;line-height:1.75}
+/* 五件事 */
+.five ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.five li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px var(--s2);display:flex;gap:12px;align-items:baseline;line-height:1.6}
+.five li b{color:var(--acc);font-size:18px;white-space:nowrap}
+.five li span{color:var(--sub);font-size:var(--t-s)}
+.five .pair{margin-top:var(--s3)}
+.plan{display:grid;gap:var(--s3);grid-template-columns:1fr;margin-top:var(--s3)}
+@media(min-width:768px){.plan{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan div{border-top:2px solid var(--acc);padding-top:12px}
+.plan b{display:block;font-size:var(--t-l);line-height:1.5;margin-bottom:4px}
+.plan p{color:var(--sub);font-size:var(--t-s);line-height:1.75}
+.h-sub{margin-top:var(--s6);font-size:24px;line-height:1.4}
+@media(min-width:768px){.h-sub{font-size:28px}}
 .end .in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
 .end .in>img{border-radius:50%;flex:none}
 .end .in>div{flex:1 1 280px}
-@media(max-width:767px){#how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .stage .photo{width:100%}
+  .float{position:relative;right:auto;bottom:auto;width:min(288px,88%);margin:-64px 0 0 auto}
+  .five li{display:block}.five li b{display:block}
+}
 </style>
 <!-- site:ld -->
 <script type="application/ld+json">
@@ -81,7 +100,7 @@
       },
       "image": "https://aihong-lab.github.io/click-studio/og.png",
       "slogan": "今晚，早點收工。",
-      "description": "板橋、樹林、新莊、土城的教室和小店，報名、收款、對帳接成一張表，每天早上用 LINE 傳一則老闆早報：昨天收了多少、誰還沒繳。",
+      "description": "板橋、樹林、新莊、土城的才藝教室和小店：報名、訂單、追蹤接成一條。每天早上 LINE 告訴你昨天收多少、誰還沒繳，點開一頁看完。",
       "founder": {
         "@type": "Person",
         "name": "Rick"
@@ -185,104 +204,99 @@
 <main id="top">
 <section class="band hero"><div class="in">
   <div>
-    <h1><span>今晚，</span><span>早點收工。</span></h1>
-    <p class="sub"><span class="nw">早上打開 LINE，</span><span class="nw">就知道昨天收了多少、</span><span class="nw">誰還沒繳。</span></p>
-    <p class="who"><span class="nw">板橋、樹林、新莊、土城的教室和小店，</span><span class="nw">這份早報我幫你做好。</span></p>
+    <h1><span class="nw">今晚，</span><span class="nw">早點收工。</span></h1>
+    <p class="sub"><span class="nw">報名、訂單、追蹤接成一條。</span><span class="nw">早上 LINE 告訴你</span><span class="nw">昨天收多少、誰還沒繳，</span><span class="nw">點開一頁看完。</span></p>
     <div class="pair">
-      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，看早報範例</a>
+      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
+      <a class="btn line" href="demo/one-page/">看示範頁</a>
     </div>
-    <p class="fill"><span class="nw">點選單就看得到，</span><span class="nw">看完再決定要不要聊。</span></p>
+    <p class="who"><span class="nw">給開教室，</span><span class="nw">自己收報名、自己對帳的你。</span></p>
   </div>
-  <div class="scene">
-    <img class="pic" src="assets/home/evening.jpg?v=1" alt="傍晚的小教室，桌椅都收好了，老師揹著包包正在關燈" width="1200" height="787" fetchpriority="high">
-    <div class="mini" role="img" aria-label="示意：老闆早報，昨天收到 4,800 元，到期沒繳 2 位，還沒收 2,800 元">
-      <b>老闆早報<i>示意</i></b>
-      <div><span>昨天收到</span><span>4,800</span></div>
-      <div><span>到期沒繳</span><span>2 位</span></div>
-      <p>還沒收 2,800</p>
-    </div>
+  <div class="stage">
+    <img class="photo" src="assets/home/photo-morning.jpg?v=1" alt="早上的才藝教室，老師坐在木桌邊喝咖啡、看手機，牆上貼著孩子的畫" width="1200" height="900" fetchpriority="high">
+    <div class="float" role="img" aria-label="示意：早上 8 點的 LINE。小樹才藝教室昨天收 4,800 元，2 位到期還沒繳：王同學已到期 3 天 1,200 元、陳同學昨天到期 2,400 元；林同學 1,600 元待你確認；這個月已收 86,400 元"><div class="phone"><div class="screen">
+      <div class="ltop">按一下工作室<span>08:00</span></div>
+      <div class="lbody"><div class="bub">
+        <small>早安｜小樹才藝教室</small>
+        <p class="hl"><span class="nw">昨天收 4,800，</span><span class="nw">2 位到期還沒繳。</span></p>
+        <div class="r"><span>王同學</span><span><span class="chip">已到期 3 天</span> <b>1,200</b></span></div>
+        <div class="r"><span>陳同學</span><span><span class="chip">昨天到期</span> <b>2,400</b></span></div>
+        <div class="r"><span>林同學 <i>待你確認</i></span><b>1,600</b></div>
+        <div class="hr"></div>
+        <div class="r"><span>這個月已收</span><b>86,400</b></div>
+        <span class="lnk">點開，一頁看完</span>
+      </div></div>
+    </div></div></div>
+    <p class="cap"><span class="nw">照片為 AI 生成示意，</span><span class="nw">店名和數字都是虛構的。</span></p>
   </div>
 </div></section>
 
-<section class="band alt late"><div class="in duo">
-  <img class="pic" src="assets/home/night.jpg?v=1" alt="深夜的餐桌，檯燈下有計算機、筆記本、手機和孩子的蠟筆" width="1200" height="787" loading="lazy">
-  <div>
-    <h2><span class="nw">23:07，孩子睡了。</span><br><span class="nw">你還在對帳。</span></h2>
-    <p class="lead">家長傳來：<span class="nw">「我匯款了，有收到嗎？」</span><br>你又打開網銀，<span class="nw">一筆一筆找。</span></p>
-  </div>
-</div></section>
-
-<section class="band" id="report"><div class="in">
+<section class="band alt" id="flow"><div class="in">
   <div class="head">
-    <h2><span class="nw">明早醒來，</span><span class="nw">昨天的收款已經整理好</span></h2>
-    <p class="lead">收了多少、誰到期沒繳、<span class="nw">誰說匯了你還沒確認，</span><span class="nw">一則 LINE 看完。</span></p>
-  </div>
-  <div class="two">
-    <figure>
-      <div class="lchat" role="img" aria-label="示意：小畫桌美術教室 12 月 24 日的老闆早報。昨天收到 3 筆共 4,800 元；到期還沒繳 2 位共 2,800 元，林同學兒童畫 1,600 元、王同學水彩 1,200 元；林同學說已經匯了，老闆還沒確認">
-        <div class="lt">小畫桌美術教室</div>
-        <div class="lb">
-          <b>老闆早報｜12/24（四）</b>
-          <p>昨天（12/23）收到 3 筆，<span class="nw">共 4,800</span></p>
-          <p class="red">到期還沒繳 2 位，<span class="nw">共 2,800</span></p>
-          <ul><li><span>林同學・兒童畫</span><span>1,600</span></li><li><span>王同學・水彩</span><span>1,200</span></li></ul>
-          <p class="note">林同學說已經匯了 1,600，<span class="nw">你還沒確認，先別催。</span></p>
-        </div>
-      </div>
-      <figcaption>情境示意，<span class="nw">店名和數字都是虛構的。</span></figcaption>
-    </figure>
-    <figure>
-      <div class="lchat" role="img" aria-label="Rick 自己每天早上收到的早報，內容遮住">
-        <div class="lt">我自己的早報</div>
-        <div class="lb mask">
-          <b>早安，今天先看這幾件</b>
-          <i style="width:86%"></i><i style="width:64%"></i><i style="width:78%"></i><i style="width:52%"></i><i style="width:70%"></i>
-        </div>
-      </div>
-      <figcaption>我自己每天早上也收一份，<span class="nw">工作內容先遮住。</span></figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section class="band alt" id="services"><div class="in duo">
-  <div class="sheet" role="img" aria-label="示意：12 月收款表，林同學和王同學還沒繳，陳同學已收">
-    <div class="bar"><span>12 月收款</span></div>
-    <div class="grid">
-      <div class="h">姓名</div><div class="h">應收</div><div class="h">收到了</div>
-      <div>陳同學</div><div>1,600</div><div><span class="st ok">已收</span></div>
-      <div>林同學</div><div>1,600</div><div><span class="st no">未收</span></div>
-      <div>王同學</div><div>1,200</div><div><span class="st no">未收</span></div>
-    </div>
-  </div>
-  <div>
-    <h2><span class="nw">有人繳費，</span><span class="nw">你勾一格</span></h2>
-    <p class="lead">家長說匯了，<span class="nw">你看過帳戶再勾。</span><span class="nw">早報照你勾的算。</span></p>
-    <ul class="yes">
-      <li>報名名單、繳費狀態、到期沒繳，<span class="nw">都在同一張表。</span></li>
-      <li>表留在你自己的 Google 帳號。<span class="nw">交件時一起確認誰看得到。</span></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="band" id="how"><div class="in">
-  <div class="head">
-    <h2><span class="nw">四步，</span><span class="nw">拿到你自己的早報</span></h2>
+    <h2><span class="nw">從報名到一頁看完，</span><span class="nw">接成一條</span></h2>
+    <p class="lead">家長報名後，訂單跟著列好。<span class="nw">你要做的，是對到帳、勾一格。</span></p>
   </div>
   <ol class="steps">
-    <li><b>看範例</b><p>加 LINE，<span class="nw">點選單或打「早報」。</span></p></li>
-    <li><b>回三題</b><p><span class="nw">教什麼、怎麼收錢、</span><span class="nw">最常漏哪筆。</span></p></li>
-    <li><b>我來做</b><p><span class="nw">做哪些、多少錢，</span><span class="nw">講好才開工。</span></p></li>
-    <li><b>你勾一筆</b><p><span class="nw">你親手勾一筆、</span><span class="nw">收到早報，</span><span class="nw">才算交件。</span></p></li>
+    <li><b>報名</b><p>家長點 LINE 裡的報名按鈕填表，資料自己進同一張表。</p><p class="you">你：不用再抄</p></li>
+    <li><b>訂單</b><p>報名確認後，這一期的訂單自己列好：<span class="nw">哪一班、多少錢、哪天到期。</span></p><p class="you">你：不用一筆一筆算</p></li>
+    <li><b>追蹤</b><p>家長回報匯款，你對到帳勾已收。沒勾的排進還沒繳，到期幾天一起排好。</p><p class="you">你：勾一格</p></li>
+    <li><b>一頁看完</b><p>每天早上一則 LINE，點開一頁看收款和<span class="nw">各班狀況。</span><span class="nw">月初再收一則</span><span class="nw">上個月總結。</span></p><p class="you">你：看一眼</p></li>
   </ol>
+</div></section>
+
+<section class="band"><div class="in duo together">
+  <figure><img src="assets/home/photo-together.jpg?v=1" alt="下午的才藝教室，老師坐在小桌旁陪孩子畫水彩" width="1200" height="900" loading="lazy"><figcaption class="cap">照片為 AI 生成示意。</figcaption></figure>
+  <div>
+    <h2><span class="nw">你陪孩子上課，</span><span class="nw">昨天的帳</span><span class="nw">早上就整理好了。</span></h2>
+    <p>少花一點時間對帳，多留一點時間，<span class="nw">給教室裡的孩子，也給家人。</span></p>
+    <p>做之前先聽你怎麼收報名，<span class="nw">做好陪你用店裡名單跑一次。</span></p>
+  </div>
+</div></section>
+
+<section class="band alt" id="one-page"><div class="in duo five">
+  <div>
+    <h2><span class="nw">打開這一頁，</span><span class="nw">先看到這五件事</span></h2>
+    <p class="lead">照老闆早上最想知道的順序排。數字來自報名表、訂單表和<span class="nw">你勾的已收。</span>班別、金額、名額交件時先設好，<span class="nw">之後不用另外填。</span></p>
+    <div class="pair"><a class="btn line" href="demo/one-page/">看示範頁</a></div>
+  </div>
+  <ol>
+    <li><b>今天先處理</b><span>待你確認的匯款、到期還沒繳的人</span></li>
+    <li><b>這個月收多少</b><span>已收多少、要收多少、還沒收多少</span></li>
+    <li><b>先提醒誰</b><span>還沒繳的前 3 位，到期幾天</span></li>
+    <li><b>各班空位</b><span>哪班快滿、哪班還能招</span></li>
+    <li><b>下期續報幾位</b><span>已續幾位、還沒續幾位</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="get"><div class="in">
+  <div class="head">
+    <h2><span class="nw">一按就搞定：</span><span class="nw">四段一起交</span></h2>
+    <p class="lead">我帶一組 AI 做，最後由我檢查。<span class="nw">交件前才用你店裡的名單跑一次，</span><span class="nw">資料放在你自己的 Google 帳號。</span></p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>報名表和訂單表</h3><p>家長填的、你勾的，<span class="nw">都在同一份試算表。</span></p></div>
+    <div class="card"><h3>每天早上的 LINE</h3><p>昨天收多少、誰還沒繳，一則講完。<span class="nw">月初多一則上月總結。</span></p></div>
+    <div class="card"><h3>一頁看完</h3><p>手機點開連結就能看，<span class="nw">各班人數、續報、</span><span class="nw">還沒繳的人都在這頁。</span></p></div>
+    <div class="card"><h3>操作說明</h3><p>交件時附上說明，<span class="nw">先用你的名單跑一次給你看。</span></p></div>
+  </div>
+  <h2 class="h-sub">三步開始</h2>
+  <div class="plan">
+    <div><b>看示範</b><p>先看<a class="textlink" style="min-height:0;display:inline" href="demo/one-page/">一頁看完</a>長什麼樣子。</p></div>
+    <div><b>回三題</b><p>你有哪些班、怎麼收錢、<span class="nw">最想先交出去哪一件。</span></p></div>
+    <div><b>我來做</b><p>做好、檢查過，再交給你。</p></div>
+  </div>
 </div></section>
 
 <section class="band alt faq" id="ask-first"><div class="in">
   <div class="head"><h2>先問清楚，再開始</h2></div>
   <div class="qa">
-    <details><summary>費用怎麼算？</summary><p>先聽你怎麼收錢，再把總額說清楚。你點頭，才開工。</p></details>
-    <details><summary>要付月費嗎？</summary><p>我不收月費。LINE、AI、Google 要是有使用費，你直接付給他們。</p></details>
-    <details><summary>早報會不會不準？</summary><p>早報照你勾的算，你哪天勾，就算哪天收到。家長說匯了、你還沒確認的，另外列出來，不算進已收。哪些自己進表、哪些要你勾，開工前先講清楚。</p></details>
-    <details><summary>交件以後壞了怎麼辦？</summary><p>交件後 1 個月內，說好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。</p></details>
+    <details><summary>要換掉我現在用的東西嗎？</summary><p>不用換掉你現在的 LINE。報名和對帳改用 Google 試算表，資料放在你的帳號裡。</p></details>
+    <details><summary>數字會不會不準？</summary><p>數字照報名表和你勾的已收算。家長繳了還沒回報、你還沒勾，就會先列在還沒繳。</p></details>
+    <details><summary>會自動幫我催繳嗎？</summary><p>不會。頁面上會排好先提醒誰，提醒文字也幫你寫好，複製就能貼到 LINE，要不要送由你決定。</p></details>
+    <details><summary>費用怎麼算？</summary><p>先聽你的教室怎麼收報名，再跟你報價，你點頭才開工。</p></details>
+    <details><summary>要付月費嗎？</summary><p>我不收月費。LINE、AI、Google 如果有使用費，由你直接付給他們。</p></details>
+    <details><summary>交件以後壞了怎麼辦？</summary><p>交件後 1 個月內，約定好的功能出錯，我來修，不另外收錢。過了 1 個月，修理和加功能都一次一次報價。</p></details>
+    <details><summary>網站也能做嗎？</summary><p>可以，網站另外報價。</p></details>
   </div>
   <p class="costnote">建置費用不含 <span class="nw">AI 軟體訂閱、</span><span class="nw">Google 雲端空間等使用費。</span></p>
 </div></section>
@@ -291,9 +305,9 @@
   <img src="logo.png" alt="" width="128" height="128" loading="lazy">
   <div>
     <h2><span class="nw">今晚，</span><span class="nw">先看看明天早上的樣子。</span></h2>
-    <p>加 LINE，點選單「看老闆早報」。<span class="nw">看完再決定要不要聊。</span></p>
+    <p>以後早上，咖啡還熱著，<span class="nw">昨天的收款已經整理好了。</span></p>
     <div class="pair">
-      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，看早報範例</a>
+      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
     </div>
   </div>
 </div></section>

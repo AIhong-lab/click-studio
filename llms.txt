@@ -10,6 +10,7 @@
 
 ## 服務
 
+- [報名、訂單、追蹤，一頁看完](https://aihong-lab.github.io/click-studio/)：家長在 LINE 點報名填表，這一期的訂單自己列好；老闆對到帳勾已收，每天早上收到一則 LINE（昨天收多少、誰還沒繳），點開一頁看收款、各班空位和下期續報。[示範頁](https://aihong-lab.github.io/click-studio/demo/one-page/)的店名和數字都是虛構的。
 - [收款對帳表](https://aihong-lab.github.io/click-studio/services/#dashboard)：報名和收款在同一張表。有人報名，確認信自己寄出；誰還沒付，一頁看完。適合每個月要對帳的老師和店家。
 - [網站](https://aihong-lab.github.io/click-studio/services/#website)：客人打開就知道你是誰、怎麼報名；報名、點餐、預約的表單資料直接進你的表。網站和網址都在你名下。可以選一頁式、加表單、品牌形象官網，一次買斷。
 - [LINE 報名入口](https://aihong-lab.github.io/click-studio/services/#line)：LINE 官方帳號聊天室下面多一排按鈕，客人點「報名」「回報匯款」，資料直接進你的表。要搭收款對帳表或網站一起做。
