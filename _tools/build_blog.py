@@ -569,7 +569,7 @@ def article_page(p, series, siblings, same_cat):
     <h2 class="h3like">沒空自己做？</h2>
     <p>{cta_text}{COST_NOTE}</p>
     <div class="row">
-      <a class="btn go" href="{prefix}questionnaire/">先說說你的需求</a>
+      <a class="btn go" href="{prefix}questionnaire/">填需求問卷</a>
       <a class="btn lite" href="{LINE_URL}"{EXT}>加 LINE 好友</a>
     </div>
     <a class="textlink" href="{prefix}services/#{svc_id}">看「{svc_name}」怎麼做</a>

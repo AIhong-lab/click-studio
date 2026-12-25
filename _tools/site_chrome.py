@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ── 設定 ─────────────────────────────────────────
 # 12/18 Rick 第 8 題選 A：右上主要按鈕定「先說說你的需求」（連問卷）。
-CTA = {"label": "先說說你的需求", "path": "questionnaire/", "key": "questionnaire"}
+CTA = {"label": "填需求問卷", "path": "questionnaire/", "key": "questionnaire"}   # 12/25 Rick「程式加通知、全改」：改「填需求問卷」，跟「加 LINE，說說你的教室」分開
 # (key, 顯示文字, 相對網站根目錄的路徑)
 MENU = [
     ("home", "首頁", ""),   # 12/18 頁首改成一般網站的樣子：選單有首頁
