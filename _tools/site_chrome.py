@@ -26,7 +26,7 @@ MENU = [
 ]
 FOOT_MENU = MENU   # 頁尾「逛逛」和上面選單同一組，「文章」兩邊都有
 DM_URL = "https://reurl.cc/V763yy"         # 私訊
-LINE_URL = "https://lin.ee/9hOlnh2"        # 加 LINE 好友
+LINE_URL = "https://lin.ee/ndS5dzW"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
 TAGLINE = "今晚，早點收工。"                # 頁首站名底下那行小字（寬螢幕才出現）
 COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
