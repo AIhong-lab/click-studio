@@ -1,8 +1,10 @@
-// v2 — 按一下工作室「製作前問卷」：把官網問卷頁送來的答案寫進這份試算表
+// v2.1 — 按一下工作室「製作前問卷」：把官網問卷頁送來的答案寫進這份試算表
+// v2.1 加通知（12/25 Rick「程式加通知」）：每收到一份進「問卷回覆」的問卷，寄一封摘要信給 Rick 自己（部署這支程式的 Google 帳號）。
+//      只寄給自己，不寄給填問卷的人；被分到「待確認」的不寄；寄信失敗不影響寫入。
 // v2 加防灌單：看起來像灌單的不丟掉，改寫進「待確認」分頁，真的客人不會因為被灌單而送不出去。
 // 用法：綁在一份 Google 試算表上（擴充功能 → Apps Script），部署成「網頁應用程式」。
 // 部署後把「網頁應用程式網址」放進官網 questionnaire/index.html 的 ENDPOINT。
-// 這支程式沒有任何金鑰或密碼，也不會寄信。
+// 這支程式沒有任何金鑰或密碼。寄信只寄給部署者自己（或指令碼屬性 NOTIFY_EMAIL 指定的地址），一天最多 NOTIFY_MAX_PER_DAY 封。
 
 // ===== 設定 =====
 const SHEET_NAME = '問卷回覆';   // 分頁名稱，第一次有人送出時會自動建立
@@ -10,6 +12,11 @@ const MAX_LEN = 1000;            // 每格最多收幾個字
 const MAX_BODY = 30000;          // 整份問卷最多幾個字，超過就不收（擋亂塞的）
 const MAX_PER_DAY = 200;         // 「問卷回覆」一天最多收幾份，超過的改寫進「待確認」
 const DEDUPE_ROWS = 50;          // 檢查重複時，往回看最近幾列
+
+// ===== 通知設定（v2.1）=====
+const NOTIFY_ON = true;            // 改成 false 就不寄信
+const NOTIFY_PROP = 'NOTIFY_EMAIL'; // 指令碼屬性；沒設就寄給部署這支程式的帳號
+const NOTIFY_MAX_PER_DAY = 50;     // 一天最多寄幾封，超過就只寫試算表
 
 // ===== 防灌單設定 =====
 // 看起來像灌單的問卷不丟掉，寫進「待確認」分頁，Rick 看過再搬回去或刪掉。
@@ -98,6 +105,9 @@ function doPost(e) {
     if (!reasons.length) {
       if (!overDailyLimit_('dayCount', MAX_PER_DAY)) {
         writeRow_(sheet, [new Date()].concat(values).concat(['待看']));
+        SpreadsheetApp.flush();
+        lock.releaseLock(); locked = false;   // v2.1：先放開排隊，再寄信，寄信慢不會擋到別人送出
+        notifyOwner_(p, sheet);
         return reply_({ ok: true });
       }
       reasons.push('今天「問卷回覆」已收滿 ' + MAX_PER_DAY + ' 份');
@@ -113,6 +123,52 @@ function doPost(e) {
   } finally {
     if (locked) lock.releaseLock();
   }
+}
+
+/**
+ * v2.1：寄一封摘要信給 Rick 自己。只寄純文字（不用 HTML），客人填的字不會變成連結或排版。
+ * 任何錯誤都只記在執行紀錄，不影響問卷已經寫進試算表。
+ * @param {Object} p 問卷頁送來的內容
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} sheet 「問卷回覆」分頁
+ */
+function notifyOwner_(p, sheet) {
+  if (!NOTIFY_ON) return;
+  try {
+    const to = notifyTo_();
+    if (!to) { Logger.log('通知：找不到收件人，這次不寄'); return; }
+    if (overDailyLimit_('notifyCount', NOTIFY_MAX_PER_DAY)) { Logger.log('通知：今天已寄滿 ' + NOTIFY_MAX_PER_DAY + ' 封'); return; }
+    if (MailApp.getRemainingDailyQuota() < 1) { Logger.log('通知：今天的寄信額度用完了'); return; }
+    const name = mailText_(p.name, 40);
+    const body = [
+      '有人填了需求問卷，已經寫進試算表「' + SHEET_NAME + '」分頁。',
+      '',
+      '稱呼：' + mailText_(p.name, 100),
+      '聯絡方式：' + mailText_(p.contact, 200),
+      '在做什麼：' + mailText_(p.biz, 500),
+      '想交出去的事：' + mailText_(p.want, 500),
+      '最想解決的事：' + mailText_(p.pain, 500),
+      '',
+      '打開試算表：' + sheet.getParent().getUrl() + '#gid=' + sheet.getSheetId(),
+      '',
+      '這封是按一下工作室問卷後台自動寄的，只寄給你自己。'
+    ].join('\n');
+    MailApp.sendEmail({ to: to, subject: '【按一下工作室】新的需求問卷：' + name, body: body, name: '按一下工作室問卷' });
+  } catch (err) {
+    Logger.log('通知寄送失敗（問卷已寫入）：' + err.message);
+  }
+}
+
+/** 收件人：指令碼屬性 NOTIFY_EMAIL，沒設就用部署這支程式的帳號（網頁應用程式以「我」的身分執行） */
+function notifyTo_() {
+  const set = String(PropertiesService.getScriptProperties().getProperty(NOTIFY_PROP) || '').trim();
+  const to = set || String(Session.getEffectiveUser().getEmail() || '').trim();
+  return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to) ? to : '';
+}
+
+/** 信裡的一段字：去掉控制字元、換行改空白（主旨不會被斷行）、限制長度，空的寫「（沒填）」 */
+function mailText_(v, max) {
+  const s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  return s || '（沒填）';
 }
 
 /** 用瀏覽器直接打開部署網址時顯示這行，用來確認部署成功 */
@@ -290,4 +346,13 @@ function testAntiSpam() {
   }
 }
 
-// 本檔函式清單：doPost、doGet、getSheet_、getSuspectSheet_、getOrCreateSheet_、writeRow_、suspectReasons_、clean_、cleanId_、alreadySaved_、overDailyLimit_、reply_、testDoPost、testAntiSpam
+/**
+ * v2.1 測試寄信：在編輯器裡選這個函式按「執行」。第一次會要 Google 授權「代表你傳送電子郵件」，要 Rick 本人按允許。
+ * 不寫試算表，只寄一封「測試｜陳小姐」的摘要信給你自己，看收件匣有沒有收到。
+ */
+function testNotify() {
+  notifyOwner_({ name: '測試｜陳小姐', contact: '0912345678', biz: '兒童美術教室', want: '客人報名、收學費', pain: '月底對帳' }, getSheet_());
+  Logger.log('已試著寄出，看執行紀錄有沒有「通知寄送失敗」，再看收件匣。');
+}
+
+// 本檔函式清單：doPost、doGet、notifyOwner_、notifyTo_、mailText_、testNotify、getSheet_、getSuspectSheet_、getOrCreateSheet_、writeRow_、suspectReasons_、clean_、cleanId_、alreadySaved_、overDailyLimit_、reply_、testDoPost、testAntiSpam
