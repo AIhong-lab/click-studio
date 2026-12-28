@@ -122,12 +122,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <h3>待你確認 <b id="nConfirm">1 筆</b></h3>
 <div id="confirmList">
 <div class="item"><span class="who"><b>林同學</b><small>週三兒童美術｜家長回報已匯款</small></span><span class="amt">1,600</span>
-<button class="btn sm" id="tick" type="button">試按：勾已收</button></div>
+<button class="btn sm" id="tick" type="button">試按：勾已付</button></div>
 <p class="note">實際使用時，是在你的訂單表勾一格。</p>
 </div>
 </div>
 <div class="box">
-<h3>到期還沒繳 <b>2 位</b></h3>
+<h3>到期還沒付 <b>2 位</b></h3>
 <div class="item"><span class="who"><b>王同學</b><small>素描入門｜已到期 3 天</small></span><span class="amt">1,200</span>
 <button class="btn sm ghost" type="button" data-n="王同學" data-c="素描入門" data-d="12 月 23 日" data-a="1,200">複製王同學的提醒</button></div>
 <div class="item"><span class="who"><b>陳同學</b><small>週六兒童美術｜昨天到期</small></span><span class="amt">2,400</span>
@@ -143,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="prog" role="img" id="progLabel" aria-label="要收 96,000，已收 86,400"><i id="bar" style="width:90%"></i></div>
 <div class="kv"><span>要收 96,000</span><span class="tag" id="pct">收到 9 成</span></div>
 <div class="kv"><span>還沒收</span><b id="left" style="color:var(--ink)">9,600</b></div>
-<div class="kv"><span>　其中到期還沒繳</span><span>3,600</span></div>
+<div class="kv"><span>　其中到期還沒付</span><span>3,600</span></div>
 <div class="kv"><span>　其中待你確認</span><span id="pend">1,600</span></div>
 <div class="kv"><span>　其中還沒到期</span><span>4,400</span></div>
 </section>
@@ -172,7 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="src">
 <div><h3>報名</h3><p>家長填線上報名表，資料進同一張表。各班人數從這裡算。</p></div>
 <div><h3>訂單</h3><p>報名確認後，這一期的金額和到期日自己列好。要收多少從這裡算。</p></div>
-<div><h3>追蹤</h3><p>你對到帳勾已收，已收和還沒繳的人跟著更新。各班空位照你設的名額算。</p></div>
+<div><h3>追蹤</h3><p>你對到帳勾已付，已付和還沒付的人跟著更新。各班空位照你設的名額算。</p></div>
 </div>
 </section>
 
@@ -197,7 +197,7 @@ const drawBars=()=>{document.getElementById("bars").innerHTML=months.map(([m,v],
 drawBars();
 let got=86400;const due=96000;
 const sync=()=>{document.getElementById("got").textContent=fmt(got);const p=Math.round(got/due*100);document.getElementById("bar").style.width=p+"%";document.getElementById("pct").textContent="收到 "+Math.floor(got/due*10)+" 成";document.getElementById("left").textContent=fmt(due-got);document.getElementById("progLabel").setAttribute("aria-label",`要收 ${fmt(due)}，已收 ${fmt(got)}`);months[months.length-1][1]=got;drawBars()};
-document.getElementById("tick").addEventListener("click",()=>{got+=1600;sync();document.getElementById("nConfirm").textContent="0 筆";document.getElementById("pend").textContent="0";document.getElementById("confirmList").innerHTML='<p class="done">林同學 1,600 已勾已收。這個月已收、還沒收和長條圖都跟著更新了。</p>'});
+document.getElementById("tick").addEventListener("click",()=>{got+=1600;sync();document.getElementById("nConfirm").textContent="0 筆";document.getElementById("pend").textContent="0";document.getElementById("confirmList").innerHTML='<p class="done">林同學 1,600 已勾已付。這個月已收、還沒收和長條圖都跟著更新了。</p>'});
 const msg=document.getElementById("msg");
 document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",async()=>{const t=`${b.dataset.n}家長您好，${b.dataset.c}這一期 ${b.dataset.a} 元，${b.dataset.d}到期，目前還沒收到。匯款後回報帳號後五碼就可以，謝謝！`;msg.textContent=t;msg.classList.add("on");try{await navigator.clipboard.writeText(t);msg.textContent=t+"（已複製，貼到 LINE 就能送）"}catch(e){msg.textContent=t+"（這裡沒辦法自動複製，可以長按選取）"}}));
 }
