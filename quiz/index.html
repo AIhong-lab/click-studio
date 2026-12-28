@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>報名收款流程自評 8 題｜按一下工作室</title>
+<meta name="description" content="開課前一晚，你還在翻 LINE、網銀、筆記本嗎？才藝教室報名收款流程自評 8 題，大約 2 分鐘，答完看到你最常卡在報名、收款、對帳，還是提醒和資料。答案不會送出去。">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://aihong-lab.github.io/click-studio/quiz/">
+<meta property="og:title" content="開課前一晚，你還在翻 LINE、網銀、筆記本嗎？">
+<meta property="og:description" content="才藝教室報名收款流程自評 8 題，大約 2 分鐘。答完看到你最常卡在哪一區。">
+<meta property="og:image" content="https://aihong-lab.github.io/click-studio/og.png?v=3">
+<meta property="og:url" content="https://aihong-lab.github.io/click-studio/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="按一下工作室">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/page.css?v=5">
+<style>
+/* 12/28 報名收款流程自評 8 題。題目、算分、三段結果照「才藝教室報名收款流程自評（8 題草稿）」第二版（卡皮、小G 審過）。
+   算分全在這支網頁裡跑：不送表單、不存答案、不寫 Cookie 或 localStorage，GA 只算瀏覽次數，答案和結果都不送。 */
+.quiz{max-width:800px}
+.q{border:0;margin:0;padding:var(--s3) 0;border-top:1px solid var(--line2)}
+.area{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin:var(--s5) 0 var(--s1)}
+.area:first-of-type{margin-top:0}
+.q legend{padding:0;font-size:var(--t-m);line-height:1.6;font-weight:500;color:var(--ink)}
+.q legend b{color:var(--acc);margin-right:4px;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s2)}
+.opts label{position:relative;display:flex}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s1);border:1px solid var(--line2);border-radius:8px;background:var(--card);font-size:var(--t-s);line-height:24px;font-weight:500;text-align:center;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.opts span:hover{border-color:var(--acc)}
+.opts input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.opts input:checked+span::before{content:"✓";margin-right:4px}
+.opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.go-row{margin-top:var(--s4);display:flex;flex-wrap:wrap;align-items:center;gap:12px var(--s2)}
+.left{color:var(--sub);font-size:var(--t-s);line-height:24px}
+.res{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:var(--s4) var(--s3);margin-top:var(--s5)}
+.res[hidden]{display:none}
+.res .score{font-size:var(--t-s);line-height:24px;color:var(--sub)}
+.res .score b{font-size:var(--t-l);color:var(--ink);font-variant-numeric:tabular-nums}
+.res h2{margin-top:var(--s1)}
+.res p{margin-top:var(--s2);font-size:var(--t-m);line-height:1.75;color:var(--sub)}
+.res .next{color:var(--ink);font-weight:500}
+.bars{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:12px}
+.bars li{display:grid;grid-template-columns:6em minmax(0,1fr) auto;align-items:center;gap:12px;font-size:var(--t-s);line-height:24px}
+.bars .track{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.bars .fill{display:block;height:100%;background:var(--line2);border-radius:8px}
+.bars li.low .fill{background:var(--acc)}
+.bars .n{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.bars li.low .n{color:var(--ink);font-weight:700}
+.warn{margin-top:var(--s3);padding:var(--s2);border-left:2px solid var(--neg);background:var(--neg-soft);border-radius:0 8px 8px 0;color:var(--ink)!important}
+.warn b{color:var(--neg)}
+.small{margin-top:var(--s2)!important;font-size:var(--t-s)!important;line-height:24px!important}
+.small a{color:var(--acc);text-underline-offset:4px}
+.again{margin-top:var(--s3);background:none;border:0;padding:0;font:inherit;font-size:var(--t-s);min-height:48px;color:var(--acc);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(min-width:768px){.res{padding:var(--s5) var(--s4)}}
+@media(max-width:600px){.opts{gap:4px}.opts span{padding:0 4px}}
+</style>
+<!-- site:ld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "按一下工作室",
+          "item": "https://aihong-lab.github.io/click-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "報名收款流程自評"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- /site:ld -->
+<script src="../assets/analytics.js?v=1" defer></script>
+</head>
+<body>
+<!-- site:nav -->
+<header class="sitebar"><nav class="sb-in" aria-label="主選單">
+  <a class="sb-logo" href="../"><img src="../logo-128.png?v=1" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>今晚，早點收工。</small></span></a>
+  <div class="sb-right">
+    <ul class="sb-links">
+      <li><a href="../">首頁</a></li>
+      <li><a href="../services/">服務</a></li>
+      <li><a href="../demo/">示範站</a></li>
+      <li><a href="../blog/">文章</a></li>
+      <li><a href="../books/">書</a></li>
+      <li><a href="../about/">關於</a></li>
+    </ul>
+    <a class="sb-cta" href="../questionnaire/">填需求問卷</a>
+    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>
+      <div class="sb-panel"><ul>
+        <li><a href="../">首頁</a></li>
+        <li><a href="../services/">服務</a></li>
+        <li><a href="../demo/">示範站</a></li>
+        <li><a href="../blog/">文章</a></li>
+        <li><a href="../books/">書</a></li>
+        <li><a href="../about/">關於</a></li>
+      </ul></div>
+    </details>
+  </div>
+</nav></header>
+<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>
+<!-- /site:nav -->
+
+<main>
+<section class="band"><div class="in quiz">
+  <h1><span class="nw">開課前一晚，</span><span class="nw">你還在翻 LINE、</span><span class="nw">網銀、筆記本嗎？</span></h1>
+  <p class="lead">8 題，大約 2 分鐘。每題照實際狀況選：常常、偶爾、幾乎不會。答完會看到你最常卡在報名、收款、對帳，還是提醒和資料。</p>
+  <p class="cap">答案只在你的手機上算，不會送出去，也不用留資料。</p>
+</div></section>
+
+<section class="band alt"><div class="in quiz">
+<form id="quiz" novalidate>
+  <p class="area">報名</p>
+  <fieldset class="q" data-area="0"><legend><b>1.</b>家長報名的資料，散在 LINE、表單、紙本好幾個地方？</legend></fieldset>
+  <fieldset class="q" data-area="0"><legend><b>2.</b>想知道這一期報了幾個人，要打開好幾個檔案才算得出來？</legend></fieldset>
+  <p class="area">收款</p>
+  <fieldset class="q" data-area="1"><legend><b>3.</b>收到一筆錢，要想一下才對得到是哪個孩子繳的？</legend></fieldset>
+  <fieldset class="q" data-area="1"><legend><b>4.</b>分兩次付的家長，要自己再算一次還差多少？</legend></fieldset>
+  <p class="area">對帳</p>
+  <fieldset class="q" data-area="2"><legend><b>5.</b>一到對帳，就要花掉一整個晚上才對得完？</legend></fieldset>
+  <fieldset class="q" data-area="2"><legend><b>6.</b>有人取消或轉班，該收多少要靠記憶去改？</legend></fieldset>
+  <p class="area">提醒和資料</p>
+  <fieldset class="q" data-area="3"><legend><b>7.</b>想提醒繳費時，要先花時間找出還差誰沒繳？</legend></fieldset>
+  <fieldset class="q" data-area="3" id="q8"><legend><b>8.</b>整份名單和家長電話，會傳進家長也在的 LINE 群組？</legend></fieldset>
+  <div class="go-row">
+    <button class="btn go" type="submit">看結果</button>
+    <span class="left" id="left" aria-live="polite">還有 8 題沒選</span>
+  </div>
+</form>
+
+<div class="res" id="res" hidden tabindex="-1" aria-live="polite">
+  <p class="score">總分 <b id="total">0</b> 分（滿分 16 分）</p>
+  <h2 id="r-title"></h2>
+  <p id="r-body"></p>
+  <p id="r-area"></p>
+  <ul class="bars" id="bars" aria-label="四區分數，每區滿分 4 分"></ul>
+  <p class="warn" id="r-warn" hidden><b>提醒：</b>先把名單和家長電話從群組收回來。</p>
+  <p class="next" id="r-next"></p>
+  <div class="pair" id="r-btns"></div>
+  <p class="small" id="r-small" hidden></p>
+  <button class="again" type="button" id="again">重新作答</button>
+</div>
+</div></section>
+</main>
+
+<!-- site:foot -->
+<footer class="sitefoot"><div class="sf-in">
+  <div class="sf-cols">
+    <div class="sf-about"><h2>按一下工作室</h2><p>今晚，早點收工。報名、收款、對帳，接成一張你看得懂的表。</p></div>
+    <div><h2>逛逛</h2><ul>
+          <li><a href="../">首頁</a></li>
+          <li><a href="../services/">服務</a></li>
+          <li><a href="../demo/">示範站</a></li>
+          <li><a href="../blog/">文章</a></li>
+          <li><a href="../books/">書</a></li>
+          <li><a href="../about/">關於</a></li>
+        </ul></div>
+    <div><h2>找我</h2><ul>
+          <li><a href="../questionnaire/">填需求問卷</a></li>
+          <li><a href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE 好友</a></li>
+        </ul></div>
+  </div>
+  <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。</p><p><a href="../privacy/">隱私權政策</a></p></div>
+</div></footer>
+<!-- /site:foot -->
+<script>
+(function () {
+  var AREAS = ['報名', '收款', '對帳', '提醒和資料'];
+  var OPTS = [['常常', 0], ['偶爾', 1], ['幾乎不會', 2]];
+  var LINE_ADD = 'https://lin.ee/ndS5dzW';
+  var LINE_SEND = 'https://line.me/R/oaMessage/@064lykhi/?' + encodeURIComponent('檢查表');
+  var DM = 'https://reurl.cc/V763yy';
+  var FORM = '../questionnaire/';
+  // 在 LINE 裡打開（LINE 內建瀏覽器的 UA 有「Line/」），就不再叫人加 LINE@，改成傳「檢查表」
+  var inLine = /\bLine\//i.test(navigator.userAgent);
+
+  var form = document.getElementById('quiz');
+  var qs = form.querySelectorAll('.q');
+  qs.forEach(function (fs, i) {
+    var box = document.createElement('div');
+    box.className = 'opts';
+    OPTS.forEach(function (o) {
+      var l = document.createElement('label');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'q' + (i + 1); inp.value = o[1];
+      var s = document.createElement('span'); s.textContent = o[0];
+      l.appendChild(inp); l.appendChild(s); box.appendChild(l);
+    });
+    fs.appendChild(box);
+  });
+
+  var left = document.getElementById('left');
+  function answered() { return form.querySelectorAll('input:checked').length; }
+  function updLeft() {
+    var n = qs.length - answered();
+    left.textContent = n ? '還有 ' + n + ' 題沒選' : '8 題都選好了';
+  }
+  form.addEventListener('change', updLeft);
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(cls, href, text, ext) {
+    var a = el('a', cls, text); a.href = href;
+    if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var firstEmpty = null, total = 0, area = [0, 0, 0, 0], q8 = null;
+    qs.forEach(function (fs, i) {
+      var c = fs.querySelector('input:checked');
+      if (!c) { if (!firstEmpty) firstEmpty = fs; return; }
+      var v = +c.value; total += v; area[+fs.dataset.area] += v;
+      if (i === 7) q8 = v;
+    });
+    if (firstEmpty) {
+      updLeft();
+      firstEmpty.scrollIntoView({ block: 'center' });
+      firstEmpty.querySelector('input').focus();
+      return;
+    }
+    var min = Math.min.apply(null, area);
+    var low = [];
+    area.forEach(function (v, i) { if (v === min && min < 4) low.push(AREAS[i]); });
+    var lowText = low.join('、');
+
+    document.getElementById('total').textContent = total;
+    var title, body, areaLine = '', next;
+    var checklistNext = inLine ? '傳「檢查表」拿 20 題檢查表' : '加 LINE@ 拿 20 題完整版檢查表';
+    if (total >= 13) {
+      title = '流程已經很穩。';
+      body = '大部分事情不用靠記憶，剩下會卡的地方也不多。';
+      next = '下一步：' + checklistNext + '，補小測驗沒問到的地方。';
+    } else if (total >= 7) {
+      title = '大半已經有固定做法，還有幾步靠記憶。';
+      body = low.length > 1
+        ? '你最常卡在' + lowText + '。先挑最煩的一區補起來，開課前那一晚就能少翻好幾個地方。'
+        : '你最常卡在' + lowText + '。這一區補起來，開課前那一晚就能少翻好幾個地方。';
+      next = '下一步：' + checklistNext + '，從這一區開始補。';
+    } else {
+      title = '報名、收款、對帳還散在好幾個地方。';
+      body = '不用一次全改，先處理最煩的那一步就好。';
+      next = '下一步：私訊按一下工作室，告訴我你最煩的那一步。';
+    }
+    // 第二段已經寫出最低的區，第一、三段另外標一行
+    if (total < 7 || total >= 13) {
+      if (low.length) areaLine = '分數最低的一區：' + lowText + (low.length > 1 ? '，挑最煩的一區先補。' : '。');
+    }
+    document.getElementById('r-title').textContent = title;
+    document.getElementById('r-body').textContent = body;
+    var ra = document.getElementById('r-area');
+    ra.textContent = areaLine; ra.hidden = !areaLine;
+    document.getElementById('r-next').textContent = next;
+
+    var bars = document.getElementById('bars');
+    bars.textContent = '';
+    area.forEach(function (v, i) {
+      var li = el('li', low.indexOf(AREAS[i]) > -1 ? 'low' : '');
+      li.appendChild(el('span', '', AREAS[i]));
+      var t = el('span', 'track'); var f = el('span', 'fill'); f.style.width = (v / 4 * 100) + '%'; t.appendChild(f);
+      li.appendChild(t);
+      li.appendChild(el('span', 'n', v + '／4 分' + (low.indexOf(AREAS[i]) > -1 ? ' 最低' : '')));
+      bars.appendChild(li);
+    });
+
+    document.getElementById('r-warn').hidden = !(q8 === 0 || q8 === 1);
+
+    var btns = document.getElementById('r-btns');
+    btns.textContent = '';
+    var small = document.getElementById('r-small');
+    small.textContent = ''; small.hidden = true;
+    if (total < 7) {
+      btns.appendChild(link('btn go', DM, '私訊按一下工作室', true));
+      small.appendChild(document.createTextNode('還不想私訊，'));
+      small.appendChild(inLine ? link('', LINE_SEND, '先傳「檢查表」拿 20 題檢查表', true)
+                               : link('', LINE_ADD, '先加 LINE@ 拿 20 題檢查表', true));
+      small.appendChild(document.createTextNode('。'));
+      small.hidden = false;
+    } else {
+      btns.appendChild(inLine ? link('btn go', LINE_SEND, '傳「檢查表」拿 20 題檢查表', true)
+                              : link('btn go', LINE_ADD, '加 LINE@ 拿檢查表', true));
+      btns.appendChild(link('btn line', FORM, '填需求問卷'));
+    }
+
+    var res = document.getElementById('res');
+    res.hidden = false;
+    res.scrollIntoView({ block: 'start' });
+    res.focus({ preventScroll: true });
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset(); updLeft();
+    document.getElementById('res').hidden = true;
+    qs[0].scrollIntoView({ block: 'center' });
+    qs[0].querySelector('input').focus();
+  });
+})();
+</script>
+</body>
+</html>
