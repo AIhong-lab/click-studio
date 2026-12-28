@@ -140,6 +140,7 @@ LD_PAGES = {
     "services/index.html": services_graph,
     "books/index.html": books_graph,
     "checklist/index.html": simple_graph("交件前檢查"),
+    "quiz/index.html": simple_graph("報名收款流程自評"),
     "privacy/index.html": simple_graph("隱私權政策"),
     "blog/index.html": simple_graph("文章"),
 }
