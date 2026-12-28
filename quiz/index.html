@@ -28,6 +28,10 @@
 .area{font-size:var(--t-s);line-height:24px;font-weight:700;color:var(--acc);margin:var(--s5) 0 var(--s1)}
 .area:first-of-type{margin-top:0}
 .q legend{padding:0;font-size:var(--t-m);line-height:1.6;font-weight:500;color:var(--ink)}
+.q.miss{border:2px solid var(--neg);border-radius:12px;padding:var(--s3) var(--s2);margin:var(--s1) 0}
+.q.miss legend::after{content:"這一題還沒選";display:block;margin-top:4px;font-size:var(--t-s);font-weight:700;color:var(--neg)}
+.q.miss legend{float:left;width:100%}
+.q.miss .opts{clear:both}
 .q legend b{color:var(--acc);margin-right:4px;font-variant-numeric:tabular-nums}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s2)}
 .opts label{position:relative;display:flex}
@@ -121,7 +125,7 @@
 <section class="band"><div class="in quiz">
   <h1><span class="nw">開課前一晚，</span><span class="nw">你還在翻 LINE、</span><span class="nw">網銀、筆記本嗎？</span></h1>
   <p class="lead">8 題，大約 2 分鐘。每題照實際狀況選：常常、偶爾、幾乎不會。答完會看到你最常卡在報名、收款、對帳，還是提醒和資料。</p>
-  <p class="cap">答案只在你的手機上算，不會送出去，也不用留資料。</p>
+  <p class="cap">答案就在這台裝置上算，不會送出去，作答不用留資料。</p>
 </div></section>
 
 <section class="band alt"><div class="in quiz">
@@ -145,12 +149,12 @@
 </form>
 
 <div class="res" id="res" hidden tabindex="-1" aria-live="polite">
-  <p class="score">總分 <b id="total">0</b> 分（滿分 16 分）</p>
+  <p class="score">總分 <b id="total">0</b> / 16 分，分數越高，流程越穩。</p>
   <h2 id="r-title"></h2>
   <p id="r-body"></p>
   <p id="r-area"></p>
+  <p class="warn" id="r-warn" hidden><b>先處理這一件：</b>學生名單和家長電話移到只有你看得到的地方，群組裡不要再傳。</p>
   <ul class="bars" id="bars" aria-label="四區分數，每區滿分 4 分"></ul>
-  <p class="warn" id="r-warn" hidden><b>提醒：</b>先把名單和家長電話從群組收回來。</p>
   <p class="next" id="r-next"></p>
   <div class="pair" id="r-btns"></div>
   <p class="small" id="r-small" hidden></p>
@@ -211,7 +215,7 @@
     var n = qs.length - answered();
     left.textContent = n ? '還有 ' + n + ' 題沒選' : '8 題都選好了';
   }
-  form.addEventListener('change', updLeft);
+  form.addEventListener('change', function (e) { var fs = e.target.closest('.q'); if (fs) fs.classList.remove('miss'); updLeft(); });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(cls, href, text, ext) {
@@ -225,6 +229,7 @@
     var firstEmpty = null, total = 0, area = [0, 0, 0, 0], q8 = null;
     qs.forEach(function (fs, i) {
       var c = fs.querySelector('input:checked');
+      fs.classList.toggle('miss', !c);
       if (!c) { if (!firstEmpty) firstEmpty = fs; return; }
       var v = +c.value; total += v; area[+fs.dataset.area] += v;
       if (i === 7) q8 = v;
@@ -238,29 +243,38 @@
     var min = Math.min.apply(null, area);
     var low = [];
     area.forEach(function (v, i) { if (v === min && min < 4) low.push(AREAS[i]); });
-    var lowText = low.join('、');
+    var lowText = low.map(function (n) { return '「' + n + '」'; }).join('、');
+    var q8flag = q8 === 0 || q8 === 1;
+    var addText = inLine ? '傳「檢查表」拿 20 題檢查表' : '加 LINE@ 拿 20 題檢查表';
+    var tieLine = low.length > 1 ? '分數最低的是' + lowText + '，先挑最煩的一區。' : (low.length ? '分數最低的一區：' + lowText + '。' : '');
 
     document.getElementById('total').textContent = total;
-    var title, body, areaLine = '', next;
-    var checklistNext = inLine ? '傳「檢查表」拿 20 題檢查表' : '加 LINE@ 拿 20 題完整版檢查表';
+    var title, body, areaLine = '', next, mode;
     if (total >= 13) {
-      title = '流程已經很穩。';
-      body = '大部分事情不用靠記憶，剩下會卡的地方也不多。';
-      next = '下一步：' + checklistNext + '，補小測驗沒問到的地方。';
+      mode = 'top';
+      if (!low.length) {
+        title = '流程已經很穩。'; body = '大部分事情不用靠記憶，剩下會卡的地方也不多。'; areaLine = '四區都滿分，先不用補。';
+      } else if (q8flag) {
+        title = '大半流程很穩，但有一件要先處理。'; body = '大部分事情不用靠記憶。'; areaLine = tieLine;
+      } else if (min <= 1) {
+        title = '大半流程很穩，但' + lowText + '這一區要先補。'; body = '大部分事情不用靠記憶。';
+      } else {
+        title = '流程已經很穩。'; body = '大部分事情不用靠記憶，剩下會卡的地方也不多。'; areaLine = tieLine;
+      }
+      next = '下一步：' + (inLine ? '傳「檢查表」拿 20 題完整版檢查表' : '加 LINE@ 拿 20 題完整版檢查表') + '，補小測驗沒問到的地方。';
     } else if (total >= 7) {
+      mode = 'mid';
       title = '大半已經有固定做法，還有幾步靠記憶。';
       body = low.length > 1
-        ? '你最常卡在' + lowText + '。先挑最煩的一區補起來，開課前那一晚就能少翻好幾個地方。'
-        : '你最常卡在' + lowText + '。這一區補起來，開課前那一晚就能少翻好幾個地方。';
-      next = '下一步：' + checklistNext + '，從這一區開始補。';
+        ? '你最常卡在' + lowText + '。先挑最煩的一區理順，開課前那一晚就能少翻好幾個地方。'
+        : '你最常卡在' + lowText + '這一區。這一區理順了，開課前那一晚就能少翻好幾個地方。';
+      next = '下一步：' + (low.length > 1 ? '先從最煩的那一區開始補' : '先從' + lowText + '這一區開始補') + '，填需求問卷把現在的做法告訴我。';
     } else {
+      mode = 'low';
       title = '報名、收款、對帳還散在好幾個地方。';
       body = '不用一次全改，先處理最煩的那一步就好。';
+      areaLine = tieLine;
       next = '下一步：私訊按一下工作室，告訴我你最煩的那一步。';
-    }
-    // 第二段已經寫出最低的區，第一、三段另外標一行
-    if (total < 7 || total >= 13) {
-      if (low.length) areaLine = '分數最低的一區：' + lowText + (low.length > 1 ? '，挑最煩的一區先補。' : '。');
     }
     document.getElementById('r-title').textContent = title;
     document.getElementById('r-body').textContent = body;
@@ -271,27 +285,33 @@
     var bars = document.getElementById('bars');
     bars.textContent = '';
     area.forEach(function (v, i) {
-      var li = el('li', low.indexOf(AREAS[i]) > -1 ? 'low' : '');
+      var isLow = low.indexOf(AREAS[i]) > -1;
+      var li = el('li', isLow ? 'low' : '');
       li.appendChild(el('span', '', AREAS[i]));
       var t = el('span', 'track'); var f = el('span', 'fill'); f.style.width = (v / 4 * 100) + '%'; t.appendChild(f);
       li.appendChild(t);
-      li.appendChild(el('span', 'n', v + '／4 分' + (low.indexOf(AREAS[i]) > -1 ? ' 最低' : '')));
+      li.appendChild(el('span', 'n', v + '／4 分' + (isLow ? ' 最低' : '')));
       bars.appendChild(li);
     });
 
-    document.getElementById('r-warn').hidden = !(q8 === 0 || q8 === 1);
+    document.getElementById('r-warn').hidden = !q8flag;
 
     var btns = document.getElementById('r-btns');
     btns.textContent = '';
     var small = document.getElementById('r-small');
     small.textContent = ''; small.hidden = true;
-    if (total < 7) {
-      btns.appendChild(link('btn go', DM, '私訊按一下工作室', true));
-      small.appendChild(document.createTextNode('還不想私訊，'));
-      small.appendChild(inLine ? link('', LINE_SEND, '先傳「檢查表」拿 20 題檢查表', true)
-                               : link('', LINE_ADD, '先加 LINE@ 拿 20 題檢查表', true));
+    function smallLine(pre) {
+      small.appendChild(document.createTextNode(pre));
+      small.appendChild(inLine ? link('', LINE_SEND, '先' + addText, true) : link('', LINE_ADD, '先' + addText, true));
       small.appendChild(document.createTextNode('。'));
       small.hidden = false;
+    }
+    if (mode === 'low') {
+      btns.appendChild(link('btn go', DM, '私訊按一下工作室', true));
+      smallLine('還不想私訊，');
+    } else if (mode === 'mid') {
+      btns.appendChild(link('btn go', FORM, '填需求問卷'));
+      smallLine('還不想填，');
     } else {
       btns.appendChild(inLine ? link('btn go', LINE_SEND, '傳「檢查表」拿 20 題檢查表', true)
                               : link('btn go', LINE_ADD, '加 LINE@ 拿檢查表', true));
@@ -306,6 +326,7 @@
 
   document.getElementById('again').addEventListener('click', function () {
     form.reset(); updLeft();
+    qs.forEach(function (fs) { fs.classList.remove('miss'); });
     document.getElementById('res').hidden = true;
     qs[0].scrollIntoView({ block: 'center' });
     qs[0].querySelector('input').focus();
