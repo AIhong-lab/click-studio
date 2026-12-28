@@ -245,7 +245,7 @@
     area.forEach(function (v, i) { if (v === min && min < 4) low.push(AREAS[i]); });
     var lowText = low.map(function (n) { return '「' + n + '」'; }).join('、');
     var q8flag = q8 === 0 || q8 === 1;
-    var addText = inLine ? '傳「檢查表」拿 20 題檢查表' : '加 LINE@ 拿 20 題檢查表';
+    var addText = inLine ? '傳「檢查表」拿 20 題檢查表' : '加 LINE@，傳「檢查表」拿 20 題檢查表';
     var tieLine = low.length > 1 ? '分數最低的是' + lowText + '，先挑最煩的一區。' : (low.length ? '分數最低的一區：' + lowText + '。' : '');
 
     document.getElementById('total').textContent = total;
@@ -261,7 +261,7 @@
       } else {
         title = '流程已經很穩。'; body = '大部分事情不用靠記憶，剩下會卡的地方也不多。'; areaLine = tieLine;
       }
-      next = '下一步：' + (inLine ? '傳「檢查表」拿 20 題完整版檢查表' : '加 LINE@ 拿 20 題完整版檢查表') + '，補小測驗沒問到的地方。';
+      next = '下一步：' + (inLine ? '傳「檢查表」拿 20 題完整版檢查表' : '加 LINE@，傳「檢查表」拿 20 題完整版檢查表') + '，補小測驗沒問到的地方。';
     } else if (total >= 7) {
       mode = 'mid';
       title = '大半已經有固定做法，還有幾步靠記憶。';
