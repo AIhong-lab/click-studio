@@ -29,7 +29,7 @@ DM_URL = "https://reurl.cc/V763yy"         # 私訊
 LINE_URL = "https://lin.ee/ndS5dzW"        # 加 LINE 好友
 PORTALY_URL = "https://portaly.cc/h2healthy"
 TAGLINE = "今晚，早點收工。"                # 頁首站名底下那行小字（寬螢幕才出現）
-COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間等使用費。"
+COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間、LINE 官方帳號等使用費。"
 
 # (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
 PAGES = [
