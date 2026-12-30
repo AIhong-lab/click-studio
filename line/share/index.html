@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傳卡片｜按一下工作室</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://static.line-scdn.net; connect-src https://*.line.me https://*.line-scdn.net https://*.line-apps.com; img-src 'self' https://*.line-scdn.net https://profile.line-scdn.net; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<link rel="icon" type="image/png" href="../../favicon.png?v=2">
+<!-- 按一下工作室｜LINE 分享卡片（2026-12-30 第 1 版）
+     只給 Rick 自己用：在 LINE 裡打開這頁，按「選群組，傳出卡片」，就用他自己的名字把卡片傳進社團。
+     官網沒有任何地方連到這頁，也不放進 sitemap。
+     LIFF ID 是公開的識別碼（本來就要放在網頁裡才能用），不是密碼；這頁沒有任何金鑰。
+     要換卡片：改下面 CARD 裡的字、換 line/share/ 的圖（新圖用新檔名）。 -->
+<style>
+:root{--bg:#f7f4ee;--bg2:#efe9df;--card:#fdfbf7;--ink:#1f1b16;--sub:#5e554a;--muted:#655c51;--acc:#0c6f72;--acc-h:#0a5d60;--acc-soft:#dff0ef;--neg:#9c2f22;--neg-soft:#f4e2dc;--line:rgba(31,27,22,.16);--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+main{max-width:440px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:24px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 24px}
+.bubble{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(31,27,22,.08);border:1px solid var(--line)}
+.bubble img{display:block;width:100%;aspect-ratio:20/13;object-fit:cover;background:var(--bg2)}
+.bd{padding:20px;display:grid;gap:12px}
+.tag{color:var(--acc);font-weight:700;font-size:14px}
+.ttl{font-size:20px;font-weight:700;line-height:1.4}
+.sub{color:var(--sub)}
+ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;counter-reset:n}
+ol li{display:grid;grid-template-columns:16px 1fr;gap:8px;counter-increment:n}
+ol li::before{content:counter(n);color:var(--acc);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.ft{padding:16px;display:grid;gap:8px;text-align:center}
+.fake-btn{display:block;border-radius:8px;min-height:48px;line-height:48px;font-weight:700}
+.fake-btn.pri{background:var(--acc);color:#fff}
+.fake-btn.lnk{color:var(--acc);min-height:40px;line-height:40px}
+.sign{font-size:12px;color:var(--muted)}
+.send{display:block;width:100%;margin-top:24px;min-height:56px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 18px/1 inherit;font-family:inherit;cursor:pointer}
+.send:hover{background:var(--acc-h)}
+.send:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.send[disabled]{background:#a39c90;cursor:not-allowed}
+.msg{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--bg2);color:var(--ink);font-size:15px}
+.msg.ok{background:var(--acc-soft)}
+.msg.bad{background:var(--neg-soft)}
+.msg:empty{display:none}
+.how{margin-top:32px;font-size:14px;color:var(--sub)}
+.how h2{font-size:16px;color:var(--ink);margin:0 0 8px}
+.how ol{font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>週三工商日：傳卡片</h1>
+  <p class="lead">按下面的按鈕，選社團，這張卡片就用你自己的名字傳出去。</p>
+
+  <div class="bubble" aria-label="卡片預覽">
+    <img id="pv-img" src="hero-1230.jpg" width="1040" height="676" alt="示意圖：隔天早上，一則 LINE，昨天的帳看清楚。">
+    <div class="bd">
+      <div class="tag" id="pv-tag"></div>
+      <div class="ttl" id="pv-ttl"></div>
+      <div class="sub" id="pv-sub"></div>
+      <ol id="pv-list"></ol>
+      <div class="note" id="pv-note"></div>
+    </div>
+    <div class="ft">
+      <span class="fake-btn pri" id="pv-b1"></span>
+      <span class="fake-btn lnk" id="pv-b2"></span>
+      <span class="sign" id="pv-sign"></span>
+    </div>
+  </div>
+
+  <button class="send" id="send" type="button" disabled>準備中…</button>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <div class="how">
+    <h2>怎麼用</h2>
+    <ol>
+      <li>在 LINE 裡打開這頁（從 LINE 傳給自己的連結點開）。</li>
+      <li>按「選群組，傳出卡片」。</li>
+      <li>選要貼的社團，按「傳送」。</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // LINE Developers 建好 LIFF app 後，把 LIFF ID 貼在這裡（格式像 1234567890-AbCdEfGh）。留空＝只看預覽、不能傳。
+  var LIFF_ID = '';
+  var LIFF_SDK = 'https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js';
+
+  var CARD = {
+    "type": "flex",
+    "altText": "晚上十一點，你還在對帳嗎？｜按一下工作室",
+    "contents": {
+      "type": "bubble",
+      "size": "mega",
+      "hero": {
+        "type": "image",
+        "url": "https://aihong-lab.github.io/click-studio/line/share/hero-1230.jpg",
+        "size": "full",
+        "aspectRatio": "20:13",
+        "aspectMode": "cover",
+        "action": {
+          "type": "uri",
+          "label": "看示範站",
+          "uri": "https://aihong-lab.github.io/click-studio/demo/?utm_source=line&utm_medium=share_card&utm_campaign=wed_1230"
+        }
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "md",
+        "paddingAll": "20px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "按一下工作室｜給開才藝教室的你",
+            "size": "sm",
+            "weight": "bold",
+            "color": "#0c6f72",
+            "wrap": true
+          },
+          {
+            "type": "text",
+            "text": "晚上十一點，孩子睡了，你還在對帳。",
+            "size": "xl",
+            "weight": "bold",
+            "color": "#1f1b16",
+            "wrap": true
+          },
+          {
+            "type": "text",
+            "text": "家長報名之後的事，我幫你接好。",
+            "size": "md",
+            "color": "#5e554a",
+            "wrap": true
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "margin": "lg",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "spacing": "sm",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "1",
+                    "size": "sm",
+                    "weight": "bold",
+                    "color": "#0c6f72",
+                    "flex": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "家長報名，訂單自己列好",
+                    "size": "sm",
+                    "color": "#1f1b16",
+                    "wrap": true,
+                    "flex": 1
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "spacing": "sm",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "2",
+                    "size": "sm",
+                    "weight": "bold",
+                    "color": "#0c6f72",
+                    "flex": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "收到錢，手機勾一下",
+                    "size": "sm",
+                    "color": "#1f1b16",
+                    "wrap": true,
+                    "flex": 1
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "spacing": "sm",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "3",
+                    "size": "sm",
+                    "weight": "bold",
+                    "color": "#0c6f72",
+                    "flex": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "隔天早上，用你自己的 LINE 傳一則給你：昨天收多少、誰還沒繳",
+                    "size": "sm",
+                    "color": "#1f1b16",
+                    "wrap": true,
+                    "flex": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "上方為示範畫面，金額為範例數字。",
+            "size": "xxs",
+            "color": "#655c51",
+            "wrap": true,
+            "margin": "lg"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "paddingAll": "16px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "color": "#0c6f72",
+            "height": "md",
+            "action": {
+              "type": "uri",
+              "label": "看示範站",
+              "uri": "https://aihong-lab.github.io/click-studio/demo/?utm_source=line&utm_medium=share_card&utm_campaign=wed_1230"
+            }
+          },
+          {
+            "type": "button",
+            "style": "link",
+            "color": "#0c6f72",
+            "height": "sm",
+            "action": {
+              "type": "uri",
+              "label": "私訊我，傳「系統」",
+              "uri": "https://reurl.cc/V763yy"
+            }
+          },
+          {
+            "type": "text",
+            "text": "按一下工作室｜今晚，早點收工。",
+            "size": "xs",
+            "color": "#655c51",
+            "align": "center",
+            "margin": "sm"
+          }
+        ]
+      },
+      "styles": {
+        "body": {
+          "backgroundColor": "#fdfbf7"
+        },
+        "footer": {
+          "backgroundColor": "#fdfbf7"
+        }
+      }
+    }
+  };
+
+  var sendBtn = document.getElementById('send');
+  var msg = document.getElementById('msg');
+  function say(text, kind) { msg.textContent = text; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function ready(label) { sendBtn.disabled = false; sendBtn.textContent = label; }
+
+  // ── 預覽：直接讀 CARD 的字，畫在頁面上（一律用 textContent）
+  (function preview() {
+    var b = CARD.contents.body.contents, f = CARD.contents.footer.contents;
+    document.getElementById('pv-tag').textContent = b[0].text;
+    document.getElementById('pv-ttl').textContent = b[1].text;
+    document.getElementById('pv-sub').textContent = b[2].text;
+    var list = document.getElementById('pv-list');
+    b[3].contents.forEach(function (row) {
+      var li = document.createElement('li'); li.textContent = row.contents[1].text; list.appendChild(li);
+    });
+    document.getElementById('pv-note').textContent = b[4].text;
+    document.getElementById('pv-b1').textContent = f[0].action.label;
+    document.getElementById('pv-b2').textContent = f[1].action.label;
+    document.getElementById('pv-sign').textContent = f[2].text;
+  })();
+
+  if (!/^\d{10}-[A-Za-z0-9]{8}$/.test(LIFF_ID)) {
+    sendBtn.textContent = '還沒接上 LINE';
+    say('這頁還沒設定 LIFF，現在只能看預覽。');
+    return;
+  }
+
+  var s = document.createElement('script');
+  s.src = LIFF_SDK;
+  s.onerror = function () { sendBtn.textContent = '連不上 LINE'; say('LINE 的程式載入失敗，請檢查網路再重新整理。', 'bad'); };
+  s.onload = function () {
+    liff.init({ liffId: LIFF_ID }).then(function () {
+      if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href.split('#')[0] }); return; }
+      if (!liff.isApiAvailable('shareTargetPicker')) {
+        sendBtn.textContent = '這裡不能傳';
+        say('請在手機的 LINE 裡打開這頁，或到 LINE Developers 的 LIFF 設定把 shareTargetPicker 打開。', 'bad');
+        return;
+      }
+      ready('選群組，傳出卡片');
+    }).catch(function () {
+      sendBtn.textContent = '連不上 LINE';
+      say('LINE 登入沒有成功，請重新整理再試一次。', 'bad');
+    });
+  };
+  document.head.appendChild(s);
+
+  sendBtn.addEventListener('click', function () {
+    sendBtn.disabled = true; say('');
+    liff.shareTargetPicker([CARD], { isMultiple: false }).then(function (res) {
+      if (res && res.status === 'success') say('傳出去了，去社團看一下。', 'ok');
+      else say('沒有傳出（選單被關掉了）。');
+    }).catch(function (e) {
+      say('沒有傳出：' + String((e && e.message) || '請再試一次').slice(0, 80), 'bad');
+    }).then(function () { ready('選群組，傳出卡片'); });
+  });
+})();
+</script>
+</body>
+</html>
