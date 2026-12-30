@@ -308,9 +308,8 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
     liff.init({ liffId: LIFF_ID }).then(function () {
       if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href.split('#')[0] }); return; }
       if (!liff.isApiAvailable('shareTargetPicker')) {
-        // 除錯：把 LINE 回報的狀態寫出來，方便查原因；還是讓按鈕可以試傳一次，LINE 會回真正的錯誤
-        say('LINE 說這頁還不能用分享（在 LINE 裡：' + (liff.isInClient() ? '是' : '否') + '，LINE 版本：' + String(liff.getLineVersion() || '不明').slice(0, 20) + '，SDK：' + String(liff.getVersion()).slice(0, 20) + '）。可以先按下面的按鈕試一次。', 'bad');
-        ready('試試看傳出卡片');
+        sendBtn.textContent = '這裡不能傳';
+        say('請在手機的 LINE 裡打開這頁，或到 LINE Developers 的 LIFF 設定把 shareTargetPicker 打開。', 'bad');
         return;
       }
       ready('選群組，傳出卡片');
@@ -327,7 +326,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
       if (res && res.status === 'success') say('傳出去了，去社團看一下。', 'ok');
       else say('沒有傳出（選單被關掉了）。');
     }).catch(function (e) {
-      say('沒有傳出：' + String((e && e.code) || '') + ' ' + String((e && e.message) || '請再試一次').slice(0, 120), 'bad');
+      say('沒有傳出：' + String((e && e.message) || '請再試一次').slice(0, 80), 'bad');
     }).then(function () { ready('選群組，傳出卡片'); });
   });
 })();
