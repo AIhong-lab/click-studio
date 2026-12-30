@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://static.line-scdn.net; connect-src https://*.line.me https://*.line-scdn.net https://*.line-apps.com; img-src 'self' https://*.line-scdn.net https://profile.line-scdn.net; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <link rel="icon" type="image/png" href="../../favicon.png?v=2">
-<!-- 按一下工作室｜LINE 分享卡片（2026-12-30 第 1 版）
+<!-- 按一下工作室｜LINE 分享卡片（2026-12-30 第 3 版：拿掉「報名」，Rick 選 B 版）
      只給 Rick 自己用：在 LINE 裡打開這頁，按「選群組，傳出卡片」，就用他自己的名字把卡片傳進社團。
      官網沒有任何地方連到這頁，也不放進 sitemap。
      LIFF ID 是公開的識別碼（本來就要放在網頁裡才能用），不是密碼；這頁沒有任何金鑰。
@@ -93,7 +93,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
 
   var CARD = {
     "type": "flex",
-    "altText": "晚上十一點，你還在對帳嗎？｜按一下工作室",
+    "altText": "重複的工作交給流程，你的晚上留給自己。｜按一下工作室",
     "contents": {
       "type": "bubble",
       "size": "mega",
@@ -125,7 +125,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
           },
           {
             "type": "text",
-            "text": "晚上十一點，孩子睡了，你還在對帳。",
+            "text": "重複的工作交給流程，你的晚上留給自己。",
             "size": "xl",
             "weight": "bold",
             "color": "#1f1b16",
@@ -133,7 +133,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
           },
           {
             "type": "text",
-            "text": "家長報名之後的事，我幫你接好。",
+            "text": "我幫你把流程整理好，照著做就好。",
             "size": "md",
             "color": "#5e554a",
             "wrap": true
@@ -159,7 +159,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
                   },
                   {
                     "type": "text",
-                    "text": "家長報名，訂單自己列好",
+                    "text": "訂單進來，自己列好",
                     "size": "sm",
                     "color": "#1f1b16",
                     "wrap": true,
@@ -205,7 +205,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
                   },
                   {
                     "type": "text",
-                    "text": "隔天早上，用你自己的 LINE 傳一則給你：昨天收多少、誰還沒繳",
+                    "text": "隔天早上，你自己的 LINE 會收到一則：昨天收多少、誰還沒繳",
                     "size": "sm",
                     "color": "#1f1b16",
                     "wrap": true,
