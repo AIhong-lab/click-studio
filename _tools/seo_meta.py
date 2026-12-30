@@ -76,18 +76,16 @@ def home_graph(html):
 
 def services_graph(html):
     graph = []
-    # 服務卡上「做完長這樣」「適合誰」兩格。12/24 網站製作收成服務頁一行（id="website" 還在，但不是服務卡），這裡不再列
-    for anchor, name in (("dashboard", "收款對帳表"), ("line", "LINE 報名入口")):
-        m = re.search(r'<article[^>]*id="%s".*?</article>' % anchor, html, re.S)
-        if not m:
-            raise SystemExit(f"服務頁找不到 id=\"{anchor}\" 這張卡，結構化資料沒寫")
-        cells = {text(k): text(v) for k, v in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(0), re.S)}
-        svc = {"@type": "Service", "name": name, "serviceType": name,
-               "description": cells.get("做完長這樣", ""), "url": f"{SITE}services/#{anchor}",
-               "provider": org_ref(), "areaServed": AREA}
-        if cells.get("適合誰"):
-            svc["audience"] = {"@type": "Audience", "audienceType": cells["適合誰"]}
-        graph.append(svc)
+    # 12/28 服務頁改版（PR #121）：服務卡只剩 id="dashboard" 一張「四樣一起交」，LINE 報名入口改成下面「要的再加」
+    # 那排的選配（id="line" 是 <div>，不是服務卡）。所以這裡只寫一個服務，字和 PR #121 手寫在網頁上的一樣。
+    m = re.search(r'<article[^>]*id="dashboard".*?</article>', html, re.S)
+    if not m:
+        raise SystemExit('服務頁找不到 id="dashboard" 這張卡，結構化資料沒寫')
+    items = [text(k) for k in re.findall(r"<dt>(.*?)</dt>", m.group(0), re.S)]
+    graph.append({"@type": "Service", "name": "報名、收款、對帳一次接好", "serviceType": "報名收款對帳系統建置",
+                  "description": "、".join(items) + "，四樣一起交。LINE 報名入口是選配，網站另外報價。",
+                  "url": f"{SITE}services/#dashboard", "provider": org_ref(), "areaServed": AREA,
+                  "audience": {"@type": "Audience", "audienceType": "自己接報名、自己對帳的才藝教室、小店和一人公司老闆。"}})
     # 常見問題：直接讀網頁上的 <details>
     faq = re.search(r'id="faq".*?</section>', html, re.S)
     qas = re.findall(r"<details(?![^>]*morefaq)[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", faq.group(0) if faq else "", re.S)
