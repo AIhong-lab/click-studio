@@ -322,7 +322,7 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
 
   sendBtn.addEventListener('click', function () {
     sendBtn.disabled = true; say('');
-    liff.shareTargetPicker([CARD], { isMultiple: false }).then(function (res) {
+    liff.shareTargetPicker([CARD], { isMultiple: true }).then(function (res) {
       if (res && res.status === 'success') say('傳出去了，去社團看一下。', 'ok');
       else say('沒有傳出（選單被關掉了）。');
     }).catch(function (e) {
