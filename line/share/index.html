@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://static.line-scdn.net; connect-src https://*.line.me https://*.line-scdn.net https://*.line-apps.com; img-src 'self' https://*.line-scdn.net https://profile.line-scdn.net; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <link rel="icon" type="image/png" href="../../favicon.png?v=2">
-<!-- 按一下工作室｜LINE 分享卡片（2026-12-30 第 3 版：拿掉「報名」，Rick 選 B 版）
+<!-- 按一下工作室｜LINE 分享卡片（2026-12-30 第 4 版：卡片縮小、變短；B 版標題）
      只給 Rick 自己用：在 LINE 裡打開這頁，按「選群組，傳出卡片」，就用他自己的名字把卡片傳進社團。
      官網沒有任何地方連到這頁，也不放進 sitemap。
      LIFF ID 是公開的識別碼（本來就要放在網頁裡才能用），不是密碼；這頁沒有任何金鑰。
@@ -23,8 +23,10 @@ main{max-width:440px;margin:0 auto;padding:24px 16px 40px}
 h1{font-size:24px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
 .lead{color:var(--sub);margin:0 0 24px}
 .bubble{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(31,27,22,.08);border:1px solid var(--line)}
-.bubble img{display:block;width:100%;height:auto;aspect-ratio:20/13;object-fit:contain;background:var(--bg2)}
-.bd{padding:20px;display:grid;gap:12px}
+.bubble{max-width:300px;margin:0 auto}
+.bubble img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:var(--bg2)}
+.bd{padding:14px;display:grid;gap:4px}
+.t-md{font-size:16px;font-weight:700;line-height:1.4}.t-xs{font-size:13px;color:var(--sub)}.t-xxs{font-size:11px;color:var(--muted);margin-top:6px}
 .tag{color:var(--acc);font-weight:700;font-size:14px}
 .ttl{font-size:20px;font-weight:700;line-height:1.4}
 .sub{color:var(--sub)}
@@ -32,8 +34,8 @@ ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;
 ol li{display:grid;grid-template-columns:16px 1fr;gap:8px;counter-increment:n}
 ol li::before{content:counter(n);color:var(--acc);font-weight:700}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
-.ft{padding:16px;display:grid;gap:8px;text-align:center}
-.fake-btn{display:block;border-radius:8px;min-height:48px;line-height:48px;font-weight:700}
+.ft{padding:10px;display:grid;gap:4px;text-align:center}
+.fake-btn{display:block;border-radius:8px;min-height:40px;line-height:40px;font-weight:700;font-size:15px}
 .fake-btn.pri{background:var(--acc);color:#fff}
 .fake-btn.lnk{color:var(--acc);min-height:40px;line-height:40px}
 .sign{font-size:12px;color:var(--muted)}
@@ -56,19 +58,9 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
   <p class="lead">按下面的按鈕，選社團，這張卡片就用你自己的名字傳出去。</p>
 
   <div class="bubble" aria-label="卡片預覽">
-    <img id="pv-img" src="hero-1230.jpg" width="1040" height="676" alt="示意圖：隔天早上，一則 LINE，昨天的帳看清楚。">
-    <div class="bd">
-      <div class="tag" id="pv-tag"></div>
-      <div class="ttl" id="pv-ttl"></div>
-      <div class="sub" id="pv-sub"></div>
-      <ol id="pv-list"></ol>
-      <div class="note" id="pv-note"></div>
-    </div>
-    <div class="ft">
-      <span class="fake-btn pri" id="pv-b1"></span>
-      <span class="fake-btn lnk" id="pv-b2"></span>
-      <span class="sign" id="pv-sign"></span>
-    </div>
+    <img id="pv-img" src="hero-1230b.jpg" width="1040" height="520" alt="示意圖：隔天早上，一則 LINE，帳看清楚。">
+    <div class="bd" id="pv-body"></div>
+    <div class="ft" id="pv-ft"></div>
   </div>
 
   <button class="send" id="send" type="button" disabled>準備中…</button>
@@ -96,12 +88,12 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
     "altText": "重複的工作交給流程，你的晚上留給自己。｜按一下工作室",
     "contents": {
       "type": "bubble",
-      "size": "mega",
+      "size": "kilo",
       "hero": {
         "type": "image",
-        "url": "https://aihong-lab.github.io/click-studio/line/share/hero-1230.jpg",
+        "url": "https://aihong-lab.github.io/click-studio/line/share/hero-1230b.jpg",
         "size": "full",
-        "aspectRatio": "20:13",
+        "aspectRatio": "2:1",
         "aspectMode": "fit",
         "action": {
           "type": "uri",
@@ -112,108 +104,31 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
       "body": {
         "type": "box",
         "layout": "vertical",
-        "spacing": "md",
-        "paddingAll": "20px",
+        "spacing": "sm",
+        "paddingAll": "14px",
         "contents": [
           {
             "type": "text",
-            "text": "按一下工作室｜給開才藝教室的你",
-            "size": "sm",
-            "weight": "bold",
-            "color": "#0c6f72",
-            "wrap": true
-          },
-          {
-            "type": "text",
             "text": "重複的工作交給流程，你的晚上留給自己。",
-            "size": "xl",
+            "size": "md",
             "weight": "bold",
             "color": "#1f1b16",
             "wrap": true
           },
           {
             "type": "text",
-            "text": "我幫你把流程整理好，照著做就好。",
-            "size": "md",
+            "text": "訂單自己列好，收到錢手機勾一下。",
+            "size": "xs",
             "color": "#5e554a",
-            "wrap": true
+            "wrap": true,
+            "margin": "md"
           },
           {
-            "type": "box",
-            "layout": "vertical",
-            "spacing": "sm",
-            "margin": "lg",
-            "contents": [
-              {
-                "type": "box",
-                "layout": "baseline",
-                "spacing": "sm",
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "1",
-                    "size": "sm",
-                    "weight": "bold",
-                    "color": "#0c6f72",
-                    "flex": 0
-                  },
-                  {
-                    "type": "text",
-                    "text": "訂單進來，自己列好",
-                    "size": "sm",
-                    "color": "#1f1b16",
-                    "wrap": true,
-                    "flex": 1
-                  }
-                ]
-              },
-              {
-                "type": "box",
-                "layout": "baseline",
-                "spacing": "sm",
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "2",
-                    "size": "sm",
-                    "weight": "bold",
-                    "color": "#0c6f72",
-                    "flex": 0
-                  },
-                  {
-                    "type": "text",
-                    "text": "收到錢，手機勾一下",
-                    "size": "sm",
-                    "color": "#1f1b16",
-                    "wrap": true,
-                    "flex": 1
-                  }
-                ]
-              },
-              {
-                "type": "box",
-                "layout": "baseline",
-                "spacing": "sm",
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "3",
-                    "size": "sm",
-                    "weight": "bold",
-                    "color": "#0c6f72",
-                    "flex": 0
-                  },
-                  {
-                    "type": "text",
-                    "text": "隔天早上，你自己的 LINE 會收到一則：昨天收多少、誰還沒繳",
-                    "size": "sm",
-                    "color": "#1f1b16",
-                    "wrap": true,
-                    "flex": 1
-                  }
-                ]
-              }
-            ]
+            "type": "text",
+            "text": "隔天早上，LINE 告訴你誰還沒繳。",
+            "size": "xs",
+            "color": "#5e554a",
+            "wrap": true
           },
           {
             "type": "text",
@@ -221,21 +136,21 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
             "size": "xxs",
             "color": "#655c51",
             "wrap": true,
-            "margin": "lg"
+            "margin": "md"
           }
         ]
       },
       "footer": {
         "type": "box",
         "layout": "vertical",
-        "spacing": "sm",
-        "paddingAll": "16px",
+        "spacing": "xs",
+        "paddingAll": "10px",
         "contents": [
           {
             "type": "button",
             "style": "primary",
             "color": "#0c6f72",
-            "height": "md",
+            "height": "sm",
             "action": {
               "type": "uri",
               "label": "看示範站",
@@ -252,14 +167,6 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
               "label": "私訊我，傳「系統」",
               "uri": "https://reurl.cc/V763yy"
             }
-          },
-          {
-            "type": "text",
-            "text": "按一下工作室｜今晚，早點收工。",
-            "size": "xs",
-            "color": "#655c51",
-            "align": "center",
-            "margin": "sm"
           }
         ]
       },
@@ -281,18 +188,13 @@ ol li::before{content:counter(n);color:var(--acc);font-weight:700}
 
   // ── 預覽：直接讀 CARD 的字，畫在頁面上（一律用 textContent）
   (function preview() {
-    var b = CARD.contents.body.contents, f = CARD.contents.footer.contents;
-    document.getElementById('pv-tag').textContent = b[0].text;
-    document.getElementById('pv-ttl').textContent = b[1].text;
-    document.getElementById('pv-sub').textContent = b[2].text;
-    var list = document.getElementById('pv-list');
-    b[3].contents.forEach(function (row) {
-      var li = document.createElement('li'); li.textContent = row.contents[1].text; list.appendChild(li);
+    var body = document.getElementById('pv-body'), ft = document.getElementById('pv-ft');
+    CARD.contents.body.contents.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 't-' + (x.size || 'xs'); d.textContent = x.text; body.appendChild(d);
     });
-    document.getElementById('pv-note').textContent = b[4].text;
-    document.getElementById('pv-b1').textContent = f[0].action.label;
-    document.getElementById('pv-b2').textContent = f[1].action.label;
-    document.getElementById('pv-sign').textContent = f[2].text;
+    CARD.contents.footer.contents.forEach(function (x, i) {
+      var b = document.createElement('span'); b.className = 'fake-btn ' + (x.style === 'primary' ? 'pri' : 'lnk'); b.textContent = x.action.label; ft.appendChild(b);
+    });
   })();
 
   if (!/^\d{10}-[A-Za-z0-9]{8}$/.test(LIFF_ID)) {
