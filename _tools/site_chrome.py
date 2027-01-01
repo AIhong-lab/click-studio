@@ -83,12 +83,15 @@ def nav_html(prefix, section, layout, main_id=None):
             items.append(f'<li><a href="{escape(href(prefix, path, section))}"{cur}>{escape(label)}</a></li>')
         cta_cur = ' aria-current="page"' if CTA["key"] == section else ""
         cta = f'<a class="sb-cta" href="{escape(prefix + CTA["path"])}"{cta_cur}>{escape(CTA["label"])}</a>'
+        panel_items = list(items)
         if section in NO_CTA:
             cta = ""
+            # 卡皮、小G 1/1 審稿都建議：頁首拿掉問卷按鈕後，手機選單裡放一個「填需求問卷」文字連結
+            panel_items.append(f'<li><a href="{escape(prefix + CTA["path"])}">{escape(CTA["label"])}</a></li>')
         links = "\n      ".join(items)
         right = (f'<ul class="sb-links">\n      {links}\n    </ul>\n' + (f'    {cta}\n' if cta else "") +
                  f'    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>\n'
-                 f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(items) + '\n      </ul></div>\n    </details>')
+                 f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(panel_items) + '\n      </ul></div>\n    </details>')
     return (f'<!-- site:nav -->\n{skip}<header class="sitebar"><nav class="sb-in" aria-label="主選單">\n  {logo}\n'
             f'  <div class="sb-right">\n    {right}\n  </div>\n</nav></header>\n'
             + ('' if layout == "focus" else
