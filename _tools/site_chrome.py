@@ -34,6 +34,7 @@ COST_NOTE = "建置費用不含 AI 軟體訂閱、Google 雲端空間、LINE 官
 # (檔案, 這頁屬於哪一區, 版型)  版型 focus＝問卷：導覽只留 logo 和回首頁，少一點分心
 PAGES = [
     ("index.html", "home", "full"),
+    ("intro/index.html", "intro", "full"),   # 2027-01-01 首頁改辦公桌導覽頁，原首頁的說明內容搬到這裡（公佈欄連過來）
     ("services/index.html", "services", "full"),
     ("demo/index.html", "demo", "full"),
     ("blog/index.html", "blog", "full"),

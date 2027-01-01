@@ -34,7 +34,8 @@
 
 ## 其他頁面
 
-- [首頁](https://aihong-lab.github.io/click-studio/)
+- [首頁](https://aihong-lab.github.io/click-studio/)：一張書桌照片當目錄，點桌上的東西進各頁。
+- [服務說明](https://aihong-lab.github.io/click-studio/intro/)：報名、訂單、追蹤怎麼接成一條，交什麼、常見問題。
 - [關於按一下工作室](https://aihong-lab.github.io/click-studio/about/)
 - [交件前檢查](https://aihong-lab.github.io/click-studio/checklist/)：交件前查哪些事、沒查會怎樣、哪些沒有查。
 - [示範站](https://aihong-lab.github.io/click-studio/demo/)：店名和內容都是編的示範。
