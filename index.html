@@ -30,15 +30,18 @@
 :root{--bg:#fffcf3;--bg2:#faf2e1;--card:#ffffff;--ink:#2b2418;--sub:#6b5d47;--line:#efdcb0}
 html,body{background:#fffcf3;color:#2b2418}
 .desk-hero{padding:var(--s3) max(5vw,20px) var(--s8)}
-.dh{display:grid;gap:var(--s4);align-items:center}
-@media(min-width:960px){.dh{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--s8)}}
-.dh h1{font-size:clamp(40px,9vw,60px);line-height:1.12;letter-spacing:-.02em;font-weight:900}
-.dh .sub{margin-top:var(--s2);font-size:var(--t-l);line-height:1.6;max-width:24em}
-.textnav{margin-top:var(--s3)}
+.dh{display:grid;gap:var(--s3);grid-template-areas:"head" "fig" "act"}
+.dh-head{grid-area:head}.desk{grid-area:fig}.dh-act{grid-area:act}
+@media(min-width:960px){.dh{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"head fig" "act fig";grid-template-rows:auto 1fr;column-gap:var(--s8);row-gap:var(--s4)}.dh-head{align-self:end}}
+.dh h1{font-size:clamp(32px,8vw,60px);line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.dh .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
+.dh-act .btn{width:100%}
+@media(min-width:960px){.dh-act .btn{width:auto}}
+/* 文字選單：電腦版才顯示；手機靠照片標籤和右上角選單 */
+.textnav{display:none;margin-top:var(--s3)}
+@media(min-width:960px){.textnav{display:block}}
 .textnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s3)}
 .textnav a{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t-s);color:var(--acc);font-weight:500;text-underline-offset:4px}
-.dh .pair{margin-top:var(--s2)}
-@media(max-width:600px){.dh .pair .btn{flex-basis:100%}}
 /* 桌面照片：熱區用百分比，跟著照片一起縮放 */
 .desk{position:relative;margin:0 auto;width:100%;max-width:440px}
 .desk .shot{position:relative;border-radius:12px;overflow:hidden;background:#3a2e22;aspect-ratio:409/633}
@@ -174,20 +177,9 @@ html,body{background:#fffcf3;color:#2b2418}
 
 <main id="top">
 <section class="desk-hero"><div class="in dh">
-  <div>
+  <div class="dh-head">
     <h1><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1>
-    <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span><br><span class="nw">報名、收款、對帳，</span><span class="nw">幫教室接成一條。</span><span class="nw">點桌上的東西，</span><span class="nw">先看示範。</span></p>
-    <nav class="textnav" aria-label="網站目錄"><ul>
-      <li><a href="intro/">服務說明</a></li>
-      <li><a href="demo/">示範站</a></li>
-      <li><a href="demo/one-page/">一頁看完</a></li>
-      <li><a href="intro/#ask-first">常見問題</a></li>
-      <li><a href="blog/">文章</a></li>
-      <li><a href="about/">關於</a></li>
-    </ul></nav>
-    <div class="pair">
-      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
-    </div>
+    <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
   </div>
   <figure class="desk" style="margin-top:0;margin-bottom:0">
     <div class="shot" id="desk">
@@ -202,6 +194,17 @@ html,body{background:#fffcf3;color:#2b2418}
     </div>
     <figcaption class="cap">照片為 AI 生成示意。</figcaption>
   </figure>
+  <div class="dh-act">
+    <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
+    <nav class="textnav" aria-label="網站目錄"><ul>
+      <li><a href="intro/">服務說明</a></li>
+      <li><a href="demo/">示範站</a></li>
+      <li><a href="demo/one-page/">一頁看完</a></li>
+      <li><a href="intro/#ask-first">常見問題</a></li>
+      <li><a href="blog/">文章</a></li>
+      <li><a href="about/">關於</a></li>
+    </ul></nav>
+  </div>
 </div></section>
 </main>
 <script>
