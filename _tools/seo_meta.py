@@ -135,6 +135,7 @@ LD_PAGES = {
     "about/index.html": about_graph,
     "demo/index.html": simple_graph("示範站"),
     "index.html": home_graph,
+    "intro/index.html": simple_graph("說明"),
     "services/index.html": services_graph,
     "books/index.html": books_graph,
     "checklist/index.html": simple_graph("交件前檢查"),
