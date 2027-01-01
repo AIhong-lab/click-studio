@@ -46,6 +46,9 @@ PAGES = [
     ("member/index.html", "member", "full"),     # 12/18 會員專區（GAS 版會員系統第 1 階段）
     ("404.html", "404", "full"),                 # 12/21 找不到網頁：網址可能在任何一層，連結用完整路徑（ABS_PREFIX）
 ]
+# 2027-01-01 Rick「交出去改」（網站優化建議 A3）：首頁第一個畫面只留「加 LINE」一個主按鈕，
+# 所以首頁頁首不放右上「填需求問卷」；問卷還在頁尾「找我」。其他頁照舊。
+NO_CTA = {"home"}
 # 這些頁的連結不能用相對路徑（GitHub Pages 會在任何一層網址顯示 404.html）
 ABS_PREFIX = {"404.html": "/click-studio/"}
 # 每篇文章 blog/英文短名/index.html 由 _tools/build_blog.py 產生，這裡自動找，不用一篇一篇加。
@@ -65,8 +68,10 @@ def href(prefix, path, section):
         return path if section == "home" else (prefix or "./") + path
     return prefix + path
 
-def nav_html(prefix, section, layout):
+def nav_html(prefix, section, layout, main_id=None):
     home = prefix or "./"
+    # 2027-01-01 網站優化建議 A4：鍵盤使用者按 Tab 第一個就是「跳到主要內容」，平常看不到
+    skip = f'<a class="sb-skip" href="#{escape(main_id)}">跳到主要內容</a>\n' if main_id else ""
     logo = (f'<a class="sb-logo" href="{home}"><img src="{prefix}logo-128.png?v=1" alt="" width="44" height="44">'
             f'<span class="sb-name"><b>按一下工作室</b><small>{escape(TAGLINE)}</small></span></a>')
     if layout == "focus":
@@ -78,11 +83,16 @@ def nav_html(prefix, section, layout):
             items.append(f'<li><a href="{escape(href(prefix, path, section))}"{cur}>{escape(label)}</a></li>')
         cta_cur = ' aria-current="page"' if CTA["key"] == section else ""
         cta = f'<a class="sb-cta" href="{escape(prefix + CTA["path"])}"{cta_cur}>{escape(CTA["label"])}</a>'
+        panel_items = list(items)
+        if section in NO_CTA:
+            cta = ""
+            # 卡皮、小G 1/1 審稿都建議：頁首拿掉問卷按鈕後，手機選單裡放一個「填需求問卷」文字連結
+            panel_items.append(f'<li><a href="{escape(prefix + CTA["path"])}">{escape(CTA["label"])}</a></li>')
         links = "\n      ".join(items)
-        right = (f'<ul class="sb-links">\n      {links}\n    </ul>\n    {cta}\n'
+        right = (f'<ul class="sb-links">\n      {links}\n    </ul>\n' + (f'    {cta}\n' if cta else "") +
                  f'    <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>\n'
-                 f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(items) + '\n      </ul></div>\n    </details>')
-    return (f'<!-- site:nav -->\n<header class="sitebar"><nav class="sb-in" aria-label="主選單">\n  {logo}\n'
+                 f'      <div class="sb-panel"><ul>\n        ' + "\n        ".join(panel_items) + '\n      </ul></div>\n    </details>')
+    return (f'<!-- site:nav -->\n{skip}<header class="sitebar"><nav class="sb-in" aria-label="主選單">\n  {logo}\n'
             f'  <div class="sb-right">\n    {right}\n  </div>\n</nav></header>\n'
             + ('' if layout == "focus" else
                "<script>document.querySelectorAll('.sb-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})})</script>\n")
@@ -114,7 +124,8 @@ def apply(rel, section, layout):
     prefix = ABS_PREFIX.get(rel, "../" * rel.count("/"))
     s = f.read_text(encoding="utf-8")
     ok = True
-    for tag, new in (("nav", nav_html(prefix, section, layout)), ("foot", foot_html(prefix, section))):
+    m = re.search(r'<main\b[^>]*\sid="([^"]+)"', s)
+    for tag, new in (("nav", nav_html(prefix, section, layout, m.group(1) if m else None)), ("foot", foot_html(prefix, section))):
         pat = re.compile(r"<!-- site:%s -->.*?<!-- /site:%s -->" % (tag, tag), re.S)
         if not pat.search(s):
             print(f"缺少標記 site:{tag}：{rel}"); ok = False; continue

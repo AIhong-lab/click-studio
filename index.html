@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <link rel="stylesheet" href="assets/page.css?v=5">
 <style>
 /* 首頁專用（12/25 一條龍版）：晨光黃配青綠，鎖淺色（手機深色模式不會變黑）。
@@ -33,6 +33,9 @@ html,body{background:#fffcf3;color:#2b2418}
 @media(min-width:960px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
 .hero h1{font-size:clamp(40px,9vw,60px);line-height:1.12;letter-spacing:-.02em;font-weight:900}
 .hero .sub{margin-top:var(--s3);font-size:var(--t-l);line-height:1.6;color:var(--ink);max-width:26em}
+/* 2027-01-01 首屏只留一個主按鈕「加 LINE」（網站優化建議 A3）：「看示範頁」改文字連結，手機上放按鈕下一行 */
+.hero .pair{align-items:center;gap:12px 24px}
+@media(max-width:600px){.hero .pair .btn{flex-basis:100%}}
 .hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-s);line-height:24px}
 .stage{position:relative;padding-bottom:var(--s1)}
 .stage .photo{display:block;width:78%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--bg2)}
@@ -174,6 +177,7 @@ html,body{background:#fffcf3;color:#2b2418}
 </head>
 <body>
 <!-- site:nav -->
+<a class="sb-skip" href="#top">跳到主要內容</a>
 <header class="sitebar"><nav class="sb-in" aria-label="主選單">
   <a class="sb-logo" href="./"><img src="logo-128.png?v=1" alt="" width="44" height="44"><span class="sb-name"><b>按一下工作室</b><small>今晚，早點收工。</small></span></a>
   <div class="sb-right">
@@ -185,7 +189,6 @@ html,body{background:#fffcf3;color:#2b2418}
       <li><a href="books/">書</a></li>
       <li><a href="about/">關於</a></li>
     </ul>
-    <a class="sb-cta" href="questionnaire/">填需求問卷</a>
     <details class="sb-menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sb-mtext">選單</span></summary>
       <div class="sb-panel"><ul>
         <li><a href="./" aria-current="page">首頁</a></li>
@@ -194,6 +197,7 @@ html,body{background:#fffcf3;color:#2b2418}
         <li><a href="blog/">文章</a></li>
         <li><a href="books/">書</a></li>
         <li><a href="about/">關於</a></li>
+        <li><a href="questionnaire/">填需求問卷</a></li>
       </ul></div>
     </details>
   </div>
@@ -208,7 +212,7 @@ html,body{background:#fffcf3;color:#2b2418}
     <p class="sub"><span class="nw">報名、訂單、追蹤接成一條。</span><span class="nw">早上 LINE 告訴你</span><span class="nw">昨天收多少、誰還沒付，</span><span class="nw">點開一頁看完。</span></p>
     <div class="pair">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
-      <a class="btn line" href="demo/one-page/">看示範頁</a>
+      <a class="textlink" href="demo/one-page/">看示範頁</a>
     </div>
     <p class="who"><span class="nw">給開教室，</span><span class="nw">自己收報名、自己對帳的你。</span></p>
   </div>
