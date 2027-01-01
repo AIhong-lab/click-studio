@@ -28,7 +28,7 @@
 
 - 字型：`"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif`。
 - 最小 16px（說明、標籤、頁尾都一樣），內文 17px，大段引言 20px。
-- 標題：首頁大標 `clamp(40px,9vw,60px)` 粗 900；其他頁 h1 手機 28／電腦 40，h2 24／32，h3 20／22。
+- 標題：首頁大標 `clamp(40px,9vw,60px)` 粗 900；其他頁 h1 手機 28／電腦 40，h2 24／32，h3 20／22。 首頁大標（1/1 Rick 定）：「報名、對帳，不用再熬夜整理。」；「今晚，早點收工。」留在選單和頁尾當口號。
 - 中文斷句用 `<span class="nw">` 包住詞組，標題不留一個字孤零零在最後一行。
 - 數字對齊用 `font-variant-numeric: tabular-nums`，數字不做跳動動畫。
 
