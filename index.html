@@ -33,6 +33,9 @@ html,body{background:#fffcf3;color:#2b2418}
 @media(min-width:960px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6)}}
 .hero h1{font-size:clamp(40px,9vw,60px);line-height:1.12;letter-spacing:-.02em;font-weight:900}
 .hero .sub{margin-top:var(--s3);font-size:var(--t-l);line-height:1.6;color:var(--ink);max-width:26em}
+/* 2027-01-01 首屏只留一個主按鈕「加 LINE」（網站優化建議 A3）：「看示範頁」改文字連結，手機上放按鈕下一行 */
+.hero .pair{align-items:center}
+@media(max-width:600px){.hero .pair .btn{flex-basis:100%}}
 .hero .who{margin-top:var(--s2);color:var(--sub);font-size:var(--t-s);line-height:24px}
 .stage{position:relative;padding-bottom:var(--s1)}
 .stage .photo{display:block;width:78%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--bg2)}
