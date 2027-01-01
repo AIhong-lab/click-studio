@@ -418,7 +418,7 @@ def head(title, desc, canonical, prefix, og_type, noindex, og_image, extra="", o
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="按一下工作室">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{prefix}assets/site.css?v=5">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=6">
 <link rel="stylesheet" href="{prefix}assets/blog.css?v={CSS_V}">
 {extra}<script src="{prefix}assets/analytics.js?v=1" defer></script>
 </head>'''
@@ -680,7 +680,7 @@ def list_page(posts, series):
 <script>document.documentElement.classList.add('js')</script>
 {CHROME_TOP}
 
-<main>
+<main id="main">
 <header class="head"><div class="in">
   <h1>文章</h1>
   <p>{intro}</p>
