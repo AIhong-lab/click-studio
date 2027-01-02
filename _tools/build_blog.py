@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "14"
+CSS_V = "15"
 EXT = ' target="_blank" rel="noopener"'
 
 

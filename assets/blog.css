@@ -204,11 +204,11 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .case-img{display:block;width:100%;height:auto}
 .shelf{position:static}
 .books{list-style:none;margin:0;padding:0}
-.book{position:absolute;display:block;text-decoration:none;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.book:hover,.book:focus-visible{transform:translateY(-4%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
-.book.out{transform:translateY(-9%);box-shadow:0 10px 16px rgba(0,0,0,.45)}
-.book:hover,.book.out{background:rgba(255,236,190,.08)}
-.book:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
+.case .book{position:absolute;display:block;text-decoration:none;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.case .book:hover,.case .book:focus-visible{transform:translateY(-4%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.case .book.out{transform:translateY(-9%);box-shadow:0 10px 16px rgba(0,0,0,.45)}
+.case .book:hover,.case .book.out{background:rgba(255,236,190,.08)}
+.case .book:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
 /* 1/2 書名和分類牌都畫在照片裡，網頁上不疊字 */
 .ai-note{max-width:560px;margin:8px auto 0;color:var(--sub);font-size:var(--t-s)}
 @media (max-width:599px){.case{margin:0 calc(-1 * max(5vw,24px));border-radius:0}}
@@ -223,4 +223,13 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .bc-m{margin:0 0 16px;color:var(--sub);font-size:var(--t-s)}
 .pullcard .bc-go{width:100%;box-sizing:border-box;color:var(--acc);border-color:var(--acc);font-weight:700}
 .pullcard .bc-go:hover{background:var(--acc-soft)}
-@media (prefers-reduced-motion:reduce){.book{transition:none}.pullcard{animation:none}}
+@media (prefers-reduced-motion:reduce){.case .book{transition:none}.pullcard{animation:none}}
+/* 1/2 書頁雜誌架：有程式時，清單搬進小卡，清單本身藏起來 */
+.rackjs .booklist-sec{display:none}
+.rack{max-width:600px}
+.rackcard .tag{margin-bottom:4px}
+.rackcard h3{margin:8px 40px 8px 0;font-size:var(--t-l);line-height:1.5}
+.rackcard p{font-size:var(--t-s);line-height:1.7;margin:0 0 8px}
+.rackcard .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.rackcard .btn.lite{color:var(--acc);border-color:var(--acc);font-weight:700}
+.rackcard .serieslist,.rackcard .series{display:none}
