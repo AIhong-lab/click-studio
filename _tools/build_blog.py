@@ -641,7 +641,7 @@ SHELF_ORDER = ["signup", "pay", "ledger", "dash", "web", "line", "story", "note"
 # 書背顏色：照首頁書櫃的舊皮革色，深色書背配米白字、米色書背配深字
 SPINES = [("#6e2b27", "#f3ead8"), ("#2f4a3a", "#f3ead8"), ("#23344f", "#f3ead8"),
           ("#c9b48a", "#2a211a"), ("#5a3b2e", "#f3ead8"), ("#7d5a35", "#f8f1e4")]
-SPINE_H = [208, 188, 216, 196, 204, 184]
+SPINE_H = [226, 218, 236, 220, 230, 218]   # 書背一行放得下 10 個字
 
 
 def spine_text(p):
@@ -694,7 +694,7 @@ def list_page(posts, series):
         nl = "\n        "
         shelves.append(
             f'    <section class="shelf" aria-labelledby="sh-{k}">\n'
-            f'      <ul class="books">\n        {nl.join(books)}\n      </ul>\n'
+            f'      <ul class="books">\n        {nl.join(books)}\n        <li class="end" aria-hidden="true"></li>\n      </ul>\n'
             f'      <h2 class="plate" id="sh-{k}">{label[k]}<small>{len(ps)} 篇</small></h2>\n'
             f'    </section>')
     if not shelves:
