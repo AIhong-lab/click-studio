@@ -223,5 +223,6 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .pullcard h2{margin:0 40px 8px 0;font-size:var(--t-l);line-height:1.5;text-wrap:balance}
 .bc-s{margin:0 0 4px;font-size:var(--t-s);line-height:1.7}
 .bc-m{margin:0 0 16px;color:var(--sub);font-size:var(--t-s)}
-.bc-go{width:100%;box-sizing:border-box;color:var(--acc);border-color:var(--acc)}
+.pullcard .bc-go{width:100%;box-sizing:border-box;color:var(--acc);border-color:var(--acc);font-weight:700}
+.pullcard .bc-go:hover{background:var(--acc-soft)}
 @media (prefers-reduced-motion:reduce){.book{transition:none}.pullcard{animation:none}}
