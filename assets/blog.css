@@ -214,14 +214,14 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .book:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
 .plate{position:absolute;left:50%;bottom:-4px;z-index:1;transform:translateX(-50%);margin:0;padding:0 12px;background:#efe6d2;color:var(--ink);font-size:16px;line-height:28px;font-weight:700;border-radius:2px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.45)}
 .plate small{margin-left:8px;font-size:16px;font-weight:400;color:var(--sub)}
-.bookcard{position:fixed;left:50%;bottom:16px;z-index:40;box-sizing:border-box;width:min(560px,calc(100% - 24px));transform:translateX(-50%);padding:20px 20px 16px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.22);animation:bc-up .2s var(--ease)}
-.bookcard[hidden]{display:none}
+.pullcard{position:fixed;left:50%;bottom:16px;z-index:40;box-sizing:border-box;width:min(560px,calc(100% - 24px));transform:translateX(-50%);padding:20px 20px 16px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.22);animation:bc-up .2s var(--ease)}
+.pullcard[hidden]{display:none}
 @keyframes bc-up{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
 .bc-x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:24px;line-height:48px;cursor:pointer}
 .bc-x:hover{background:var(--raised)}
 .bc-r{margin:0 48px 4px 0;color:var(--sub);font-size:var(--t-s)}
-.bookcard h2{margin:0 40px 8px 0;font-size:var(--t-l);line-height:1.5;text-wrap:balance}
+.pullcard h2{margin:0 40px 8px 0;font-size:var(--t-l);line-height:1.5;text-wrap:balance}
 .bc-s{margin:0 0 4px;font-size:var(--t-s);line-height:1.7}
 .bc-m{margin:0 0 16px;color:var(--sub);font-size:var(--t-s)}
 .bc-go{width:100%;box-sizing:border-box;color:var(--acc);border-color:var(--acc)}
-@media (prefers-reduced-motion:reduce){.book{transition:none}.bookcard{animation:none}}
+@media (prefers-reduced-motion:reduce){.book{transition:none}.pullcard{animation:none}}

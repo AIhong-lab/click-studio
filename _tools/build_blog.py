@@ -718,7 +718,7 @@ def list_page(posts, series):
 
   <!-- 12/24 Rick「拿掉」：網誌列表頁不放「沒空自己做？」，網誌只給內容（頁首按鈕和頁尾 LINE 是全站共用的，留著） -->
 </div>
-<div class="bookcard" id="bookcard" role="dialog" aria-labelledby="bc-t" hidden>
+<div class="pullcard" id="pullcard" role="dialog" aria-labelledby="bc-t" hidden>
   <button type="button" class="bc-x" aria-label="關閉">×</button>
   <p class="bc-r" id="bc-r"></p>
   <h2 id="bc-t"></h2>
@@ -732,7 +732,7 @@ def list_page(posts, series):
 <script>
 {{
   // 點書：書抽出來，下面翻起小卡。再點同一本或按「打開這篇」才進文章。字一律用 textContent 放，不當 HTML。
-  const card = document.getElementById('bookcard');
+  const card = document.getElementById('pullcard');
   const go = document.getElementById('bc-go');
   let open = null;
   function close() {{
@@ -760,7 +760,7 @@ def list_page(posts, series):
       e.preventDefault(); show(b); return;
     }}
     if (e.target.closest('.bc-x')) {{ close(); return; }}
-    if (open && !e.target.closest('#bookcard')) close();
+    if (open && !e.target.closest('#pullcard')) close();
   }});
   document.addEventListener('keydown', e => {{ if (e.key === 'Escape') close(); }});
 }}
