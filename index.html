@@ -30,30 +30,36 @@
 :root{--bg:#fffcf3;--bg2:#faf2e1;--card:#ffffff;--ink:#2b2418;--sub:#6b5d47;--line:#efdcb0}
 html,body{background:#fffcf3;color:#2b2418}
 .desk-hero{padding:var(--s3) max(5vw,20px) var(--s8)}
-.dh{display:grid;gap:var(--s3);grid-template-areas:"head" "fig" "act"}
-.dh-head{grid-area:head}.desk{grid-area:fig}.dh-act{grid-area:act}
-@media(min-width:960px){.dh{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"head fig" "act fig";grid-template-rows:auto 1fr;column-gap:var(--s8);row-gap:var(--s4)}.dh-head{align-self:end}}
-.dh h1{font-size:clamp(32px,8vw,60px);line-height:1.15;letter-spacing:-.02em;font-weight:900}
-.dh .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
-.dh-act .btn{width:100%}
-@media(min-width:960px){.dh-act .btn{width:auto}}
-/* 文字選單：電腦版才顯示；手機靠照片標籤和右上角選單 */
-.textnav{display:none;margin-top:var(--s3)}
-@media(min-width:960px){.textnav{display:block}}
-.textnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s3)}
-.textnav a{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t-s);color:var(--acc);font-weight:500;text-underline-offset:4px}
-/* 桌面照片：熱區用百分比，跟著照片一起縮放 */
-.desk{position:relative;margin:0 auto;width:100%;max-width:440px}
-.desk .shot{position:relative;border-radius:12px;overflow:hidden;background:#3a2e22;aspect-ratio:409/633}
-.desk img{display:block;width:100%;height:100%;object-fit:cover}
-.desk .spot{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse var(--rx,40%) var(--ry,22%) at var(--sx,49.6%) var(--sy,27.8%),rgba(25,18,10,0) 0,rgba(25,18,10,0) 55%,rgba(25,18,10,.36) 100%)}
+.rh-head h1{font-size:clamp(32px,8vw,60px);line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.rh-head .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
+.room-hero{padding:var(--s3) 0 var(--s8)}
+.room-hero .in{padding:0 max(5vw,20px)}
+/* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
+.room{position:relative;margin-top:var(--s3)}
+.pano{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.pano::-webkit-scrollbar{display:none}
+.pano.drag{cursor:grabbing}
+.stage{position:relative;height:min(64vh,600px);aspect-ratio:1492/640;background:#3a2e22}
+.stage img{display:block;height:100%;width:100%;user-select:none;-webkit-user-drag:none}
 .hot{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:8px;text-decoration:none;color:var(--ink)}
 .hot:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .lbl{position:absolute;left:var(--ll,0);white-space:nowrap;padding:0 8px;border-radius:8px;background:rgba(255,252,243,.94);font-size:16px;line-height:28px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .lbl.up{bottom:calc(100% + 4px)}
 .lbl.down{top:calc(100% + 4px)}
-.desk .cap{color:var(--sub);font-size:var(--t-s);line-height:24px;margin-top:12px}
+.lbl.in{top:var(--lt,8px)}
+.hot:hover .lbl,.hot:focus-visible .lbl{background:var(--acc);color:#fff}
+.turn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,252,243,.92);color:var(--ink);font-size:24px;line-height:48px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+.turn.l{left:12px}.turn.r{right:12px}
+.turn:disabled{opacity:.35;cursor:default}
+.room-note{display:flex;justify-content:space-between;gap:var(--s2);color:var(--sub);font-size:var(--t-s);line-height:24px;margin-top:12px}
+.rh-act{margin-top:var(--s3)}
+.rh-act .btn{width:100%}
+@media(min-width:960px){.rh-act .btn{width:auto}}
+/* 文字選單：電腦版才顯示；手機靠房間裡的標籤和右上角選單 */
+.textnav{display:none;margin-top:var(--s3)}
+@media(min-width:960px){.textnav{display:block}}
+.textnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s3)}
+.textnav a{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t-s);color:var(--acc);font-weight:500;text-underline-offset:4px}
 </style>
 <!-- site:ld -->
 <script type="application/ld+json">
@@ -176,43 +182,64 @@ html,body{background:#fffcf3;color:#2b2418}
 <!-- /site:nav -->
 
 <main id="top">
-<section class="desk-hero"><div class="in dh">
-  <div class="dh-head">
+<section class="room-hero">
+  <div class="in rh-head">
     <h1><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1>
     <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
   </div>
-  <figure class="desk" style="margin-top:0;margin-bottom:0">
-    <div class="shot" id="desk">
-      <picture><source srcset="assets/home/desk-hd.webp?v=1" type="image/webp"><img src="assets/home/desk-hd.jpg?v=1" width="708" height="1096" alt="一張木頭書桌，牆上掛著軟木公佈欄，桌上有一疊書、筆記本、攤開的帳本、名片和一張黃色便條" fetchpriority="high"></picture>
-      <div class="spot" aria-hidden="true"></div>
-      <a class="hot" href="intro/" style="--l:13.7%;--t:10.4%;--w:71.9%;--h:34.8%;--ll:24px" data-spot="49.6% 27.8% 48% 26%"><span class="lbl up">服務說明</span></a>
-      <a class="hot" href="blog/" style="--l:3.9%;--t:59.7%;--w:31.3%;--h:11.7%;--ll:4px" data-spot="19.5% 65.5% 26% 14%"><span class="lbl up">文章</span></a>
-      <a class="hot" href="demo/one-page/" style="--l:53.8%;--t:69.2%;--w:45%;--h:8.8%;--ll:16px" data-spot="76% 73.6% 30% 13%"><span class="lbl up">一頁看完</span></a>
-      <a class="hot" href="demo/" style="--l:17.6%;--t:70.5%;--w:38.6%;--h:12.6%;--ll:64px" data-spot="37% 76.8% 30% 14%"><span class="lbl down">示範站</span></a>
-      <a class="hot" href="intro/#ask-first" style="--l:3.5%;--t:78.5%;--w:14%;--h:8%" data-spot="11.7% 82.5% 16% 9%"><span class="lbl down">常見問題</span></a>
-      <a class="hot" href="about/" style="--l:62%;--t:78%;--w:20%;--h:8%;--ll:8px" data-spot="72% 82% 18% 9%"><span class="lbl down">關於</span></a>
+  <div class="room">
+    <div class="pano" id="pano" tabindex="0" aria-label="書房全景，可以左右捲動">
+      <div class="stage" id="stage">
+        <picture><source srcset="assets/home/room-g1.webp?v=1" type="image/webp"><img src="assets/home/room-g1.jpg?v=1" width="1492" height="640" alt="一間小書房：左邊是書櫃和窗戶，中間是木頭書桌和牆上的軟木公佈欄，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
+        <a class="hot" href="books/" style="--l:0.5%;--t:4%;--w:13%;--h:92%;--ll:16px;--lt:30%"><span class="lbl in">書櫃</span></a>
+        <a class="hot" href="intro/" style="--l:41.6%;--t:23.6%;--w:16.8%;--h:29.5%;--ll:40px"><span class="lbl up">服務說明</span></a>
+        <a class="hot" href="blog/" style="--l:39%;--t:64.5%;--w:8%;--h:10.5%;--ll:8px"><span class="lbl up">文章</span></a>
+        <a class="hot" href="demo/one-page/" style="--l:51%;--t:72.5%;--w:10.5%;--h:9.5%;--ll:24px"><span class="lbl up">一頁看完</span></a>
+        <a class="hot" href="demo/" style="--l:42.5%;--t:74%;--w:9%;--h:10%;--ll:24px"><span class="lbl down">示範站</span></a>
+        <a class="hot" href="intro/#ask-first" style="--l:39.5%;--t:81.5%;--w:3.8%;--h:4.5%;--ll:-64px"><span class="lbl down">常見問題</span></a>
+        <a class="hot" href="about/" style="--l:53%;--t:80.5%;--w:4.5%;--h:5%;--ll:0px"><span class="lbl down">關於</span></a>
+        <a class="hot" href="questionnaire/" style="--l:80.5%;--t:73%;--w:12%;--h:8%;--ll:0px"><span class="lbl up">填需求問卷</span></a>
+        <a class="hot" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener" style="--l:68.5%;--t:20%;--w:9.5%;--h:70%;--ll:8px;--lt:40%"><span class="lbl in">門｜加 LINE</span></a>
+      </div>
     </div>
-    <figcaption class="cap">照片為 AI 生成示意。</figcaption>
-  </figure>
-  <div class="dh-act">
-    <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
-    <nav class="textnav" aria-label="網站目錄"><ul>
-      <li><a href="intro/">服務說明</a></li>
-      <li><a href="demo/">示範站</a></li>
-      <li><a href="demo/one-page/">一頁看完</a></li>
-      <li><a href="intro/#ask-first">常見問題</a></li>
-      <li><a href="blog/">文章</a></li>
-      <li><a href="about/">關於</a></li>
-    </ul></nav>
+    <button class="turn l" type="button" id="turnL" aria-label="往左轉">‹</button>
+    <button class="turn r" type="button" id="turnR" aria-label="往右轉">›</button>
   </div>
-</div></section>
+  <div class="in">
+    <p class="room-note"><span>左右滑動，轉頭看看房間。</span><span>照片為 AI 生成示意。</span></p>
+    <div class="rh-act">
+      <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
+      <nav class="textnav" aria-label="網站目錄"><ul>
+        <li><a href="intro/">服務說明</a></li>
+        <li><a href="demo/">示範站</a></li>
+        <li><a href="demo/one-page/">一頁看完</a></li>
+        <li><a href="intro/#ask-first">常見問題</a></li>
+        <li><a href="blog/">文章</a></li>
+        <li><a href="books/">書</a></li>
+        <li><a href="about/">關於</a></li>
+      </ul></nav>
+    </div>
+  </div>
+</section>
 </main>
 <script>
-/* 滑鼠或鍵盤停在哪樣東西，光就直接亮在那裡（不滑動、不閃爍） */
-(function(){var d=document.getElementById('desk');if(!d)return;
-d.querySelectorAll('.hot').forEach(function(a){function on(){var v=a.getAttribute('data-spot').split(' ');
-d.style.setProperty('--sx',v[0]);d.style.setProperty('--sy',v[1]);d.style.setProperty('--rx',v[2]);d.style.setProperty('--ry',v[3]);}
-a.addEventListener('pointerenter',on);a.addEventListener('focus',on);});})();
+/* 房間全景：一打開先看書桌（正中間），手指滑、滑鼠拖、箭頭鍵或左右按鈕都能轉頭 */
+(function(){var p=document.getElementById('pano');if(!p)return;
+var L=document.getElementById('turnL'),R=document.getElementById('turnR');
+function max(){return p.scrollWidth-p.clientWidth}
+function upd(){L.disabled=p.scrollLeft<=2;R.disabled=p.scrollLeft>=max()-2}
+function center(){p.scrollLeft=max()/2;upd()}
+var img=p.querySelector('img');if(img.complete)center();else img.addEventListener('load',center);center();
+function turn(d){p.scrollBy({left:d*p.clientWidth*0.6,behavior:'smooth'})}
+L.addEventListener('click',function(){turn(-1)});R.addEventListener('click',function(){turn(1)});
+p.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',center);
+p.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){turn(-1);e.preventDefault()}if(e.key==='ArrowRight'){turn(1);e.preventDefault()}});
+var down=false,sx=0,sl=0,moved=false;
+p.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=p.scrollLeft;p.classList.add('drag')});
+window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;p.scrollLeft=sl-dx});
+window.addEventListener('pointerup',function(){down=false;p.classList.remove('drag')});
+p.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+})();
 </script>
 
 <!-- site:foot -->
