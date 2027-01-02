@@ -30,16 +30,19 @@
 :root{--bg:#fffcf3;--bg2:#faf2e1;--card:#ffffff;--ink:#2b2418;--sub:#6b5d47;--line:#efdcb0}
 html,body{background:#fffcf3;color:#2b2418}
 .desk-hero{padding:var(--s3) max(5vw,20px) var(--s8)}
-.rh-head h1{font-size:clamp(32px,8vw,60px);line-height:1.15;letter-spacing:-.02em;font-weight:900}
-.rh-head .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
-.room-hero{padding:var(--s3) 0 var(--s8)}
+.room-hero{padding:0 0 var(--s8)}
 .room-hero .in{padding:0 max(5vw,20px)}
+/* 大標縮小放進房間左上角，像遊戲畫面上的一行字 */
+.hud{position:absolute;left:12px;top:12px;right:72px;z-index:2;pointer-events:none}
+.hud h1{display:inline-block;margin:0;padding:6px 12px;border-radius:8px;background:rgba(24,18,12,.62);color:#fff8ea;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:0}
+@media(min-width:960px){.hud{left:24px;top:24px}.hud h1{font-size:24px}}
+.room-hero .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
 /* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
-.room{position:relative;margin-top:var(--s3)}
+.room{position:relative}
 .pano{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
 .pano::-webkit-scrollbar{display:none}
 .pano.drag{cursor:grabbing}
-.stage{position:relative;height:min(64vh,600px);aspect-ratio:1492/640;background:#3a2e22}
+.stage{position:relative;height:min(calc(100svh - 160px),640px);min-height:380px;aspect-ratio:1492/640;background:#3a2e22}
 .stage img{display:block;height:100%;width:100%;user-select:none;-webkit-user-drag:none}
 .hot{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:8px;text-decoration:none;color:var(--ink)}
 .hot:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -183,11 +186,8 @@ html,body{background:#fffcf3;color:#2b2418}
 
 <main id="top">
 <section class="room-hero">
-  <div class="in rh-head">
-    <h1><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1>
-    <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
-  </div>
   <div class="room">
+    <div class="hud"><h1><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1></div>
     <div class="pano" id="pano" tabindex="0" aria-label="書房全景，可以左右捲動">
       <div class="stage" id="stage">
         <picture><source srcset="assets/home/room-g2.webp?v=1" type="image/webp"><img src="assets/home/room-g2.jpg?v=1" width="1492" height="640" alt="一間小書房：左邊是書櫃和窗戶，中間是木頭書桌和牆上的軟木公佈欄，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
@@ -207,6 +207,7 @@ html,body{background:#fffcf3;color:#2b2418}
   </div>
   <div class="in">
     <p class="room-note"><span>左右滑動，轉頭看看房間。</span><span>照片為 AI 生成示意。</span></p>
+    <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
     <div class="rh-act">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
       <nav class="textnav" aria-label="網站目錄"><ul>
