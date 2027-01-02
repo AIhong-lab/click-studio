@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "12"
+CSS_V = "13"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -710,17 +710,15 @@ def list_page(posts, series):
 {CHROME_TOP}
 
 <main id="main">
-<header class="head"><div class="in">
-  <h1>文章</h1>
-  <p>{intro}</p>
-</div></header>
-
-<div class="in blk">
+<!-- 1/2 Rick「標題有點突兀」：頁名「文章」畫在書櫃上層的木牌上（小G 畫），網頁上的大標只留給讀螢幕的人 -->
+<div class="in blk shelfpage">
+  <h1 class="sr">文章</h1>
   <p class="shelf-hint">一層一個分類，點書背看這篇寫什麼。</p>
   <div class="case">
-    <picture><source srcset="../assets/blog/shelf.webp?v=1" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=1" width="768" height="1279" alt="" loading="eager" decoding="async"></picture>
+    <picture><source srcset="../assets/blog/shelf.webp?v=2" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=2" width="768" height="1279" alt="木頭書櫃，上層立著一塊寫「文章」的木牌" loading="eager" decoding="async" fetchpriority="high"></picture>
 {chr(10).join(shelves)}
   </div>
+  <p class="shelf-lead">{intro}</p>
   <p class="ai-note">照片為 AI 生成示意。</p>
 
   <!-- 12/24 Rick「拿掉」：網誌列表頁不放「沒空自己做？」，網誌只給內容（頁首按鈕和頁尾 LINE 是全站共用的，留著） -->
