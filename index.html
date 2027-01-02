@@ -52,7 +52,10 @@ html,body{background:#fffcf3;color:#2b2418}
 .lbl.down{top:calc(100% + 4px)}
 .lbl.mid{top:var(--lt,8px)}
 .hot:hover .lbl,.hot:focus-visible .lbl{background:var(--acc);color:#fff}
-.turn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,252,243,.92);color:var(--ink);font-size:24px;line-height:48px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+/* 主入口：一頁看完用品牌青綠，其餘維持米白（1/2 卡皮建議、Rick「照建議改」） */
+.lbl.main{background:#0c6f72;color:#fff}
+.hot:hover .lbl.main,.hot:focus-visible .lbl.main{background:#0a5d60}
+.turn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,252,243,.6);color:var(--ink);font-size:24px;line-height:48px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
 .turn.l{left:12px}.turn.r{right:12px}
 .turn:disabled{opacity:.35;cursor:default}
 .room-note{display:flex;justify-content:space-between;gap:var(--s2);color:var(--sub);font-size:var(--t-s);line-height:24px;margin-top:12px}
@@ -190,12 +193,12 @@ html,body{background:#fffcf3;color:#2b2418}
   <div class="room">
     <div class="pano" id="pano" tabindex="0" aria-label="書房全景，可以左右捲動">
       <div class="stage" id="stage">
-        <picture><source srcset="assets/home/room-g4.webp?v=1" type="image/webp"><img src="assets/home/room-g4.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「報名、對帳，不用再熬夜整理。」；左邊是書櫃和窗戶，中間是木頭書桌，桌上有青綠色馬克杯和一小盆綠色植物，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
+        <picture><source srcset="assets/home/room-g5.webp?v=1" type="image/webp"><img src="assets/home/room-g5.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「報名、對帳，不用再熬夜整理。」，旁邊掛著時鐘；左邊是書櫃和窗戶，中間是木頭書桌，桌上有青綠色馬克杯、一小盆植物和攤開的帳本，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
         <h1 class="vh">報名、對帳，不用再熬夜整理。</h1>
         <a class="hot" href="books/" style="--l:0%;--t:9%;--w:11%;--h:90%;--ll:12px;--lt:30%"><span class="lbl mid">書櫃｜書</span></a>
         <a class="hot" href="intro/" style="--l:39.6%;--t:21%;--w:20.9%;--h:35%;--ll:40px"><span class="lbl up">服務說明</span></a>
         <a class="hot" href="blog/" style="--l:36%;--t:66%;--w:10%;--h:13%;--ll:92px"><span class="lbl up">文章</span></a>
-        <a class="hot" href="demo/one-page/" style="--l:52%;--t:75%;--w:14%;--h:12%;--ll:-34px"><span class="lbl up">一頁看完</span></a>
+        <a class="hot" href="demo/one-page/" style="--l:52%;--t:75%;--w:14%;--h:12%;--ll:-34px"><span class="lbl up main">一頁看完</span></a>
         <a class="hot" href="demo/" style="--l:40.5%;--t:78%;--w:12%;--h:12%;--ll:60px"><span class="lbl down">示範站</span></a>
         <a class="hot" href="intro/#ask-first" style="--l:36.5%;--t:87%;--w:4.5%;--h:4.5%;--ll:-12px"><span class="lbl down">常見問題</span></a>
         <a class="hot" href="about/" style="--l:55%;--t:86.5%;--w:5.5%;--h:4.5%;--ll:0px"><span class="lbl down">關於</span></a>
