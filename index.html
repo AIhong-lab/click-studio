@@ -260,7 +260,7 @@ html,body{background:#fffcf3;color:#2b2418}
       <h2 id="cardT"></h2>
       <p id="cardD"></p>
       <div class="try" id="try" hidden>
-        <p class="try-h">試試看：幫一位學生報名</p>
+        <p class="try-h">試試看：新增一筆報名，再按收到錢打勾</p>
         <form id="tryF"><input id="tryN" maxlength="8" placeholder="學生名字" aria-label="學生名字" autocomplete="off"><button type="submit">報名</button></form>
         <ul id="tryL"></ul>
         <p class="try-s"><span id="tryC"></span><span>示範資料，不會存下來。</span></p>
@@ -295,21 +295,21 @@ html,body{background:#fffcf3;color:#2b2418}
 
 /* 點東西拉近＋小卡＋頁籤＋帳本試玩 */
 (function(){var rm=document.querySelector('.room'),p=document.getElementById('pano'),st=document.getElementById('stage');if(!rm||!p||!st)return;
-var C={intro:['服務說明','報名、收款、對帳接成一條，每天早上用 LINE 告訴你昨天收多少、誰還沒付。','intro/'],
-ledger:['一頁看完','今天先處理誰、這個月收到幾成、誰還沒續報，一頁看完。','demo/one-page/'],
-demo:['示範站','才藝教室和小店的網站示範，店名和內容都是編的。','demo/'],
-faq:['常見問題','要不要換掉 LINE、數字準不準、費用怎麼算，先問清楚再開始。','intro/#ask-first'],
-blog:['文章','報名、收款、對帳，一篇教一件事。','blog/'],
-book:['書','報名收款系統、AI 助理，照著做的書都在這裡。','books/'],
+var C={intro:['服務說明','報名、收款、對帳串在一起，每天早上你的 LINE 會收到昨天收多少、誰還沒繳。','intro/'],
+ledger:['一頁看完','今天先處理誰、這個月該收的錢收到幾成、誰還沒續報，打開這頁就知道。','demo/one-page/'],
+demo:['示範站','才藝教室和小店的網站示範，店名、數字和內容都是示範資料。','demo/'],
+faq:['常見問題','現在用的 LINE 要不要換、數字準不準、費用怎麼算，先問清楚再開始。','intro/#ask-first'],
+blog:['文章','報名、收款、對帳的做法，一篇講一件事。','blog/'],
+book:['書','想自己做報名收款系統，或把工作交給 AI 助理，照著做的書都在這裡。','books/'],
 about:['關於','按一下工作室由 Rick 一個人經營。','about/'],
-form:['填需求問卷','寫一句你在做什麼，再勾想交給我的事，大多用勾的。','questionnaire/'],
-line:['加 LINE','直接用 LINE 說說你的教室。','https://lin.ee/ndS5dzW']};
+form:['填需求問卷','寫一句你經營什麼，再勾出想交給我的事，大部分用勾的就好。','questionnaire/','開始填 ›'],
+line:['加 LINE','直接用 LINE 說說你的教室。','https://lin.ee/ndS5dzW','加 LINE ›']};
 var card=document.getElementById('card'),T=document.getElementById('cardT'),D=document.getElementById('cardD'),A=document.getElementById('cardA'),X=document.getElementById('cardX'),TR=document.getElementById('try');
 var tabs=document.querySelectorAll('.tabs button'),cur=null,S=window.matchMedia('(min-width:960px)').matches?1.35:1.6;
 function hotOf(k){return rm.querySelector('.hot[data-k="'+k+'"]')}
 function close(){if(!cur)return;st.style.transform='';p.classList.remove('zoom');rm.classList.remove('zooming');card.hidden=true;var h=hotOf(cur);if(h)h.classList.remove('on');tabs.forEach(function(b){b.setAttribute('aria-pressed','false')});cur=null}
 function open(k){var h=hotOf(k);if(!h)return;if(cur){st.style.transform='';var o=hotOf(cur);if(o)o.classList.remove('on')}
-cur=k;var c=C[k];T.textContent=c[0];D.textContent=c[1];A.href=c[2];if(c[2].indexOf('http')===0){A.target='_blank';A.rel='noopener'}else{A.removeAttribute('target');A.removeAttribute('rel')}
+cur=k;var c=C[k];T.textContent=c[0];D.textContent=c[1];A.href=c[2];A.textContent=c[3]||'進去看 ›';if(c[2].indexOf('http')===0){A.target='_blank';A.rel='noopener'}else{A.removeAttribute('target');A.removeAttribute('rel')}
 TR.hidden=(k!=='ledger');tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
 var cx=h.offsetLeft+h.offsetWidth/2,cy=h.offsetTop+h.offsetHeight/2,W=p.clientWidth,H=st.offsetHeight;
 p.classList.remove('zoom');var sl=Math.max(0,Math.min(p.scrollWidth-W,cx-W/2));p.scrollLeft=sl;p.classList.add('zoom');rm.classList.add('zooming');
