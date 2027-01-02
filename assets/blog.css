@@ -193,27 +193,28 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 .sitefoot{margin-top:var(--s6)}
 .bookcard .h3like{margin-top:8px}
 
-/* ── 文章頁：書櫃（1/2 Rick「書櫃的文章點過去要是書櫃？類似寫寫文字的書櫃這樣」）──
-   一層一個分類，一篇一本書，書背寫短標題。顏色照首頁書房插畫的木頭和舊皮革書背；強調色還是只有青綠（小卡按鈕）。
+/* ── 文章頁：書櫃（1/2 Rick「書櫃的文章點過去要是書櫃？」→「書櫃太假了吧」）──
+   背景是小G 畫的寫實書櫃照片，書背沒有字；每篇文章佔一本書，書背上貼一張米白小標籤寫短標題（像圖書館書背標籤）。
+   分類牌是釘在層板上的米白牌子，跟首頁書房的紙牌同一種。強調色還是只有青綠（小卡按鈕）。
    動的只有可以點的書：滑過或鍵盤選到往上一點，點了再抽出來。 */
 .shelf-hint{color:var(--sub);font-size:var(--t-s);margin:0 0 var(--s2)}
-.case{max-width:720px;margin:0 auto;padding:12px 12px 16px;background:#4a321f;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),0 8px 24px rgba(31,27,22,.18)}
-.shelf{position:relative;padding:24px 16px 20px;background:#2b1f17;box-shadow:inset 0 10px 16px -8px rgba(0,0,0,.55)}
-.shelf+.shelf{margin-top:0}
-.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:#8b5e3a;box-shadow:inset 0 2px 0 #a97a50,0 4px 6px rgba(0,0,0,.35)}
-.books{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;list-style:none;margin:0;padding:0;min-height:240px}
-.book{position:relative;display:flex;justify-content:center;box-sizing:border-box;height:var(--h);min-width:48px;padding:24px 8px 16px;background:var(--bg);color:var(--fg);text-decoration:none;border-radius:3px 3px 2px 2px;box-shadow:inset 3px 0 0 rgba(255,255,255,.1),inset -4px 0 0 rgba(0,0,0,.22);transition:transform .25s var(--ease)}
-.book::before,.book::after{content:"";position:absolute;left:6px;right:6px;height:2px;background:currentColor;opacity:.4}
-.book::before{top:12px}
-.book::after{bottom:8px}
-.spine{writing-mode:vertical-rl;text-orientation:mixed;height:calc(var(--h) - 48px);font-size:16px;line-height:1.35;font-weight:600;letter-spacing:.02em}
-/* 書擋：讓只有一兩本的那層看起來是刻意放的 */
-.books .end{width:12px;height:88px;margin-left:2px;border-radius:2px 2px 0 0;background:#3d3a36;box-shadow:inset 2px 0 0 rgba(255,255,255,.12)}
-.book:hover,.book:focus-visible{transform:translateY(-6px)}
-.book.out{transform:translateY(-20px)}
+.case{position:relative;max-width:560px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(31,27,22,.18)}
+.case-img{display:block;width:100%;height:auto}
+.shelf{position:static}
+.books{list-style:none;margin:0;padding:0}
+.book{position:absolute;display:block;text-decoration:none;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.book:hover,.book:focus-visible{transform:translateY(-4%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.book.out{transform:translateY(-9%);box-shadow:0 10px 16px rgba(0,0,0,.45)}
 .book:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
-.plate{position:absolute;left:50%;bottom:-4px;z-index:1;transform:translateX(-50%);margin:0;padding:0 12px;background:#efe6d2;color:var(--ink);font-size:16px;line-height:28px;font-weight:700;border-radius:2px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* 書背標籤：米白紙、淡淡的紙紋陰影，貼在書背上半段 */
+.spine{position:absolute;left:12%;right:12%;top:14%;display:flex;justify-content:center;padding:6px 0;background:#efe6d2;color:#2a211a;writing-mode:vertical-rl;text-orientation:upright;font-size:16px;line-height:1;letter-spacing:.02em;font-weight:700;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 0 6px rgba(120,90,50,.25);white-space:nowrap}
+.plate{position:absolute;left:50%;z-index:1;transform:translate(-50%,-50%);margin:0;padding:0 12px;background:#efe6d2;color:var(--ink);font-size:16px;line-height:28px;font-weight:700;border-radius:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#8a7a60}
+.plate::before{left:5px}
+.plate::after{right:5px}
 .plate small{margin-left:8px;font-size:16px;font-weight:400;color:var(--sub)}
+.ai-note{max-width:560px;margin:12px auto 0;color:var(--sub);font-size:var(--t-s)}
+@media (max-width:599px){.case{margin:0 calc(-1 * max(5vw,24px));border-radius:0}}
 .pullcard{position:fixed;left:50%;bottom:16px;z-index:40;box-sizing:border-box;width:min(560px,calc(100% - 24px));transform:translateX(-50%);padding:20px 20px 16px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.22);animation:bc-up .2s var(--ease)}
 .pullcard[hidden]{display:none}
 @keyframes bc-up{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}

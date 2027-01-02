@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "11"
+CSS_V = "12"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -634,24 +634,29 @@ document.querySelectorAll('.code').forEach(box => {
 
 
 # ── 列表頁 ───────────────────────────────────────
-# 1/2 Rick「書櫃的文章點過去要是書櫃？類似寫寫文字的書櫃這樣」：文章頁做成一個書櫃。
-# 一層放一個分類（順序照首頁書櫃的分類牌：報名、收款、儀表板、小說、心得），一篇文章是一本書，書背寫短標題。
-# 點書：書往上抽出來，下面翻起一張小卡（完整標題、一句介紹、幾分鐘讀完、「打開這篇 ›」）。程式沒跑時，點書直接進文章。
-SHELF_ORDER = ["signup", "pay", "ledger", "dash", "web", "line", "story", "note"]
-# 書背顏色：照首頁書櫃的舊皮革色，深色書背配米白字、米色書背配深字
-SPINES = [("#6e2b27", "#f3ead8"), ("#2f4a3a", "#f3ead8"), ("#23344f", "#f3ead8"),
-          ("#c9b48a", "#2a211a"), ("#5a3b2e", "#f3ead8"), ("#7d5a35", "#f8f1e4")]
-SPINE_H = [226, 218, 236, 220, 230, 218]   # 書背一行放得下 10 個字
+# 1/2 Rick「書櫃的文章點過去要是書櫃？類似寫寫文字的書櫃這樣」→「書櫃太假了吧」：
+# 文章頁用小G 畫的寫實書櫃照片（assets/blog/shelf，768×1279，書背沒有字）。一層一個分類，
+# 一篇文章佔一本書：書背貼一張米白小標籤寫短標題（文章欄位 spine，5 個字內）。
+# 新文章照順序佔同一層的下一本空白書；一層的書用完，build 會停下來提醒（要請小G 畫更寬的書櫃）。
+SHELF_IMG = (768, 1279)
+# 每層：(分類 key, 顯示名, 書的上緣 y, 下緣 y, 分類牌中心 y, [(左 x, 右 x)…]) 量自 shelf 圖
+SHELVES = [
+    ("signup", "報名", 75, 272, 287, [(32, 105), (108, 177), (180, 242), (246, 307), (310, 373), (377, 442)]),
+    ("pay", "收款", 330, 526, 540, [(35, 105), (108, 167), (170, 242), (245, 298), (302, 357), (362, 420), (423, 479), (482, 540)]),
+    ("dash", "儀表板", 578, 770, 786, [(35, 105), (110, 172), (178, 242), (246, 305), (309, 375)]),
+    ("story", "小說", 822, 1020, 1036, [(37, 101), (105, 170), (173, 236), (238, 300), (303, 363), (367, 430)]),
+    ("note", "心得", 1057, 1245, 1262, [(38, 104), (112, 175), (178, 241), (244, 305), (308, 364), (367, 428)]),
+]
 
 
 def spine_text(p):
-    """書背上的短標題：有填 spine 就用；沒填就取標題第一個「？」或「：」之前，太長再切到第一個逗號。"""
-    if p.get("spine"):
-        return p["spine"]
-    t = re.split(r"[？?：:]", p["title"], maxsplit=1)[0].strip()
-    if len(t) > 16:
-        t = t.split("，")[0]
-    return t
+    """書背上的短標題：有填 spine 就用；沒填就取標題開頭 5 個字。"""
+    t = p.get("spine") or re.split(r"[？?：:，]", p["title"], maxsplit=1)[0].strip()
+    return t[:5]
+
+
+def pct(v, total):
+    return f"{v / total * 100:.2f}%"
 
 
 def list_page(posts, series):
@@ -668,25 +673,25 @@ def list_page(posts, series):
         page_title = "文章｜按一下工作室"
         intro = "報名、收款、對帳的教學文章之後會放在這裡。" + ("目前先看瑞爸寫的連載小說。" if has_story else "")
         desc = intro
-    label = dict(CATEGORIES)
-    label["story"] = "小說"
+    W, H = SHELF_IMG
+    on_shelf = {k for k, *_ in SHELVES}
+    left_out = [p["slug"] for p in shown if CAT_KEY[p["category"]] not in on_shelf]
+    if left_out:
+        raise BuildError("文章頁書櫃沒有這些文章的分類那一層：" + "、".join(left_out) + "（要請小G 在書櫃多畫一層）")
     shelves = []
-    n = 0
-    for k in SHELF_ORDER:
+    for k, name, y0, y1, py, slots in SHELVES:
         ps = sorted((p for p in shown if CAT_KEY[p["category"]] == k),
                     key=lambda p: (list(series).index(p["series"]), p["order"], p["date"]))
-        if not ps:
-            continue        # 還沒有文章的分類先不放這一層
+        if len(ps) > len(slots):
+            raise BuildError(f"文章頁書櫃「{name}」這層只有 {len(slots)} 本書，現在有 {len(ps)} 篇（要請小G 畫更寬的書櫃）")
         books = []
-        for p in ps:
-            bg, fg = SPINES[n % len(SPINES)]
-            h = SPINE_H[n % len(SPINE_H)]
-            n += 1
-            s = series[p["series"]]
-            sname = series_name(s) + ("連載小說" if s.get("kind") == "story" else "系列")
+        for p, (x0, x1) in zip(ps, slots):
+            s_ = series[p["series"]]
+            sname = series_name(s_) + ("連載小說" if s_.get("kind") == "story" else "系列")
             draft = "（草稿）" if p["status"] == "draft" else ""
             books.append(
-                f'<li><a class="book" href="{p["slug"]}/" style="--bg:{bg};--fg:{fg};--h:{h}px"'
+                f'<li><a class="book" href="{p["slug"]}/" style="left:{pct(x0, W)};top:{pct(y0, H)};'
+                f'width:{pct(x1 - x0, W)};height:{pct(y1 - y0, H)}"'
                 f' data-t="{escape(p["title"])}" data-s="{escape(p["summary"])}" data-m="{p["minutes"]}"'
                 f' data-r="{escape(sname)}{draft}">'
                 f'<span class="spine" aria-hidden="true">{escape(spine_text(p))}</span>'
@@ -694,8 +699,8 @@ def list_page(posts, series):
         nl = "\n        "
         shelves.append(
             f'    <section class="shelf" aria-labelledby="sh-{k}">\n'
-            f'      <ul class="books">\n        {nl.join(books)}\n        <li class="end" aria-hidden="true"></li>\n      </ul>\n'
-            f'      <h2 class="plate" id="sh-{k}">{label[k]}<small>{len(ps)} 篇</small></h2>\n'
+            f'      <h2 class="plate" id="sh-{k}" style="top:{pct(py, H)}">{name}<small>{len(ps)} 篇</small></h2>\n'
+            f'      <ul class="books">\n        {nl.join(books)}\n      </ul>\n'
             f'    </section>')
     if not shelves:
         shelves.append('    <p class="empty">文章還在寫。</p>')
@@ -713,8 +718,10 @@ def list_page(posts, series):
 <div class="in blk">
   <p class="shelf-hint">一層一個分類，點書背看這篇寫什麼。</p>
   <div class="case">
+    <picture><source srcset="../assets/blog/shelf.webp?v=1" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=1" width="768" height="1279" alt="" loading="eager" decoding="async"></picture>
 {chr(10).join(shelves)}
   </div>
+  <p class="ai-note">照片為 AI 生成示意。</p>
 
   <!-- 12/24 Rick「拿掉」：網誌列表頁不放「沒空自己做？」，網誌只給內容（頁首按鈕和頁尾 LINE 是全站共用的，留著） -->
 </div>

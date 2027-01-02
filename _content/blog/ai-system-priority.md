@@ -4,6 +4,7 @@ series: ai-ren
 order: 1
 category: 心得
 summary: "AI 寫程式越來越快，真正卡住的在兩頭：先做哪一個，和確定它沒出錯。"
+spine: "先做哪一個"
 status: published
 date: 2026-12-24
 updated: 2026-12-24
