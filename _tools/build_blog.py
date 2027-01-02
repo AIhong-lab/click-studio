@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "10"
+CSS_V = "11"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -634,6 +634,26 @@ document.querySelectorAll('.code').forEach(box => {
 
 
 # ── 列表頁 ───────────────────────────────────────
+# 1/2 Rick「書櫃的文章點過去要是書櫃？類似寫寫文字的書櫃這樣」：文章頁做成一個書櫃。
+# 一層放一個分類（順序照首頁書櫃的分類牌：報名、收款、儀表板、小說、心得），一篇文章是一本書，書背寫短標題。
+# 點書：書往上抽出來，下面翻起一張小卡（完整標題、一句介紹、幾分鐘讀完、「打開這篇 ›」）。程式沒跑時，點書直接進文章。
+SHELF_ORDER = ["signup", "pay", "ledger", "dash", "web", "line", "story", "note"]
+# 書背顏色：照首頁書櫃的舊皮革色，深色書背配米白字、米色書背配深字
+SPINES = [("#6e2b27", "#f3ead8"), ("#2f4a3a", "#f3ead8"), ("#23344f", "#f3ead8"),
+          ("#c9b48a", "#2a211a"), ("#5a3b2e", "#f3ead8"), ("#7d5a35", "#f8f1e4")]
+SPINE_H = [208, 188, 216, 196, 204, 184]
+
+
+def spine_text(p):
+    """書背上的短標題：有填 spine 就用；沒填就取標題第一個「？」或「：」之前，太長再切到第一個逗號。"""
+    if p.get("spine"):
+        return p["spine"]
+    t = re.split(r"[？?：:]", p["title"], maxsplit=1)[0].strip()
+    if len(t) > 16:
+        t = t.split("，")[0]
+    return t
+
+
 def list_page(posts, series):
     shown = [p for p in posts if p["status"] == "published" or SHOW_DRAFTS_IN_LIST]
     any_pub = any(p["status"] == "published" for p in posts)
@@ -648,34 +668,38 @@ def list_page(posts, series):
         page_title = "文章｜按一下工作室"
         intro = "報名、收款、對帳的教學文章之後會放在這裡。" + ("目前先看瑞爸寫的連載小說。" if has_story else "")
         desc = intro
-    counts = {k: sum(1 for p in shown if CAT_KEY[p["category"]] == k) for k, _ in CATEGORIES}
-    # 12/21 設計審查：文章少於 6 篇時不放分類按鈕（按鈕比文章多沒有意義）
-    btns = [f'<li><button type="button" data-f="all" aria-pressed="true">全部<small>{len(shown)}</small></button></li>']
-    # 12/18 文字改寫：還沒有文章的分類先不出現，有文章才放按鈕
-    btns += [f'<li><button type="button" data-f="{k}" aria-pressed="false">{l}<small>{counts[k]}</small></button></li>'
-             for k, l in CATEGORIES if counts[k]]
-    sections = []
-    for sk, s in series.items():
-        ps = sorted((p for p in shown if p["series"] == sk), key=lambda p: p["order"])
+    label = dict(CATEGORIES)
+    label["story"] = "小說"
+    shelves = []
+    n = 0
+    for k in SHELF_ORDER:
+        ps = sorted((p for p in shown if CAT_KEY[p["category"]] == k),
+                    key=lambda p: (list(series).index(p["series"]), p["order"], p["date"]))
         if not ps:
-            continue        # 還沒有文章的書先不放段落
-        cards = "\n      ".join(
-            f'<li class="postitem" data-cat="{CAT_KEY[p["category"]]}"><a class="post" href="{p["slug"]}/">'
-            f'<span class="tag">{escape(p["category"])}</span>'
-            + (' <span class="tag draft">草稿</span>' if p["status"] == "draft" else "")
-            + f'<h3>{escape(p["title"])}</h3><p>{escape(p["summary"])}</p>'
-            f'<span class="mins">約 {p["minutes"]} 分鐘讀完</span></a></li>' for p in ps)
-        sections.append(f'''  <section class="series" id="{sk}" aria-labelledby="{sk}-h">
-    <h2 id="{sk}-h">{series_name(s)}{"連載小說" if s.get("kind") == "story" else "系列"}</h2>
-    <p class="lead">{escape(s["for"])}{"" if s["portaly"] or s.get("kind") == "essay" else f"之後會整理成書《{escape(s['title'])}》。"}</p>
-    <ul class="posts">
-      {cards}
-    </ul>
-  </section>''')
-    if not sections:
-        sections.append('  <p class="empty">文章還在寫。</p>')
-    filters_html = ('<ul class="filters" aria-label="照分類篩選">\n    ' + "\n".join("    " + b for b in btns).strip() + '\n  </ul>') if len(shown) >= 6 else ""
-    return f'''{head(page_title, desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
+            continue        # 還沒有文章的分類先不放這一層
+        books = []
+        for p in ps:
+            bg, fg = SPINES[n % len(SPINES)]
+            h = SPINE_H[n % len(SPINE_H)]
+            n += 1
+            s = series[p["series"]]
+            sname = series_name(s) + ("連載小說" if s.get("kind") == "story" else "系列")
+            draft = "（草稿）" if p["status"] == "draft" else ""
+            books.append(
+                f'<li><a class="book" href="{p["slug"]}/" style="--bg:{bg};--fg:{fg};--h:{h}px"'
+                f' data-t="{escape(p["title"])}" data-s="{escape(p["summary"])}" data-m="{p["minutes"]}"'
+                f' data-r="{escape(sname)}{draft}">'
+                f'<span class="spine" aria-hidden="true">{escape(spine_text(p))}</span>'
+                f'<span class="sr">{escape(p["title"])}{draft}</span></a></li>')
+        nl = "\n        "
+        shelves.append(
+            f'    <section class="shelf" aria-labelledby="sh-{k}">\n'
+            f'      <ul class="books">\n        {nl.join(books)}\n      </ul>\n'
+            f'      <h2 class="plate" id="sh-{k}">{label[k]}<small>{len(ps)} 篇</small></h2>\n'
+            f'    </section>')
+    if not shelves:
+        shelves.append('    <p class="empty">文章還在寫。</p>')
+    return f"""{head(page_title, desc, SITE + "blog/", "../", "website", not any_pub, SITE + "og.png?v=3")}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 {CHROME_TOP}
@@ -687,41 +711,63 @@ def list_page(posts, series):
 </div></header>
 
 <div class="in blk">
-  {filters_html}
-  <p class="sr" role="status" id="status"></p>
-{chr(10).join(sections)}
-  <div class="empty" id="empty" hidden><p>這類還在寫。</p><div class="row"><button type="button" class="btn lite" data-f="all">看全部</button></div></div>
+  <p class="shelf-hint">一層一個分類，點書背看這篇寫什麼。</p>
+  <div class="case">
+{chr(10).join(shelves)}
+  </div>
 
   <!-- 12/24 Rick「拿掉」：網誌列表頁不放「沒空自己做？」，網誌只給內容（頁首按鈕和頁尾 LINE 是全站共用的，留著） -->
+</div>
+<div class="bookcard" id="bookcard" role="dialog" aria-labelledby="bc-t" hidden>
+  <button type="button" class="bc-x" aria-label="關閉">×</button>
+  <p class="bc-r" id="bc-r"></p>
+  <h2 id="bc-t"></h2>
+  <p class="bc-s" id="bc-s"></p>
+  <p class="bc-m" id="bc-m"></p>
+  <a class="btn lite bc-go" id="bc-go" href="#">打開這篇 ›</a>
 </div>
 </main>
 
 {CHROME_FOOT}
 <script>
 {{
-  // 照分類篩選：點一個分類只留那一類的文章；整段系列都沒有就把那段藏起來。程式沒跑時篩選鈕不出現，文章全部看得到。
-  const items = [...document.querySelectorAll('.postitem')];
-  const sections = [...document.querySelectorAll('section.series')];
-  const btns = [...document.querySelectorAll('.filters button')];
-  const empty = document.getElementById('empty');
-  const status = document.getElementById('status');
-  function show(f) {{
-    let n = 0;
-    items.forEach(li => {{ const on = f === 'all' || li.dataset.cat === f; li.hidden = !on; if (on) n++; }});
-    sections.forEach(s => {{ s.hidden = !s.querySelector('.postitem:not([hidden])'); }});
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    empty.hidden = n > 0;
-    status.textContent = '顯示 ' + n + ' 篇文章';
+  // 點書：書抽出來，下面翻起小卡。再點同一本或按「打開這篇」才進文章。字一律用 textContent 放，不當 HTML。
+  const card = document.getElementById('bookcard');
+  const go = document.getElementById('bc-go');
+  let open = null;
+  function close() {{
+    if (!open) return;
+    open.classList.remove('out');
+    card.hidden = true;
+    const b = open; open = null; b.focus();
+  }}
+  function show(b) {{
+    if (open) open.classList.remove('out');
+    open = b;
+    b.classList.add('out');
+    document.getElementById('bc-r').textContent = b.dataset.r;
+    document.getElementById('bc-t').textContent = b.dataset.t;
+    document.getElementById('bc-s').textContent = b.dataset.s;
+    document.getElementById('bc-m').textContent = '約 ' + b.dataset.m + ' 分鐘讀完';
+    go.href = b.getAttribute('href');
+    card.hidden = false;
+    go.focus({{preventScroll: true}});
   }}
   document.addEventListener('click', e => {{
-    const b = e.target.closest('[data-f]');
-    if (b) show(b.dataset.f);
+    const b = e.target.closest('.book');
+    if (b) {{
+      if (b === open) return;          // 已經抽出來的書再點一次：直接進文章
+      e.preventDefault(); show(b); return;
+    }}
+    if (e.target.closest('.bc-x')) {{ close(); return; }}
+    if (open && !e.target.closest('#bookcard')) close();
   }});
+  document.addEventListener('keydown', e => {{ if (e.key === 'Escape') close(); }});
 }}
 </script>
 </body>
 </html>
-'''
+"""
 
 
 # ── sitemap ──────────────────────────────────────
