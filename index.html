@@ -52,17 +52,18 @@ html,body{background:#fffcf3;color:#2b2418}
    帳本的小卡裡可以試填一筆報名、按收到錢打勾（示範資料，只在這頁，不會存）。 */
 .stage{transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .pano.zoom{overflow:hidden}
+.room [hidden]{display:none!important}
 .room.zooming .turn{opacity:0;pointer-events:none}
 .room .hot.on{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgba(12,111,114,.55)}
-.card{position:absolute;left:12px;right:12px;bottom:12px;max-height:calc(100% - 24px);overflow:auto;background:#fbf6ea;border-radius:12px;padding:20px 20px 16px;box-shadow:0 12px 28px rgba(40,25,10,.45);z-index:5;
+.rcard{position:absolute;left:12px;right:12px;bottom:12px;max-height:calc(100% - 24px);overflow:auto;background:#fbf6ea;border-radius:12px;padding:20px 20px 16px;box-shadow:0 12px 28px rgba(40,25,10,.45);z-index:5;
   transform-origin:50% 100%;animation:flipup .32s cubic-bezier(.2,.8,.3,1.1)}
 @keyframes flipup{from{transform:perspective(600px) rotateX(-75deg);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.stage{transition:none}.card{animation:none}}
-@media(min-width:960px){.card{left:auto;right:24px;bottom:24px;width:380px}}
-.card h2{margin:0 40px 4px 0;font-size:24px;line-height:32px}
-.card p{margin:0 0 16px;font-size:16px;line-height:24px;color:var(--sub)}
-.card .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:28px;line-height:44px;color:var(--ink);cursor:pointer}
-.card .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}.rcard{animation:none}}
+@media(min-width:960px){.rcard{left:auto;right:24px;bottom:24px;width:380px}}
+.rcard h2{margin:0 40px 4px 0;font-size:24px;line-height:32px}
+.rcard p{margin:0 0 16px;font-size:16px;line-height:24px;color:var(--sub)}
+.rcard .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:28px;line-height:44px;color:var(--ink);cursor:pointer}
+.rcard .btn{width:100%}
 .try{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
 .try .try-h{margin:0 0 8px;color:var(--ink);font-weight:700}
 .try form{display:flex;gap:8px;margin-bottom:8px}
@@ -254,7 +255,7 @@ html,body{background:#fffcf3;color:#2b2418}
     </div>
     <button class="turn l" type="button" id="turnL" aria-label="往左轉">‹</button>
     <button class="turn r" type="button" id="turnR" aria-label="往右轉">›</button>
-    <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT" hidden>
+    <div class="rcard" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT" hidden>
       <button type="button" class="x" id="cardX" aria-label="關閉">×</button>
       <h2 id="cardT"></h2>
       <p id="cardD"></p>
