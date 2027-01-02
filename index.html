@@ -44,9 +44,43 @@ html,body{background:#fffcf3;color:#2b2418}
   transform-origin:50% 100%;transform:perspective(420px) rotateX(-90deg) scale(.6);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.3,1.15),opacity .12s;z-index:2}
 .room .lbl::after{content:" ›";color:#0c6f72}
 .room .lbl.down{transform-origin:50% 0}
-.room .hot.show .lbl,.room .hot:hover .lbl,.room .hot:focus-visible .lbl{transform:perspective(420px) rotateX(0) scale(1);opacity:1}
-.room .hot.show,.room .hot:hover{z-index:3}
+.room .hot:hover .lbl,.room .hot:focus-visible .lbl{transform:perspective(420px) rotateX(0) scale(1);opacity:1}
+.room .hot:hover{z-index:3}
+.room.zooming .lbl{display:none}
 @media (prefers-reduced-motion:reduce){.room .lbl{transition:none}}
+/* 1/2 Rick 選短片裡的 1、2、3：點東西→畫面拉近、下面翻起一張小卡（一句介紹＋進去看）；房間下面一排頁籤，點了自動轉過去；
+   帳本的小卡裡可以試填一筆報名、按收到錢打勾（示範資料，只在這頁，不會存）。 */
+.stage{transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.pano.zoom{overflow:hidden}
+.room.zooming .turn{opacity:0;pointer-events:none}
+.room .hot.on{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgba(12,111,114,.55)}
+.card{position:absolute;left:12px;right:12px;bottom:12px;max-height:calc(100% - 24px);overflow:auto;background:#fbf6ea;border-radius:12px;padding:20px 20px 16px;box-shadow:0 12px 28px rgba(40,25,10,.45);z-index:5;
+  transform-origin:50% 100%;animation:flipup .32s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes flipup{from{transform:perspective(600px) rotateX(-75deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}.card{animation:none}}
+@media(min-width:960px){.card{left:auto;right:24px;bottom:24px;width:380px}}
+.card h2{margin:0 40px 4px 0;font-size:24px;line-height:32px}
+.card p{margin:0 0 16px;font-size:16px;line-height:24px;color:var(--sub)}
+.card .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:28px;line-height:44px;color:var(--ink);cursor:pointer}
+.card .btn{width:100%}
+.try{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+.try .try-h{margin:0 0 8px;color:var(--ink);font-weight:700}
+.try form{display:flex;gap:8px;margin-bottom:8px}
+.try input{flex:1;min-width:0;height:44px;font-size:16px;padding:0 12px;border:1px solid #d8c7a2;border-radius:8px;background:#fff}
+.try form button{height:44px;padding:0 16px;border:0;border-radius:8px;background:#2b2418;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.try ul{list-style:none;margin:0;padding:0}
+.try li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px dashed var(--line);font-size:16px}
+.try li button{height:36px;padding:0 12px;border:1px solid #0c6f72;border-radius:8px;background:#fff;color:#0c6f72;font-size:14px;font-weight:700;cursor:pointer}
+.try li .ok{color:#0c6f72;font-weight:700}
+.try li.new{animation:rowin .4s ease}
+@keyframes rowin{from{background:#e3f1ef}to{background:transparent}}
+.try .try-s{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:14px}
+.try #tryC{color:var(--ink);font-weight:700}
+.tabs{margin-top:var(--s3)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 14px;border:1px solid #d8c7a2;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.tabs button.main{border-color:#0c6f72;color:#0c6f72}
+.tabs button[aria-pressed=true]{background:#2b2418;border-color:#2b2418;color:#fff}
 .ai-note{margin-top:var(--s3);color:var(--sub);font-size:var(--t-s);line-height:24px}
 .room-hero .sub{margin-top:var(--s3);font-size:var(--t-m);line-height:1.6;max-width:24em}
 /* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
@@ -207,33 +241,47 @@ html,body{background:#fffcf3;color:#2b2418}
       <div class="stage" id="stage">
         <picture><source srcset="assets/home/room-g8.webp?v=1" type="image/webp"><img src="assets/home/room-g8.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「按一下工作室」和「讓你的時間留在重要的事」，公佈欄上緣貼著「服務說明」，旁邊掛著時鐘；左邊是書櫃和窗戶，中間是木頭書桌，桌上的書寫著「文章」、筆記本貼著「示範站」、帳本寫著「一頁看完」、便條寫著「常見問題」、名片寫著「關於」，還有青綠色馬克杯和一小盆植物，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
                 <h1 class="vh">按一下工作室：讓你的時間留在重要的事</h1>
-        <a class="hot" aria-label="書櫃，書" href="books/" style="--l:0%;--t:9%;--w:11%;--h:90%;--ll:12px;--lt:30%"><span class="lbl mid">書櫃｜書</span></a>
-        <a class="hot" aria-label="服務說明" href="intro/" style="--l:39.6%;--t:21%;--w:20.9%;--h:35%;--ll:40px;--dl:8%;--dt:10%"><span class="lbl up">服務說明</span></a>
-        <a class="hot" aria-label="文章" href="blog/" style="--l:36%;--t:66%;--w:10%;--h:13%;--ll:92px"><span class="lbl up">文章</span></a>
-        <a class="hot" aria-label="一頁看完" href="demo/one-page/" style="--l:52%;--t:75%;--w:14%;--h:12%;--ll:-34px"><span class="lbl up main">一頁看完</span></a>
-        <a class="hot" aria-label="示範站" href="demo/" style="--l:40.5%;--t:78%;--w:12%;--h:12%;--ll:60px"><span class="lbl down">示範站</span></a>
-        <a class="hot" aria-label="常見問題" href="intro/#ask-first" style="--l:36.5%;--t:87%;--w:4.5%;--h:4.5%;--ll:-12px"><span class="lbl down">常見問題</span></a>
-        <a class="hot" aria-label="關於" href="about/" style="--l:55%;--t:86.5%;--w:5.5%;--h:4.5%;--ll:0px"><span class="lbl down">關於</span></a>
-        <a class="hot" aria-label="填需求問卷" href="questionnaire/" style="--l:84%;--t:72%;--w:10%;--h:5%;--ll:0px"><span class="lbl up">填需求問卷</span></a>
-        <a class="hot" aria-label="門，加 LINE" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener" style="--l:69.5%;--t:22%;--w:9.5%;--h:64%;--ll:8px;--lt:40%"><span class="lbl mid">門｜加 LINE</span></a>
+        <a class="hot" data-k="book" aria-label="書櫃，書" href="books/" style="--l:0%;--t:9%;--w:11%;--h:90%;--ll:12px;--lt:30%"><span class="lbl mid">書櫃｜書</span></a>
+        <a class="hot" data-k="intro" aria-label="服務說明" href="intro/" style="--l:39.6%;--t:21%;--w:20.9%;--h:35%;--ll:40px;--dl:8%;--dt:10%"><span class="lbl up">服務說明</span></a>
+        <a class="hot" data-k="blog" aria-label="文章" href="blog/" style="--l:36%;--t:66%;--w:10%;--h:13%;--ll:92px"><span class="lbl up">文章</span></a>
+        <a class="hot" data-k="ledger" aria-label="一頁看完" href="demo/one-page/" style="--l:52%;--t:75%;--w:14%;--h:12%;--ll:-34px"><span class="lbl up main">一頁看完</span></a>
+        <a class="hot" data-k="demo" aria-label="示範站" href="demo/" style="--l:40.5%;--t:78%;--w:12%;--h:12%;--ll:60px"><span class="lbl down">示範站</span></a>
+        <a class="hot" data-k="faq" aria-label="常見問題" href="intro/#ask-first" style="--l:36.5%;--t:87%;--w:4.5%;--h:4.5%;--ll:-12px"><span class="lbl down">常見問題</span></a>
+        <a class="hot" data-k="about" aria-label="關於" href="about/" style="--l:55%;--t:86.5%;--w:5.5%;--h:4.5%;--ll:0px"><span class="lbl down">關於</span></a>
+        <a class="hot" data-k="form" aria-label="填需求問卷" href="questionnaire/" style="--l:84%;--t:72%;--w:10%;--h:5%;--ll:0px"><span class="lbl up">填需求問卷</span></a>
+        <a class="hot" data-k="line" aria-label="門，加 LINE" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener" style="--l:69.5%;--t:22%;--w:9.5%;--h:64%;--ll:8px;--lt:40%"><span class="lbl mid">門｜加 LINE</span></a>
       </div>
     </div>
     <button class="turn l" type="button" id="turnL" aria-label="往左轉">‹</button>
     <button class="turn r" type="button" id="turnR" aria-label="往右轉">›</button>
+    <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT" hidden>
+      <button type="button" class="x" id="cardX" aria-label="關閉">×</button>
+      <h2 id="cardT"></h2>
+      <p id="cardD"></p>
+      <div class="try" id="try" hidden>
+        <p class="try-h">試試看：幫一位學生報名</p>
+        <form id="tryF"><input id="tryN" maxlength="8" placeholder="學生名字" aria-label="學生名字" autocomplete="off"><button type="submit">報名</button></form>
+        <ul id="tryL"></ul>
+        <p class="try-s"><span id="tryC"></span><span>示範資料，不會存下來。</span></p>
+      </div>
+      <a class="btn go" id="cardA" href="#">進去看 ›</a>
+    </div>
   </div>
   <div class="in">
+    <nav class="tabs" aria-label="房間裡的東西"><ul>
+      <li><button type="button" data-k="intro">服務說明</button></li>
+      <li><button type="button" data-k="ledger" class="main">一頁看完</button></li>
+      <li><button type="button" data-k="demo">示範站</button></li>
+      <li><button type="button" data-k="faq">常見問題</button></li>
+      <li><button type="button" data-k="blog">文章</button></li>
+      <li><button type="button" data-k="book">書</button></li>
+      <li><button type="button" data-k="about">關於</button></li>
+      <li><button type="button" data-k="form">填需求問卷</button></li>
+      <li><button type="button" data-k="line">加 LINE</button></li>
+    </ul></nav>
     <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
     <div class="rh-act">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
-      <nav class="textnav" aria-label="網站目錄"><ul>
-        <li><a href="intro/">服務說明</a></li>
-        <li><a href="demo/">示範站</a></li>
-        <li><a href="demo/one-page/">一頁看完</a></li>
-        <li><a href="intro/#ask-first">常見問題</a></li>
-        <li><a href="blog/">文章</a></li>
-        <li><a href="books/">書</a></li>
-        <li><a href="about/">關於</a></li>
-      </ul></nav>
     </div>
     <p class="ai-note">照片為 AI 生成示意。</p>
   </div>
@@ -243,11 +291,46 @@ html,body{background:#fffcf3;color:#2b2418}
 
 /* 房間全景：一打開先看書桌（正中間），手指滑、滑鼠拖、箭頭鍵或左右按鈕都能轉頭 */
 
-(function(){var rm=document.querySelector('.room');if(!rm)return;var pt='mouse';
-rm.addEventListener('pointerdown',function(e){pt=e.pointerType},true);
-function hide(){rm.querySelectorAll('.hot.show').forEach(function(o){o.classList.remove('show')})}
-rm.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(e){if(pt!=='mouse'&&!h.classList.contains('show')){e.preventDefault();hide();h.classList.add('show')}})});
-document.addEventListener('click',function(e){if(!e.target.closest('.hot'))hide()});})();
+
+/* 點東西拉近＋小卡＋頁籤＋帳本試玩 */
+(function(){var rm=document.querySelector('.room'),p=document.getElementById('pano'),st=document.getElementById('stage');if(!rm||!p||!st)return;
+var C={intro:['服務說明','報名、收款、對帳接成一條，每天早上用 LINE 告訴你昨天收多少、誰還沒付。','intro/'],
+ledger:['一頁看完','今天先處理誰、這個月收到幾成、誰還沒續報，一頁看完。','demo/one-page/'],
+demo:['示範站','才藝教室和小店的網站示範，店名和內容都是編的。','demo/'],
+faq:['常見問題','要不要換掉 LINE、數字準不準、費用怎麼算，先問清楚再開始。','intro/#ask-first'],
+blog:['文章','報名、收款、對帳，一篇教一件事。','blog/'],
+book:['書','報名收款系統、AI 助理，照著做的書都在這裡。','books/'],
+about:['關於','按一下工作室由 Rick 一個人經營。','about/'],
+form:['填需求問卷','寫一句你在做什麼，再勾想交給我的事，大多用勾的。','questionnaire/'],
+line:['加 LINE','直接用 LINE 說說你的教室。','https://lin.ee/ndS5dzW']};
+var card=document.getElementById('card'),T=document.getElementById('cardT'),D=document.getElementById('cardD'),A=document.getElementById('cardA'),X=document.getElementById('cardX'),TR=document.getElementById('try');
+var tabs=document.querySelectorAll('.tabs button'),cur=null,S=window.matchMedia('(min-width:960px)').matches?1.35:1.6;
+function hotOf(k){return rm.querySelector('.hot[data-k="'+k+'"]')}
+function close(){if(!cur)return;st.style.transform='';p.classList.remove('zoom');rm.classList.remove('zooming');card.hidden=true;var h=hotOf(cur);if(h)h.classList.remove('on');tabs.forEach(function(b){b.setAttribute('aria-pressed','false')});cur=null}
+function open(k){var h=hotOf(k);if(!h)return;if(cur){st.style.transform='';var o=hotOf(cur);if(o)o.classList.remove('on')}
+cur=k;var c=C[k];T.textContent=c[0];D.textContent=c[1];A.href=c[2];if(c[2].indexOf('http')===0){A.target='_blank';A.rel='noopener'}else{A.removeAttribute('target');A.removeAttribute('rel')}
+TR.hidden=(k!=='ledger');tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+var cx=h.offsetLeft+h.offsetWidth/2,cy=h.offsetTop+h.offsetHeight/2,W=p.clientWidth,H=st.offsetHeight;
+p.classList.remove('zoom');var sl=Math.max(0,Math.min(p.scrollWidth-W,cx-W/2));p.scrollLeft=sl;p.classList.add('zoom');rm.classList.add('zooming');
+var s=(k==='book'||k==='line')?1.15:S;var tx=sl+W/2-s*cx,ty=H*(k==='intro'?0.42:0.3)-s*cy;tx=Math.min(sl,Math.max(sl+W-s*st.offsetWidth,tx));ty=Math.min(0,Math.max(H-s*H,ty));
+st.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';h.classList.add('on');
+card.hidden=false;card.style.animation='none';card.offsetHeight;card.style.animation='';}
+rm.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(e){e.preventDefault();if(cur===h.dataset.k)return;open(h.dataset.k)})});
+tabs.forEach(function(b){b.addEventListener('click',function(){open(b.dataset.k);var r=rm.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5)rm.scrollIntoView({behavior:'smooth',block:'start'})})});
+X.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+p.addEventListener('click',function(e){if(cur&&!e.target.closest('.hot'))close()});
+var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;close()}});
+/* 帳本試玩：示範資料，只在這頁，不存 */
+var L=document.getElementById('tryL'),F=document.getElementById('tryF'),N=document.getElementById('tryN'),CN=document.getElementById('tryC');
+var rows=[['小安','鋼琴',true],['阿哲','美術',false],['米米','舞蹈',false]];
+function cnt(){var n=rows.filter(function(r){return!r[2]}).length;CN.textContent=n?'還沒繳：'+n+' 人':'全部都繳了'}
+function row(r,isNew){var li=document.createElement('li');if(isNew)li.className='new';var t=document.createElement('span');t.textContent=r[0]+'・'+r[1];li.appendChild(t);
+function paid(){var o=document.createElement('span');o.className='ok';o.textContent='✓ 已繳';return o}
+if(r[2])li.appendChild(paid());else{var b=document.createElement('button');b.type='button';b.textContent='收到錢';b.addEventListener('click',function(){r[2]=true;li.replaceChild(paid(),b);cnt()});li.appendChild(b)}
+L.appendChild(li)}
+rows.forEach(function(r){row(r)});cnt();
+F.addEventListener('submit',function(e){e.preventDefault();var n=N.value.trim().slice(0,8);if(!n){N.focus();return}var r=[n,'新報名',false];rows.push(r);row(r,true);cnt();N.value='';L.lastChild.scrollIntoView({block:'nearest'})});
+})();
 (function(){var p=document.getElementById('pano');if(!p)return;
 var L=document.getElementById('turnL'),R=document.getElementById('turnR');
 function max(){return p.scrollWidth-p.clientWidth}
@@ -256,7 +339,7 @@ function center(){p.scrollLeft=max()/2;upd()}
 var img=p.querySelector('img');if(img.complete)center();else img.addEventListener('load',center);center();
 function turn(d){p.scrollBy({left:d*p.clientWidth*0.6,behavior:'smooth'})}
 L.addEventListener('click',function(){turn(-1)});R.addEventListener('click',function(){turn(1)});
-p.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',center);
+p.addEventListener('scroll',upd,{passive:true});var cw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==cw){cw=window.innerWidth;center()}});
 p.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){turn(-1);e.preventDefault()}if(e.key==='ArrowRight'){turn(1);e.preventDefault()}});
 var down=false,sx=0,sl=0,moved=false;
 p.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=p.scrollLeft;p.classList.add('drag')});
