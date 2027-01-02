@@ -79,6 +79,12 @@ content:
         required: true
         options:
           maxlength: 60
+      - name: spine
+        label: 書背上的字
+        description: 文章頁書櫃上這本書的書背，5 個字以內（手機才放得下）。沒填就用標題開頭。
+        type: string
+        options:
+          maxlength: 5
       - name: answer
         label: 先說答案
         description: 文章最上面那一段，一兩句說完結論。連載小說不用填（填了會接在「虛構故事，每週一回。」後面）。

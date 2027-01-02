@@ -5,6 +5,7 @@ series: kanjiuhuizuo
 order: 4
 category: 儀表板
 summary: "把前兩篇的名單和收款，收成一頁「儀表板」：上面八個數字，下面兩張清單。"
+spine: "一頁就知道"
 status: published
 date: 2026-12-22
 updated: 2026-12-22

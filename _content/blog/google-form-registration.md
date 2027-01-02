@@ -5,6 +5,7 @@ series: kanjiuhuizuo
 order: 1
 category: 報名
 summary: "半夜還在 LINE 一個一個抄報名？讓家長自己填，名單自己進表。"
+spine: "做報名表"
 status: published
 date: 2026-12-18
 updated: 2026-12-22

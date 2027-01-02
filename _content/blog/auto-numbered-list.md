@@ -5,6 +5,7 @@ series: kanjiuhuizuo
 order: 2
 category: 報名
 summary: "每多一個人報名，名單就自己多一列，每一列前面有一個編號：S001、S002。"
+spine: "自動編號"
 status: published
 date: 2026-12-22
 updated: 2026-12-22

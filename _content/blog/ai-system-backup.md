@@ -4,6 +4,7 @@ series: ai-ren
 order: 2
 category: 心得
 summary: "AI 改表很快，刪錯的時候也很快。讓 AI 動表之前，先做這三件。"
+spine: "先備份"
 status: published
 date: 2026-12-24
 updated: 2026-12-24

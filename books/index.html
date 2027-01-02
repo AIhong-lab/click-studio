@@ -19,7 +19,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css?v=6">
-<link rel="stylesheet" href="../assets/blog.css?v=8">
+<link rel="stylesheet" href="../assets/blog.css?v=15">
 <style>
 /* 書頁（12/21 設計審查）：真的封面圖、「還想要有人帶」入口 */
 .bookcard .coverimg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(31,27,22,.12);align-self:start}
@@ -164,19 +164,29 @@
 <!-- /site:nav -->
 
 <main id="main">
-<header class="head"><div class="in">
-  <h1>書</h1>
-  <p>想自己做，就照著做。每一本我都先做過一遍。</p>
-</div></header>
+<!-- 1/2 Rick「電子書可以是雜誌架的展示方式」「照這個方向」：書頁是一座寫實雜誌架（小G 畫架子和「書」木牌，封面是真的書封貼上去），
+     點封面翻起小卡。小卡內容就是下面清單裡那本書的內容（程式把它複製進小卡）；程式沒跑時清單照常顯示。書櫃放免費文章，雜誌架放要賣的書。 -->
+<div class="in blk shelfpage">
+<h1 class="sr">書</h1>
+<div class="case rack">
+  <picture><source srcset="../assets/books/rack.webp?v=1" type="image/webp"><img class="case-img" src="../assets/books/rack.jpg?v=1" width="864" height="1152" alt="木頭雜誌架，頂上掛著「書」木牌，四格各放一本書，封面朝外：報名收款自己做、AI 帶著做、第一件工作，交給 AI、睡前十分鐘，把明天排好" fetchpriority="high"></picture>
+  <a class="book" href="#bk-kanjiuhuizuo-1" data-bk="bk-kanjiuhuizuo-1" aria-label="報名收款自己做" style="left:14.47%;top:16.84%;width:28.36%;height:29.51%"></a>
+  <a class="book" href="#bk-kanjiuhuizuo-2" data-bk="bk-kanjiuhuizuo-2" aria-label="AI 帶著做" style="left:56.71%;top:16.84%;width:28.70%;height:29.51%"></a>
+  <a class="book" href="#bk-diyijian" data-bk="bk-diyijian" aria-label="第一件工作，交給 AI" style="left:14.47%;top:57.64%;width:28.36%;height:29.51%"></a>
+  <a class="book" href="#bk-shuiqian" data-bk="bk-shuiqian" aria-label="睡前十分鐘，把明天排好" style="left:56.71%;top:57.64%;width:28.70%;height:29.51%"></a>
+</div>
+<p class="shelf-lead">想自己做，就照著做。每一本我都先做過一遍。點封面看這本寫什麼。</p>
+<p class="ai-note">照片為 AI 生成示意。</p>
+</div>
 
 <div class="in">
-  <section class="blk" aria-labelledby="list-h">
+  <section class="blk booklist-sec" aria-labelledby="list-h">
     <h2 id="list-h">現在就能買</h2>
     <!-- 12/21 設計審查：只放 Portaly（https://portaly.cc/h2healthy）上在賣的書，書名照 Portaly 寫；不寫價格。
          Portaly 沒有單本商品頁網址，按鈕一律連 Portaly 首頁。封面圖在 books/img/（寬 360）。
          一本書＝一個系列：系列有正式上線的文章時，_tools/build_blog.py 會在 blog:series 標記之間自動列出來。 -->
     <ul class="posts booklist">
-      <li><div class="bookcard book">
+      <li id="bk-kanjiuhuizuo-1"><div class="bookcard book">
         <img class="coverimg" src="img/kanjiuhuizuo-1.jpg" alt="" width="360" height="511" loading="lazy">
         <div>
           <span class="tag">《看就會做》第一本</span>
@@ -194,7 +204,7 @@
             <!-- /blog:series -->
         </div>
       </div></li>
-      <li><div class="bookcard book">
+      <li id="bk-kanjiuhuizuo-2"><div class="bookcard book">
         <img class="coverimg" src="img/kanjiuhuizuo-2.jpg" alt="" width="360" height="511" loading="lazy">
         <div>
           <span class="tag">《看就會做》第二本</span>
@@ -203,7 +213,7 @@
           <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
         </div>
       </div></li>
-      <li><div class="bookcard book">
+      <li id="bk-diyijian"><div class="bookcard book">
         <img class="coverimg" src="img/diyijian-yese.jpg" alt="《第一件工作，交給 AI》封面：夜裡一盞檯燈照著筆電和工作清單" width="360" height="511" loading="lazy">
         <div>
           <span class="tag">入門</span>
@@ -212,7 +222,7 @@
           <div class="row"><a class="btn lite" href="https://portaly.cc/h2healthy" target="_blank" rel="noopener">到 Portaly 買這本</a></div>
         </div>
       </div></li>
-      <li><div class="bookcard book">
+      <li id="bk-shuiqian"><div class="bookcard book">
         <img class="coverimg" src="img/shuiqian.jpg" alt="" width="360" height="511" loading="lazy">
         <div>
           <span class="tag">寫給家長</span>
@@ -239,6 +249,10 @@
     <div class="row"><a class="btn go" href="../questionnaire/">填需求問卷</a></div>
   </div>
 </div>
+<div class="pullcard rackcard" id="pullcard" role="dialog" aria-label="這本書" hidden>
+<button type="button" class="bc-x" aria-label="關閉">×</button>
+<div id="pc-body"></div>
+</div>
 </main>
 
 <!-- site:foot -->
@@ -261,5 +275,34 @@
   <div class="sf-note"><p class="sf-brand">按一下工作室｜Rick</p><p>建置費用不含 AI 軟體訂閱、Google 雲端空間、LINE 官方帳號等使用費。</p><p><a href="../privacy/">隱私權政策</a></p></div>
 </div></footer>
 <!-- /site:foot -->
+<script>
+{
+  // 點封面：那本書抽出一點，下面翻起小卡；小卡內容從清單裡那本書複製過來（都是這頁自己寫的內容）。
+  document.documentElement.classList.add('rackjs');
+  const card = document.getElementById('pullcard');
+  const body = document.getElementById('pc-body');
+  let open = null;
+  function close() {
+    if (!open) return;
+    open.classList.remove('out'); card.hidden = true;
+    const b = open; open = null; b.focus();
+  }
+  function show(b) {
+    if (open) open.classList.remove('out');
+    open = b; b.classList.add('out');
+    const src = document.querySelector('#' + b.dataset.bk + ' .bookcard > div');
+    body.replaceChildren(src.cloneNode(true));
+    card.hidden = false;
+    const a = body.querySelector('a.btn'); if (a) a.focus({preventScroll: true});
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.rack .book');
+    if (b) { e.preventDefault(); if (b !== open) show(b); return; }
+    if (e.target.closest('.bc-x')) { close(); return; }
+    if (open && !e.target.closest('#pullcard')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+</script>
 </body>
 </html>

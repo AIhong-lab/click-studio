@@ -4,6 +4,7 @@ series: ai-ren
 order: 3
 category: 心得
 summary: "做一張報名表很快，壞了誰來修，才是老闆該先問的。做完記得留三樣。"
+spine: "壞了誰來修"
 status: published
 date: 2026-12-24
 updated: 2026-12-24

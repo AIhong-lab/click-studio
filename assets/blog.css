@@ -192,3 +192,44 @@ details p{color:var(--sub);font-size:var(--t-s);padding-bottom:var(--s2)}
 /* 頁尾改用全站共用的 site.css，這裡只留文章頁和頁尾之間的距離 */
 .sitefoot{margin-top:var(--s6)}
 .bookcard .h3like{margin-top:8px}
+
+/* ── 文章頁：書櫃（1/2 Rick「書櫃的文章點過去要是書櫃？」→「書櫃太假了吧」）──
+   背景是小G 畫的寫實書櫃照片，書背沒有字；每篇文章佔一本書，書背上貼一張米白小標籤寫短標題（像圖書館書背標籤）。
+   分類牌是釘在層板上的米白牌子，跟首頁書房的紙牌同一種。強調色還是只有青綠（小卡按鈕）。
+   動的只有可以點的書：滑過或鍵盤選到往上一點，點了再抽出來。 */
+.shelf-hint{color:var(--sub);font-size:var(--t-s);margin:0 0 var(--s2);text-align:center}
+.shelfpage{padding-top:24px}
+.shelf-lead{max-width:560px;margin:16px auto 0;color:var(--ink);font-size:var(--t-s);line-height:1.8}
+.case{position:relative;max-width:560px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(31,27,22,.18)}
+.case-img{display:block;width:100%;height:auto}
+.shelf{position:static}
+.books{list-style:none;margin:0;padding:0}
+.case .book{position:absolute;display:block;text-decoration:none;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.case .book:hover,.case .book:focus-visible{transform:translateY(-4%);box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.case .book.out{transform:translateY(-9%);box-shadow:0 10px 16px rgba(0,0,0,.45)}
+.case .book:hover,.case .book.out{background:rgba(255,236,190,.08)}
+.case .book:focus-visible{outline:2px solid #f3ead8;outline-offset:2px}
+/* 1/2 書名和分類牌都畫在照片裡，網頁上不疊字 */
+.ai-note{max-width:560px;margin:8px auto 0;color:var(--sub);font-size:var(--t-s)}
+@media (max-width:599px){.case{margin:0 calc(-1 * max(5vw,24px));border-radius:0}}
+.pullcard{position:fixed;left:50%;bottom:16px;z-index:40;box-sizing:border-box;width:min(560px,calc(100% - 24px));transform:translateX(-50%);padding:20px 20px 16px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(31,27,22,.22);animation:bc-up .2s var(--ease)}
+.pullcard[hidden]{display:none}
+@keyframes bc-up{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
+.bc-x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:24px;line-height:48px;cursor:pointer}
+.bc-x:hover{background:var(--raised)}
+.bc-r{margin:0 48px 4px 0;color:var(--sub);font-size:var(--t-s)}
+.pullcard h2{margin:0 40px 8px 0;font-size:var(--t-l);line-height:1.5;text-wrap:balance}
+.bc-s{margin:0 0 4px;font-size:var(--t-s);line-height:1.7}
+.bc-m{margin:0 0 16px;color:var(--sub);font-size:var(--t-s)}
+.pullcard .bc-go{width:100%;box-sizing:border-box;color:var(--acc);border-color:var(--acc);font-weight:700}
+.pullcard .bc-go:hover{background:var(--acc-soft)}
+@media (prefers-reduced-motion:reduce){.case .book{transition:none}.pullcard{animation:none}}
+/* 1/2 書頁雜誌架：有程式時，清單搬進小卡，清單本身藏起來 */
+.rackjs .booklist-sec{display:none}
+.rack{max-width:600px}
+.rackcard .tag{margin-bottom:4px}
+.rackcard h3{margin:8px 40px 8px 0;font-size:var(--t-l);line-height:1.5}
+.rackcard p{font-size:var(--t-s);line-height:1.7;margin:0 0 8px}
+.rackcard .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.rackcard .btn.lite{color:var(--acc);border-color:var(--acc);font-weight:700}
+.rackcard .serieslist,.rackcard .series{display:none}

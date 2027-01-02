@@ -5,6 +5,7 @@ series: kanjiuhuizuo
 order: 3
 category: 收款
 summary: "收到錢就在「收款」分頁記一列，名單會自己算出每個人該付多少、付了多少。"
+spine: "收款變色"
 status: published
 date: 2026-12-22
 updated: 2026-12-22
