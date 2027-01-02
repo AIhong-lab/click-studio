@@ -48,7 +48,7 @@ html,body{background:#fffcf3;color:#2b2418}
 .room .hot:hover{z-index:3}
 .room.zooming .lbl{display:none}
 @media (prefers-reduced-motion:reduce){.room .lbl{transition:none}}
-/* 1/2 Rick 選短片裡的 1、2、3：點東西→畫面拉近、下面翻起一張小卡（一句介紹＋進去看）；房間下面一排頁籤，點了自動轉過去；
+/* 1/2 Rick 選短片裡的 1、2、3：點東西→畫面拉近、下面翻起一張小卡（一句介紹＋進去看）；（1/2 Rick「這樣改」：下面頁籤和副標拿掉，只留加 LINE）；
    帳本的小卡裡可以試填一筆報名、按收到錢打勾（示範資料，只在這頁，不會存）。 */
 .stage{transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .pano.zoom{overflow:hidden}
@@ -77,11 +77,6 @@ html,body{background:#fffcf3;color:#2b2418}
 @keyframes rowin{from{background:#e3f1ef}to{background:transparent}}
 .try .try-s{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:14px}
 .try #tryC{color:var(--ink);font-weight:700}
-.tabs{margin-top:var(--s3)}
-.tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{min-height:44px;padding:0 14px;border:1px solid #d8c7a2;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
-.tabs button.main{border-color:#0c6f72;color:#0c6f72}
-.tabs button[aria-pressed=true]{background:#2b2418;border-color:#2b2418;color:#fff}
 .ai-note{margin-top:var(--s3);color:var(--sub);font-size:var(--t-s);line-height:24px}
 .room-hero .sub{margin-top:var(--s3);font-size:var(--t-m);line-height:1.6;max-width:24em}
 /* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
@@ -269,18 +264,6 @@ html,body{background:#fffcf3;color:#2b2418}
     </div>
   </div>
   <div class="in">
-    <nav class="tabs" aria-label="房間裡的東西"><ul>
-      <li><button type="button" data-k="intro">服務說明</button></li>
-      <li><button type="button" data-k="ledger" class="main">一頁看完</button></li>
-      <li><button type="button" data-k="demo">示範站</button></li>
-      <li><button type="button" data-k="faq">常見問題</button></li>
-      <li><button type="button" data-k="blog">文章</button></li>
-      <li><button type="button" data-k="book">書</button></li>
-      <li><button type="button" data-k="about">關於</button></li>
-      <li><button type="button" data-k="form">填需求問卷</button></li>
-      <li><button type="button" data-k="line">加 LINE</button></li>
-    </ul></nav>
-    <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
     <div class="rh-act">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
     </div>
@@ -305,12 +288,12 @@ about:['關於','按一下工作室由 Rick 一個人經營。','about/'],
 form:['填需求問卷','寫一句你經營什麼，再勾出想交給我的事，大部分用勾的就好。','questionnaire/','開始填 ›'],
 line:['加 LINE','直接用 LINE 說說你的教室。','https://lin.ee/ndS5dzW','加 LINE ›']};
 var card=document.getElementById('card'),T=document.getElementById('cardT'),D=document.getElementById('cardD'),A=document.getElementById('cardA'),X=document.getElementById('cardX'),TR=document.getElementById('try');
-var tabs=document.querySelectorAll('.tabs button'),cur=null,S=window.matchMedia('(min-width:960px)').matches?1.35:1.6;
+var cur=null,S=window.matchMedia('(min-width:960px)').matches?1.35:1.6;
 function hotOf(k){return rm.querySelector('.hot[data-k="'+k+'"]')}
-function close(){if(!cur)return;st.style.transform='';p.classList.remove('zoom');rm.classList.remove('zooming');card.hidden=true;var h=hotOf(cur);if(h)h.classList.remove('on');tabs.forEach(function(b){b.setAttribute('aria-pressed','false')});cur=null}
+function close(){if(!cur)return;st.style.transform='';p.classList.remove('zoom');rm.classList.remove('zooming');card.hidden=true;var h=hotOf(cur);if(h)h.classList.remove('on');cur=null}
 function open(k){var h=hotOf(k);if(!h)return;if(cur){st.style.transform='';var o=hotOf(cur);if(o)o.classList.remove('on')}
 cur=k;var c=C[k];T.textContent=c[0];D.textContent=c[1];A.href=c[2];A.textContent=c[3]||'進去看 ›';if(c[2].indexOf('http')===0){A.target='_blank';A.rel='noopener'}else{A.removeAttribute('target');A.removeAttribute('rel')}
-TR.hidden=(k!=='ledger');tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+TR.hidden=(k!=='ledger');
 var cx=h.offsetLeft+h.offsetWidth/2,cy=h.offsetTop+h.offsetHeight/2,W=p.clientWidth,H=st.offsetHeight;
 p.classList.remove('zoom');var sl=Math.max(0,Math.min(p.scrollWidth-W,cx-W/2));p.scrollLeft=sl;p.classList.add('zoom');rm.classList.add('zooming');
 card.hidden=false;card.style.animation='none';card.offsetHeight;card.style.animation='';
@@ -318,7 +301,6 @@ var wide=window.matchMedia('(min-width:960px)').matches,ch=wide?0:card.offsetHei
 var s=(k==='book'||k==='line')?1.15:S;var tx=sl+(wide?W*0.38:W/2)-s*cx,ty=free/2-s*cy;tx=Math.min(sl,Math.max(sl+W-s*st.offsetWidth,tx));ty=Math.min(0,Math.max(H-ch-s*H,ty));
 st.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';h.classList.add('on');}
 rm.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(e){e.preventDefault();if(cur===h.dataset.k)return;open(h.dataset.k)})});
-tabs.forEach(function(b){b.addEventListener('click',function(){open(b.dataset.k);var r=rm.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5)rm.scrollIntoView({behavior:'smooth',block:'start'})})});
 X.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 p.addEventListener('click',function(e){if(cur&&!e.target.closest('.hot'))close()});
 var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;close()}});
