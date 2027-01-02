@@ -721,7 +721,7 @@ def list_page(posts, series):
 <div class="in blk shelfpage">
   <h1 class="sr">文章</h1>
   <div class="case">
-    <picture><source srcset="../assets/blog/shelf.webp?v=3" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=3" width="768" height="1279" alt="木頭書櫃，上層立著雕刻的「文章」木牌，每層層板有黃銅分類牌：報名、收款、儀表板、小說、心得，書背上燙金寫著文章的短標題" loading="eager" decoding="async" fetchpriority="high"></picture>
+    <picture><source srcset="../assets/blog/shelf.webp?v=4" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=4" width="768" height="1279" alt="木頭書櫃，上層立著雕刻的「文章」木牌，每層層板有黃銅分類牌：報名、收款、儀表板、小說、心得，書背上燙金寫著文章的短標題" loading="eager" decoding="async" fetchpriority="high"></picture>
 {chr(10).join(shelves)}
   </div>
   <p class="shelf-lead">{intro}</p>
