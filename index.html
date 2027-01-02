@@ -63,7 +63,10 @@ html,body{background:#fffcf3;color:#2b2418}
 .rcard h2{margin:0 40px 4px 0;font-size:24px;line-height:32px}
 .rcard p{margin:0 0 16px;font-size:16px;line-height:24px;color:var(--sub)}
 .rcard .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:28px;line-height:44px;color:var(--ink);cursor:pointer}
+.room .hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;padding:0 14px;border-radius:16px;background:rgba(43,36,24,.78);color:#fffcf3;font-size:14px;line-height:32px;white-space:nowrap;pointer-events:none;z-index:3}
+.room.zooming .hint{display:none}
 .rcard .btn{width:100%}
+.rcard .go2{border:2px solid #0c6f72;color:#0c6f72;font-weight:700;background:#fffdf9}
 .try{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
 .try .try-h{margin:0 0 8px;color:var(--ink);font-weight:700}
 .try form{display:flex;gap:8px;margin-bottom:8px}
@@ -254,17 +257,19 @@ html,body{background:#fffcf3;color:#2b2418}
     </div>
     <button class="turn l" type="button" id="turnL" aria-label="往左看房間">‹ 往左看</button>
     <button class="turn r" type="button" id="turnR" aria-label="往右看房間">往右看 ›</button>
+    <p class="hint" id="hint" aria-hidden="true">點房間裡的東西看看</p>
+    <p class="hint" id="hint" aria-hidden="true">點房間裡的東西看看</p>
     <div class="rcard" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT" hidden>
       <button type="button" class="x" id="cardX" aria-label="關閉">×</button>
       <h2 id="cardT"></h2>
       <p id="cardD"></p>
       <div class="try" id="try" hidden>
         <p class="try-h">試試看：新增一筆報名，再按收到錢打勾</p>
-        <form id="tryF"><input id="tryN" maxlength="8" placeholder="學生名字" aria-label="學生名字" autocomplete="off"><button type="submit">報名</button></form>
+        <form id="tryF"><input id="tryN" maxlength="8" placeholder="打一個示範名字" aria-label="學生名字" autocomplete="off"><button type="submit">報名</button></form>
         <ul id="tryL"></ul>
         <p class="try-s"><span id="tryC"></span><span>示範資料，不會存下來。</span></p>
       </div>
-      <a class="btn go" id="cardA" href="#">進去看 ›</a>
+      <a class="btn lite go2" id="cardA" href="#">進去看 ›</a>
     </div>
   </div>
   <div class="in">
@@ -283,13 +288,13 @@ html,body{background:#fffcf3;color:#2b2418}
 
 /* 點東西拉近＋小卡＋頁籤＋帳本試玩 */
 (function(){var rm=document.querySelector('.room'),p=document.getElementById('pano'),st=document.getElementById('stage');if(!rm||!p||!st)return;
-var C={intro:['服務說明','報名、收款、對帳串在一起，每天早上你的 LINE 會收到昨天收多少、誰還沒付。','intro/'],
-ledger:['一頁看完','今天先處理誰、這個月該收的錢收到幾成、誰還沒續報，打開這頁就知道。','demo/one-page/'],
-demo:['示範站','才藝教室和小店的網站示範，店名、數字和內容都是示範資料。','demo/'],
-faq:['常見問題','現在用的 LINE 要不要換、數字準不準、費用怎麼算，先問清楚再開始。','intro/#ask-first'],
-blog:['文章','報名、收款、對帳的做法，一篇講一件事。','blog/'],
-book:['書','想自己做報名收款系統，或把工作交給 AI 助理，照著做的書都在這裡。','books/'],
-about:['關於','按一下工作室由 Rick 一個人經營。','about/'],
+var C={intro:['服務說明','報名、收款、對帳串在一起，每天早上你的 LINE 會收到昨天收多少、誰還沒付。','intro/','看服務說明 ›'],
+ledger:['一頁看完','今天先處理誰、誰已付、誰還沒付，打開這頁就知道。','demo/one-page/','打開一頁看完 ›'],
+demo:['示範站','才藝教室和小店的網站示範，店名、數字和內容都是示範資料。','demo/','看示範站 ›'],
+faq:['常見問題','現在用的 LINE 要不要換、數字準不準、費用怎麼算，先問清楚再開始。','intro/#ask-first','看常見問題 ›'],
+blog:['文章','報名、收款、對帳的做法，一篇講一件事。','blog/','看文章 ›'],
+book:['書','想自己做報名收款系統，或把工作交給 AI 助理，照著做的書都在這裡。','books/','看有哪些書 ›'],
+about:['關於','按一下工作室由 Rick 一個人經營。','about/','看關於 Rick ›'],
 form:['填需求問卷','寫一句你經營什麼，再勾出想交給我的事，大部分用勾的就好。','questionnaire/','開始填 ›'],
 line:['加 LINE','直接用 LINE 說說你的教室。','https://lin.ee/ndS5dzW','加 LINE ›']};
 (function(){var h=document.getElementById('clkH'),m=document.getElementById('clkM'),sc=document.getElementById('clkS');if(!h)return;
@@ -300,7 +305,7 @@ var card=document.getElementById('card'),T=document.getElementById('cardT'),D=do
 var cur=null,S=window.matchMedia('(min-width:960px)').matches?1.35:1.6;
 function hotOf(k){return rm.querySelector('.hot[data-k="'+k+'"]')}
 function close(){if(!cur)return;st.style.transform='';p.classList.remove('zoom');rm.classList.remove('zooming');card.hidden=true;var h=hotOf(cur);if(h)h.classList.remove('on');cur=null}
-function open(k){var h=hotOf(k);if(!h)return;if(cur){st.style.transform='';var o=hotOf(cur);if(o)o.classList.remove('on')}
+function open(k){var h=hotOf(k);if(!h)return;var hn=document.getElementById('hint');if(hn)hn.remove();if(cur){st.style.transform='';var o=hotOf(cur);if(o)o.classList.remove('on')}
 cur=k;var c=C[k];T.textContent=c[0];D.textContent=c[1];A.href=c[2];A.textContent=c[3]||'進去看 ›';if(c[2].indexOf('http')===0){A.target='_blank';A.rel='noopener'}else{A.removeAttribute('target');A.removeAttribute('rel')}
 TR.hidden=(k!=='ledger');
 var cx=h.offsetLeft+h.offsetWidth/2,cy=h.offsetTop+h.offsetHeight/2,W=p.clientWidth,H=st.offsetHeight;
@@ -322,7 +327,7 @@ function paid(){var o=document.createElement('span');o.className='ok';o.textCont
 if(r[2])li.appendChild(paid());else{var b=document.createElement('button');b.type='button';b.textContent='收到錢';b.addEventListener('click',function(){r[2]=true;li.replaceChild(paid(),b);cnt()});li.appendChild(b)}
 L.appendChild(li)}
 rows.forEach(function(r){row(r)});cnt();
-F.addEventListener('submit',function(e){e.preventDefault();var n=N.value.trim().slice(0,8);if(!n){N.focus();return}var r=[n,'新報名',false];rows.push(r);row(r,true);cnt();N.value='';L.lastChild.scrollIntoView({block:'nearest'})});
+F.addEventListener('submit',function(e){e.preventDefault();var n=N.value.trim().slice(0,8);if(!n){N.placeholder='先打一個示範名字';N.focus();return}var r=[n,'新報名',false];rows.push(r);row(r,true);cnt();N.value='';L.lastChild.scrollIntoView({block:'nearest'})});
 })();
 (function(){var p=document.getElementById('pano');if(!p)return;
 var L=document.getElementById('turnL'),R=document.getElementById('turnR');
