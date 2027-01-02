@@ -54,7 +54,7 @@ MEDIA_URL = "/click-studio/blog/img/"
 GEN_MARK = "這頁由 _tools/build_blog.py 產生"
 COST_NOTE = site_chrome.COST_NOTE
 LINE_URL = site_chrome.LINE_URL
-CSS_V = "13"
+CSS_V = "14"
 EXT = ' target="_blank" rel="noopener"'
 
 
@@ -635,9 +635,10 @@ document.querySelectorAll('.code').forEach(box => {
 
 # ── 列表頁 ───────────────────────────────────────
 # 1/2 Rick「書櫃的文章點過去要是書櫃？類似寫寫文字的書櫃這樣」→「書櫃太假了吧」：
-# 文章頁用小G 畫的寫實書櫃照片（assets/blog/shelf，768×1279，書背沒有字）。一層一個分類，
-# 一篇文章佔一本書：書背貼一張米白小標籤寫短標題（文章欄位 spine，5 個字內）。
-# 新文章照順序佔同一層的下一本空白書；一層的書用完，build 會停下來提醒（要請小G 畫更寬的書櫃）。
+# 文章頁用小G 畫的寫實書櫃照片（assets/blog/shelf，768×1279）。1/2 Rick「還是突兀」「書背的書也很突兀」→
+# 書名是小G 直接畫在書背上的燙金字，分類是層板上的黃銅牌，「文章」是雕刻木牌，網頁上不再疊任何字。
+# 一篇文章佔一本書（點書翻小卡）。新文章會佔同一層的下一本書，但那本書背還沒有字：
+# build 會印出提醒，要請小G 把書名（文章欄位 spine，5 個字內）燙金畫上那本書，再換 shelf 圖、把 slug 加進 PAINTED。
 SHELF_IMG = (768, 1279)
 # 每層：(分類 key, 顯示名, 書的上緣 y, 下緣 y, 分類牌中心 y, [(左 x, 右 x)…]) 量自 shelf 圖
 SHELVES = [
@@ -647,6 +648,11 @@ SHELVES = [
     ("story", "小說", 822, 1020, 1036, [(37, 101), (105, 170), (173, 236), (238, 300), (303, 363), (367, 430)]),
     ("note", "心得", 1057, 1245, 1262, [(38, 104), (112, 175), (178, 241), (244, 305), (308, 364), (367, 428)]),
 ]
+
+
+# 已經請小G 把書名畫在書背上的文章
+PAINTED = {"google-form-registration", "auto-numbered-list", "payment-status-colors", "dashboard-one-page",
+           "shuiqian-01", "ai-system-priority", "ai-system-backup", "ai-system-who-fixes"}
 
 
 def spine_text(p):
@@ -689,17 +695,18 @@ def list_page(posts, series):
             s_ = series[p["series"]]
             sname = series_name(s_) + ("連載小說" if s_.get("kind") == "story" else "系列")
             draft = "（草稿）" if p["status"] == "draft" else ""
+            if p["slug"] not in PAINTED:
+                print(f"提醒：{p['slug']} 放在書櫃「{name}」這層，書背還沒有字，要請小G 把「{spine_text(p)}」燙金畫上去")
             books.append(
                 f'<li><a class="book" href="{p["slug"]}/" style="left:{pct(x0, W)};top:{pct(y0, H)};'
                 f'width:{pct(x1 - x0, W)};height:{pct(y1 - y0, H)}"'
                 f' data-t="{escape(p["title"])}" data-s="{escape(p["summary"])}" data-m="{p["minutes"]}"'
                 f' data-r="{escape(sname)}{draft}">'
-                f'<span class="spine" aria-hidden="true">{escape(spine_text(p))}</span>'
                 f'<span class="sr">{escape(p["title"])}{draft}</span></a></li>')
         nl = "\n        "
         shelves.append(
             f'    <section class="shelf" aria-labelledby="sh-{k}">\n'
-            f'      <h2 class="plate" id="sh-{k}" style="top:{pct(py, H)}">{name}<small>{len(ps)} 篇</small></h2>\n'
+            f'      <h2 class="sr" id="sh-{k}">{name}</h2>\n'
             f'      <ul class="books">\n        {nl.join(books)}\n      </ul>\n'
             f'    </section>')
     if not shelves:
@@ -713,9 +720,8 @@ def list_page(posts, series):
 <!-- 1/2 Rick「標題有點突兀」：頁名「文章」畫在書櫃上層的木牌上（小G 畫），網頁上的大標只留給讀螢幕的人 -->
 <div class="in blk shelfpage">
   <h1 class="sr">文章</h1>
-  <p class="shelf-hint">一層一個分類，點書背看這篇寫什麼。</p>
   <div class="case">
-    <picture><source srcset="../assets/blog/shelf.webp?v=2" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=2" width="768" height="1279" alt="木頭書櫃，上層立著一塊寫「文章」的木牌" loading="eager" decoding="async" fetchpriority="high"></picture>
+    <picture><source srcset="../assets/blog/shelf.webp?v=3" type="image/webp"><img class="case-img" src="../assets/blog/shelf.jpg?v=3" width="768" height="1279" alt="木頭書櫃，上層立著雕刻的「文章」木牌，每層層板有黃銅分類牌：報名、收款、儀表板、小說、心得，書背上燙金寫著文章的短標題" loading="eager" decoding="async" fetchpriority="high"></picture>
 {chr(10).join(shelves)}
   </div>
   <p class="shelf-lead">{intro}</p>
