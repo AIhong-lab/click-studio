@@ -37,7 +37,19 @@ html,body{background:#fffcf3;color:#2b2418}
 /* 大標直接畫在插畫的公佈欄紙上（1/2 Rick「要融入」）：近景房間 room-g2，公佈欄換成小G 寫好字的那張紙（room-g3）。
    網頁上另放一份看不見的標題給搜尋引擎和讀屏軟體。 */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.room-hero .sub{margin-top:var(--s1);font-size:var(--t-m);line-height:1.6;max-width:24em}
+/* 1/2 Rick「你不覺得這些文字很突兀嗎」：房間上不疊字。
+   預設（A 版）：頁名畫在插畫裡的東西上（room-g6），網頁只留看不見的熱區。
+   ?v=tap（B 版）：插畫不放字，每樣東西上一個小青綠點，點一下才出現名字，再點一下進那頁；電腦滑鼠停上去就出現。 */
+.room .lbl{display:none}
+.room.v-tap .lbl{display:block;opacity:0;pointer-events:none;transition:opacity .15s}
+.room.v-tap .hot.show .lbl,.room.v-tap .hot:hover .lbl,.room.v-tap .hot:focus-visible .lbl{opacity:1}
+.room.v-tap .hot::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#0c6f72;box-shadow:0 0 0 3px rgba(255,252,243,.85),0 1px 3px rgba(0,0,0,.35)}
+.room.v-tap .hot.show::after{display:none}
+.room .pic-b{display:none}
+.room.v-tap .pic-a{display:none}
+.room.v-tap .pic-b{display:block}
+.ai-note{margin-top:var(--s3);color:var(--sub);font-size:var(--t-s);line-height:24px}
+.room-hero .sub{margin-top:var(--s3);font-size:var(--t-m);line-height:1.6;max-width:24em}
 /* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
 .room{position:relative}
 .pano{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
@@ -193,7 +205,8 @@ html,body{background:#fffcf3;color:#2b2418}
   <div class="room">
     <div class="pano" id="pano" tabindex="0" aria-label="書房全景，可以左右捲動">
       <div class="stage" id="stage">
-        <picture><source srcset="assets/home/room-g5.webp?v=1" type="image/webp"><img src="assets/home/room-g5.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「報名、對帳，不用再熬夜整理。」，旁邊掛著時鐘；左邊是書櫃和窗戶，中間是木頭書桌，桌上有青綠色馬克杯、一小盆植物和攤開的帳本，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
+        <picture class="pic-a"><source srcset="assets/home/room-g6.webp?v=1" type="image/webp"><img src="assets/home/room-g6.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「報名、對帳，不用再熬夜整理。」，公佈欄上緣貼著「服務說明」，旁邊掛著時鐘；左邊是書櫃和窗戶，中間是木頭書桌，桌上的書寫著「文章」、筆記本貼著「示範站」、帳本寫著「一頁看完」、便條寫著「常見問題」、名片寫著「關於」，還有青綠色馬克杯和一小盆植物，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
+        <picture class="pic-b"><source srcset="assets/home/room-g5.webp?v=1" type="image/webp"><img src="assets/home/room-g5.jpg?v=1" width="1492" height="640" alt="一間小書房：牆上軟木公佈欄釘著一張紙，寫著「報名、對帳，不用再熬夜整理。」，旁邊掛著時鐘；左邊是書櫃和窗戶，中間是木頭書桌，桌上有青綠色馬克杯、一小盆植物和攤開的帳本，右邊是半開的門和放著筆電的小邊桌" loading="lazy" draggable="false"></picture>
         <h1 class="vh">報名、對帳，不用再熬夜整理。</h1>
         <a class="hot" href="books/" style="--l:0%;--t:9%;--w:11%;--h:90%;--ll:12px;--lt:30%"><span class="lbl mid">書櫃｜書</span></a>
         <a class="hot" href="intro/" style="--l:39.6%;--t:21%;--w:20.9%;--h:35%;--ll:40px"><span class="lbl up">服務說明</span></a>
@@ -210,7 +223,6 @@ html,body{background:#fffcf3;color:#2b2418}
     <button class="turn r" type="button" id="turnR" aria-label="往右轉">›</button>
   </div>
   <div class="in">
-    <p class="room-note"><span>左右滑動，轉頭看看房間。</span><span>照片為 AI 生成示意。</span></p>
     <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
     <div class="rh-act">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
@@ -224,12 +236,16 @@ html,body{background:#fffcf3;color:#2b2418}
         <li><a href="about/">關於</a></li>
       </ul></nav>
     </div>
+    <p class="ai-note">照片為 AI 生成示意。</p>
   </div>
 </section>
 </main>
 <script>
 
 /* 房間全景：一打開先看書桌（正中間），手指滑、滑鼠拖、箭頭鍵或左右按鈕都能轉頭 */
+
+if(/[?&]v=tap\b/.test(location.search)){var rm=document.querySelector('.room');rm.classList.add('v-tap');
+rm.querySelectorAll('.hot').forEach(function(h){h.addEventListener('click',function(e){if(!h.classList.contains('show')){e.preventDefault();rm.querySelectorAll('.hot.show').forEach(function(o){o.classList.remove('show')});h.classList.add('show')}})});}
 (function(){var p=document.getElementById('pano');if(!p)return;
 var L=document.getElementById('turnL'),R=document.getElementById('turnR');
 function max(){return p.scrollWidth-p.clientWidth}
