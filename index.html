@@ -32,11 +32,9 @@ html,body{background:#fffcf3;color:#2b2418}
 .desk-hero{padding:var(--s3) max(5vw,20px) var(--s8)}
 .room-hero{padding:0 0 var(--s8)}
 .room-hero .in{padding:0 max(5vw,20px)}
-/* 大標縮小放進房間左上角，像遊戲畫面上的一行字 */
-.hud{position:absolute;left:12px;top:12px;right:72px;z-index:2;pointer-events:none}
-.hud h1{display:inline-block;margin:0;padding:6px 12px;border-radius:8px;background:rgba(24,18,12,.62);color:#fff8ea;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:0}
-@media(min-width:960px){.hud{left:24px;top:24px}.hud h1{font-size:24px}}
-.room-hero .sub{margin-top:var(--s2);font-size:var(--t-m);line-height:1.6;max-width:24em}
+/* 一打開整個畫面就是房間；說明文字放在房間下面，跟內文一樣大小 */
+.room-hero .lead{margin:var(--s3) 0 0;font-size:var(--t-l);line-height:1.5;font-weight:700}
+.room-hero .sub{margin-top:var(--s1);font-size:var(--t-m);line-height:1.6;max-width:24em}
 /* 房間全景：手指左右滑、滑鼠拖或按箭頭就能轉頭看 */
 .room{position:relative}
 .pano{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
@@ -187,7 +185,6 @@ html,body{background:#fffcf3;color:#2b2418}
 <main id="top">
 <section class="room-hero">
   <div class="room">
-    <div class="hud"><h1><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1></div>
     <div class="pano" id="pano" tabindex="0" aria-label="書房全景，可以左右捲動">
       <div class="stage" id="stage">
         <picture><source srcset="assets/home/room-g2.webp?v=1" type="image/webp"><img src="assets/home/room-g2.jpg?v=1" width="1492" height="640" alt="一間小書房：左邊是書櫃和窗戶，中間是木頭書桌和牆上的軟木公佈欄，右邊是半開的門和放著筆電的小邊桌" fetchpriority="high" draggable="false"></picture>
@@ -207,6 +204,7 @@ html,body{background:#fffcf3;color:#2b2418}
   </div>
   <div class="in">
     <p class="room-note"><span>左右滑動，轉頭看看房間。</span><span>照片為 AI 生成示意。</span></p>
+    <h1 class="lead"><span class="nw">報名、對帳，</span><span class="nw">不用再熬夜整理。</span></h1>
     <p class="sub"><span class="nw">重複的工作交給流程，</span><span class="nw">你的時間留給重要的事。</span></p>
     <div class="rh-act">
       <a class="btn go" href="https://lin.ee/ndS5dzW" target="_blank" rel="noopener">加 LINE，說說你的教室</a>
